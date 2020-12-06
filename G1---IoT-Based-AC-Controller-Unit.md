@@ -3,11 +3,21 @@ GitHub repo link: https://github.com/iTankurBank/IoT-Based-AC-Controller-Unit-Sy
 This repo includes the CubeMX file for the F303K8, the F303K8 Keil Vision files, the .INO file for the ESP32 on Arduino IDE, and finally, the .HTML and .CSS files needed to be loaded into the ESP32 through Arduino IDE. Also, the link to our Google Slides presentation (checking the history of it, you will be able to traverse through different milestones).
 
 # General implementation
+-The main idea is to have a wireless connection from your devices (laptop or phone) to an interface (the web page) where you have control over the most important features a typical Air Conditioning remote has. To turn on/off the AC, change the temperature, and to change between the 4 fan modes. This sending is done by the IR Emitter connected to the microcontroller. 
+
 - Essentially, the ESP32 connects to WiFi (has to be the same as the computer it's connected to whilst programming) and hosts a Web Server with .HTML and .CSS pages loaded into the ESP32. It is connected to the STMF303K8 microcontroller through UART2, and that microcontroller is connected to a temperature sensor, Infrared Receiver, and Infrared Emitter modules.
 
 - The hosting of the Web Server is handled by the ESPAsyncWebServer library. By checking our repo, more specifically the .INO and .HTML files, you will be able to find how to communicate with this Web Server.
 
 - By connecting the temperature sensor to the i2C and successfully getting the readings onto the F303K8, HAL_UART_Transmit(huart2...) will send it from the F303K8. On the Arduino side, Serial2.readString() will read from UART2. Whilst sending we added an apostrophe at the end of each temp reading being sent, and we used the Serial2.readStringUntil(') to have the reading done better. 
+
+# General Limitations
+- Currently, there is no proper documentation, code-wise, on the IR Receiver and Emitter modules besides a library for Arduino IDE. There is a Russian GitHub repo that roughly translated this library from Arduino to HAL, but that's the only proper coding reference. 
+
+- On that same note of lack of documentation... As expected, there is very little to get on in terms of the infrared codes required to control the ACs. This makes sense as manufacturers would want this secret to their own company, probably for security reasons, but that fact made it all the harder to try and know the needed parameters needed to send our specific commands to the AC.
+
+- This is mostly a COVID-19 limitation (as we are currently in a COVID-19 semester), meeting physically has come with huge difficulty and added anxiety, so our testing is limited to the AC model in one person's house. It also doesn't help that each AC has its own limiting temperature (which would have to affect the slider), and sometimes, even within the same brand of ACs, they would take in different IR codes that communicate with the AC. So, our implementation only 100% works with a certain AC Model: Carrier 42QH12B-H (it should also theoretically work with its outdoor model, but we do not have access to that to be 100% sure).
+
 
 # Potential Errors
 - Do not try to use UART1 on the ESP32. It is not fully supported. The GPIO pins for it aren't properly accessible either, it requires tinkering with the software, but don't attempt it, it's best to stick with UART0 or UART2. UART0 and UART2 are supported and the pins are accessible (highlighted in the datasheet). UART0 is also communicated through the USB, so it helps with debugging onto Arduino IDE's monitor. 
