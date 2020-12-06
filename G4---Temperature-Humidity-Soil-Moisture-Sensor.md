@@ -2,6 +2,9 @@ Github Repo/Source code: https://github.com/marlanader/Project2
 ## Project Idea
 This project is IoT oriented coded in C language. Our goal is to measure the temperature and humidity in the corridors of the department as well as the Soil moisture level in the plants and display them on the department’s screens.
 
+## Project Design and Implementation
+The microcontroller is responsible for receiving data from the temp/humidity/soil moisture sensors using UART, each sensor is physically connected to a specific GPIO (Temperature:A1, Humidity:D4, Soil Moisture:A3) along with a 10K resistor, common VCC and ground. Additionally, the microcontroller is connected to the esp32 by connecting the ESP RX2 with A7 of the microcontroller(TX of the UART2) and the TX2 with A2(RX of the UART2). Both the microcontroller and the ESP are connected to the laptop via USB (each having different port). 
+
 ## Hardware Components
 * STM32L432KC
 * ESP-WROOM-32
