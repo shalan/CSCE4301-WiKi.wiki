@@ -3,7 +3,7 @@ Github Repo/Source code: https://github.com/marlanader/Project2
 This project is IoT oriented coded in C language. Our goal is to measure the temperature and humidity in the corridors of the department as well as the Soil moisture level in the plants and display them on the department’s screens.
 
 ## Hardware Components
--STM32L432KC
+* STM32L432KC
 -ESP-WROOM-32
 -DS18B20 Sunfounder Temperature Sensor
 -DHT11 Sunfounder Humiture Sensor
