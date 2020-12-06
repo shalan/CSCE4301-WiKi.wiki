@@ -1,4 +1,4 @@
-G4 Page
+Github Repo/Source code: https://github.com/marlanader/Project2
 ## Project Idea
 This project is IoT oriented. Our goal is to measure the temperature and humidity in the corridors of the department as well as the Soil moisture level in the plants and display them on the department’s screens.
 
