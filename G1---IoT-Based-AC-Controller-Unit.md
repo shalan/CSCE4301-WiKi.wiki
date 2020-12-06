@@ -3,19 +3,19 @@ GitHub repo link: https://github.com/iTankurBank/IoT-Based-AC-Controller-Unit-Sy
 This repo includes the CubeMX file for the F303K8, the F303K8 Keil Vision files, the .INO file for the ESP32 on Arduino IDE, and finally, the .HTML and .CSS files needed to be loaded into the ESP32 through Arduino IDE. Also, the link to our Google Slides presentation (checking the history of it, you will be able to traverse through different milestones).
 
 # Hardware Requirements
--STM32F303K8 
--ESP32
--Temp sensor (DS3231)
--IR Receiver module
--IR Emitter module
--An AC and its remote control
+* STM32F303K8 
+* ESP32
+* Temp sensor (DS3231)
+* IR Receiver module
+* IR Emitter module
+* An AC and its remote control
 
 # Software Requirements
--Arduino IDE
--Web browser
--Text editor (VSCode/Sublime Text) for HTML/CSS/JS
--CubeMX
--Keil uVision
+* Arduino IDE
+* Web browser
+* Text editor (VSCode/Sublime Text) for HTML/CSS/JS
+* CubeMX
+* Keil uVision
 
 # General implementation
 The main idea is to have a wireless connection from your devices (laptop or phone) to an interface (the web page) where you have control over the most important features a typical Air Conditioning remote has. To turn on/off the AC, change the temperature, and to change between the 4 fan modes. This sending is done by the IR Emitter connected to the microcontroller. To know the required IR codes to be sent, we got them by having a separate design with the IR Receiver, and we'd try out the commands and take note of them to save as constants in our main design/code.
