@@ -34,11 +34,13 @@ The main idea is to have a wireless connection from your devices (laptop or phon
 - This is mostly a COVID-19 limitation (as we are currently in a COVID-19 semester), meeting physically has come with huge difficulty and added anxiety, so our testing is limited to the AC model in one person's house. It also doesn't help that each AC has its own limiting temperature (which would have to affect the slider), and sometimes, even within the same brand of ACs, they would take in different IR codes that communicate with the AC. So, our implementation only 100% works with a certain AC Model: Carrier 42QH12B-H (it should also theoretically work with its outdoor model, but we do not have access to that to be 100% sure).
 
 
-# Potential Errors
+# Potential Complications 
 - Do not try to use UART1 on the ESP32. It is not fully supported. The GPIO pins for it aren't properly accessible either, it requires tinkering with the software, but don't attempt it, it's best to stick with UART0 or UART2. UART0 and UART2 are supported and the pins are accessible (highlighted in the datasheet). UART0 is also communicated through the USB, so it helps with debugging onto Arduino IDE's monitor. 
 
 - When writing from the ESP to the F303, DO NOT use the Serial2.write, use Serial2.print or Serial2.println (this will just add a \n) to the end of what's being sent). The .write only sends bytes at a time through the interface, the .print will send the entire char array straight away.
 
 - Be careful of the difference between String and string. The "string" library is not supported in Arduino, it's only the "String" library. Yes, they are different. The problem mostly arises when getting commands off of the Web Page (it uses the "string" there). Using the function "toCharArray" ended up helping us here, but it's important to point out that these two libraries are very different.
+
+- Adequate HTML/CSS/JS knowledge is required to properly code the web page so that things can be properly communicated with the ESP32 that is hosting this web page. Thankfully, we generally did not have this shortcoming, but we suggest visiting w3schools (a website) as that helped bridge the gap between the little of the required knowledge we didn't have.
 
 
