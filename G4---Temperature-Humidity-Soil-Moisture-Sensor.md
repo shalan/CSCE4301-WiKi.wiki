@@ -26,7 +26,7 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 ## Readings from the sensors
 * Temperature Sensor: Displays the temperature in Celsius up to 2 decimal places
 * Humidity Sensor: Displays the humidity as percentage up to 2 decimal places
-* Soil Moisture Sensor: Display the moisture level as a range from (0 to 4095) if it is less than or equal 2000 then the moisture level is 100% (water case) and if it greater than or equal 4000 then the moisture level is 0% (air case)
+* Soil Moisture Sensor: Displays the moisture level as a range from (0 to 4095) if it is less than or equal 2000 then the moisture level is 100% (water case) and if it greater than or equal 4000 then the moisture level is 0% (air case)
 
 ## Limitations
 * Shortage of Raspberry Pi to display the data on Screen, as a result we were not able to display the data on the screen instead we displayed them on Webserver 
