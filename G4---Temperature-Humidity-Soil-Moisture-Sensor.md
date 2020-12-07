@@ -23,7 +23,7 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 * TeraTerm: Used for debugging purposes to make sure the data sent from the microcontroller is correct
 * Arduino IDE: Used to connect the ESP32 with the Webserver where data coming from the microcontroller is displayed
 
-## Reading from the sensors
+## Readings from the sensors
 * Temperature Sensor: Displays the temperature in Celsius up to 2 decimal places
 * Humidity Sensor: Displays the humidity as percentage up to 2 decimal places
 * Soil Moisture Sensor: Display the moisture level as a range from (0 to 4095) if it is less than or equal 2000 then the moisture level is 100% (water case) and if it greater than or equal 4000 then the moisture level is 0% (air case)
