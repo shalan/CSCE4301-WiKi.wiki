@@ -4,7 +4,7 @@ Github Repo/Source code: https://github.com/marlanader/Project2
 This project is IoT oriented coded in C language. Our goal is to measure the temperature and humidity in the corridors of the department as well as the Soil moisture level in the plants and display them on the department’s screens.
 
 ## Project Design and Implementation
-The microcontroller is responsible for receiving data from the temp/humidity/soil moisture sensors using UART, each sensor is physically connected to a specific GPIO (Temperature:A1, Humidity:D4, Soil Moisture:A3) along with a 10K resistor, common VCC and ground. Additionally, the microcontroller is connected to the esp32 by connecting the ESP RX2 with A7 of the microcontroller(TX of the UART2) and the TX2 with A2(RX of the UART2). Both the microcontroller and the ESP are connected to the laptop via USB (each having different port). 
+The microcontroller is responsible for receiving data from the temp/humidity/soil moisture sensors using UART, each sensor is physically connected to a specific GPIO (Temperature:A1, Humidity:D4, Soil Moisture:A3) along with a 10K resistor, common VCC and ground. Additionally, the microcontroller is connected to the esp32 by connecting the ESP RX2 with A7 of the microcontroller(TX of the UART2) and the TX2 with A2(RX of the UART2). Both the microcontroller and the ESP are connected to the laptop via USB (each having different port). As for the Soil Moisture Sensor, we received its data by using an ADC on CubeMX which is A3 and this ADC pin is connected to the Analog pin of the soil moisture sensor. So the implementation goes as follows, we started by CubeMX to configure the pins on the microcontroller. After that the sensors measure data and then keil uVision is used to load the code on the microcontroller that receives these data from the sensors using UART that gets displayed on TeraTerm just to make sure that the data sent is correct. Then, the esp32 gets these data using its UART ( Serial2.read() function) and it gets connected to the wifi and webserver using Arduino IDE and finally it displays the received data on the webserver using client.print().
 
 ## Hardware Components
 * STM32L432KC
@@ -22,6 +22,11 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 * Stm32CubeMX: Used for the microcontroller configurations
 * TeraTerm: Used for debugging purposes to make sure the data sent from the microcontroller is correct
 * Arduino IDE: Used to connect the ESP32 with the Webserver where data coming from the microcontroller is displayed
+
+## Reading from the sensors
+* Temperature Sensor: Displays the temperature in Celsius up to 2 decimal places
+* Humidity Sensor: Displays the humidity as percentage up to 2 decimal places
+* Soil Moisture Sensor: Display the moisture level as a range from (0 to 4095) if it is less than or equal 2000 then the moisture level is 100% (water case) and if it greater than or equal 4000 then the moisture level is 0% (air case)
 
 ## Limitations
 * Shortage of Raspberry Pi to display the data on Screen, as a result we were not able to display the data on the screen instead we displayed them on Webserver 
