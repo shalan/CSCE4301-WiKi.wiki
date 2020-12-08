@@ -1,1 +1,2 @@
-G6 Page
+ECG Online real-time Monitoring System 
+#####################
