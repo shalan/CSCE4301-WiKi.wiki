@@ -1,5 +1,9 @@
-# GitHub Link
+# GitHub Link & Authors
 [https://github.com/YahiaK98/Embedded_Project2](https://github.com/YahiaK98/Embedded_Project2)
+The three members participating in the development of this project are:
+* Ahmed Leithy      900160088
+* Yahia Khaled      900161331
+* Yousef Koura      900160083
 
 # Project Idea and General Flow:
 Our idea for the project is to develop a voice controlled thumper that would be able to list to and recognize the following four simple commands: 
