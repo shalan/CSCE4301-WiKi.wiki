@@ -11,7 +11,7 @@
 **Hardware Components**
 
 ***
-** Software Components**
+# Software Components
 
 ***
 # Findings
