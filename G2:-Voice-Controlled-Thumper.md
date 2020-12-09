@@ -1,5 +1,6 @@
 # GitHub Link & Authors
 [https://github.com/YahiaK98/Embedded_Project2](https://github.com/YahiaK98/Embedded_Project2)
+
 The three members participating in the development of this project are:
 * Ahmed Leithy      900160088
 * Yahia Khaled      900161331
@@ -12,18 +13,30 @@ Our idea for the project is to develop a voice controlled thumper that would be 
 * Right
 * Left
 
-to which it would be able to react accordingly. The system would utilize a microphone to receive the input sound samples and convert it to a digital signal (using an ADC) which, after preprocessing, becomes the input of a machine learning model running on the STM Nucleo Board designed to recognize the commands. Based on the command received, the microcontroller ends UART commands to the TReX to move the thumper accordingly (in a similar to lab 4). The following diagrams illustrate this process:
+to which it would be able to react accordingly. The system would utilize a microphone to receive the input sound samples and convert it to a digital signal (using an ADC) which, after preprocessing, becomes the input of a machine learning model (microspeech) running on the STM Nucleo Board designed to recognize the commands. Based on the command received, the microcontroller ends UART commands to the TReX to move the thumper accordingly (in a similar to lab 4). The following diagrams illustrate this process:
 
 ![Flow Diagram](https://drive.google.com/uc?export=view&id=1jRvQCXn6_HD_WzLVS9bavCI5CM7gW_q2)
 
-# Software Used
+## Software Used
 * µVision IDE - Keil (For the testing the Sound Detector) 
 * STM32 Cube IDE
 
-# Hardware Used
+## Hardware Used
 * Microphone ([Sound Detector we used](https://ram-e-shop.com/product/kit-sound-a-d/))
 * STM32L432KC
 * Dagu Thumper
 * Pololu TReX
 
-# Useful Reference Links
+## Useful Reference Links
+* [Microspeech Github Repository](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/micro/examples/micro_speech)
+* [https://www.digikey.co.uk/en/maker/projects/tinyml-getting-started-with-tensorflow-lite-for-microcontrollers/c0cdd850f5004b098d263400aa294023](Sin Wave Tutorial With Explaination)
+* 
+# Development Process
+
+## The Thumper
+
+
+
+## Using the Microphone
+
+## Developing the Machine Learning Model
