@@ -35,7 +35,7 @@ to which it would be able to react accordingly. The system would utilize a micro
 # Development Process
 
 ## The Thumper
-
+Programming the Thumper was the most straightforward part of the development process as we were able to use the code that we had written for experiment of the lab. After recreating the connections we had made for the experiment, we proceeded to simply modularize the code such that we would have one function for each of the commands (E.g. A function that turns left). We had previously performed the calculations for such commands in the lab, but we needed to empirically fine-tune them so that they would work well on our specific thumper. 
 
 ## Using the Microphone
 
