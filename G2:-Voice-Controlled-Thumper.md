@@ -51,4 +51,4 @@ As previously mentioned, the Sound detector (last microphone) was the one that w
 
 ## Developing the Machine Learning Model
 
-## Integrating Everything together
+## Integrating The Components Together
