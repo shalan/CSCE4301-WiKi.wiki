@@ -29,7 +29,7 @@ to which it would be able to react accordingly. The system would utilize a micro
 
 ## Useful Reference Links
 * [Microspeech Github Repository](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/micro/examples/micro_speech)
-* [https://www.digikey.co.uk/en/maker/projects/tinyml-getting-started-with-tensorflow-lite-for-microcontrollers/c0cdd850f5004b098d263400aa294023](Sin Wave Tutorial With Explaination)
+* [Sin Wave Tutorial with Explaination](https://www.digikey.co.uk/en/maker/projects/tinyml-getting-started-with-tensorflow-lite-for-microcontrollers/c0cdd850f5004b098d263400aa294023)
 * 
 # Development Process
 
