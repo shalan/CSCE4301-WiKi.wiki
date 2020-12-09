@@ -8,7 +8,7 @@
 
 
 ***
-**Hardware Components**
+# Hardware Components
 
 ***
 # Software Components
