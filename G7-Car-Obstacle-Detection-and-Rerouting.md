@@ -34,7 +34,7 @@ The microcontroller controls the ultrasonic sensor using Timers input capture mo
 _Distance covered = (Duration of high level Echo pin *speed of sound)/2_ <br/>
 
 _**What is implemented so far:**_ <br/>
- * Front obstacle detection. Whenever the calculated distance using the front ultrasonic sensor is less than 50 cm the car automatically turns to the right. This is just a primary phase for implementation and we will later adjust it to reroute depending on the target destination. 50 cm was selected since we needed to account for 10 cm protruding from the front of the car while the other 40 cm are space for the car to detect, stop ,and reroute. <br/>
+Front obstacle detection. Whenever the calculated distance using the front ultrasonic sensor is less than 50 cm the car automatically turns to the right. This is just a primary phase for implementation and we will later adjust it to reroute depending on the target destination. 50 cm was selected since we needed to account for 10 cm protruding from the front of the car while the other 40 cm are space for the car to detect, stop ,and reroute. <br/>
 
 * ### Mapping and Localization:
 Since the speed given to the Dagu is constant, we can use that directly to calculate the the location of the car in our map. <br/>
