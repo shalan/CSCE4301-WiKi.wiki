@@ -17,9 +17,17 @@ In this project, we are designing and implementing a smart car that detects obst
 * Stm32 Microcontroller <br/>
 * Dagu Wild Thumper 4WD Chassis <br/>
 * Pololu TReX DC Motor Controller <br/>
-* 3 HC-SR04 ultrasonic randing module <br/>
+* 3 HC-SR04 ultrasonic ranging module <br/>
 
 ## Implementation:
+* ### Car Movement:
+The Pololu TReX Motor Controller which is a versatile DC motor controller is designed to control two bidirectional motors through an asynchronous serial. The serial port has a default baud rate of 19,200 bps and can accept motor command packets to control the connected motors. Below are snippets of the command packets that are sent to the motor controller, to be communicated to the dagu, for motion from the microcontroller: <br/>
+	uint8_t brake[4]={0xC0, 0x3F, 0xC8, 0x3F}; <br/>
+	uint8_t turnRight[4]={0xC1, 0x00, 0xC9, 0x3F}; <br/>
+	uint8_t turnLeft[4]={0xC1, 0x3F, 0xC9, 0x00}; <br/>
+	uint8_t forward[4]={0xC1, 0x42, 0xC9, 0x40}; <br/>
+The Dagu Wild Thumper 4WD Chassis each wheel is connected to a DC motor for 4-wheel-drive operation, the motors are connected to the TReX motor controller. The two left motors are connected to the controller “M1 outputs” port and the two right motors are connected to the “M2 outputs” port. 
+
 * ### Obstacle Detection:
 3 ultrasonic sensors are used for the obstacle detection where one is placed in the front and one on each side of the car. <br/>
 The microcontroller controls the ultrasonic sensor using Timers input capture mode in conjuction with PWM. The ultrasonic sensor module generates the ultrasound by setting the Trig pin on a High State for 10 µs. The Module will then send out eight 40 kHz pulses which will travel at the speed sound and will be received by the Echo pin. The Echo pin will output the time the sound wave traveled in microseconds.<br/>
