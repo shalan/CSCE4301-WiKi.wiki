@@ -44,4 +44,9 @@ Since the speed given to the Dagu is constant, we can use that directly to calcu
 3. Calculated the average velocity <br/>
 
 **Then,** using the previous gathered information, we can calculate the exact location by just having a timer that calculates the elapsed time. We used the function _HAL_Gettick()_  that returns the time elapsed since the startup of the program in milliseconds. <br/>
-**Finally,** we created a map with relative positioning, setting each direction to be one of the axes and the starting point the origin. We created a function that receives the final destination coordinates (x,y) in meters. This function moves the car in the x direction , then starts moving in the y direction. 
+**Finally,** we created a map with relative positioning, setting each direction to be one of the axes and the starting point the origin. We created a function that receives the final destination coordinates (x,y) in meters. This function moves the car in the x direction , then starts moving in the y direction. <br/>
+
+_**Challenges Faced:**_ <br/>
+Initially, we were intending to get the distance covered by the car using the MPU6050 accelerometer by double integrating. However, after interfacing with the accelerometer and observing it's readings, we concluded that accelerometer readings are too sensitive since they fluctuate even when standing still; therefore, this will result in causing significant inaccuracies which will throw off our distance calculations which made us abandon using the accelerometer in our system and referring to the method stated previously. 
+
+  
