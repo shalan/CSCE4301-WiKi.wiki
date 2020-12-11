@@ -20,7 +20,7 @@ In this project, we are designing and implementing a smart car that detects obst
 * 3 HC-SR04 ultrasonic randing module <br/>
 
 ## Implementation:
-### Obstacle Detection:
+* ### Obstacle Detection:
 3 ultrasonic sensors are used for the obstacle detection where one is placed in the front and one on each side of the car. <br/>
 The microcontroller controls the ultrasonic sensor using Timers input capture mode in conjuction with PWM. The ultrasonic sensor module generates the ultrasound by setting the Trig pin on a High State for 10 µs. The Module will then send out eight 40 kHz pulses which will travel at the speed sound and will be received by the Echo pin. The Echo pin will output the time the sound wave traveled in microseconds.
 Distance covered = (Duration of high level Echo pin *speed of sound)/2  <br/>
@@ -28,9 +28,9 @@ Distance covered = (Duration of high level Echo pin *speed of sound)/2  <br/>
 _**What is implemented so far:**_ <br/>
  * Front obstacle detection. Whenever the calculated distance using the front ultrasonic sensor is less than 50 cm the car automatically turns to the right. This is just a primary phase for implementation and we will later adjust it to reroute depending on the target destination. 50 cm was selected since we needed to account for 10 cm protruding from the front of the car while the other 40 cm are space for the car to detect, stop ,and reroute. <br/>
 
-### Mapping and Localization:
+* ### Mapping and Localization:
 Since the speed given to the Dagu is constant, we can use that directly to calculate the the location of the car in our map. <br/>
-**First**, we needed to _**calculate the speed the car**_ was moving with (keeping in mind the time it takes to reach that speed). This is was done by having 3 trials, in each trial we calculate the average velocity:<br/>
+**First**, we needed to _**calculate the speed of the car**_ keeping in mind the time it takes to reach that speed. This is was done by having 3 trials, in each trial we calculate the average velocity:<br/>
 1. Divided the area into 6 2m sections <br/>
 2. Recorded the time taken to reach each section <br/>
 3. Calculated the average velocity <br/>
