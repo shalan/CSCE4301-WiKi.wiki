@@ -42,6 +42,6 @@ Since the speed given to the Dagu is constant, we can use that directly to calcu
 1. Divided the area into 6 2m sections <br/>
 2. Recorded the time taken to reach each section <br/>
 3. Calculated the average velocity <br/>
-
+![](file:///Users/nouranadel/Desktop/Screen%20Shot%202020-12-11%20at%207.48.59%20PM.png)
 **Then,** using the previous gathered information, we can calculate the exact location by just having a timer that calculates the elapsed time. We used the function _HAL_Gettick()_  that returns the time elapsed since the startup of the program in milliseconds. <br/>
 **Finally,** we created a map with relative positioning, setting each direction to be one of the axes and the starting point the origin. We created a function that receives the final destination coordinates (x,y) in meters. This function moves the car in the x direction , then starts moving in the y direction. 
