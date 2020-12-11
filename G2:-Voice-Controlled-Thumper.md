@@ -48,7 +48,8 @@ As previously mentioned, the Sound detector (last microphone) was the one that w
 
 ### Sound Detector
 
-
+### Final Setup: 16 KHz sampling rate when prompted by Noise
+ 
 ## Developing the Machine Learning Model
 
 ## Integrating The Components Together
