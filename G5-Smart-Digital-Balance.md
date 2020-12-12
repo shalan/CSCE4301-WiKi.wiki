@@ -19,6 +19,6 @@ Our aim for this project is to read the weight from the load cell and then conve
 * USB To TTL
 * Android Mobile Phone
 
-# Implementation: 
+## Implementation: 
 
-# Difficulties we faced:
+## Difficulties we faced:
