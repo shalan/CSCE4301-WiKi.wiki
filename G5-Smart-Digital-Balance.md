@@ -20,3 +20,5 @@ Our aim for this project is to read the weight from the load cell and then conve
 * Android Mobile Phone
 
 # Implementation: 
+
+# Difficulties we faced:
