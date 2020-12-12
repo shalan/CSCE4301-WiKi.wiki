@@ -1,7 +1,7 @@
 This Project was done by:
-Omar Radwan
-Ahmed Ibrahim
-Mohamed Tarek
+* Omar Radwan
+* Ahmed Ibrahim
+* Mohamed Tarek
 
 # Project Overview:
 
