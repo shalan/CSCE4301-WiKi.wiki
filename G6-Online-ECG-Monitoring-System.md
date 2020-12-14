@@ -22,4 +22,9 @@ The main aim of the project is to create an online tracking of patients health i
 
 
 ***
-# Findings
+# Implementation
+
+***
+
+# Limitations
+1. The usage of google sheets is not efficient since google API limit developers of the amount of request and reply that can be performed
