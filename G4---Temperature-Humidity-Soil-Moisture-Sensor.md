@@ -6,6 +6,7 @@ This project is IoT oriented coded in C language. Our goal is to measure the tem
 ## Project Design and Implementation
 The microcontroller is responsible for receiving data from the temp/humidity/soil moisture sensors using UART, each sensor is physically connected to a specific GPIO (Temperature:A1, Humidity:D4, Soil Moisture:A3) along with a 10K resistor, common VCC and ground. Additionally, the microcontroller is connected to the esp32 by connecting the ESP RX2 with A7 of the microcontroller(TX of the UART2) and the TX2 with A2(RX of the UART2). Both the microcontroller and the ESP are connected to the laptop via USB (each having different port). As for the Soil Moisture Sensor, we received its data by using an ADC on CubeMX which is A3 and this ADC pin is connected to the Analog pin of the soil moisture sensor. So the implementation goes as follows, we started by CubeMX to configure the pins on the microcontroller. After that the sensors measure data and then keil uVision is used to load the code on the microcontroller that receives these data from the sensors using UART that gets displayed on TeraTerm just to make sure that the data sent is correct. Then, the esp32 gets these data using its UART ( Serial2.read() function) and it gets connected to the wifi and webserver using Arduino IDE and finally it displays the received data on the webserver using client.print().
 
+##CUBEMX Configurations
 ![My Unicorn](https://github.com/marlanader/Project2/blob/main/CUBE.PNG).
 ## Hardware Components
 * STM32L432KC
