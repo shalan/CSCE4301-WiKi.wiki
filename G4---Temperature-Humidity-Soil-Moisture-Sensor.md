@@ -33,7 +33,7 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 * Soil Moisture Sensor: Displays the moisture level as a range from (0 to 4095) if it is less than or equal 2000 then the moisture level is 100% (water case) and if it greater than or equal 4000 then the moisture level is 0% (air case)
 
 ## Debugging on TeraTerm
-![Myy Unicorn](https://github.com/marlanader/Project2/blob/main/results.PNG)
+![Myy Unicorn](https://github.com/marlanader/Project2/blob/main/results_1.PNG)
 
 ## Limitations
 * Shortage of Raspberry Pi to display the data on Screen, as a result we were not able to display the data on the screen instead we displayed them on Webserver 
