@@ -6,8 +6,12 @@ This project is IoT oriented coded in C language. Our goal is to measure the tem
 ## Project Design and Implementation
 The microcontroller is responsible for receiving data from the temp/humidity/soil moisture sensors using UART, each sensor is physically connected to a specific GPIO (Temperature:A1, Humidity:D4, Soil Moisture:A3) along with a 10K resistor, common VCC and ground. Additionally, the microcontroller is connected to the esp32 by connecting the ESP RX2 with A7 of the microcontroller(TX of the UART2) and the TX2 with A2(RX of the UART2). Both the microcontroller and the ESP are connected to the laptop via USB (each having different port). As for the Soil Moisture Sensor, we received its data by using an ADC on CubeMX which is A3 and this ADC pin is connected to the Analog pin of the soil moisture sensor. So the implementation goes as follows, we started by CubeMX to configure the pins on the microcontroller. After that the sensors measure data and then keil uVision is used to load the code on the microcontroller that receives these data from the sensors using UART that gets displayed on TeraTerm just to make sure that the data sent is correct. Then, the esp32 gets these data using its UART ( Serial2.read() function) and it gets connected to the wifi and webserver using Arduino IDE and finally it displays the received data on the webserver using client.print().
 
-## CUBEMX Configuration
-![My Unicorn](https://github.com/marlanader/Project2/blob/main/CUBE.PNG).
+## Software Used
+* Keil uVision: This is where the main code runs on the microcontroller
+* Stm32CubeMX: Used for the microcontroller configurations
+* TeraTerm: Used for debugging purposes to make sure the data sent from the microcontroller is correct
+* Arduino IDE: Used to connect the ESP32 with the Webserver where data coming from the microcontroller is displayed
+
 ## Hardware Components
 * STM32L432KC
 * ESP-WROOM-32
@@ -19,11 +23,9 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 * Power Supply (USB to Laptop)
 * Breadboard 
 
-## Software Used
-* Keil uVision: This is where the main code runs on the microcontroller
-* Stm32CubeMX: Used for the microcontroller configurations
-* TeraTerm: Used for debugging purposes to make sure the data sent from the microcontroller is correct
-* Arduino IDE: Used to connect the ESP32 with the Webserver where data coming from the microcontroller is displayed
+## CUBEMX Configuration
+![My Unicorn](https://github.com/marlanader/Project2/blob/main/CUBE.PNG).
+
 
 ## Readings from the sensors
 * Temperature Sensor: Displays the temperature in Celsius up to 2 decimal places
@@ -35,3 +37,8 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 * We didn't have any soil/plant to test its moisture level, instead we used a cup of water that should give max Moisture level (100%)
 * The Soil Moisture Sensor is inaccurate, it gives inaccurate and inconsistent results for the soil moisture level
 * Shortage of jumper wires Temperature and Humidity Data integrated together while Soil moisture is displayed separately
+
+## Useful Sources
+- https://randomnerdtutorials.com/esp32-ds18b20-temperature-arduino-ide/
+- https://randomnerdtutorials.com/esp32-dht11-dht22-temperature-humidity-web-server-arduino-ide/
+- https://learn.sunfounder.com/lesson-18-ds18b20-temperature-sensor/
