@@ -36,7 +36,7 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 * Shortage of Raspberry Pi to display the data on Screen, as a result we were not able to display the data on the screen instead we displayed them on Webserver 
 * We didn't have any soil/plant to test its moisture level, instead we used a cup of water that should give max Moisture level (100%)
 * The Soil Moisture Sensor is inaccurate, it gives inaccurate and inconsistent results for the soil moisture level
-* Shortage of jumper wires Temperature and Humidity Data integrated together while Soil moisture is displayed separately
+* Shortage of jumper wires, we inserted the esp and microcontroller in the breadboard but the pins are not totally inserted so there is a bit of misconnection 
 
 ## Useful Sources
 - https://randomnerdtutorials.com/esp32-ds18b20-temperature-arduino-ide/
