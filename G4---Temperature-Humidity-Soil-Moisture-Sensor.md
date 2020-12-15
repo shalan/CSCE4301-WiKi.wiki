@@ -45,3 +45,4 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 - https://randomnerdtutorials.com/esp32-ds18b20-temperature-arduino-ide/
 - https://randomnerdtutorials.com/esp32-dht11-dht22-temperature-humidity-web-server-arduino-ide/
 - https://learn.sunfounder.com/lesson-18-ds18b20-temperature-sensor/
+- https://components101.com/modules/soil-moisture-sensor-module
