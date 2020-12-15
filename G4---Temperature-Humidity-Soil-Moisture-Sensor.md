@@ -1,3 +1,4 @@
+![](https://drive.google.com/file/d/1xxkxjDE19WFXYUXaPgMtHhwJmC7Zl1VP/view?usp=sharing)
 # Temperature/Humidity/Soil Moisture Sensor
 Github Repo/Source code: https://github.com/marlanader/Project2
 ## Project Idea
