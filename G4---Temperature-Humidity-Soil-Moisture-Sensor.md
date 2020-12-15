@@ -35,7 +35,7 @@ The microcontroller is responsible for receiving data from the temp/humidity/soi
 ## Debugging on TeraTerm
 ![Myy Unicorn](https://github.com/marlanader/Project2/blob/main/results_2.PNG)
 
-## Limitations
+## Limitations & Solutions
 * Shortage of Raspberry Pi to display the data on Screen, as a result we were not able to display the data on the screen instead we displayed them on Webserver 
 * We didn't have any soil/plant to test its moisture level, instead we used a cup of water that should give max Moisture level (100%)
 * The Soil Moisture Sensor is inaccurate, it gives inaccurate and inconsistent results for the soil moisture level
