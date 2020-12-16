@@ -31,12 +31,23 @@ Our aim for this project is to read the weight from the load cell and then conve
 ## Block Diagram:  
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Block%20Diagram%20HX711.jpeg[BlockDiagram]
 
+##Our Setup:
+
+These are the full connections:
+
+image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Full%20connections.jpeg[fullconnections]
+
+This is the load cell setup:
+
+image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Load%20cell.jpeg[loadcell]
+
 ## Our Results:
 *This is an image of TeraTerm when we first run the project:
 
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Startingproject.jpg[Openingproj]
 
 * This is an image when we added an apple on the load cell (an apple weighs from 70-100 g):
+
 Our setup with the apple:
 
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Apple%20on%20load%20cell.jpeg[appleonloadcell]
