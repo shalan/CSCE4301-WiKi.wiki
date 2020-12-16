@@ -1,0 +1,29 @@
+This Project was done by:
+* Omar Radwan
+* Ahmed Ibrahim
+* Mohamed Tarek
+
+# Project Overview:
+
+Our aim for this project is to read the weight from the load cell and then convert the reading using the HX711 module. After that we display the readings on Tera Term and then we transmit the readings using TTL to be displayed on the Mobile Phone.
+
+## Software Components:
+* Keil V5
+* Tera Term
+* STM32 CubeMX
+
+## Hardware Components:
+* HX711 Module
+* Load Cell
+* STM32 microcontroller 
+* USB To TTL
+* Android Mobile Phone
+
+## Implementation: 
+
+## Difficulties we faced:
+* To calibrate the load cell was a challenge for us, as it's very sensitive even for movements. So we had to make sure that it's very stable.
+* In the beginning we were working with a damaged load cell and its output was all corrupted values and we didn't know that it was damaged until we bought the Arduino Nano microcontroller and tested using it.
+* To make a load cell stable we have to fix it with a glass or plastic or wood surface, preferably glass as the online sources mention. However, after we went to different stores no one was able to do the glass for us. So we used wood, which wasn't the perfect scenario for our project for different reasons: First of all, when we added wood we have to stick the wood with wood nails which made the surface not flat which caused problems with the load cell as its sensitive to movement as well. Another problem is the weight of the wood is now taken into consideration, so we had to re-calibrate the load cell with the new weight added to it. We will be mentioning the store which helped us with the wood configurations in the references sections. 
+* There were no references talking about STM32 with HX711 module, so it was very difficult for us to do the research part of the project. However, the datasheet was our main reference. 
+##Block Diagram:  
