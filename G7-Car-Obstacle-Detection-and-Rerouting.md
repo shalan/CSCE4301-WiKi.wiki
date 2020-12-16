@@ -8,7 +8,7 @@ https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting <br/>
 
 ## Project Description: 
 In this project, we are designing and implementing a smart car that detects obstacles and reroutes. The car will be moving in a specific track to reach a final destination. It should be able to detect any obstacles that it faces and be able to reroute in order to avoid them while still aiming to reach the destination. The figure below shows the expected behaviour of the car in our system:   
-![block](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/Screen%20Shot%202020-12-16%20at%209.51.00%20PM.png)
+![map](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/Screen%20Shot%202020-12-16%20at%209.51.00%20PM.png)
 
 ## Software Requirements:
 * Keil uvision <br/>
@@ -24,6 +24,15 @@ In this project, we are designing and implementing a smart car that detects obst
 ## Project Design:
 The figure below illustrates the block diagram for our project:  <br/>
 ![block](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/smallblock.png)
+
+CubeMx Configuration: 
+ * The system clock frequency is set to 8MHz. 
+ * UART1: to send the command packets from the microcontroller to the Pololu TReX DC Motor Controller. <br/>
+ * UART2: this is an optional connection to be able to observe the coordinates and the distances for debugging purposes. <br/> 
+ * Tim1: timer in input capture mode for the ultra sonic sensor ("Echo" pin). <br/>
+ * GPIO PIN: for the "Trig" pin in the ultrasonic sensor. <br/>    
+
+![cubemx](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/WhatsApp%20Image%202020-12-16%20at%208.15.51%20PM.jpeg)
 
 
 ## Implementation:
