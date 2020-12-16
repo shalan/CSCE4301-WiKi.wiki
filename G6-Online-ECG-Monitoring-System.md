@@ -13,6 +13,8 @@ The main aim of the project is to create an online tracking of patients health i
 # Hardware Components
 1. STM32L432KC
 2. ECG Sensor AD8232
+3. Jumper Wires
+4. Breadboard
 ***
 # Software Components
 1. Keil uVision
