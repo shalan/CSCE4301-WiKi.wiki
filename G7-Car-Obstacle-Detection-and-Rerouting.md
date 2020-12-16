@@ -58,7 +58,7 @@ Since the speed given to the Dagu is constant, we can use that directly to calcu
 2. Recorded the time taken to reach each section <br/>
 3. Calculated the average velocity <br/>
 
-<img src="https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/velocity.png" alt="alt text" width="550" height="220"> <br/>
+<img src="https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/velocity.png" alt="alt text" width="550" height="320"> <br/>
 
 
 **Then,** using the previous gathered information, we can calculate the exact location by just having a timer that calculates the elapsed time. We used the function _HAL_Gettick()_  that returns the time elapsed since the startup of the program in milliseconds. <br/>
