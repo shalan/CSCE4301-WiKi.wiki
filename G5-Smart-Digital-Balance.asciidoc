@@ -53,7 +53,7 @@ This is the load cell setup:
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Load%20cell.jpeg[loadcell]
 
 ## Our Results:
-*This is an image of TeraTerm when we first run the project:
+* This is an image of TeraTerm when we first run the project:
 
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Startingproject.jpg[Openingproj]
 
