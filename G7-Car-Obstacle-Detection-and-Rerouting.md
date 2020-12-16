@@ -19,6 +19,9 @@ In this project, we are designing and implementing a smart car that detects obst
 * Pololu TReX DC Motor Controller <br/>
 * HC-SR04 ultrasonic ranging module <br/>
 
+## Project Design:
+![](https://drive.google.com/drive/folders/1Nq42IYtye6BNCu7dt4WYKxduGgTa77EE)
+
 ## Implementation:
 * ### Car Movement:
 The Pololu TReX Motor Controller which is a versatile DC motor controller is designed to control two bidirectional motors through an asynchronous serial. The serial port has a default baud rate of 19,200 bps and can accept motor command packets to control the connected motors. Below are snippets of the command packets that are sent to the motor controller, to be communicated to the dagu, for motion from the microcontroller: <br/>
