@@ -70,7 +70,11 @@ The rerouting mechanism requires 4 steps; as if you are moving in a square aroun
    * **void map(int x_final, int y_final):** <br/> This is the main function of our system; it is function that puts everything together. It receives two integer values; which are the final coordinates of the car in meters. It creates a loop which will not exit from until the x_pos and y_pos of the car are equal to the x_final and y_final parameters. It will first move in the x-direction, after reaching the destination in x, it will turn right and start moving in y-direction. While doing that it checks the distance coming from the ultrasonic sensor, if it is less than 50 cm, it will then call the reroute function and sends either 0 or 1 based on which direction it was moving in.
 
 
-_**Challenges Faced:**_ <br/>
-Initially, we were intending to get the distance covered by the car using the MPU6050 accelerometer by double integrating. However, after interfacing with the accelerometer and observing it's readings, we concluded that accelerometer readings are too sensitive since they fluctuate even when standing still; therefore, this will result in causing significant inaccuracies which will throw off our distance calculations.Thus, we abandoned using the accelerometer in our system and referred to the method stated previously. 
+_**Limitations and Furtherwork:**_ <br/>
+ * Initially, we were intending to get the distance covered by the car using the MPU6050 accelerometer by double integrating. However, after interfacing with the accelerometer and observing it's readings, we concluded that accelerometer readings are too sensitive since they fluctuate even when standing still; therefore, this will result in causing significant inaccuracies which will throw off our distance calculations.Thus, we abandoned using the accelerometer in our system and referred to the method stated previously. <br/>
+
+ * This project is implemented on this specific Dagu; therefore, for any other car ,the user has to experiment to calculate its own average velocity. <br/>
+
+ * For any future work , a wheel encoder could be used to get the average velocity instead of the technique we used. 
 
   
