@@ -60,7 +60,11 @@ image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/m
 ## References:
 
 HX711 Module Datasheet: https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf 
+
 Load Cell Datasheet: https://www.robotshop.com/media/files/pdf/datasheet-3133.pdf
+
 Arduino code which we used for testing load cell: https://www.instructables.com/Arduino-Scale-With-5kg-Load-Cell-and-HX711-Amplifi/ 
+
 UGE Electronics (where we got all our components from and soldering our HX711 module with the load cell): https://uge-one.com/ 
+
 EL Warsha El Handasaya (the place where we mounted the load cell) : Located in Souq el Rehab , Mobile number: 01221824771
