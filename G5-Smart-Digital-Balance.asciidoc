@@ -40,7 +40,6 @@ image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/m
 Our setup with the apple:
 
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Apple%20on%20load%20cell.jpeg[appleonloadcell]
-
 Results on Tera Term:
 
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Apple%20weight.jpg[appleweight]
