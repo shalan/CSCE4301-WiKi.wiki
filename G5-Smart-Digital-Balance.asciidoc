@@ -32,3 +32,6 @@ Our aim for this project is to read the weight from the load cell and then conve
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Block%20Diagram%20HX711.jpeg[BlockDiagram]
 
 ## Our Results:
+
+##References:
+
