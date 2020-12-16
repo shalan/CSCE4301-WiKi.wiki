@@ -36,7 +36,7 @@ image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/m
 
 STM32CubeMX:
 
-image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/STM32%20Configurations.jpg[STMcubemx]
+image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/STM32%20Configurations%20cropped.jpg[STMcubemx]
 
 
 These are the full connections:
