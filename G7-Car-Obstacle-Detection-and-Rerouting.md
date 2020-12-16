@@ -48,6 +48,12 @@ Since the speed given to the Dagu is constant, we can use that directly to calcu
 **Then,** using the previous gathered information, we can calculate the exact location by just having a timer that calculates the elapsed time. We used the function _HAL_Gettick()_  that returns the time elapsed since the startup of the program in milliseconds. <br/>
 **Finally,** we created a map with relative positioning, setting each direction to be one of the axes and the starting point the origin. We created a function that receives the final destination coordinates (x,y) in meters. This function moves the car in the x direction , then starts moving in the y direction. <br/>
 
+* ### Rerouting:
+The rerouting mechanism requires 4 steps; as if you are moving in a square around the obstacle and back to your original path. It firsts turn right, move 40 cm forward. Then turn left and move 40 cm forward; these 40 cm will actually be parallel to the path that our car will be moving so it must be accounted for in its current position calculations. After that, we currently passed the obstacle and wish to come back to our destination, so we turn left again, move for 40 cm and finally we turn right to have the car heading to its original path direction. <br/>
+
+* ### Functions used:
+
+
 _**Challenges Faced:**_ <br/>
 Initially, we were intending to get the distance covered by the car using the MPU6050 accelerometer by double integrating. However, after interfacing with the accelerometer and observing it's readings, we concluded that accelerometer readings are too sensitive since they fluctuate even when standing still; therefore, this will result in causing significant inaccuracies which will throw off our distance calculations.Thus, we abandoned using the accelerometer in our system and referred to the method stated previously. 
 
