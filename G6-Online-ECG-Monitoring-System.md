@@ -24,6 +24,9 @@ The main aim of the project is to create an online tracking of patients health i
 ***
 # Implementation
 The project runs when we run the python code, and it's assumed that that the program is already loaded on the microcontroller, a sampling frequency of 150Hz has been chosen to sample the ECG analog signal, the data gets then sent to the python code using a library called PySerial which can receive data over UART, we have used the baud rate's default value to be 115200 (later we will try to make the user configure that value). 
+
+The equation used to know the correct ARR and Prescaler in order to set a timer interrupt with the suitable frequency for our application is: 
+Frequency = SysClk/(Prescaler+1)(ARR+1)
 ***
 
 # Limitations
