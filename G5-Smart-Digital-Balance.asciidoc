@@ -4,6 +4,11 @@ This Project was done by:
 * Ahmed Ibrahim - 900160265
 * Mohamed Tarek - 900153178
 
+# Github Repo:
+
+https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711
+
+
 # Project Overview:
 
 Our aim for this project is to read the weight from the load cell and then convert the reading using the HX711 module. After that we display the readings on Tera Term and then we transmit the readings using TTL to be displayed on the Mobile Phone.
