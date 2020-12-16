@@ -8,6 +8,7 @@ https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting <br/>
 
 ## Project Description: 
 In this project, we are designing and implementing a smart car that detects obstacles and reroutes. The car will be moving in a specific track to reach a final destination. It should be able to detect any obstacles that it faces and be able to reroute in order to avoid them while still aiming to reach the destination.    
+![block](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/smallmap.png)
 
 ## Software Requirements:
 * Keil uvision <br/>
@@ -20,7 +21,9 @@ In this project, we are designing and implementing a smart car that detects obst
 * HC-SR04 ultrasonic ranging module <br/>
 
 ## Project Design:
-![block](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/small.png)
+The figure below illustrates the block diagram for our project:  <br/>
+![block](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/smallblock.png)
+
 
 ## Implementation:
 * ### Car Movement:
