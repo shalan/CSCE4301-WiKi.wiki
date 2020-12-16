@@ -72,7 +72,9 @@ The rerouting mechanism requires 4 steps; as if you are moving in a square aroun
 
 ## Limitations and Furtherwork:
  * Initially, we were intending to get the distance covered by the car using the MPU6050 accelerometer by double integrating. However, after interfacing with the accelerometer and observing it's readings, we concluded that accelerometer readings are too sensitive since they fluctuate even when standing still; therefore, this will result in causing significant inaccuracies which will throw off our distance calculations.Thus, we abandoned using the accelerometer in our system and referred to the method stated previously. <br/>
-<img src="https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/accelermoeter.png" alt="alt text" width="850" height="320">
+
+<img src="https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/accelermoeter.png" alt="alt text" width="650" height="220"> <br/>
+
  * This project is implemented on this specific Dagu; therefore, for any other car ,the user has to experiment to calculate its own average velocity. <br/>
 
  * For any future work , a wheel encoder could be used to get the average velocity instead of the technique we used. 
