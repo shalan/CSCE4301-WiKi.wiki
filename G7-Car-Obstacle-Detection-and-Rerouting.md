@@ -17,7 +17,7 @@ In this project, we are designing and implementing a smart car that detects obst
 * Stm32 Microcontroller <br/>
 * Dagu Wild Thumper 4WD Chassis <br/>
 * Pololu TReX DC Motor Controller <br/>
-* 3 HC-SR04 ultrasonic ranging module <br/>
+* HC-SR04 ultrasonic ranging module <br/>
 
 ## Implementation:
 * ### Car Movement:
@@ -30,7 +30,7 @@ The Dagu Wild Thumper 4WD Chassis each wheel is connected to a DC motor for 4-wh
 
 * ### Obstacle Detection:
 3 ultrasonic sensors are used for the obstacle detection where one is placed in the front and one on each side of the car. <br/>
-The microcontroller controls the ultrasonic sensor using Timers input capture mode in conjuction with PWM. The ultrasonic sensor module generates the ultrasound by setting the Trig pin on a High State for 10 µs. The Module will then send out eight 40 kHz pulses which will travel at the speed sound and will be received by the Echo pin. The Echo pin will output the time the sound wave traveled in microseconds.<br/>
+The microcontroller controls the ultrasonic sensor using Timers input capture mode in conjunction with PWM. The ultrasonic sensor module generates the ultrasound by setting the Trig pin on a High State for 10 µs. The Module will then send out eight 40 kHz pulses which will travel at the speed sound and will be received by the Echo pin. The Echo pin will output the time the sound wave traveled in microseconds.<br/>
 _Distance covered = (Duration of high level Echo pin *speed of sound)/2_ <br/>
 
 _**What is implemented so far:**_ <br/>
