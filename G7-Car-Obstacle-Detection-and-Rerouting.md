@@ -52,8 +52,10 @@ Since the speed given to the Dagu is constant, we can use that directly to calcu
 The rerouting mechanism requires 4 steps; as if you are moving in a square around the obstacle and back to your original path. It firsts turn right, move 40 cm forward. Then turn left and move 40 cm forward; these 40 cm will actually be parallel to the path that our car will be moving so it must be accounted for in its current position calculations. After that, we currently passed the obstacle and wish to come back to our destination, so we turn left again, move for 40 cm and finally we turn right to have the car heading to its original path direction. <br/>
 
 * ### Functions used:
-* #### void change_dir(char dir): <br/>
-This function is responsible for only changing the direction of the car, it takes a single character indicating whether you wish to turn left or right. It first brakes the movement of the thumper for 500ms, then it sends the turnleft/turnright instructions to the car for 900ms (this is the time for the car to make a 90 degrees shift). The total delay this function uses is 1400ms which should be accounted for when calculating the current location of the car in the map.
+   * #### void change_dir(char dir): <br/>
+   This function is responsible for only changing the direction of the car, it takes a single character indicating whether you wish to turn 
+   left or right. It first brakes the movement of the thumper for 500ms, then it sends the turnleft/turnright instructions to the car for 
+   900ms (this is the time for the car to make a 90 degrees shift). The total delay this function uses is 1400ms which should be accounted for when calculating the current location of the car in the map.
 
 _**Challenges Faced:**_ <br/>
 Initially, we were intending to get the distance covered by the car using the MPU6050 accelerometer by double integrating. However, after interfacing with the accelerometer and observing it's readings, we concluded that accelerometer readings are too sensitive since they fluctuate even when standing still; therefore, this will result in causing significant inaccuracies which will throw off our distance calculations.Thus, we abandoned using the accelerometer in our system and referred to the method stated previously. 
