@@ -29,3 +29,4 @@ Our aim for this project is to read the weight from the load cell and then conve
 * There were no references talking about STM32 with HX711 module, so it was very difficult for us to do the research part of the project. However, the datasheet was our main reference. 
 
 ## Block Diagram:  
+image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Block%20Diagram%20HX711.jpeg[BlockDiagram]
