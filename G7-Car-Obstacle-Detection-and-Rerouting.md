@@ -20,7 +20,7 @@ In this project, we are designing and implementing a smart car that detects obst
 * HC-SR04 ultrasonic ranging module <br/>
 
 ## Project Design:
-![](https://drive.google.com/drive/folders/1Nq42IYtye6BNCu7dt4WYKxduGgTa77EE)
+![block](https://drive.google.com/drive/folders/1Nq42IYtye6BNCu7dt4WYKxduGgTa77EE)
 
 ## Implementation:
 * ### Car Movement:
