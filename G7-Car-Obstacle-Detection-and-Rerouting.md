@@ -29,12 +29,11 @@ The Pololu TReX Motor Controller which is a versatile DC motor controller is des
 The Dagu Wild Thumper 4WD Chassis each wheel is connected to a DC motor for 4-wheel-drive operation, the motors are connected to the TReX motor controller. The two left motors are connected to the controller “M1 outputs” port and the two right motors are connected to the “M2 outputs” port. 
 
 * ### Obstacle Detection:
-3 ultrasonic sensors are used for the obstacle detection where one is placed in the front and one on each side of the car. <br/>
+Ultrasonic sensor is used for the obstacle detection where it is placed in the front of the car. <br/>
 The microcontroller controls the ultrasonic sensor using Timers input capture mode in conjunction with PWM. The ultrasonic sensor module generates the ultrasound by setting the Trig pin on a High State for 10 µs. The Module will then send out eight 40 kHz pulses which will travel at the speed sound and will be received by the Echo pin. The Echo pin will output the time the sound wave traveled in microseconds.<br/>
 _Distance covered = (Duration of high level Echo pin *speed of sound)/2_ <br/>
 
-_**What is implemented so far:**_ <br/>
-Front obstacle detection. Whenever the calculated distance using the front ultrasonic sensor is less than 50 cm the car automatically turns to the right. This is just a primary phase for implementation and we will later adjust it to reroute depending on the target destination. 50 cm was selected since we needed to account for 10 cm protruding from the front of the car while the other 40 cm are space for the car to detect, stop ,and reroute. <br/>
+Whenever the calculated distance using the front ultrasonic sensor is less than 50 cm the car automatically turns to the right. This is just a primary phase for implementation and we will later adjust it to reroute depending on the target destination. 50 cm was selected since we needed to account for 10 cm protruding from the front of the car while the other 40 cm are space for the car to detect, stop ,and reroute. <br/>
 
 * ### Mapping and Localization:
 Since the speed given to the Dagu is constant, we can use that directly to calculate the the location of the car in our map. <br/>
