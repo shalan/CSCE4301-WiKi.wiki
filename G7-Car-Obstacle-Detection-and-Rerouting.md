@@ -27,9 +27,9 @@ In this project, we are designing and implementing a smart car that detects obst
 
 * ### CubeMx Configuration: 
   * The system clock frequency is set to 8MHz. 
-  * UART1: to send the command packets from the microcontroller to the Pololu TReX DC Motor Controller. <br/>
-  * UART2: this is an optional connection to be able to observe the coordinates and the distances for debugging purposes. <br/> 
-  * Tim1: timer in input capture mode for the ultra sonic sensor ("Echo" pin). <br/>
+  * UART1: to send the command packets from the microcontroller to the Pololu TReX DC Motor Controller. Should have baud rate 19200 <br/>
+  * UART2: this is an optional connection to be able to observe the coordinates and the distances for debugging purposes. Should have baud rate 9600 <br/> 
+  * Tim1: timer in input capture mode for the ultra sonic sensor ("Echo" pin). Prescaler is set to 7. <br/>
   * GPIO PIN: for the "Trig" pin in the ultrasonic sensor. <br/>    
 
 ![cubemx](https://github.com/ZeyadZaki/Car-Obstacle-Detection-and-Rerouting/blob/main/images/WhatsApp%20Image%202020-12-16%20at%208.15.51%20PM.jpeg)
