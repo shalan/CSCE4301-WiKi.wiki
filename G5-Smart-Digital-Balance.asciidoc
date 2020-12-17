@@ -68,8 +68,6 @@ image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/m
 
 * This is an image when we added an apple on the load cell (an apple weighs from 70-100 g):
 
-* Our setup with the apple:
-
 image::https://github.com/Omarradwan7/Weight-Sensor-Using-STM32-and-HX711/blob/main/Apple%20on%20load%20cell.jpeg[appleonloadcell]
 
 * Results on Tera Term:
