@@ -45,7 +45,7 @@ As previously mentioned, the Sound detector (last microphone) was the one that w
 ### Electret Microphone
 The first type of microphone we attempted to use is the electret microphone, which can be easily obtained from any electronics store for a cheap price. For reference, this is what the microphone looks like:
 
-![Electret](https://drive.google.com/uc?export=view&id=1Vme_byZAdhn1qg2eISgyf8qTZMq6XIL-)
+![Electret](https://drive.google.com/uc?export=view&id=1szmyCGpkkFkIWglIzynChra51gl8lMBU)
 
 When trying to use this microphone, we faced several problems which are outlined below. 
 
