@@ -3,7 +3,7 @@ GitHub repo link: https://github.com/iTankurBank/IoT-Based-AC-Controller-Unit-Sy
 This repo includes the CubeMX file for the F303K8, the F303K8 Keil Vision files, the .INO file for the ESP32 on Arduino IDE, and finally, the .HTML and .CSS files needed to be loaded into the ESP32 through Arduino IDE. Also, the link to our Google Slides presentation (checking the history of it, you will be able to traverse through different milestones).
 
 # Hardware Requirements
-* STM32F303K8 
+* STM32 board (F303K8) 
 * ESP32
 * Temp sensor (DS3231)
 * IR Receiver module 
@@ -17,9 +17,10 @@ This repo includes the CubeMX file for the F303K8, the F303K8 Keil Vision files,
 * CubeMX
 * Keil uVision
 
+# Proposed Hardware Connections 
+![Proposed Hardware Connections](https://user-images.githubusercontent.com/45791542/102465685-a4bac200-4056-11eb-8c02-8757f0a6cf3b.png)
 # Physical Connections
-
-# Physical Connections
+![Physical Connections](https://user-images.githubusercontent.com/45791542/102464729-6670d300-4055-11eb-9593-de4f488b4c04.jpg)
 
 # General implementation
 The main idea is to have a wireless connection from your devices (laptop or phone) to an interface (the web page) where you have control over the most important features a typical Air Conditioning remote has. To turn on/off the AC, change the temperature, and to change between the 4 fan modes. This sending is done by the IR Emitter connected to the microcontroller. To know the required IR codes to be sent, we got them by having a separate design with the IR Receiver, and we'd try out the commands and take note of them to save as constants in our main design/code.
@@ -31,6 +32,7 @@ The main idea is to have a wireless connection from your devices (laptop or phon
 - By connecting the temperature sensor to the i2C and successfully getting the readings onto the F303K8, HAL_UART_Transmit(huart2...) will send it from the F303K8. On the Arduino side, Serial2.readString() will read from UART2. Whilst sending we added an apostrophe at the end of each temp reading being sent, and we used the Serial2.readStringUntil(') to have the reading done better. 
 
 - On the webserver, there is a control panel (the image will be attached) that includes turning on or off the AC, selecting the temperature, and select the fan mode. This value is submitted to the webserver, which sends it to the ESP32, and the ESP32 (Serial2.println...) sends it over to the STMF303K8 microcontroller to know the IR code the IR emitter needs to emit to the AC.
+![IoT - AC Control Panel](https://user-images.githubusercontent.com/45791542/102465682-a3899500-4056-11eb-91c4-677974c49221.png)
 
 # General Limitations
 - Currently, there is no proper documentation, code-wise, on the IR Receiver and Emitter modules besides a library for Arduino IDE. There is a Russian GitHub repo that roughly translated this library from Arduino to HAL, but that's the only proper coding reference for Keil, we will link it below in our references. For Arduino and coding on the ESP32, the only reference is a library called IRremote (with multiple different versions, the version we used is IRremoteESP8266, also to be linked below).
