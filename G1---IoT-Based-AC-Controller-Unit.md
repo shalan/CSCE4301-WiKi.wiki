@@ -6,7 +6,7 @@ This repo includes the CubeMX file for the F303K8, the F303K8 Keil Vision files,
 * STM32F303K8 
 * ESP32
 * Temp sensor (DS3231)
-* IR Receiver module
+* IR Receiver module 
 * IR Emitter module
 * An AC and its remote control (the one we used is the Carrier 42 QH12B-H)
 
