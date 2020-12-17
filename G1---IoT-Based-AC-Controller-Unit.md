@@ -33,6 +33,7 @@ The main idea is to have a wireless connection from your devices (laptop or phon
 
 - On the webserver, there is a control panel (the image is attached) that includes turning on or off the AC, selecting the temperature, and select the fan mode. This value is submitted to the webserver, which sends it to the ESP32, and the ESP32 (Serial2.println...) sends it over to the STMF303K8 microcontroller to know the IR code the IR emitter needs to emit to the AC.
 ![IoT - AC Control Panel](https://user-images.githubusercontent.com/45791542/102465682-a3899500-4056-11eb-91c4-677974c49221.png)
+Note that in the photo the current temperature is "TEMP". This is the default in our code before getting any temperature readings from the STM board.
 
 # General Limitations
 - Currently, there is no proper documentation, code-wise, on the IR Receiver and Emitter modules besides a library for Arduino IDE. There is a Russian GitHub repo that roughly translated this library from Arduino to HAL, but that's the only proper coding reference for Keil, we will link it below in our references. For Arduino and coding on the ESP32, the only reference is a library called IRremote (with multiple different versions, the version we used is IRremoteESP8266, also to be linked below). These libraries have further limitations discussed at the end of this section.
