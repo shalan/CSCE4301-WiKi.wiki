@@ -6,7 +6,7 @@ The three members participating in the development of this project are:
 * Yahia Khaled      900161331
 * Yousef Koura      900160083
 
-# Project Idea and General Flow:
+# Project Idea and General Flow
 Our idea for the project is to develop a voice controlled thumper that would be able to listen to and recognize the following four simple commands: 
 * Go
 * Stop
