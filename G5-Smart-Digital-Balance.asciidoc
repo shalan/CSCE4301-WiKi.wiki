@@ -32,9 +32,8 @@ Our aim for this project is to read the weight from the load cell and then conve
 * PowerUp function: An initializing function that wakes up the HX711 module and provides it with starting pin values (zeros).
 * SetGain function: A flexible function that enables the user to quickly cycle betweeen potential gain values to determine the best suitability. 
 * Initialize function: An encapsulating function that groups the previous two functions together and initializes the HX711 weight sensor. 
-* GetValue function:
-* IsReady function:
-* PowerDown function:
+* GetValue function: A crucial function that serves the purpose of retrieving serialized bit values from the HX711 sensor (32 bits). 
+* IsReady function: This function checks whether or not the DOUT pin of the HX711 is set to LOW (read). 
 * Main function: Simply obtain the calibrated weight reading and print it.
 
 ## Difficulties we faced:
