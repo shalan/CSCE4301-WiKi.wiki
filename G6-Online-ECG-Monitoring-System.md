@@ -35,6 +35,10 @@ The project runs when we run the python code, and it's assumed that that the pro
 
 The equation used to know the correct ARR and Prescaler in order to set a timer interrupt with the suitable frequency for our application is: 
 Frequency = SysClk/(Prescaler+1)(ARR+1)
+
+1. When the python code runs it automatically starts gathering raw sensor readings from the AD8232 ECG sensor.
+2. A buffer of 150 will be filled and then sent to the python code to plot using matplotlib
+3. An interrupt is generated every amount of time
 ***
 
 # Limitations
