@@ -21,11 +21,21 @@ Our aim for this project is to read the weight from the load cell and then conve
 ## Hardware Components:
 * HX711 Module - Analog to Digital Converter
 * Load Cell - Measure the weight
-* STM32 microcontroller - The microcontroller is used to give VCC and GND to HX711 module and give it the clock and takes the output.
+* STM32 microcontroller - The microcontroller is used to provide the VCC and GND to the HX711 sensor, handing it the clock and taking the output in return.
 * USB To TTL - To transfer the data to be displayed on Tera Term.
 * Android Mobile Phone - To display data on it.
 
 ## Implementation: 
+* We had to experiment with the weight sensor datasheet's Gain values, choosing the best fit that provided us with stable weight readings. From 3 options (32, 64, 128), we felt as though having 128 as our Gain enabled us to generate the most accurate/stable readings possible from the load cell. This is not to say that 128 will always be the most suitable, we are merely stating what worked well with us.   
+
+* Delay function: A simple reusable (applicable to limitless values) delay function that produces a parametrized delay whenever needed.
+* PowerUp function: An initializing function that wakes up the HX711 module and provides it with starting pin values (zeros).
+* SetGain function: A flexible function that enables the user to quickly cycle betweeen potential gain values to determine the best suitability. 
+* Initialize function: An encapsulating function that groups the previous two functions together and initializes the HX711 weight sensor. 
+* GetValue function:
+* IsReady function:
+* PowerDown function:
+* Main function: Simply obtain the calibrated weight reading and print it.
 
 ## Difficulties we faced:
 * To calibrate the load cell was a challenge for us, as it's very sensitive even for movements. So we had to make sure that it's very stable.
