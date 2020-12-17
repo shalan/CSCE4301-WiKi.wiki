@@ -6,9 +6,9 @@ This repo includes the CubeMX file for the F303K8, the F303K8 Keil Vision files,
 * STM32 board (F303K8) 
 * ESP32
 * Temp sensor (DS3231)
-* IR Receiver module 
-* IR Emitter module
-* An AC and its remote control (the one we used is the Carrier 42 QH12B-H)
+* IR Receiver module (Veshay TSOP382)
+* IR Emitter module (TSAL6200)
+* An AC and its remote control (Carrier 42 QH12B-H)
 
 # Software Requirements
 * Arduino IDE
@@ -31,11 +31,11 @@ The main idea is to have a wireless connection from your devices (laptop or phon
 
 - By connecting the temperature sensor to the i2C and successfully getting the readings onto the F303K8, HAL_UART_Transmit(huart2...) will send it from the F303K8. On the Arduino side, Serial2.readString() will read from UART2. Whilst sending we added an apostrophe at the end of each temp reading being sent, and we used the Serial2.readStringUntil(') to have the reading done better. 
 
-- On the webserver, there is a control panel (the image will be attached) that includes turning on or off the AC, selecting the temperature, and select the fan mode. This value is submitted to the webserver, which sends it to the ESP32, and the ESP32 (Serial2.println...) sends it over to the STMF303K8 microcontroller to know the IR code the IR emitter needs to emit to the AC.
+- On the webserver, there is a control panel (the image is attached) that includes turning on or off the AC, selecting the temperature, and select the fan mode. This value is submitted to the webserver, which sends it to the ESP32, and the ESP32 (Serial2.println...) sends it over to the STMF303K8 microcontroller to know the IR code the IR emitter needs to emit to the AC.
 ![IoT - AC Control Panel](https://user-images.githubusercontent.com/45791542/102465682-a3899500-4056-11eb-91c4-677974c49221.png)
 
 # General Limitations
-- Currently, there is no proper documentation, code-wise, on the IR Receiver and Emitter modules besides a library for Arduino IDE. There is a Russian GitHub repo that roughly translated this library from Arduino to HAL, but that's the only proper coding reference for Keil, we will link it below in our references. For Arduino and coding on the ESP32, the only reference is a library called IRremote (with multiple different versions, the version we used is IRremoteESP8266, also to be linked below).
+- Currently, there is no proper documentation, code-wise, on the IR Receiver and Emitter modules besides a library for Arduino IDE. There is a Russian GitHub repo that roughly translated this library from Arduino to HAL, but that's the only proper coding reference for Keil, we will link it below in our references. For Arduino and coding on the ESP32, the only reference is a library called IRremote (with multiple different versions, the version we used is IRremoteESP8266, also to be linked below). These libraries have further limitations discussed at the end of this section.
 
 - On that same note of lack of documentation... As expected, there is very little (virtually nothing) to get on in terms of the infrared codes required to control the ACs. This makes sense as manufacturers would want this secret to their own company, probably for security reasons, but that fact made it all the harder to try and know the needed parameters needed to send our specific commands to the AC.
 
