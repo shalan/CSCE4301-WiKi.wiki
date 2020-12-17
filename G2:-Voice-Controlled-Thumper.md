@@ -67,7 +67,7 @@ Note about problem*
 ### Sound Detector
 Our final attempt and the microphone we ended up going with is ([this one.](https://ram-e-shop.com/product/kit-sound-a-d/)) Although this one was a lot more expensive compared to the electret mics, and there was no on-board ADC, we found this one to be performing a lot better and easier to use. It has an analog output as well as a digital one, which indicates if there is sound present or not. After connecting it with the microcontroller's ADC, we were able to observe the output. The output on TeraTerm was fluctuating around the 1.6V mark, which makes sense since we had it connected to the 3.3V. When speaking into the mic, the values would oscillate in a sine wave. *continue
 
-A recommendation if this were to be reproduced would be to use the differential mode to the ADC instead of the single-ended. This is because it would have been a lot more stable when compared to the single-ended input, since the noise caught up by the mic would cancel out and thus be removed.
+A recommendation if this were to be reproduced, would be to use the differential mode on the ADC instead of the single-ended mode. This is because it would have been a lot more stable when compared to the single-ended input, since the noise caught up by the mic would cancel out and thus be removed.
 
 ### Final Setup: 16 KHz sampling rate when prompted by Noise
  
