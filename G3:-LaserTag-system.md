@@ -15,9 +15,25 @@ This project aims to implement a lasertag game system on the STM432LKC nucleo-bo
 
 Upon death, one can go to their base camp and "revive" themselves by pushing the revive button on the base box. This box also has a "reload" button that refills the ammunition of the player. The game ends when these boxes are disabled and all the players in the game have 0% health or all 0 ammo.
 
-# Hardware Requirements
+# Hardware
 
-# Software Requirements
+## For Game Master
+* STM432LKC Board
+* Bluetooth Module HC-05 (ZS-040) [per player or replace with Wifi Module]
+* USB to TTL Module
+
+## Per Player
+* STM432LKC Board
+* Bluetooth Module HC-05 (ZS-040) [or replace with Wifi Module]
+* IR Emitter Diode
+* 220-ohm resistor
+* IR Receiver Module ()
+* LCD Module with daughter board (I2C)
+* [OPTIONAL]: Lens with enclosure to focus emitter diode rays to a laser beam [Details Here](https://openlasertag.org/language/en/optical-emmiter-tube/)
+
+# Software
+* µVision IDE - Keil
+* STM Studio
 
 # Resources
 
