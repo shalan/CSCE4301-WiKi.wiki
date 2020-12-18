@@ -18,6 +18,7 @@ STM Studio is a non-intrusive tool
 
 # Game Master
 ## Architecture
+[![Game Master Architecture](https://drive.google.com/file/d/1AfXZU4J1IxevT9KRkcFxQTsOShM5Jeix/view?usp=sharing)
 ## Bluetooth Communication
 ## Scoreboard
 
