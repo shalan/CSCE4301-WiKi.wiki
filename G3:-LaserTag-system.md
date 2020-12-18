@@ -98,6 +98,17 @@ To facilitate this sending, we should establish a communication medium and proto
 In this subsection, we describe the failed trials towards obtaining a functional communication protocol
 
 #### [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
+As per the documentation on the website, 
+> The purpose of this example (X-CUBE-IRREMOTE) is to provide a generic solution for implementing an IR transmitter (a remote control device) and receiver using the timers available on the microcontrollers of the STM32F0 Series, STM32F3 Series, and STM32G0 Series. The example implements RC5 and SIRC protocols on selected evaluation boards. Implementation is designed to be easily reconfigurable for other STM32 microcontroller series, boards and protocols.
+
+It utilizes the IR_TIM and IR_LED functionalities in selected boards (supposedly also including STM32L432KC) for sending IR signals. However, these functionalities were associated with pin PA13 which was not exposed in the evaluation board as it's used for serial debugging. This was the main reason why we could not use this library. However, it had many problems including but not limited to: 
+* Not easily configurable for STM32L432KC (have to change a lot of parameters, defines, and many peripherals in multiple areas inside the code)
+ * Code was not parametrized in a clean way that allows porting it to another board.
+* The IR_TIM and IR_LED functionalities are associated with PA13 which is not exposed (used for serial debugging)
+* Implements a very specific version of RC5 and SIRC (not flexible or tolerant to noise)
+* Utilizes up to 3 timers (2 of them have to be specific ones [15 and 16 in this case], without justifying this limitation, or providing anyway to change it)
+* The documentation was not consistent with the example implementation in the syntax and so it took a lot of time debugging
+
 
 #### [IR Forwarder Module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
 #### Other Implementations
