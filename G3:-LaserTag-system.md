@@ -109,8 +109,18 @@ It utilizes the IR_TIM and IR_LED functionalities in selected boards (supposedly
 * Utilizes up to 3 timers (2 of them have to be specific ones [15 and 16 in this case], without justifying this limitation, or providing anyway to change it)
 * The documentation was not consistent with the example implementation in the syntax and so it took a lot of time debugging
 
+However, the [documentation](https://www.st.com/resource/en/application_note/dm00271524-implementation-of-transmitters-and-receivers-for-infrared-remote-control-protocols-with-stm32cube-stmicroelectronics.pdf) for this example was very rich with information about the IR communication primitives themselves including but not limited to:
+
+* Manchester Encoding
+* RC5 encoding and decoding flowcharts
+* SIRC encoding and decoding flowcharts
+
+So, while this example provided us with valuable theoretical information about the concepts, it cost us a lot of time to try and get it running and it was never successful.
 
 #### [IR Forwarder Module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
+
+This module promises to act independently on >  up to 99% devices can be decoded
+
 #### Other Implementations
 ### STMStudio
 
