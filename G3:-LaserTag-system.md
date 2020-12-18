@@ -3,9 +3,9 @@
 [LaserTag Github Repo](https://github.com/AlaaAnani/LaserTagGame-Embedded)
 
 Members:
-* Abdulrahman Diaa  900162359
-* Alaa Anani        900163247
-* Ismail Shaheen    900171417
+* Abdulrahman Diaa 900162359
+* Alaa Anani 900163247
+* Ismail Shaheen 900171417
 
 ***
 
@@ -48,6 +48,10 @@ The player system models the functionality of the gun which has the IR blaster, 
 
 ![Player System Architecture](https://drive.google.com/uc?export=view&id=1IVqN8BItF5cF81BoU2DigENgsagPlCLN)
 
+## Trigger
+
+The trigger functionality is implemented on a push button that is connected to a GPIO pin. The signal is being polled every iteration in the main loop and debounced to 
+
 ## Infrared Communication
 To achieve the shooting functionality, the gun should be able to send IR frames that simulate the bullets in the air. These IR "bullets" contain 4 bytes:
 * Shooter's Team Number
@@ -59,11 +63,11 @@ To achieve the shooting functionality, the gun should be able to send IR frames 
 
 ![Player System Architecture](https://drive.google.com/uc?export=view&id=1U5trowayzdyd7NGPZwYi1gJ36FPu6yoU)
 
-To facilitate this sending, we should establish a communication medium and protocol, through which, our IR blasters and receivers can understand such frames. As we searched in the literature, we found a lot of different protocols and tutorials that explain the process. However, we were not successful in configuring most of them for our use-case. Some of these attempts are outlined in the next section
+To facilitate this sending, we should establish a communication medium and protocol, through which, our IR blasters and receivers can communicate with such frames. As we searched in the literature, we found a lot of different protocols and tutorials that explain the process. However, we were not successful in configuring most of them for our use-case. Some of these attempts are outlined in the next section
 
 ### Failed Attempts
-#### X-Cube-IRRemote Example
-#### IR forwarder module
+#### [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
+#### [IR forwarder module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
 #### Independent Implementations
 ### STMStudio
 STM Studio is a non-intrusive tool 
