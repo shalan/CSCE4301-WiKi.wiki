@@ -1,6 +1,6 @@
 # System Architecture
 
-![Game Architecture](https://drive.google.com/uc?export=view&id=19_1X0f43u8SXG--yJg6HQCECCfsp58FP)
+![Game Architecture](https://drive.google.com/uc?export=view&id=19_1X0f43u8SXG--yJg6HQCECCfsp58FP "Game Architecture")
 
 # Player System
 ## Architecture
@@ -15,7 +15,7 @@ STM Studio is a non-intrusive tool
 ### IR Remote  (The Arduino Library)
 
 ### LCD Display
-The main HMI for our system is a 16x2 LCD that displays information about the current player stats, ie. health and ammo. Normally to interact with the LCD you would do so through the 8-bit/4-bit bus to transmit the data to be displayed. However, we only had access to an LCD with an I2C daughter board that enables sending data over the I2C bus, which is more convenient for software developement and provides an extension for the available GPIO pins, but adds on the overall per-unit cost. For actual production, direct interaction with the LCD is prefered as there is no critical need for the extra GPIO pins (coming from the fact that we are using only 2 pins for I2C instead of 4 for the LCD).
+The main HMI for our system is a 16x2 LCD that displays information about the current player stats, ie. health and ammo. Normally to interact with the LCD you would do so through the 8-bit/4-bit bus to transmit the data to be displayed. However, we only had access to an LCD with an I2C daughter board that enables sending data over the I2C bus, which is more convenient for software development and provides an extension for the available GPIO pins, but adds on the overall per-unit cost. For actual production, direct interaction with the LCD is preferred as there is no critical need for the extra GPIO pins (coming from the fact that we are using only 2 pins for I2C instead of 4 for the LCD).
 
 ![KS0066U block diagram](https://i.imgur.com/SsQiASo.png  "KS0066U block diagram")
 
@@ -28,15 +28,15 @@ The Data register is a temporary storage to store data during read or write oper
 #### I2C
 ![PCF8574 block diagram](https://i.imgur.com/7Gf93Hy.png "PCF8574 block diagram")
 
-As said before, instead of directly addressing the I/O buffer of the LCD, we can send both data and instructions over the I2C bus using a daugter board. The PCF8574/74A found on our LCD is a Remote 8-bit I/O expander for I2C-buses. It consist of eight quasi-bidirectional ports, 100 kHz I2C-bus interface, three hardware address inputs and interrupt output operating between 2.5 V and 6 V. Internally the PCF8574 is a shift register that will be used as the connecting medium between the I2C and the I/O buffer. The quasi-bidirectional ports are connected to the LCD I/O buffer and we iterface through its I2C. The three hardware addresses are hard-wired to a logic one in our board and they represent the lower [1:4] bits of the address. The higher [4:8] bits are 0x4 and the first bit [0] is the R/W signal. Thus the I2C address that we will use to interact with the LCD is 0x4E.
+As said before, instead of directly addressing the I/O buffer of the LCD, we can send both data and instructions over the I2C bus using a daughter board. The PCF8574/74A found on our LCD is a Remote 8-bit I/O expander for I2C-buses. It consist of eight quasi-bidirectional ports, 100 kHz I2C-bus interface, three hardware address inputs and interrupt output operating between 2.5 V and 6 V. Internally the PCF8574 is a shift register that will be used as the connecting medium between the I2C and the I/O buffer. The quasi-bidirectional ports are connected to the LCD I/O buffer and we interface through its I2C. The three hardware addresses are hard-wired to a logic one in our board and they represent the lower [1:4] bits of the address. The higher [4:8] bits are 0x4 and the first bit [0] is the R/W signal. Thus the I2C address that we will use to interact with the LCD is 0x4E.
 
 #### ASCII Art
 ![CGROM table](https://i.imgur.com/ZFKSZEt.jpg "CGROM table")
 
-The data we send to the DR in the LCD is not directly shown on the display, instead, it is mapped to a set of predefined characters in Charachter Generation ROM. The location of every character is its ASCII value. That's why when we send the character it gets displayed as we are actually specifying its address. Fourtunately, we can also define up to 8 special characters and access them through the reserved first 8 locations in the CGROM. To do this, we need to write values to the CGRAM area specifying which pixels to glow.
+The data we send to the DR in the LCD is not directly shown on the display, instead, it is mapped to a set of predefined characters in Character Generation ROM. The location of every character is its ASCII value. That's why when we send the character it gets displayed as we are actually specifying its address. Fortunately, we can also define up to 8 special characters and access them through the reserved first 8 locations in the CGROM. To do this, we need to write values to the CGRAM area specifying which pixels to glow.
 
 ![5x8 dot matrix](https://i.imgur.com/W48NrRy.png "5x8 dot matrix")
-The LCD uses a 5x8 dot matrix to represent a character. An array of 8 bytes where the lower 5 bits of each one decide wheather the pixel will glow or not. A value of 1 means the pixel is on and a 0 means it is off. The following code snipet shows the process but without specifying the sending logic as it depends on the used interface.
+The LCD uses a 5x8 dot matrix to represent a character. An array of 8 bytes where the lower 5 bits of each one decide whether the pixel will glow or not. A value of 1 means the pixel is on and a 0 means it is off. The following code snippet shows the process but without specifying the sending logic as it depends on the used interface.
 ``` 'C'
 unsigned char Pattern1 [ ] = {
     0b00000,
@@ -73,13 +73,14 @@ The game Master is composed of the following:
 
 3. USB-to-TTL to serially receive the scores from the controller and show it on Tera Term’s terminal.
 
-![Game Master Architecture](https://drive.google.com/uc?export=view&id=1AfXZU4J1IxevT9KRkcFxQTsOShM5Jeix)
+![Game Master Architecture](https://drive.google.com/uc?export=view&id=1AfXZU4J1IxevT9KRkcFxQTsOShM5Jeix "Game Master Architecture")
 
 ## Bluetooth Communication
 The communication used in this game system is done through Bluetooth. This is the exact module we are using:
-![Bluetooth Module HC-05](https://drive.google.com/uc?export=view&id=1ZqgVVOPLCNaES3LASJqmL2eCEVp7TsVz)
+![Bluetooth Module HC-05](https://drive.google.com/uc?export=view&id=1ZqgVVOPLCNaES3LASJqmL2eCEVp7TsVz "Bluetooth Module HC-05")
 
 Every player has an HC-05 configured as a slave by setting its role to 0, and it automatically connects to its corresponding Master HC-05 at the Master side. To configure the Bluetooth modules to enable such a communication, we did the following:
+
 1. **Connections**: We connect the BT module in an AT command mode to a USB-to-TTL module:
 
 * BT EN – USB-to-TTL 5V
@@ -95,7 +96,6 @@ AT //if the module sends “OK” back, then it is correctly communicating
 AT+ROLE=0 //sets the module in slave mode
 AT+ADDR? //returns the address of the slave
 ```
-
 And we save the slave’s address to make the master bind to it later.
 
 3. **Master Configuration**:
@@ -108,12 +108,12 @@ AT+BIND= 98d3,71,fd7d72 [assuming the slave’s address is 98d3:71:fd7d72]
 ```
 4. Now if we power both master and salve modules, they will take seconds to pair with each other automatically. Once this happens, their LEDs will blink every 2 seconds.
 
-5. Whatever we serially write to the slave will be transmitted wirelessly to the master and the master will automartically output what it received serially as well. 
+5. Whatever we serially write to the slave will be transmitted wirelessly to the master and the master will automatically output what it received serially as well. 
 
 ## Scoreboard
 To keep track of the Deaths, Kills, Damage and KDR of every player in the game, whenever any players gets shot from another player, their BT modules transmits to the master’s BT module the following 6-byte packet:
 
-![Bluetooth Packet](https://drive.google.com/uc?export=view&id=1TfiU5WbsC_C1jnJx48Eudii8vbPEQT-H)
+![Bluetooth Packet](https://drive.google.com/uc?export=view&id=1TfiU5WbsC_C1jnJx48Eudii8vbPEQT-H "Bluetooth Packet")
 
 Every field of it is a single byte. The master then updates the scores based on that value and prints the scores serially through UART2 to USB-to-TTL and then to Tera Term terminal. 
 
