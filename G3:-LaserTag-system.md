@@ -1,3 +1,14 @@
+# Github Repo and Members
+
+[LaserTag Github Repo](https://github.com/AlaaAnani/LaserTagGame-Embedded)
+
+Members:
+* Abdulrahman Diaa  900162359
+* Alaa Anani        900163247
+* Ismail Shaheen    900171417
+
+***
+
 # Project Idea and Flow
 
 This project aims to implement a lasertag game system on the STM432LKC nucleo-board. The game logic follows a usual lasertag game. The game starts with two teams, each having up to 4 players with 100% health and 20 ammo. Whenever a player presses the trigger an IR Frame is blasted and the ammunition is reduced. The IR Frame carries the player identifier and the amount of damage it deals upon hitting another player (default damage = 25%). A player in the way of that IR blast would receive it and identify the shooter and the damage, reducing the health indicator and announcing the hit to the game master. This announcement is communicated through a Bluetooth frame that has the shot player's identifier, the shooter identifier, the damage dealt and whether this bullet was the finishing blow (ie: killed this player). The game master receives these updates, updates the Kill-Death-Ratio and game statistics and then updates the game display.
@@ -9,10 +20,10 @@ The architecture for this project is illustrated in the diagram below with two m
 * Game Master System (The Judge)
 * Player System (The Gun)
 
-
 ![Game Architecture](https://drive.google.com/uc?export=view&id=19_1X0f43u8SXG--yJg6HQCECCfsp58FP "Game Architecture")
 
 # Player System
+The player system models the functionality of the gun which has the IR blaster, a trigger to control it, the IR receiver (for detecting when shot), an LCD display to show current resources (health and ammo) and a Bluetooth module to communicate with the Game master.
 ## Architecture
 ## Infrared Communication
 ### Failed Attempts
