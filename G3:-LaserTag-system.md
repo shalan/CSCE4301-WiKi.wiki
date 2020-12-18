@@ -1,6 +1,6 @@
 # System Architecture
 
-[![Game Architecture](https://drive.google.com/uc?export=view&id=1gGM_7xwsfAiEgWoqAxl_PPPjYYukljuX)]
+![Game Architecture](https://drive.google.com/uc?export=view&id=1gGM_7xwsfAiEgWoqAxl_PPPjYYukljuX)
 
 # Player System
 ## Architecture
@@ -29,11 +29,11 @@ The game Master is composed of the following:
 
 3. USB-to-TTL to serially receive the scores from the controller and show it on Tera Term’s terminal.
 
-[![Game Master Architecture](https://drive.google.com/uc?export=view&id=1AfXZU4J1IxevT9KRkcFxQTsOShM5Jeix)]
+![Game Master Architecture](https://drive.google.com/uc?export=view&id=1AfXZU4J1IxevT9KRkcFxQTsOShM5Jeix)
 
 ## Bluetooth Communication
 The communication used in this game system is done through Bluetooth. This is the exact module we are using:
-[![Bluetooth Module HC-05](https://drive.google.com/uc?export=view&id=1ZqgVVOPLCNaES3LASJqmL2eCEVp7TsVz)]
+![Bluetooth Module HC-05](https://drive.google.com/uc?export=view&id=1ZqgVVOPLCNaES3LASJqmL2eCEVp7TsVz)
 
 Every player has an HC-05 configured as a slave by setting its role to 0, and it automatically connects to its corresponding Master HC-05 at the Master side. To configure the Bluetooth modules to enable such a communication, we did the following:
 1. **Connections**: We connect the BT module in an AT command mode to a USB-to-TTL module:
@@ -46,12 +46,11 @@ Every player has an HC-05 configured as a slave by setting its role to 0, and it
 
 2. **Slave Configuration**:
 We sent through Arduino’s serial monitor the following commands (setting the baudrate to 38400, which is the baudrate the HC-05 operates with in AT mode)
-
-AT [if the module sends “OK” back, then it is correctly communicating]
-
-AT+ROLE=0 [sets the module in slave mode]
-
-AT+ADDR? [returns the address of the slave]
+```
+AT //if the module sends “OK” back, then it is correctly communicating
+AT+ROLE=0 //sets the module in slave mode
+AT+ADDR? //returns the address of the slave
+```
 
 And we save the slave’s address to make the master bind to it later.
 
