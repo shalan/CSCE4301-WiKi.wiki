@@ -3,8 +3,8 @@
 [Project Repo](https://github.com/MohamedElatroush/ECG-Embedded)
 
 * Mohamed El Atroush 900152131
-* Mariam Mohamed
-* Ahmed Saleh
+* Mariam Mohamed 900172118
+* Ahmed Saleh 900114441
 
 # Project idea
 The main aim of the project is to create an online tracking of patients health in the ECG aspect, where a realtime ECG graph shall be drawn to the person monitoring the patient as well as the BPM being calculated, and all that information shall be displayed on a website that updates the graph for a good visual representation.
