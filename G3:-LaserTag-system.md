@@ -26,16 +26,16 @@ Regardless of the way we communicate with the LCD, its driver has 2 registers th
 The Data register is a temporary storage to store data during read or write operations. The characters that need to be displayed on the LCD are placed by the microcontroller on this register. The location on the screen is determined by issuing an instruction to the Instruction register. For a complete list of the available instructions check the datasheet of the KS0066U LCD driver in the references. It worth noting that read, write, and issuing instruction operations are determined by addressing the RS, R/W pins.
 
 #### I2C
-![PCF8574 block diagram](https://imgur.com/7Gf93Hy "PCF8574 block diagram")
+![PCF8574 block diagram](https://i.imgur.com/7Gf93Hy.png "PCF8574 block diagram")
 
 As said before, instead of directly addressing the I/O buffer of the LCD, we can send both data and instructions over the I2C bus using a daugter board. The PCF8574/74A found on our LCD is a Remote 8-bit I/O expander for I2C-buses. It consist of eight quasi-bidirectional ports, 100 kHz I2C-bus interface, three hardware address inputs and interrupt output operating between 2.5 V and 6 V. Internally the PCF8574 is a shift register that will be used as the connecting medium between the I2C and the I/O buffer. The quasi-bidirectional ports are connected to the LCD I/O buffer and we iterface through its I2C. The three hardware addresses are hard-wired to a logic one in our board and they represent the lower [1:4] bits of the address. The higher [4:8] bits are 0x4 and the first bit [0] is the R/W signal. Thus the I2C address that we will use to interact with the LCD is 0x4E.
 
 #### ASCII Art
-![CGROM table](https://imgur.com/ZFKSZEt "CGROM table")
+![CGROM table](https://i.imgur.com/ZFKSZEt.jpg "CGROM table")
 
 The data we send to the DR in the LCD is not directly shown on the display, instead, it is mapped to a set of predefined characters in Charachter Generation ROM. The location of every character is its ASCII value. That's why when we send the character it gets displayed as we are actually specifying its address. Fourtunately, we can also define up to 8 special characters and access them through the reserved first 8 locations in the CGROM. To do this, we need to write values to the CGRAM area specifying which pixels to glow.
 
-![5x8 dot matrix](https://imgur.com/W48NrRy "5x8 dot matrix")
+![5x8 dot matrix](https://i.imgur.com/W48NrRy.png "5x8 dot matrix")
 The LCD uses a 5x8 dot matrix to represent a character. An array of 8 bytes where the lower 5 bits of each one decide wheather the pixel will glow or not. A value of 1 means the pixel is on and a 0 means it is off. The following code snipet shows the process but without specifying the sending logic as it depends on the used interface.
 ``` 'C'
 unsigned char Pattern1 [ ] = {
