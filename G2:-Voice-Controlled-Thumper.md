@@ -132,7 +132,7 @@ Disadv:
 
 ## Integrating The Components Together
 
-What we 
+What we ended up doing as a proof of concept.
 
 The Main program with states. 
 
@@ -141,3 +141,4 @@ As previously
 
 
 ### Summarizing Issues
+-- Spectrogram Is the main issue
