@@ -95,16 +95,49 @@ with the following single line:
 ```C
 tflite_status = micro_op_resolver.AddFullyConnected();
 ```
-### XCubeAI vs TFLite for MicroControllers
+Also it is recommended to use Linux for building the project as most commands are compatible with UNIX systems. 
 
-We experimented with two approaches, using the X-Cube-AI package in the XCube32
+### X-Cube-AI vs TFLite for MicroControllers
 
-#### XCubeAi
+* Writing the model by hand
+* Using X-Cube-AI interface
+* Using TFLite's example project
 
-#### TFLite
+XcubeAi
+Adv: 
+Analysis
+Provides Clean Interface
+Disadv:
+Abstracted inputs outputs - caused issues with complicated microspeech architecture
+
+TFLite
+Disadv:
+- Collecting files in STM32IDE (project compilation), instead of Use Makefile to generate project then build using MBED for example
+- Annoyingly Tightly Coupled 
+ 
 
 ### MicroSpeech
+- Trained the model in notebook provided to recognizes required commands (in google dataset)
+- initially trained as keras model --> converted to tflite --> to C buffer of weights
+- Applied model on uC
+
+- FeatureProvider
+- Audio Provider
+- Micro_feature_generator
+- Interpreter
+- Command Recognizer
+- Micro_test [Golden Spectograms], output on Yes/NO and right/left/go/stop models 
+
+- Extracted Spectrograms for our commands. Tested them with windowing.
 
 ## Integrating The Components Together
+
+What we 
+
+The Main program with states. 
+
+As previously
+--> issues with converting to spectrogram from sound sample
+
 
 ### Summarizing Issues
