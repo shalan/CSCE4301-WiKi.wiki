@@ -27,7 +27,7 @@ Upon death, one can go to their base camp and "revive" themselves by pushing the
 * Bluetooth Module HC-05 (ZS-040) [or replace with Wifi Module]
 * IR Emitter Diode
 * 220-ohm resistor
-* IR Receiver Module ()
+* IR Receiver Module [1838b](http://wiki.sunfounder.cc/index.php?title=IR_Receiver_Module)
 * LCD Module with daughter board (I2C)
 * [OPTIONAL]: Lens with enclosure to focus emitter diode rays to a laser beam [Details Here](https://openlasertag.org/language/en/optical-emmiter-tube/)
 
@@ -50,7 +50,36 @@ The player system models the functionality of the gun which has the IR blaster, 
 
 ## Trigger
 
-The trigger functionality is implemented on a push button that is connected to a GPIO pin. The signal is being polled every iteration in the main loop and debounced to 
+The trigger functionality is implemented on a push button that is connected to a GPIO pin. The signal is being polled every iteration in the main loop and debounced to remove the noise and flickering in the button. Whenever the debounced signal is detected as high (button is pushed), the shooting mechanism is executed only once, releasing one IR bullet frame.
+
+Debouncing:
+```
+static inline void debounce(void)
+{
+	// Counter for number of equal states
+	static uint8_t count = 0;
+	// Keeps track of current (debounced) state
+	static uint8_t button_state = 0;
+	// Check if button is high or low for the moment
+	uint8_t current_state = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1);
+	if (current_state != button_state) 
+	{
+		// Button state is about to be changed, increase counter
+		count++;
+		if (count >= 5) {
+			// The button have not bounced for some checks, change state
+			button_state = current_state;
+			if (current_state != 0) {
+				shoot=1;
+			}
+			count = 0;
+		}
+	} else {
+	// Reset counter
+		count = 0;
+	}
+}
+``` 
 
 ## Infrared Communication
 To achieve the shooting functionality, the gun should be able to send IR frames that simulate the bullets in the air. These IR "bullets" contain 4 bytes:
@@ -63,10 +92,13 @@ To achieve the shooting functionality, the gun should be able to send IR frames 
 
 ![Player System Architecture](https://drive.google.com/uc?export=view&id=1U5trowayzdyd7NGPZwYi1gJ36FPu6yoU)
 
-To facilitate this sending, we should establish a communication medium and protocol, through which, our IR blasters and receivers can communicate with such frames. As we searched in the literature, we found a lot of different protocols and tutorials that explain the process. However, we were not successful in configuring most of them for our use-case. Some of these attempts are outlined in the next section
+To facilitate this sending, we should establish a communication medium and protocol, through which, our IR blasters and receivers can communicate with such frames. As we searched in the literature, we found a lot of different protocols and tutorials that explain the process. However, we were not successful in configuring most of them for our use-case. In this section, we will describe the process we went through and the final working solution for the communication problem.
 
 ### Failed Attempts
+In this subsection, we describe the failed trials towards obtaining a functional communication protocol
+
 #### [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
+
 #### [IR forwarder module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
 #### Independent Implementations
 ### STMStudio
