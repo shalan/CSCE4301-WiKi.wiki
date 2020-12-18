@@ -31,13 +31,13 @@ The main aim of the project is to create an online tracking of patients health i
 **STM32 Configuration** <br>
 <img src="https://github.com/MohamedElatroush/ECG-Embedded/blob/main/Final/Screenshots/STM.jpg" width="400" height="400">
 
-The project runs when we run the python code, and it's assumed that that the program is already loaded on the microcontroller, a sampling frequency of 150Hz has been chosen to sample the ECG analog signal, the data gets then sent to the python code using a library called PySerial which can receive data over UART, we have used the baud rate's default value to be 115200 (later we will try to make the user configure that value). 
+The project runs when we run the python code, and it's assumed that that the program is already loaded on the microcontroller, a sampling frequency of 200has been chosen to sample the ECG analog signal, the data gets then sent to the python code using a library called PySerial which can receive data over UART, we have used the baud rate's default value to be 115200 (later we will try to make the user configure that value). 
 
 The equation used to know the correct ARR and Prescaler in order to set a timer interrupt with the suitable frequency for our application is: 
 Frequency = SysClk/(Prescaler+1)(ARR+1)
 
 1. When the python code runs it automatically starts gathering raw sensor readings from the AD8232 ECG sensor.
-2. A buffer of 150 will be filled and then sent to the python code to plot using matplotlib
+2. A buffer of 200 indices will be filled and then sent to the python code to plot using matplotlib
 3. An interrupt is generated every amount of time. The System clock is 8MHz, we chose a 200Hz sampling rate.
 4.Prescaler was set to 8000-1 & ARR to 5-1.
 5. Frequency = (8000000)/(8000-1)X(5-1) = 200Hz
