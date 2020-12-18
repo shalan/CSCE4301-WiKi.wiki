@@ -113,7 +113,7 @@ AT+BIND= 98d3,71,fd7d72 [assuming the slave’s address is 98d3:71:fd7d72]
 ## Scoreboard
 To keep track of the Deaths, Kills, Damage and KDR of every player in the game, whenever any players gets shot from another player, their BT modules transmits to the master’s BT module the following 6-byte packet:
 
-![Bluetooth Module HC-05](https://drive.google.com/uc?export=view&id=1TfiU5WbsC_C1jnJx48Eudii8vbPEQT-H)
+![Bluetooth Packet](https://drive.google.com/uc?export=view&id=1TfiU5WbsC_C1jnJx48Eudii8vbPEQT-H)
 
 Every field of it is a single byte. The master then updates the scores based on that value and prints the scores serially through UART2 to USB-to-TTL and then to Tera Term terminal. 
 
