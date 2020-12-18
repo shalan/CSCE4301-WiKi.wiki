@@ -117,7 +117,7 @@ Disadv:
  
 
 ### MicroSpeech
-- Trained the model in notebook provided to recognizes required commands (in google dataset)
+- Trained the model in notebook provided to recognizes required commands (in google dataset) ADD LINK TO NOTEBOOK
 - initially trained as keras model --> converted to tflite --> to C buffer of weights
 - Applied model on uC
 
