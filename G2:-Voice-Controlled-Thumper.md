@@ -68,7 +68,7 @@ Our final attempt and the microphone we ended up going with is [this one.](https
 ### Final Setup: 16 KHz sampling rate when prompted by Noise
 For our final setup, we used the Digital Noise signal as a trigger to start the sampling process. We would sample the external audio for 1 second (as used in the training wav files) at a rate of 16KHz, thus producing 16K samples. These 16K samples would be the input to the microspeech model after being transformed into a spectrogram by the MicroSpeech code. Unfortunately we faced many issues with the step of transforming the audio samples into a spectrogram; although the examples provide the code for the process, it was not producing the correct output thus heavily influencing the model's predictions.
 
-In an attempt to check whether this was an issue with the mic; we performed the following two checks:
+In an attempt to check whether this was an issue with the mic; we performed the following three checks:
 
 * We used the sample audio input provided with the MicroSpeech example (without our mic's involvement), relying on a singular array of samples with "yes" and "no" commands. The correctness of these arrays were double checked by turning them back into .wav files, which produced a sound of a man speaking the command. However, this still did NOT produce the correct spectrograms, leading us to believe that there is an issue with that section of the code. 
 
