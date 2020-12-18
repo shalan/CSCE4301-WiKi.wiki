@@ -134,7 +134,9 @@ for (uint32_t i = 0; i < AI_SINE_MODEL_IN_1_SIZE; i++)
 ```
 After testing the model with multiple values, we found that it produced correct rough estimates of the sin value at those points (matching the results previously described when the model was implemented). We then tried out loading the MicroSpeech model; here, we faced a problem in that the model input were 49x40 spectrograms. Due to the abstracted nature of the X-Cube-AI generated project, integrating these complex inputs into it proved to be very complicated and was taking too much time; furthermore, the process for extracting multiple outputs from the model (as the model would produce score for each class) wasn't described clearly and thus proved to be difficult as well. Consequently, we decided to abandon using the package as it was taking more time than it was saving for us. While we didn't end up using it for this application, we would recommend using it for application that uses simple inputs as it simplifies the process greatly. Additionally, just its model analysis functionality is useful on its own, as knowing the memory requirements of the model is essential in such projects; therefore, we would recommend installing it and using it for model analysis even if the automatic application functionality is not needed. Some screenshots showing the process of adding the package and using the analysis feature are shown below.
 
-IMAGE
+![XCUBEAI_1](https://drive.google.com/uc?export=view&id=1R-RlV60kpJR3Do7hP62ApwkOuX4N9qSW)
+![XCUBEAI_2](https://drive.google.com/uc?export=view&id=14tk_O98Glue8mmNUBXY14qt_KjWaGS4R)
+![XCUBEAI_3](https://drive.google.com/uc?export=view&id=1qSvTX5M1RFG5N106tLMPVGU8Gooe1_C_)
 
 ### TFLite for Microcontrollers Example Project
 
@@ -146,17 +148,71 @@ Our research resulted in finding an IDE called STM32CubeIDE, which provides a fu
 
 With everything in place, we now needed to add the model we trained into this project. We had already converted the model into a c buffer, so integrating into our project was very simple. All we had to do was replace the model.cc file provided with our own version of it; additionally, we had to modify the micro_model_settings header and c file to have the correct class labels and number of classes. The next step was to set up the model and use it to run inference; to that end, we adapted the main_functions.cc file found in the MicroSpeech repo directory. This file provides the needed set up functions for the model and implements the different components needed to process the input and interpret the output. A simplified version of the pipeline is shown below:
 
-IMAGE
+![MicroSpeech_Pipe](https://drive.google.com/uc?export=view&id=1FgokbQvpZYv23GVg7X3Dc5PHWqOfzS0h)
 
 One thing to note is that "micro features" are essentially the spectrograms in this context. It should also be noted that the audio provider shown above is supposed to be replaced with an implementation that takes input from a mic; however, we wanted to ensure that the pipeline was functional before introducing the mic into the fray as another potential cause for errors. To that end, we initially used sample input buffer provided by the repo that contained 16000 samples of a "yes" audio file (1000ms audio file sampled at 16KHz). To use these samples, we utilized a mock audio provider file that got its samples from the aforementioned input buffer in place of the mic audio provider in the pipeline. As mentioned at the end of the "using the microphone" section, we encountered a lot of trouble with getting these audio samples to work inside our pipeline; additionally, we went through multiple stages of ensuring the correctness of the audio samples (whether the ones provided by the example or the ones acquired through the mic), also as described in the "using the microphone" section. Since we were now quite certain that the issue was not in the audio samples themselves, we turned our focus onto the spectrograms. 
 
 To test the spectrograms, we were able to find "golden standard" spectrograms for the words "yes" and "no"; these spectrogram were saved as a c buffer ready to be used directly in code. Next, we trained a model on those words and replaced our model with it in our project. We then tested the model by giving the spectrograms to the model input directly (essentially bypassing the first three stages in the pipeline) and printed out the scores for each class on a UART terminal (took the output from step 6 and stopped the pipeline). We checked the output for both the "yes" and "no" spectrograms, and found that it gave the correct class a very high score each time. We then decided to test our previous model (trained to recognize go, stop, right, and left). We found that the "yes" input produces a "left" guess with a somewhat high score (which makes sense since the two words are somewhat similar); on the hand, a "no" input produced a "go" guess with a very high score (which makes sense since the two words are very close phonetically). All of these are attached in an image below. With this, we now knew that the problem was in the process of producing a correct spectrogram from the audio input. We spent many days trying to get that to work; however, the conversion code was implemented by the TFLite repo and was not documented well enough. Moreover, the code was very tightly coupled and contained classes from many different libraries; this made it basically impossible to locate the exact issue.
 
-IMAGE
+![Test_Scores](https://drive.google.com/uc?export=view&id=1BQrvS3_3ZDRYcZ6o7Lgz9GHazd2Tzwuk)
 
 To that end, we decided to cut out the first three stages of the pipeline and use pre-loaded spectrograms of the "go", "stop", "left", and "right" commands. In order to acquire these spectrograms, we had to go into the training Google Colab notebook mentioned before and extract them from the cell used for testing; essentially, we would interrupt the testing process at a certain step and save the current test data (which would be correctly formatted spectrogram) into a c buffer. The edited cell is shown below:
 
-IMAGE
+```Python
+# Helper function to run inference
+saved_test = []
+def run_tflite_inference(tflite_model_path, model_type="Float"):
+  # Load test data
+  np.random.seed(0) # set random seed for reproducible test results.
+  with tf.Session() as sess:
+    test_data, test_labels = audio_processor.get_data(
+        -1, 0, model_settings, BACKGROUND_FREQUENCY, BACKGROUND_VOLUME_RANGE,
+        TIME_SHIFT_MS, 'testing', sess)
+  test_data = np.expand_dims(test_data, axis=1).astype(np.float32)
+
+  # Initialize the interpreter
+  interpreter = tf.lite.Interpreter(tflite_model_path)
+  interpreter.allocate_tensors()
+
+  input_details = interpreter.get_input_details()[0]
+  output_details = interpreter.get_output_details()[0]
+
+  # For quantized models, manually quantize the input data from float to integer
+  if model_type == "Quantized":
+    input_scale, input_zero_point = input_details["quantization"]
+    test_data = test_data / input_scale + input_zero_point
+    test_data = test_data.astype(input_details["dtype"])
+  
+  correct_predictions = 0
+  flag = True
+  for i in range(len(test_data)):
+    if (flag and model_type == "Quantized" and test_labels[i] == 5.0):
+      display(test_data[i])
+      display(test_data[i][0][0])
+      display(test_labels[i])
+      with gfile.GFile("left_features.cc", 'w') as f:
+        f.write('const int g_width = %d;\n' %
+                (model_settings['fingerprint_width']))
+        f.write('const int g_height = %d;\n' %
+                (model_settings['spectrogram_length']))
+        f.write('const unsigned char g_%s_data[] = {' )
+        k = 0
+        for value in test_data[i][0]:
+          if k == 0:
+            f.write('\n  ')
+          f.write('%d, ' % value)
+          k = (k + 1) % 10
+        f.write('\n};\n')
+      flag = False
+    interpreter.set_tensor(input_details["index"], test_data[i])
+    interpreter.invoke()
+    output = interpreter.get_tensor(output_details["index"])[0]
+    top_prediction = output.argmax()
+    correct_predictions += (top_prediction == test_labels[i])
+
+  print('%s model accuracy is %f%% (Number of test samples=%d)' % (
+      model_type, (correct_predictions * 100) / len(test_data), len(test_data)))
+```
 
 In the if condition, the test_label would be changed based on which class spectrogram we wanted (i.e. 2.0 for "go"). With this we generated 4 spectrograms, one for each command. We then tested these spectrograms by adding them into our pipeline like before; however, we now used the full pipeline including steps 7 and 8. Step 7 essentially averages out the last few model outputs to ensure that output is as accurate as possible; e.g. if the model hears "go" for a few cycles and gives that as the recognized command, it doesn't immediately give a different classification if it hears a different phrase. If it hears "stop", it would take it a few cycles of averaging the previous scores to finally get a high enough score to recognize "stop" as the command. This sort of "windowing" is done to account for cases where the command is split between multiple inputs; while this isn't the case for us, we have it implemented for completeness. Step 8, where we use the model's output is discussed in the next section.
 
