@@ -23,9 +23,11 @@ The architecture for this project is illustrated in the diagram below with two m
 ![Game Architecture](https://drive.google.com/uc?export=view&id=19_1X0f43u8SXG--yJg6HQCECCfsp58FP "Game Architecture")
 
 # Player System
-The player system models the functionality of the gun which has the IR blaster, a trigger to control it, the IR receiver (for detecting when shot), an LCD display to show current resources (health and ammo) and a Bluetooth module to communicate with the Game master.
+The player system models the functionality of the gun which has the IR blaster, a trigger to control it, the IR receiver (for detecting when shot), an LCD display to show current resources (health and ammo) and a Bluetooth module to communicate with the Game master. The architecture is illustrated below.
 ## Architecture
+![Player System Architecture](https://drive.google.com/uc?export=view&id=1IVqN8BItF5cF81BoU2DigENgsagPlCLN)
 ## Infrared Communication
+To achieve the shooting functionality, the gun should be able to send IR frames that simulate the bullets in the air. 
 ### Failed Attempts
 #### X-Cube-IRRemote Example
 #### IR forwarder module
