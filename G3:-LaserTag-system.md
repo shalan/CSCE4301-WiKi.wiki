@@ -1,6 +1,6 @@
 # System Architecture
 
-![Game Architecture](https://drive.google.com/uc?export=view&id=1gGM_7xwsfAiEgWoqAxl_PPPjYYukljuX)
+![Game Architecture](https://drive.google.com/uc?export=view&id=19_1X0f43u8SXG--yJg6HQCECCfsp58FP)
 
 # Player System
 ## Architecture
