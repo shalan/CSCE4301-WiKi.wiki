@@ -36,7 +36,7 @@ to which it would be able to react accordingly. The system would utilize a micro
 # Development Process
 
 ## The Thumper
-Programming the thumper was the most straightforward part of the development process as we were able to use the code that we had written for experiment of the lab. After recreating the connections we had made for the experiment, we proceeded to simply modularize the code such that we would have one function for each of the commands (E.g. A function that turns left). We had previously performed the calculations for such commands in the lab, but we needed to empirically fine-tune them so that they would work well on our specific thumper.
+Programming the thumper was the most straightforward part of the development process as we were able to use the code that we had written for experiment of the lab. After recreating the connections we had made for the experiment, we proceeded to simply modularize the code such that we would have one function for each of the commands (E.g. A function that turns left). We had previously performed the calculations for such commands in the lab, but we needed to empirically fine-tune them so that they would work well on our specific thumper. 
 
 The code providing the basic functionality of moving the thumper can be found [here](https://drive.google.com/uc?export=view&id=1aE4vUv9lG37ROS6JzpsBEOhjHiuwWYYM).
 
@@ -84,7 +84,7 @@ In an attempt to check whether this was an issue with the mic; we performed the 
 ## Developing the Machine Learning Model
 
 ### Using the Sin Model
-We first wanted to test running a simple model on the microcontroller, to gain experience with the process of deploying a model on the STM32L432KC board and producing output. To that we end, and with reference to the [this tutorial](https://www.digikey.co.uk/en/maker/projects/tinyml-getting-started-with-tensorflow-lite-for-microcontrollers/c0cdd850f5004b098d263400aa294023), we produced a sin wave model capable of predicting the value of sin(x), given the variable x as an input parameter. The outputs are shown in the following screenshots (sent over UART):
+We first wanted to test running a simple model on the microcontroller, to gain experience with the process of deploying a model on the STM32L432KC board and producing output. To that we end, and with reference to [this tutorial](https://www.digikey.co.uk/en/maker/projects/tinyml-getting-started-with-tensorflow-lite-for-microcontrollers/c0cdd850f5004b098d263400aa294023), we produced a sin wave model capable of predicting the value of sin(x), given the variable x as an input parameter. The outputs are shown in the following screenshots (sent over UART):
 
 ![SinModel](https://drive.google.com/uc?export=view&id=1ZE6gnnE4uK5ttEOJwhCxKWstCfEvuQKX)
 
@@ -102,13 +102,35 @@ tflite_status = micro_op_resolver.AddFullyConnected();
 ```
 Also it is recommended to use Linux for building the project as most commands are compatible with UNIX systems. 
 
-### X-Cube-AI vs TFLite for MicroControllers
+### The Speech Recognition Model - MicroSpeech
+Now with more experience with using TFLite Models on microcontrollers, we started working on finding a machine learning model to use for speech recognition. This model would need to recognize specific voice commands that would then be mapped to the modular control functions developed for 
+moving the thumper vehicle. We found a model, called MicroSpeech, that is trained on recognizing the words "yes" and "no" developed by TensorFlow.
+Luckily, this model uses Google's speech recognition dataset for training; consequently, it can be retrained to recognize any words found in said 
+dataset.
 
+We found a [Google Colab notebook](https://colab.research.google.com/github/tensorflow/tensorflow/blob/master/tensorflow/lite/micro/examples/micro_speech/train/train_micro_speech_model.ipynb) that allows us to manually train the model to fit our needs. Notably, we set the "WANTED_WORDS" parameters to "go,stop,right,left", so that it can
+recognize commands representative of the vehicle's movement. After training the model, we had to freeze it, convert it to a tflite model file, and then convert that into a c buffer; this c buffer would then be loaded and used for inference on the microcontroller. These conversions can all be accomplished through functions that are available inside the notebook. Furthermore, the notebook also contains cells for testing the model against test data in the Google speech recognition dataset; after testing it, we found that our model had an accuracy of ~88% for 6-class classification (namely: silence, unknown, go, stop, right, left).
+
+When it came to actually integrating our newly trained model onto our microcontroller, we found that we had 3 approaches to choose from (based on more 
+research that was conducted and suggestions from the instructor and colleagues); namely, these were:
 * Writing the model by hand
 * Using X-Cube-AI interface
 * Using TFLite's example project
 
-XcubeAi
+The first approach would be to manually do what was done by the writer of the sin model tutorial previously discussed. This approach is not recommended 
+by the Tensorflow Lite for Microcontrollers documentation and would've required that we manually define the model from scrath; due to the inefficiency of this approach, we elected to ignore it. That led us to the next approach, using X-Cube-AI.
+
+X-Cube-AI is a package that can be downloaded and installed on STM32CubeMX. It allows the loading of .tflite or .h5 model files and automatically integrates them into the project files when code is generated using STM32CubeMX. The package can be activated and configured like any peripheral on CubeMX through the UI. Once it's activated, a model can be loaded from the file browser directly. A big advantage of using X-Cube-AI is that it provides a model analysis functionality; this allows us to find information such as how much SRAM and FLASH memory is required for the model, which is really helpful for such applications where we have to deal with the limited memory of a microcontroller. After analyzing our model, we found that it would take ~24KB of the FLASH and ~6KB of SRAM which should fit easily in our STM32L432KC board; this is essential, as there needs to be enough space for all the data processing functionalities that would also need to be on-board. Once the model is loaded, we can generate the project. One of the great advantages of using X-Cube-AI is that it automatically generates and abstracts all the model-related code, leaving only the inputs and outputs of the model to the developer. To that end, the developer would need to provide inputs to the model in an input tensor and extract the output from the model in an output tensor; the format of the input and output tensor is detailed in the [X-Cube-AI documentation] (https://www.st.com/resource/en/user_manual/dm00570145-getting-started-with-xcubeai-expansion-package-for-artificial-intelligence-ai-stmicroelectronics.pdf).
+
+To get familiar with this new package, we decided to re-do the sin model project using it (as it is a simple model with simple inputs and outputs). We learned how to utilize the input tensors from [this reference] and were able to input float values to the model in this fashion:
+
+```C
+for (uint32_t i = 0; i < AI_SINE_MODEL_IN_1_SIZE; i++)
+{
+   ((ai_float *)in_data)[i] = (ai_float)5.0f; // input the value of 5 into the model
+}
+```
+After testing the model with multiple values, we found that it produced correct rough estimates of the sin value at those points (matching the results previously described when the model was implemented).
 Adv: 
 Analysis
 Provides Clean Interface
