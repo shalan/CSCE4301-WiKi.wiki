@@ -2,9 +2,12 @@
 ## System Architecture
 
 ## Player System
-### Architecture 
+### Architecture
 ### Infrared Communication
 #### Failed Attempts
+##### X-Cube-IRRemote Example
+##### IR forwarder module
+##### Independent Implementations
 #### STMStudio
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
 #### IR Remote  (The Arduino Library)
