@@ -38,6 +38,12 @@ The project runs when we run the python code, and it's assumed that that the pro
 The equation used to know the correct ARR and Prescaler in order to set a timer interrupt with the suitable frequency for our application is: 
 Frequency = SysClk/(Prescaler+1)(ARR+1)
 
+## ECG graph that our team was able to achieve: <br>
+<img src="https://github.com/MohamedElatroush/ECG-Embedded/blob/main/Final/Screenshots/ecg-graph.jpg" width="500" height="400"> <br>
+
+## BPM (Graph needs enhancement to achieve an accurate BPM)
+<img src="https://github.com/MohamedElatroush/ECG-Embedded/blob/main/Final/Screenshots/bpm.jpg" width="1000" height="200"> <br>
+
 1. When the python code runs it automatically starts gathering raw sensor readings from the AD8232 ECG sensor.
 2. A buffer of 1000 indices will be filled and then sent to the python code to plot using matplotlib
 3. An interrupt is generated every amount of time. The System clock is 8MHz, we chose a 1000Hz sampling rate.
@@ -50,3 +56,9 @@ Frequency = SysClk/(Prescaler+1)(ARR+1)
 # Limitations
 1. The usage of google sheets is not efficient since google API limit developers of the amount of request and reply that can be performed
 2. The ECG graph is not 100% stable, as it sometimes it displays an accurate graph and in the next second another graph that is not correct (Needs to be fixed)
+***
+
+# References
+1. STM32L432KC datasheet: https://www.st.com/resource/en/datasheet/stm32l432kc.pdf
+2. AD8232 ECG datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/ad8232.pdf
+3. Embedded Systems Lab helped us in creating an interrupt that is responsible for sampling the analog signal
