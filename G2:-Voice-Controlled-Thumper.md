@@ -70,10 +70,23 @@ For our final setup, we used the Digital Noise signal as a trigger to start the 
 
 In an attempt to check whether this was an issue with the mic; we performed the following two checks:
 
-* We used the sample audio input provided with the MicroSpeech example, represented in the form of a singular array of samples with "yes" and "no" commands. The correctness of these arrays were double checked by turning them back into .wav files, which produced a sound of a man speaking the command. However, this still did NOT produce the correct spectrograms, leading us to believe that there is an issue with that section of the code.
+* We used the sample audio input provided with the MicroSpeech example (without our mic's involvement), relying on a singular array of samples with "yes" and "no" commands. The correctness of these arrays were double checked by turning them back into .wav files, which produced a sound of a man speaking the command. However, this still did NOT produce the correct spectrograms, leading us to believe that there is an issue with that section of the code. 
 
-*We displayed the output of the mic on a graph by recording the inputs to an excel file and then graphing them. This produced a reasonable graph with waves around the beginning of the samples (where we spoke), and then a section hovering aroung the middle value of the y-axis when there was silence. We were not able to recognize any abnormalities.
+* We displayed the output of the mic on a graph by recording the inputs to an excel file and then graphing them. This produced a reasonable graph with waves around the beginning of the samples (where we spoke), and then a section hovering around the middle value of the y-axis when there was silence. We were not able to recognize any abnormalities.
  
 ## Developing the Machine Learning Model
+### Using the Sin Model
+
+### XCubeAi vs TFLite for MicroControllers
+
+#### XCubeAi
+
+
+#### TFLite
+
+### MicroSpeech
+
 
 ## Integrating The Components Together
+
+### Summarizing Issues
