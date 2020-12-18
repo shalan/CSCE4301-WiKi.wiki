@@ -38,7 +38,10 @@ Frequency = SysClk/(Prescaler+1)(ARR+1)
 
 1. When the python code runs it automatically starts gathering raw sensor readings from the AD8232 ECG sensor.
 2. A buffer of 150 will be filled and then sent to the python code to plot using matplotlib
-3. An interrupt is generated every amount of time
+3. An interrupt is generated every amount of time. The System clock is 8MHz, we chose a 200Hz sampling rate.
+4.Prescaler was set to 8000-1 & ARR to 5-1.
+5. Frequency = (8000000)/(8000-1)X(5-1) = 200Hz
+6. Every time the interrupt is generated, we enter the interrupt handler and transmit the ADC value to python using UART2 with baud rate of 115200
 ***
 
 # Limitations
