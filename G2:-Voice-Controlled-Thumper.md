@@ -130,12 +130,9 @@ for (uint32_t i = 0; i < AI_SINE_MODEL_IN_1_SIZE; i++)
    ((ai_float *)in_data)[i] = (ai_float)5.0f; // input the value of 5 into the model
 }
 ```
-After testing the model with multiple values, we found that it produced correct rough estimates of the sin value at those points (matching the results previously described when the model was implemented).
-Adv: 
-Analysis
-Provides Clean Interface
-Disadv:
-Abstracted inputs outputs - caused issues with complicated microspeech architecture
+After testing the model with multiple values, we found that it produced correct rough estimates of the sin value at those points (matching the results previously described when the model was implemented). We then tried out loading the MicroSpeech model; here, we faced a problem in that the model input were 49x40 spectrograms. Due to the abstracted nature of the X-Cube-AI generated project, integrating these complex inputs into it proved to be very complicated and was taking too much time; furthermore, the process for extracting multiple outputs from the model (as the model would produce score for each class) wasn't described clearly and thus proved to be difficult as well. Consequently, we decided to abandon using the package as it was taking more time than it was saving for us. While we didn't end up using it for this application, we would recommend using it for application that uses simple inputs as it simplifies the process greatly. Additionally, just its model analysis functionality is useful on its own, as knowing the memory requirements of the model is essential in such projects; therefore, we would recommend installing it and using it for model analysis even if the automatic application functionality is not needed.
+
+
 
 TFLite
 Disadv:
