@@ -162,13 +162,21 @@ In the if condition, the test_label would be changed based on which class spectr
 
 ## Integrating The Components Together
 
-What we ended up doing as a proof of concept.
+What we ended up doing as a proof of concept. In order to make our car move according to the given commands, it was necessary to design a simple finite state machine to keep track of the car states and invoke the model when needed. The way it works is as follows: an integer "carState" keeps track of the current state of the car with the values having the following meanings:
 
-The Main program with states. 
+* 0 = Stop
+* 1 = Go
+* 2 = Left
+* 3 = Right
 
-As previously
---> issues with converting to spectrogram from sound sample
+Had we not faced the previously discussed issue with transforming the audio sampples into spectrograms, the input from the microphone would be used to switch betweenthe states; where the spectrograms produced would act as input to the model. However, in order to provide a proof of concept, we used the 4 spectrograms for each of the commands as input to the model, and wanted to design a system in order to switch between each of the four spectrograms; which would in turn control the state of the car. We chose a simple system based on the use of the "Noisy" digital signal. Using a debouncer system, we are able to produce a "word detector", which scans for input sounds from the user and can count the number of words spoken or sounds made within a period of time approximately equal to one second. The user can input 1-3 "words" or sounds, which have the following interpretations:
 
+* 0 sounds = No change
+* 1 sound = Toggle between "Go" and "Stop" spectrogram
+* 2 sounds = Present "Left" spectrogram to model
+* 3 sounds = Present "Right" spectrogram to model
+
+Based on the input spectrogram and the prediction of the model, the carState variable changes, and a call to the respective function which performs a movement is made accordingly. It is also worth noting that a call to the "turn left" or "turn right" functions (if predicted by the model) returns the car to its previous state after the turn is completed. The previous state can only be the "Go" or "Stop" state, which basically allows the model to go back to moving forward or stopping after performing the required turn. 
 
 ### Summarizing Issues
 -- Spectrogram Is the main issue
