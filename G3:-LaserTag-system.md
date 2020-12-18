@@ -35,14 +35,6 @@ Upon death, one can go to their base camp and "revive" themselves by pushing the
 * µVision IDE - Keil
 * STM Studio
 
-# Resources
-
-* [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
-* [Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
-* [IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
-* [16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
-* [PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
-
 # System Architecture
 The architecture for this project is illustrated in the diagram below with two main systems: 
 * Game Master System (The Judge)
@@ -187,3 +179,10 @@ Every field of it is a single byte. The master then updates the scores based on 
 
 
 # Demo and Conclusions
+
+# Useful Links
+* [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
+* [Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
+* [IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
+* [16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
+* [PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
