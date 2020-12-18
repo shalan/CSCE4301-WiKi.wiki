@@ -115,16 +115,15 @@ However, the [documentation](https://www.st.com/resource/en/application_note/dm0
 * RC5 encoding and decoding flowcharts
 * SIRC encoding and decoding flowcharts
 
-So, while this example provided us with valuable theoretical information about the concepts, it cost us a lot of time to try and get it running and it was never successful.
+So, while this example provided us with valuable theoretical information about the concepts, it cost us a lot of time to try and get it running and it was never successful. Even when we removed the sending functionality and tried only the receiving, it would only work with some buttons of some remote (and not consistently; so it would produce different outputs everytime). This goes back to the very specific implementation of the protocols that does not tolerate slight changes between different remotes and so this was completely discarded and we started to look for a more general solution.
 
 #### [IR Forwarder Module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
 
-This module promises to act independently on >  up to 99% devices can be decoded
+This module promises to act independently on "99% devices", providing a UART interface on which you can send and receive IR frames transparently. However, the modules we were able to get our hands on from the workshop were faulty; they simply did not respond at all; nor sending or receiving through UART or IR, so these were easily discarded within a day.
 
-#### Other Implementations
 ### STMStudio
 
-STM Studio is a non-intrusive tool that provides realtime monitoring and visualizations of variables for STM32 microcontrollers. We found this software as we were trying to find ways to identify the protocols implemented in the remote controls we have.
+STM Studio is a non-intrusive tool that provides realtime monitoring and visualizations of variables for STM32 microcontrollers. We found this software as we were trying to find ways to identify the protocols implemented in the remote controls we have. This way, we could implement the receiving part of this protocol specifically, debug assuming the correctness of the remote itself and have a model to compare against when implementing the sending functionality ourselves. We were able to find a more general solution to the IR communication problem itself before utilizing this tool to the fullest. However, we think it's very valuable and useful to be able to monitor and graph the variables in realtime like that. Therefore, we recorded a demo of how to use the software for anyone who might need to see it:
 
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
 
