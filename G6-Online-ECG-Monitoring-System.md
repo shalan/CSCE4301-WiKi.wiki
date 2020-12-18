@@ -44,6 +44,7 @@ Frequency = SysClk/(Prescaler+1)(ARR+1)
 4.Prescaler was set to 1600-1 & ARR to 5-1.
 5. Frequency = (8000000)/(1600-1)X(5-1) = 1000Hz
 6. Every time the interrupt is generated, we enter the interrupt handler and transmit the ADC value to python using UART2 with baud rate of 115200
+7. The BPM is automatically calculated and printed to the user in the console for every amount of raw ECG points
 ***
 
 # Limitations
