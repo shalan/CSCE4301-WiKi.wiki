@@ -21,5 +21,6 @@
 
 ## Demo and Conclusions
 ## References
-[Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
-[IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
+[1] = [Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
+[2] = [IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
