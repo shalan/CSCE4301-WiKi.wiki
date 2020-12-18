@@ -17,7 +17,7 @@ STM Studio is a non-intrusive tool
 ### LCD Display
 The main HMI for our system is a 16x2 LCD that displays information about the current player stats, ie. health and ammo. Normally to interact with the LCD you would do so through the 8-bit/4-bit bus to transmit the data to be displayed. However, we only had access to an LCD with an I2C daughter board that enables sending data over the I2C bus, which is more convenient for software developement and provides an extension for the available GPIO pins, but adds on the overall per-unit cost. For actual production, direct interaction with the LCD is prefered as there is no critical need for the extra GPIO pins (coming from the fact that we are using only 2 pins for I2C instead of 4 for the LCD).
 
-![KS0066U block diagram](https://imgur.com/SsQiASo)
+![KS0066U block diagram](https://i.imgur.com/SsQiASo.png  "KS0066U block diagram")
 
 Regardless of the way we communicate with the LCD, its driver has 2 registers that we interact with:
 - Data Register (DR)
