@@ -15,6 +15,18 @@ This project aims to implement a lasertag game system on the STM432LKC nucleo-bo
 
 Upon death, one can go to their base camp and "revive" themselves by pushing the revive button on the base box. This box also has a "reload" button that refills the ammunition of the player. The game ends when these boxes are disabled and all the players in the game have 0% health or all 0 ammo.
 
+# Hardware Requirements
+
+# Software Requirements
+
+# Resources
+
+* [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
+* [Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
+* [IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
+* [16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
+* [PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
+
 # System Architecture
 The architecture for this project is illustrated in the diagram below with two main systems: 
 * Game Master System (The Judge)
@@ -25,16 +37,31 @@ The architecture for this project is illustrated in the diagram below with two m
 # Player System
 The player system models the functionality of the gun which has the IR blaster, a trigger to control it, the IR receiver (for detecting when shot), an LCD display to show current resources (health and ammo) and a Bluetooth module to communicate with the Game master. The architecture is illustrated below.
 ## Architecture
+
 ![Player System Architecture](https://drive.google.com/uc?export=view&id=1IVqN8BItF5cF81BoU2DigENgsagPlCLN)
+
 ## Infrared Communication
-To achieve the shooting functionality, the gun should be able to send IR frames that simulate the bullets in the air. 
+To achieve the shooting functionality, the gun should be able to send IR frames that simulate the bullets in the air. These IR "bullets" contain 4 bytes:
+* Shooter's Team Number
+* Shooter's Player Number (Within that team)
+* Bullet Damage
+* Validation Byte (Sticky 0xFF): 
+  * to be able to distinguish this byte from the "Heal" and "Reload" IR frames
+  * to discard any random IR frames that get detected from other sources
+
+![Player System Architecture](https://drive.google.com/uc?export=view&id=1U5trowayzdyd7NGPZwYi1gJ36FPu6yoU)
+
+To facilitate this sending, we should establish a communication medium and protocol, through which, our IR blasters and receivers can understand such frames. As we searched in the literature, we found a lot of different protocols and tutorials that explain the process. However, we were not successful in configuring most of them for our use-case. Some of these attempts are outlined in the next section
+
 ### Failed Attempts
 #### X-Cube-IRRemote Example
 #### IR forwarder module
 #### Independent Implementations
 ### STMStudio
 STM Studio is a non-intrusive tool 
+
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
+
 ### IR Remote  (The Arduino Library)
 
 ### LCD Display
@@ -49,16 +76,19 @@ Regardless of the way we communicate with the LCD, its driver has 2 registers th
 The Data register is a temporary storage to store data during read or write operations. The characters that need to be displayed on the LCD are placed by the microcontroller on this register. The location on the screen is determined by issuing an instruction to the Instruction register. For a complete list of the available instructions check the datasheet of the KS0066U LCD driver in the references. It worth noting that read, write, and issuing instruction operations are determined by addressing the RS, R/W pins.
 
 #### I2C
+
 ![PCF8574 block diagram](https://i.imgur.com/7Gf93Hy.png "PCF8574 block diagram")
 
 As said before, instead of directly addressing the I/O buffer of the LCD, we can send both data and instructions over the I2C bus using a daughter board. The PCF8574/74A found on our LCD is a Remote 8-bit I/O expander for I2C-buses. It consist of eight quasi-bidirectional ports, 100 kHz I2C-bus interface, three hardware address inputs and interrupt output operating between 2.5 V and 6 V. Internally the PCF8574 is a shift register that will be used as the connecting medium between the I2C and the I/O buffer. The quasi-bidirectional ports are connected to the LCD I/O buffer and we interface through its I2C. The three hardware addresses are hard-wired to a logic one in our board and they represent the lower [1:4] bits of the address. The higher [4:8] bits are 0x4 and the first bit [0] is the R/W signal. Thus the I2C address that we will use to interact with the LCD is 0x4E.
 
 #### ASCII Art
+
 ![CGROM table](https://i.imgur.com/ZFKSZEt.jpg "CGROM table")
 
 The data we send to the DR in the LCD is not directly shown on the display, instead, it is mapped to a set of predefined characters in Character Generation ROM. The location of every character is its ASCII value. That's why when we send the character it gets displayed as we are actually specifying its address. Fortunately, we can also define up to 8 special characters and access them through the reserved first 8 locations in the CGROM. To do this, we need to write values to the CGRAM area specifying which pixels to glow.
 
 ![5x8 dot matrix](https://i.imgur.com/W48NrRy.png "5x8 dot matrix")
+
 The LCD uses a 5x8 dot matrix to represent a character. An array of 8 bytes where the lower 5 bits of each one decide whether the pixel will glow or not. A value of 1 means the pixel is on and a 0 means it is off. The following code snippet shows the process but without specifying the sending logic as it depends on the used interface.
 ``` 'C'
 unsigned char Pattern1 [ ] = {
@@ -100,6 +130,7 @@ The game Master is composed of the following:
 
 ## Bluetooth Communication
 The communication used in this game system is done through Bluetooth. This is the exact module we are using:
+
 ![Bluetooth Module HC-05](https://drive.google.com/uc?export=view&id=1ZqgVVOPLCNaES3LASJqmL2eCEVp7TsVz "Bluetooth Module HC-05")
 
 Every player has an HC-05 configured as a slave by setting its role to 0, and it automatically connects to its corresponding Master HC-05 at the Master side. To configure the Bluetooth modules to enable such a communication, we did the following:
@@ -123,11 +154,9 @@ And we save the slave’s address to make the master bind to it later.
 
 3. **Master Configuration**:
 ```
-AT [if the module sends “OK” back, then it is correctly communicating]
-
-AT+ROLE=1 [sets the module in master mode]
-
-AT+BIND= 98d3,71,fd7d72 [assuming the slave’s address is 98d3:71:fd7d72]
+AT //if the module sends “OK” back, then it is correctly communicating
+AT+ROLE=1 //sets the module in master mode
+AT+BIND= 98d3,71,fd7d72 //assuming the slave’s address is 98d3:71:fd7d72
 ```
 4. Now if we power both master and salve modules, they will take seconds to pair with each other automatically. Once this happens, their LEDs will blink every 2 seconds.
 
@@ -142,14 +171,3 @@ Every field of it is a single byte. The master then updates the scores based on 
 
 
 # Demo and Conclusions
-# References
-
-[X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
-
-[Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
-
-[IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
-
-[16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
-
-[PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
