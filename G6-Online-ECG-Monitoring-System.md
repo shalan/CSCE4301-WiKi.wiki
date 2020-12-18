@@ -30,6 +30,7 @@ The main aim of the project is to create an online tracking of patients health i
 <img src="https://github.com/MohamedElatroush/ECG-Embedded/blob/main/Final/Block%20Diagram.png" width="400" height="500"> <br>
 **STM32 Configuration** <br>
 <img src="https://github.com/MohamedElatroush/ECG-Embedded/blob/main/Final/Screenshots/STM.jpg" width="400" height="400">
+<img src="https://github.com/MohamedElatroush/ECG-Embedded/blob/main/Final/Screenshots/board-connection.HEIC" width="400" height="200">
 
 The project runs when we run the python code, and it's assumed that that the program is already loaded on the microcontroller, a sampling frequency of 200has been chosen to sample the ECG analog signal, the data gets then sent to the python code using a library called PySerial which can receive data over UART, we have used the baud rate's default value to be 115200 (later we will try to make the user configure that value). 
 
