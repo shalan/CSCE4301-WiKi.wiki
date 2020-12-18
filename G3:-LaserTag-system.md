@@ -13,9 +13,53 @@
 STM Studio is a non-intrusive tool 
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
 ### IR Remote  (The Arduino Library)
-## LCD Display
-### I2C
-### ASCII Art
+
+### LCD Display
+The main HMI for our system is a 16x2 LCD that displays information about the current player stats, ie. health and ammo. Normally to interact with the LCD you would do so through the 8-bit/4-bit bus to transmit the data to be displayed. However, we only had access to an LCD with an I2C daughter board that enables sending data over the I2C bus, which is more convenient for software developement and provides an extension for the available GPIO pins, but adds on the overall per-unit cost. For actual production, direct interaction with the LCD is prefered as there is no critical need for the extra GPIO pins (coming from the fact that we are using only 2 pins for I2C instead of 4 for the LCD).
+
+![KS0066U block diagram](https://imgur.com/SsQiASo "KS0066U block diagram")
+
+Regardless of the way we communicate with the LCD, its driver has 2 registers that we interact with:
+- Data Register (DR)
+- Instruction Register (IR)
+
+The Data register is a temporary storage to store data during read or write operations. The characters that need to be displayed on the LCD are placed by the microcontroller on this register. The location on the screen is determined by issuing an instruction to the Instruction register. For a complete list of the available instructions check the datasheet of the KS0066U LCD driver in the references. It worth noting that read, write, and issuing instruction operations are determined by addressing the RS, R/W pins.
+
+#### I2C
+![PCF8574 block diagram](https://imgur.com/7Gf93Hy "PCF8574 block diagram")
+
+As said before, instead of directly addressing the I/O buffer of the LCD, we can send both data and instructions over the I2C bus using a daugter board. The PCF8574/74A found on our LCD is a Remote 8-bit I/O expander for I2C-buses. It consist of eight quasi-bidirectional ports, 100 kHz I2C-bus interface, three hardware address inputs and interrupt output operating between 2.5 V and 6 V. Internally the PCF8574 is a shift register that will be used as the connecting medium between the I2C and the I/O buffer. The quasi-bidirectional ports are connected to the LCD I/O buffer and we iterface through its I2C. The three hardware addresses are hard-wired to a logic one in our board and they represent the lower [1:4] bits of the address. The higher [4:8] bits are 0x4 and the first bit [0] is the R/W signal. Thus the I2C address that we will use to interact with the LCD is 0x4E.
+
+#### ASCII Art
+![CGROM table](https://imgur.com/ZFKSZEt "CGROM table")
+
+The data we send to the DR in the LCD is not directly shown on the display, instead, it is mapped to a set of predefined characters in Charachter Generation ROM. The location of every character is its ASCII value. That's why when we send the character it gets displayed as we are actually specifying its address. Fourtunately, we can also define up to 8 special characters and access them through the reserved first 8 locations in the CGROM. To do this, we need to write values to the CGRAM area specifying which pixels to glow.
+
+![5x8 dot matrix](https://imgur.com/W48NrRy "5x8 dot matrix")
+The LCD uses a 5x8 dot matrix to represent a character. An array of 8 bytes where the lower 5 bits of each one decide wheather the pixel will glow or not. A value of 1 means the pixel is on and a 0 means it is off. The following code snipet shows the process but without specifying the sending logic as it depends on the used interface.
+``` 'C'
+unsigned char Pattern1 [ ] = {
+    0b00000,
+    0b01010,
+    0b10101,
+    0b01010,
+    0b00100,
+    0b00000,
+    0b00000,
+    0b00000
+} ;
+void CreateCustomCharacter (unsigned char *Pattern, const char Location)
+{ 
+    int i = 0;
+    // Send the Address of CGRAM (0x40) to write the pattern to
+    lcd_cmd(0x40 + (Location * 8));
+    for (i = 0; i < 8; i++)
+    // Send the pattern as data bytes to be stored to the CGRAM 
+    lcd_data(Pattern[i]);               
+}
+```
+The pattern here is the one we used to display the heart shape that represents the health bar
+
 ## Bluetooth Communication
 
 # Game Master
@@ -86,3 +130,7 @@ Upon death, one can go to their base camp and "revive" themselves by pushing the
 [Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
 
 [IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
+
+[16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
+
+[PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
