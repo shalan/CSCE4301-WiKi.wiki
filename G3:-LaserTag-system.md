@@ -99,10 +99,11 @@ In this subsection, we describe the failed trials towards obtaining a functional
 
 #### [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
 
-#### [IR forwarder module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
-#### Independent Implementations
+#### [IR Forwarder Module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
+#### Other Implementations
 ### STMStudio
-STM Studio is a non-intrusive tool 
+
+STM Studio is a non-intrusive tool that provides realtime monitoring and visualizations of variables for STM32 microcontrollers. We found this software as we were trying to find ways to identify the protocols implemented in the remote controls we have.
 
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
 
