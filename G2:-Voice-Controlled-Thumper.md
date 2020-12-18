@@ -142,3 +142,5 @@ As previously
 
 ### Summarizing Issues
 -- Spectrogram Is the main issue
+-- very weak documentation
+-- tflite VERY tightly coupled
