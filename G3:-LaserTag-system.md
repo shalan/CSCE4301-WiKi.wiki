@@ -21,7 +21,9 @@
 ## Scoreboard
 
 # Game Logic
+The game logic follows a usual lasertag game. The game starts with two teams, each having up to X players with 100% health and 20 ammo. Whenever a player presses the trigger an IR Frame is blasted and the ammunition is reduced. The IR Frame carries the player identifier and the amount of damage it deals upon hitting another player (default damage = 25%). A player in the way of that IR blast would receive it and identify the shooter and the damage, reducing the health indicator and announcing the hit to the game master. This announcement is communicated through a Bluetooth frame that has the shot player's identifier, the shooter identifier, the damage dealt and whether this bullet was the finishing blow (ie: killed this player). The game master receives these updates, updates the Kill-Death-Ratio and game statistics and then updates the game display.
 
+Upon death, one can go to their base camp and "revive" themselves by pushing the revive button on the base box. This box also has a "replenish ammo" button that refills the ammunition of the player. The game ends when these boxes are disabled and all the players in the game have 0% health or all 0 ammo.
 # Demo and Conclusions
 # References
 
