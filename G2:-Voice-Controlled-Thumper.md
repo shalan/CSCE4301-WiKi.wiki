@@ -77,9 +77,27 @@ In an attempt to check whether this was an issue with the mic; we performed the 
 * As will be discussed shortly, we used spectrograms from the training (produced from python code during training) on the microcontroller; which produced perfect predictions as expected. This lead us to believe that there is an issue with the code that converts Sound Samples to Spectrograms.
  
 ## Developing the Machine Learning Model
-### Using the Sin Model
 
-### XCubeAi vs TFLite for MicroControllers
+### Using the Sin Model
+We first wanted to test running a simple model on the microcontroller, to gain experience with the process of deploying a model on the STM32L432KC board and producing output. To that we end, and with reference to the [this tutorial](https://www.digikey.co.uk/en/maker/projects/tinyml-getting-started-with-tensorflow-lite-for-microcontrollers/c0cdd850f5004b098d263400aa294023), we produced a sin wave model capable of predicting the value of sin(x), given the variable x as an input parameter. The outputs are shown in the following screenshots (sent over UART):
+
+![SinModel](https://drive.google.com/uc?export=view&id=1ZE6gnnE4uK5ttEOJwhCxKWstCfEvuQKX)
+
+The input of the model is stated at the top of each screenshot; the outputs (repeated by row) are the predictions of the model and the number after the Duration is time taken for the model to compute the prediction (in ms). While the tutorial does a good job of explaining most of the steps required to produce this output, please take note that the function used (in the tutorial) to add a fully connected layer into the model is deprecated. As such, please replace the following function:
+
+```C
+tflite_status = micro_op_resolver.AddBuiltin(
+       tflite::BuiltinOperator_FULLY_CONNECTED, 
+       tflite::ops::micro::Register_FULLY_CONNECTED());
+```
+with the following single line:
+
+```C
+tflite_status = micro_op_resolver.AddFullyConnected();
+```
+### XCubeAI vs TFLite for MicroControllers
+
+We experimented with two approaches, using the X-Cube-AI package in the XCube32
 
 #### XCubeAi
 
