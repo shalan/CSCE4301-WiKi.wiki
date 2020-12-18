@@ -177,8 +177,3 @@ Had we not faced the previously discussed issue with transforming the audio samp
 * 3 sounds = Present "Right" spectrogram to model
 
 Based on the input spectrogram and the prediction of the model, the carState variable changes, and a call to the respective function which performs a movement is made accordingly. It is also worth noting that a call to the "turn left" or "turn right" functions (if predicted by the model) returns the car to its previous state after the turn is completed. The previous state can only be the "Go" or "Stop" state, which basically allows the model to go back to moving forward or stopping after performing the required turn. 
-
-### Summarizing Issues
--- Spectrogram Is the main issue
--- very weak documentation
--- tflite VERY tightly coupled
