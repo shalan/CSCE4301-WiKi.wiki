@@ -1,5 +1,7 @@
 # System Architecture
 
+[![Game Architecture](https://drive.google.com/uc?export=view&id=1gGM_7xwsfAiEgWoqAxl_PPPjYYukljuX)]
+
 # Player System
 ## Architecture
 ## Infrared Communication
