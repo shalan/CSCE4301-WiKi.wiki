@@ -11,29 +11,30 @@ Members:
 
 # Project Idea and Flow
 
-This project aims to implement a lasertag game system on the STM432LKC nucleo-board. The game logic follows a usual lasertag game. The game starts with two teams, each having up to 4 players with 100% health and 20 ammo. Whenever a player presses the trigger an IR Frame is blasted and the ammunition is reduced. The IR Frame carries the player identifier and the amount of damage it deals upon hitting another player (default damage = 25%). A player in the way of that IR blast would receive it and identify the shooter and the damage, reducing the health indicator and announcing the hit to the game master. This announcement is communicated through a Bluetooth frame that has the shot player's identifier, the shooter identifier, the damage dealt and whether this bullet was the finishing blow (ie: killed this player). The game master receives these updates, updates the Kill-Death-Ratio and game statistics and then updates the game display.
+This project aims to implement a lasertag game system on the STML432KC nucleo-board. The game logic follows a usual lasertag game. The game starts with two teams, each having up to 4 players with 100% health and 20 ammo. Whenever a player presses the trigger, an IR Frame is blasted and the ammunition is reduced. The IR Frame carries the player's identifier and the amount of damage it deals upon hitting another player (default damage = 25%). A player in the way of that IR blast would receive it and identify the shooter and the damage, reducing the health indicator and announcing the hit to the game master. This announcement is communicated through a Bluetooth frame that has the shot player's identifier, the shooter's identifier, the damage dealt and whether this bullet was the finishing blow (i.e: killed this player). The game master receives these updates, updates the Kill-Death-Ratio and game statistics and then updates the game display.
 
-Upon death, one can go to their base camp and "revive" themselves by pushing the revive button on the base box. This box also has a "reload" button that refills the ammunition of the player. The game ends when these boxes are disabled and all the players in the game have 0% health or all 0 ammo.
+Upon death, one can go to their base camp and "revive" themselves by pushing the revive button on the base box (Revive IR Station). This box also has a "reload" button that refills the ammunition of the player (Ammo Reload IR Station). The game ends when these boxes are disabled and all the players in the game have 0% health or all 0 ammo.
 
 # Hardware
 
 ## For Game Master
-* STM432LKC Board
-* Bluetooth Module HC-05 (ZS-040) [per player or replace with Wifi Module]
-* USB to TTL Module
+* STML432KC Board
+* Bluetooth Module HC-05 (ZS-040) [per player or replace with a WiFi router and a WiFi module]
+* USB-to-TTL Module
 
 ## Per Player
-* STM432LKC Board
+* STML432KC Board
 * Bluetooth Module HC-05 (ZS-040) [or replace with Wifi Module]
 * IR Emitter Diode
 * 150-ohm resistor
 * IR Receiver Module [1838b](http://wiki.sunfounder.cc/index.php?title=IR_Receiver_Module)
-* LCD Module with daughter board (I2C)
+* 16x2 LCD Module with daughter board (I2C)
 * [OPTIONAL]: Lens with enclosure to focus emitter diode rays to a laser beam [Details Here](https://openlasertag.org/language/en/optical-emmiter-tube/)
 
 # Software
 * µVision IDE - Keil
 * STM Studio
+* Tera Term
 
 # System Architecture
 The architecture for this project is illustrated in the diagram below with two main systems: 
