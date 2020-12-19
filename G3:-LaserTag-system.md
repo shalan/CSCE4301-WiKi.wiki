@@ -41,13 +41,13 @@ The architecture for this project is illustrated in the diagram below with two m
 * Game Master System (The Judge)
 * Player System (The Gun)
 
-![Game Architecture](https://drive.google.com/uc?export=view&id=19_1X0f43u8SXG--yJg6HQCECCfsp58FP "Game Architecture")
+![overall_archi](https://user-images.githubusercontent.com/30525304/102684616-cc3e9580-41e2-11eb-82a8-ddc3ddd39565.png)*Game Architecture*
 
 # Player System
 The player system models the functionality of the gun which has the IR blaster, a trigger to control it, the IR receiver (for detecting when shot), an LCD display to show current resources (health and ammo) and a Bluetooth module to communicate with the Game master. The architecture is illustrated below.
 ## Architecture
 
-![Player System Architecture](https://drive.google.com/uc?export=view&id=1IVqN8BItF5cF81BoU2DigENgsagPlCLN)
+![player_system](https://user-images.githubusercontent.com/30525304/102684617-ce085900-41e2-11eb-9f6f-61ac2183e003.png)*Player System Architecture*
 
 ## Trigger
 
