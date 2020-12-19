@@ -274,7 +274,11 @@ Here is a gif of the terminal while Player 1 from Team 2 is shooting (and eventu
 
 *Master Terminal*
 
-# Demo and Conclusions
+# Demo
+
+[![demo picture](https://user-images.githubusercontent.com/28742206/102685406-027f1380-41e9-11eb-938b-3d832af4685b.jpg)](https://drive.google.com/file/d/1WjAgUhbl73kTtCg4Q-vlt9X-Z50Y2-LA/view?usp=sharing)
+
+*Demo*
 
 # Useful Links
 * [Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
