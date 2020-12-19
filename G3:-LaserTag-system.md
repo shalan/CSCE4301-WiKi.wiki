@@ -41,17 +41,21 @@ The architecture for this project is illustrated in the diagram below with two m
 * Game Master System (The Judge)
 * Player System (The Gun)
 
-![overall_archi](https://user-images.githubusercontent.com/30525304/102684616-cc3e9580-41e2-11eb-82a8-ddc3ddd39565.png)*Game Architecture*
+![overall_archi](https://user-images.githubusercontent.com/30525304/102684616-cc3e9580-41e2-11eb-82a8-ddc3ddd39565.png)
+
+*Game Architecture*
 
 # Player System
 The player system models the functionality of the gun which has the IR blaster, a trigger to control it, the IR receiver (for detecting when shot), an LCD display to show current resources (health and ammo) and a Bluetooth module to communicate with the Game master. The architecture is illustrated below.
 ## Architecture
 
-![player_system](https://user-images.githubusercontent.com/30525304/102684617-ce085900-41e2-11eb-9f6f-61ac2183e003.png)*Player System Architecture*
+![player_system](https://user-images.githubusercontent.com/30525304/102684617-ce085900-41e2-11eb-9f6f-61ac2183e003.png)
+
+*Player System Architecture*
 
 ## Trigger
 
-The trigger functionality is implemented on a push button that is connected to a GPIO pin. The signal is being polled every iteration in the main loop and debounced to remove the noise and flickering in the button. Whenever the debounced signal is detected as high (button is pushed), the shooting mechanism is executed only once, releasing one IR bullet frame.
+The trigger functionality is implemented on a push button that is connected to a GPIO pin on the nucleo board. The GPIO pin is configured with a pull down resistor. The signal is being polled every iteration in the main loop and debounced to remove the noise and flickering in the button. Whenever the debounced signal is detected as high (button is pushed), the shooting mechanism is executed only once, releasing one IR bullet frame.
 
 Debouncing:
 ```
@@ -91,7 +95,9 @@ To achieve the shooting functionality, the gun should be able to send IR frames 
   * to be able to distinguish this byte from the "Heal" and "Reload" IR frames
   * to discard any random IR frames that get detected from other sources
 
-![Player System Architecture](https://drive.google.com/uc?export=view&id=1U5trowayzdyd7NGPZwYi1gJ36FPu6yoU)
+![IR frame](https://user-images.githubusercontent.com/30525304/102684660-5850bd00-41e3-11eb-8e93-206e49a53009.png)
+
+*IR Frame*
 
 To facilitate this sending, we should establish a communication medium and protocol, through which, our IR blasters and receivers can communicate with such frames. As we searched in the literature, we found a lot of different protocols and tutorials that explain the process. However, we were not successful in configuring most of them for our use-case. In this section, we will describe the process we went through and the final working solution for the communication problem.
 
@@ -116,7 +122,7 @@ However, the [documentation](https://www.st.com/resource/en/application_note/dm0
 * RC5 encoding and decoding flowcharts
 * SIRC encoding and decoding flowcharts
 
-So, while this example provided us with valuable theoretical information about the concepts, it cost us a lot of time to try and get it running and it was never successful. Even when we removed the sending functionality and tried only the receiving, it would only work with some buttons of some remote (and not consistently; so it would produce different outputs everytime). This goes back to the very specific implementation of the protocols that does not tolerate slight changes between different remotes and so this was completely discarded and we started to look for a more general solution.
+So, while this example provided us with valuable theoretical information about the concepts, it cost us a lot of time to try and get it running and it was never successful. Even when we removed the sending functionality and tried only the receiving, it would only work with some buttons of some remote (and not consistently; so it would produce different outputs every time). This goes back to the very specific implementation of the protocols that does not tolerate slight changes between different remotes and so this was completely discarded and we started to look for a more general solution.
 
 #### [IR Forwarder Module](https://www.electrodragon.com/product/ir-infrared-signal-forwarder-decoder-edir/)
 
@@ -124,16 +130,16 @@ This module promises to act independently on "99% devices", providing a UART int
 
 ### STMStudio
 
-STM Studio is a non-intrusive tool that provides realtime monitoring and visualizations of variables for STM32 microcontrollers. We found this software as we were trying to find ways to identify the protocols implemented in the remote controls we have. This way, we could implement the receiving part of this protocol specifically, debug assuming the correctness of the remote itself and have a model to compare against when implementing the sending functionality ourselves. We were able to find a more general solution to the IR communication problem itself before utilizing this tool to the fullest. However, we think it's very valuable and useful to be able to monitor and graph the variables in realtime like that. Therefore, we recorded a demo of how to use the software for anyone who might need to see it:
+STM Studio is a non-intrusive tool that provides real-time monitoring and visualizations of variables for STM32 microcontrollers. We found this software as we were trying to find ways to identify the protocols implemented in the remote controls we have. This way, we could implement the receiving part of this protocol specifically, debug assuming the correctness of the remote itself and have a model to compare against when implementing the sending functionality ourselves. We were able to find a more general solution to the IR communication problem itself before utilizing this tool to the fullest. However, we think it's very valuable and useful to be able to monitor and graph the variables in real-time like that. Therefore, we recorded a demo of how to use the software for anyone who might need to see it:
 
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
 
-### [Arduino IRremote library (Success)](https://github.com/Arduino-IRremote/Arduino-IRremote)
-This is an Arduino library that implements 40 IR protocols that are similar to RC5; they use the same manchester encoding standard. This library is also capable of detecting which protocol was transmitted, the number of bits used, and the command that was sent. It's written in C++, so it is easy to convert the required primitives to make it work on our nucleo board, without relying on Arduino software/hardware. The implementation works on one timer only that switches between sending and receiving modes; a desired behaviour for our use-case since we don't want the player's own IR blasts to hit him. 
+### [Arduino IRremote library (The Successful Attempt)](https://github.com/Arduino-IRremote/Arduino-IRremote)
+This is an Arduino library that implements 40 IR protocols that are similar to RC5; they use the same Manchester encoding standard. This library is also capable of detecting which protocol was transmitted, the number of bits used, and the command that was sent. It's written in C++, so it is easy to convert the required primitives to make it work on our nucleo board, without relying on Arduino software/hardware. The implementation works on one timer only that switches between sending and receiving modes; a desired behavior for our use-case since we don't want the player's own IR blasts to hit him/her. 
 
-For this, we found [STM32-IR Blogpost](https://sudonull.com/post/26526-IR-remote-control-on-stm32) which basically describes a project that converts the library's functionality to HAL driver code. This example [(STM32-IR Repo)](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans) just requires a 72MHz timer with PWM generation for the IR blaster and an input pin for the IR receiver. We created a CubeMX project with a 72 MHz timer TIM2 with PWM generation on CH1 and an input GPIO pin (PA0) for the receiving signal and ported the repo code in the project and, with some tweaks and debugging, it finally worked! The initial receiving and transmitting repo for STML432KC can be found [here](https://aucegypt0-my.sharepoint.com/:f:/g/personal/a_diaa_aucegypt_edu/EgIDD7bB_jpIpzfP2z1G880B2QNnUzl23dkq-mn7dPOjBQ?e=vNpenl).
+For this, we found [STM32-IR Blogpost](https://sudonull.com/post/26526-IR-remote-control-on-stm32) which basically describes a project that converts the library's functionality to HAL driver code. This example [(STM32-IR Repo)](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans) just requires a 72MHz timer with PWM generation for the IR blaster and an input pin for the IR receiver. We created a CubeMX project with a 72 MHz timer TIM2 with PWM generation on CH1 and an input GPIO pin (PA0) for the receiving signal and ported the repository code in the project and, with some tweaks and debugging, it finally worked! The initial receiving and transmitting repository for STML432KC can be found [here](https://aucegypt0-my.sharepoint.com/:f:/g/personal/a_diaa_aucegypt_edu/EgIDD7bB_jpIpzfP2z1G880B2QNnUzl23dkq-mn7dPOjBQ?e=vNpenl). This video demos the functionality of this repository:
 
-After some experimentation with different protocols and remotes, we found the SAMSUNG protocol to be the most reliable and flexible. Setting the number of bits to 32 would allow us to send the 4 bytes we previously described. Additionally, we could use a SAMSUNG remote to emulate the base station; all of the remote's buttons do not have the sticky 0xFF byte and so any 2 buttons would be able to provide the "revive" and "reload" functionalities. For that, we selected the "Channel Up" button for revive and "Volume Up" for reload. Therefore, in our final repo, we only include the implementation of the SAMSUNG protocol, but the rest of the protocols can be found in the [example](https://aucegypt0-my.sharepoint.com/:f:/g/personal/a_diaa_aucegypt_edu/EgIDD7bB_jpIpzfP2z1G880B2QNnUzl23dkq-mn7dPOjBQ?e=vNpenl).
+After some experimentation with different protocols and remotes, we found the SAMSUNG protocol to be the most reliable and flexible. Setting the number of bits to 32 would allow us to send the 4 bytes we previously described in our IR frame. Additionally, we could use a SAMSUNG remote to emulate the base station; all of the remote's buttons do not have the sticky 0xFF byte and so any 2 buttons would be able to provide the "revive" and "reload" functionalities. For that, we selected the "Channel Up" button for revive and "Volume Up" for reload. Therefore, in our final repository, we only include the implementation of the SAMSUNG protocol, but the rest of the protocols can be found in the [example](https://aucegypt0-my.sharepoint.com/:f:/g/personal/a_diaa_aucegypt_edu/EgIDD7bB_jpIpzfP2z1G880B2QNnUzl23dkq-mn7dPOjBQ?e=vNpenl).
  
 
 ### LCD Display
@@ -186,6 +192,7 @@ void CreateCustomCharacter (unsigned char *Pattern, const char Location)
 The pattern here is the one we used to display the heart shape that represents the health bar
 
 ## Bluetooth Communication
+Upon receiving a valid IR bullet (IR frame with a sticky 0xFF byte), the nucleo board in the player system transmits through UART to the HC-05 slave the Bluetooth frame to be transmitted to the master. The frame and how it is handled will be described in detail in the Game Master's section.
 
 # Game Master
 ## Architecture
