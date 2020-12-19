@@ -200,17 +200,20 @@ Upon receiving a valid IR bullet (IR frame with a sticky 0xFF byte), the nucleo 
 The game Master is composed of the following:
 
 1. Bluetooth module HC-05 (ZS-040) to receive the data from the players to keep track of the Kills, Deaths and Damage. 
-
 2. An STM32 microcontroller (L432KC) that receives the readings from the HC-05 and does the score-keeping the logic.
-
 3. USB-to-TTL to serially receive the scores from the controller and show it on Tera Term’s terminal.
 
-![Game Master Architecture](https://drive.google.com/uc?export=view&id=1AfXZU4J1IxevT9KRkcFxQTsOShM5Jeix "Game Master Architecture")
+![master_archi](https://user-images.githubusercontent.com/30525304/102684901-204a7980-41e5-11eb-8542-659726b4801e.png)
+
+*Game Master Architecture*
 
 ## Bluetooth Communication
 The communication used in this game system is done through Bluetooth. This is the exact module we are using:
 
-![Bluetooth Module HC-05](https://drive.google.com/uc?export=view&id=1ZqgVVOPLCNaES3LASJqmL2eCEVp7TsVz "Bluetooth Module HC-05")
+![BT Module](https://user-images.githubusercontent.com/30525304/102684945-9058ff80-41e5-11eb-8b85-b89f55e69ee0.jpg)
+
+*HC-05 Bluetooth Module*
+(For scalability, Bluetooth can be exchanged with Wifi instead, by making a single LAN all players are connected to at the Master's side.)
 
 Every player has an HC-05 configured as a slave by setting its role to 0, and it automatically connects to its corresponding Master HC-05 at the Master side. To configure the Bluetooth modules to enable such a communication, we did the following:
 
@@ -220,10 +223,10 @@ Every player has an HC-05 configured as a slave by setting its role to 0, and it
 * BT VCC— USB-to-TTL 5V
 * BT GND – USB-to-TTL GND
 * BT TX – USB-to-TTL TX
-* BT RC – USB-to-TTL RX
+* BT RX – USB-to-TTL RX
 
 2. **Slave Configuration**:
-We sent through Arduino’s serial monitor the following commands (setting the baudrate to 38400, which is the baudrate the HC-05 operates with in AT mode)
+We send through Tera Term's monitor the following commands (setting the baudrate to 38400, which is the baudrate the HC-05 operates with in AT mode)
 ```
 AT //if the module sends “OK” back, then it is correctly communicating
 AT+ROLE=0 //sets the module in slave mode
@@ -235,19 +238,23 @@ And we save the slave’s address to make the master bind to it later.
 ```
 AT //if the module sends “OK” back, then it is correctly communicating
 AT+ROLE=1 //sets the module in master mode
-AT+BIND= 98d3,71,fd7d72 //assuming the slave’s address is 98d3:71:fd7d72
+AT+BIND=98d3,71,fd7d72 //assuming the slave’s address is 98d3:71:fd7d72
 ```
 4. Now if we power both master and salve modules, they will take seconds to pair with each other automatically. Once this happens, their LEDs will blink every 2 seconds.
 
-5. Whatever we serially write to the slave will be transmitted wirelessly to the master and the master will automatically output what it received serially as well. 
+5. Whatever we serially write to the slave will be transmitted wirelessly to the master and the master will automatically output what it received serially as well to the nucleo board at its side.
+
+To keep track of the Deaths, Kills, Damage and KDR of every player in the game, whenever any player gets shot from another player, their BT modules transmits to the master’s BT module the following 6-byte packet, where every field is a single byte:
+![BT frame](https://user-images.githubusercontent.com/30525304/102685010-0493a300-41e6-11eb-9f67-ee38c97e8f87.png)
 
 ## Scoreboard
-To keep track of the Deaths, Kills, Damage and KDR of every player in the game, whenever any players gets shot from another player, their BT modules transmits to the master’s BT module the following 6-byte packet:
 
-![Bluetooth Packet](https://drive.google.com/uc?export=view&id=1TfiU5WbsC_C1jnJx48Eudii8vbPEQT-H "Bluetooth Packet")
+The master updates the scores based on that values based on the received Bluetooth frames from the players. It prints the scores serially through UART2 to the Tera Term terminal by clearing the terminal window automatically and writing the new scores to update in-place.
+Here is a gif of the terminal while Player 1 from Team 1 is shooting (and eventually killing) Player 1 from Team 2:
 
-Every field of it is a single byte. The master then updates the scores based on that value and prints the scores serially through UART2 to USB-to-TTL and then to Tera Term terminal. 
+![MasterTerminal](https://user-images.githubusercontent.com/30525304/102685132-ebd7bd00-41e6-11eb-9322-d0528972cd48.gif)
 
+*Master Terminal*
 
 # Demo and Conclusions
 
