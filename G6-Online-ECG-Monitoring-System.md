@@ -63,6 +63,9 @@ The use of DMA was helpful, as we transfer the analog signal from the ADC and th
 2. The ECG graph is not 100% stable, as it sometimes it displays an accurate graph and in the next second another graph that is not correct (Needs to be fixed)
 ***
 
+# BPM calculation
+**Detecting the maximum in each list and if two maximums occurred successively then the BPM will be calculated by 60/(time_peak2-time_peak1)**
+<img src="https://github.com/MohamedElatroush/ECG-Embedded/blob/main/Final/Screenshots/bpmcode.jpg" width="500" height="500"> <br>
 
 
 # References
