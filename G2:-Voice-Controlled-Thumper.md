@@ -242,6 +242,6 @@ As it can be seen, the model's inference takes around ~9600 μs (9.6 ms) while t
 
 ## Final Demo
 
-The video showcasing the final proof of concept can be seen in the video below.
+The video showcasing the final proof of concept can be seen below.
 
 [![Final Demo](https://github.com/YahiaK98/Embedded_Project2/blob/master/Images/Video.png)](https://youtu.be/qNuBgqQuups)
