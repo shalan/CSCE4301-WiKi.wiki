@@ -216,12 +216,6 @@ def run_tflite_inference(tflite_model_path, model_type="Float"):
 
 In the if condition, the test_label would be changed based on which class spectrogram we wanted (i.e. 2.0 for "go"). With this we generated 4 spectrograms, one for each command. We then tested these spectrograms by adding them into our pipeline like before; however, we now used the full pipeline including steps 7 and 8. Step 7 essentially averages out the last few model outputs to ensure that the output is as accurate as possible; e.g. if the model hears "go" for a few cycles and gives that as the recognized command, it doesn't immediately give a different classification if it hears a different phrase. If it hears "stop", it would take it a few cycles of averaging the previous scores to finally get a high enough score to recognize "stop" as the command. This sort of "windowing" is done to account for cases where the command is split between multiple inputs; while this isn't the case for us, we have it implemented for completeness. Step 8, where we use the model's output is discussed in the next section.
 
-As for the timing characteristics when running the model (MicroSpeech), they can be summarized in the following screenshot:
-
-<img src="https://github.com/YahiaK98/Embedded_Project2/blob/master/Images/timer.png" width=600>
-
-As it can be seen, the model's inference takes around ~9600 μs (9.6 ms) while the command recognition time varies. On reset, it takes about 20k μs while during normal operation, it ranges from (30k-50k μs).
-
 ## Integrating The Components Together
 
 In order to make our car move according to the given commands, it was necessary to design a simple finite state machine to keep track of the car states and invoke the model when needed. The way it works is as follows: an integer "carState" keeps track of the current state of the car with the values having the following meanings:
@@ -240,8 +234,14 @@ Had we not faced the previously discussed issue with transforming the audio samp
 
 Based on the input spectrogram and the prediction of the model, the carState variable changes, and a call to the respective function which performs a movement is made accordingly. It is also worth noting that a call to the "turn left" or "turn right" functions (if predicted by the model) returns the car to its previous state after the turn is completed. The previous state can only be the "Go" or "Stop" state, which basically allows the model to go back to moving forward or stopping after performing the required turn. 
 
+As for the timing characteristics when running the model (MicroSpeech), they can be summarized in the following screenshot:
+
+<img src="https://github.com/YahiaK98/Embedded_Project2/blob/master/Images/timer.png" width=600>
+
+As it can be seen, the model's inference takes around ~9600 μs (9.6 ms) while the command recognition time varies. On reset, it takes about 20k μs while during normal operation, it ranges from (30k-50k μs).
+
 ## Final Demo
 
-The final video showcasing the final proof of concept can be seen in the video below.
+The video showcasing the final proof of concept can be seen in the video below.
 
-<img src="https://github.com/YahiaK98/Embedded_Project2/blob/master/Images/Video.png" width=600 a href="https://youtu.be/qNuBgqQuups">
+[![Final Demo](https://github.com/YahiaK98/Embedded_Project2/blob/master/Images/Video.png)](https://youtu.be/qNuBgqQuups)
