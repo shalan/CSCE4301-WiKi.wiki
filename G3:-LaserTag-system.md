@@ -26,7 +26,7 @@ Upon death, one can go to their base camp and "revive" themselves by pushing the
 * STM432LKC Board
 * Bluetooth Module HC-05 (ZS-040) [or replace with Wifi Module]
 * IR Emitter Diode
-* 220-ohm resistor
+* 150-ohm resistor
 * IR Receiver Module [1838b](http://wiki.sunfounder.cc/index.php?title=IR_Receiver_Module)
 * LCD Module with daughter board (I2C)
 * [OPTIONAL]: Lens with enclosure to focus emitter diode rays to a laser beam [Details Here](https://openlasertag.org/language/en/optical-emmiter-tube/)
@@ -128,7 +128,9 @@ STM Studio is a non-intrusive tool that provides realtime monitoring and visuali
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
 
 ### [Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
+This is an Arduino library that implements 40 IR protocols that are similar to RC5; they use the same manchester encoding standard. This library is also capable of detecting which protocol was transmitted, the number of bits used, and the command that was sent. It's written in C++, so it is easy to convert the required primitives to make it work on our nucleo board, without relying on Arduino software/hardware. The implementation works on one timer only that switches between sending and receiving modes; a desired behaviour for our use-case since we don't want the player's own IR blasts to hit him. 
 
+For this, we found [STM32-IR Blogpost](https://sudonull.com/post/26526-IR-remote-control-on-stm32) which basically describes a project that converts the library's functionality to HAL driver code. This example [(STM32-IR Repo)](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans) just requires a 72MHz timer with PWM generation for the IR blaster and an input pin for the IR receiver. We created a CubeMX project with a 72.0 MHz timer TIM2 with PWM generation on CH1 and an input GPIO pin for the receiving signal and ported the repo code in the project and, with some tweaks and debugging, it finally worked! The initial receiving and transmitting repo for STML432KC can be found [here](https://aucegypt0-my.sharepoint.com/:f:/g/personal/a_diaa_aucegypt_edu/EgIDD7bB_jpIpzfP2z1G880B2QNnUzl23dkq-mn7dPOjBQ?e=vNpenl)
 
 ### LCD Display
 The main HMI for our system is a 16x2 LCD that displays information about the current player stats, ie. health and ammo. Normally to interact with the LCD you would do so through the 8-bit/4-bit bus to transmit the data to be displayed. However, we only had access to an LCD with an I2C daughter board that enables sending data over the I2C bus, which is more convenient for software development and provides an extension for the available GPIO pins, but adds on the overall per-unit cost. For actual production, direct interaction with the LCD is preferred as there is no critical need for the extra GPIO pins (coming from the fact that we are using only 2 pins for I2C instead of 4 for the LCD).
@@ -239,8 +241,9 @@ Every field of it is a single byte. The master then updates the scores based on 
 # Demo and Conclusions
 
 # Useful Links
-* [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
 * [Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
-* [IR receive and transmit STM32F103 Example based on Arduino IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
+* [STM32-IR Blogpost](https://sudonull.com/post/26526-IR-remote-control-on-stm32)
+* [STM32-IR Repo](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
+* [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
 * [16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
 * [PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
