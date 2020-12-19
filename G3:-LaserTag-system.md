@@ -252,7 +252,7 @@ To keep track of the Deaths, Kills, Damage and KDR of every player in the game, 
 The master updates the scores based on that values based on the received Bluetooth frames from the players. It prints the scores serially through UART2 to the Tera Term terminal by clearing the terminal window automatically and writing the new scores to update in-place.
 Here is a gif of the terminal while Player 1 from Team 1 is shooting (and eventually killing) Player 1 from Team 2:
 
-![MasterTerminal](https://user-images.githubusercontent.com/30525304/102685132-ebd7bd00-41e6-11eb-9322-d0528972cd48.gif)
+![MasterTerminal](https://user-images.githubusercontent.com/30525304/102685165-2d686800-41e7-11eb-9377-49dfe001a82c.gif)
 
 *Master Terminal*
 
