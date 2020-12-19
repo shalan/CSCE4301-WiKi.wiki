@@ -265,3 +265,4 @@ Here is a gif of the terminal while Player 1 from Team 1 is shooting (and eventu
 * [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
 * [16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
 * [PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
+* [How To Configure and Pair Two HC-05 Bluetooth Modules as Master and Slave](https://howtomechatronics.com/tutorials/arduino/how-to-configure-pair-two-hc-05-bluetooth-module-master-slave-commands/)
