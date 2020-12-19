@@ -53,10 +53,17 @@ Frequency = SysClk/(Prescaler+1)(ARR+1)
 7. The BPM is automatically calculated and printed to the user in the console for every amount of raw ECG points
 ***
 
+# DMA Keil
+The use of DMA was helpful, as we transfer the analog signal from the ADC and then using the TIM2 interrupt in order to transfer that value over UART for either tera term or Python to plot the ECG signal
+
+**Code used: HAL_ADC_Start_DMA(&hadc1, &adcvalue, 1);**
+
 # Limitations
 1. The usage of google sheets is not efficient since google API limit developers of the amount of request and reply that can be performed
 2. The ECG graph is not 100% stable, as it sometimes it displays an accurate graph and in the next second another graph that is not correct (Needs to be fixed)
 ***
+
+
 
 # References
 1. STM32L432KC datasheet: https://www.st.com/resource/en/datasheet/stm32l432kc.pdf
