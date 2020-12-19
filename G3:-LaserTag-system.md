@@ -207,6 +207,11 @@ The game Master is composed of the following:
 
 *Game Master Architecture*
 
+## Circuit 
+![Master](https://user-images.githubusercontent.com/28742206/102685253-124a2800-41e8-11eb-9e8f-243d99979f57.jpg)
+
+*Game Master Circuit*
+
 ## Bluetooth Communication
 The communication used in this game system is done through Bluetooth. This is the exact module we are using:
 
@@ -250,7 +255,7 @@ To keep track of the Deaths, Kills, Damage and KDR of every player in the game, 
 ## Scoreboard
 
 The master updates the scores based on that values based on the received Bluetooth frames from the players. It prints the scores serially through UART2 to the Tera Term terminal by clearing the terminal window automatically and writing the new scores to update in-place.
-Here is a gif of the terminal while Player 1 from Team 1 is shooting (and eventually killing) Player 1 from Team 2:
+Here is a gif of the terminal while Player 1 from Team 2 is shooting (and eventually killing) Player 1 from Team 1:
 
 ![MasterTerminal](https://user-images.githubusercontent.com/30525304/102685165-2d686800-41e7-11eb-9377-49dfe001a82c.gif)
 
