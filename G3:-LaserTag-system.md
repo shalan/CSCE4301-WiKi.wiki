@@ -127,7 +127,8 @@ STM Studio is a non-intrusive tool that provides realtime monitoring and visuali
 
 [![STM Studio Video](https://drive.google.com/uc?export=view&id=17kuWmw0WJmhBd2l13ZBmz_8FjHaWeMc2)](https://drive.google.com/file/d/11mFFB7U65oA-eivFRCFpv7TWSkVBmTVn/view?usp=sharing)
 
-### IR Remote  (The Arduino Library)
+### [Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
+
 
 ### LCD Display
 The main HMI for our system is a 16x2 LCD that displays information about the current player stats, ie. health and ammo. Normally to interact with the LCD you would do so through the 8-bit/4-bit bus to transmit the data to be displayed. However, we only had access to an LCD with an I2C daughter board that enables sending data over the I2C bus, which is more convenient for software development and provides an extension for the available GPIO pins, but adds on the overall per-unit cost. For actual production, direct interaction with the LCD is preferred as there is no critical need for the extra GPIO pins (coming from the fact that we are using only 2 pins for I2C instead of 4 for the LCD).
@@ -239,7 +240,7 @@ Every field of it is a single byte. The master then updates the scores based on 
 
 # Useful Links
 * [X-Cube IRRemote Example](https://www.st.com/en/embedded-software/x-cube-irremote.html)
-* [Original Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
-* [IR receive and transmit STM32F103 Example based on IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
+* [Arduino IRremote library](https://github.com/Arduino-IRremote/Arduino-IRremote)
+* [IR receive and transmit STM32F103 Example based on Arduino IRremote](https://github.com/stDstm/Example_STM32F103/tree/master/IR_rec_trans)
 * [16COM / 40SEG DRIVER & CONTROLLER FOR DOT MATRIX LCD](https://reference.digilentinc.com/_media/reference/pmod/pmodclp/ks0066.pdf)
 * [PCF8574; PCF8574A: Remote 8-bit I/O expander for I2C-bus with interrupt](https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf)
