@@ -53,6 +53,19 @@ The player system models the functionality of the gun which has the IR blaster, 
 
 *Player System Architecture*
 
+## Circuit
+
+![Player front](https://user-images.githubusercontent.com/28742206/102685250-0fe7ce00-41e8-11eb-9f66-d5f00b2de808.jpg)
+
+*Player Circuit Front*
+![Player back](https://user-images.githubusercontent.com/28742206/102685251-1118fb00-41e8-11eb-8824-ce6542910b35.jpg)
+
+*Player Circuit Back*
+
+![Player only shooting circuit](https://user-images.githubusercontent.com/28742206/102685252-11b19180-41e8-11eb-8780-ec04197d2427.jpg)
+
+*Player Circuit (Shooting functionality only)*
+
 ## Trigger
 
 The trigger functionality is implemented on a push button that is connected to a GPIO pin on the nucleo board. The GPIO pin is configured with a pull down resistor. The signal is being polled every iteration in the main loop and debounced to remove the noise and flickering in the button. Whenever the debounced signal is detected as high (button is pushed), the shooting mechanism is executed only once, releasing one IR bullet frame.
