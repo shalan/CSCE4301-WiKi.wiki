@@ -244,3 +244,4 @@ Based on the input spectrogram and the prediction of the model, the carState var
 
 The final video showcasing the final proof of concept can be seen in the video below.
 
+<img src="https://github.com/YahiaK98/Embedded_Project2/blob/master/Images/Video.png" width=600 a href="https://youtu.be/qNuBgqQuups">
