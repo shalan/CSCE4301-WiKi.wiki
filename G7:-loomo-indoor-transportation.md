@@ -19,7 +19,7 @@ We are also planning on giving Loomo a kind of personality that is interactive w
 
 
 
-##Challenges:
+## Challenges:
 
 - Overwriting how the robot changes to a Segway, in order to use the robot’s intelligence while the device is used as a Segway
 - Making sure that if we overwrite the Segway directions it is safe for the user
