@@ -1,4 +1,3 @@
-# Gesture Driven Dagu
 
 ## Project Idea
 
