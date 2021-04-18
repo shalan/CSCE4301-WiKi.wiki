@@ -16,4 +16,3 @@ This is the list of the hardware components needed for this project:
 * Buzzer 
 
 ## Initial System Design
-
