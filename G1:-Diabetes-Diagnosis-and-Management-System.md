@@ -4,7 +4,7 @@
 - Marwan Eid - 900171885
 - Mohammed Abuelwafa - 900172603
 
-GitHub Repo: https://github.com/doniaGhazy/Project2
+[GitHub Repo](https://github.com/doniaGhazy/Project2)
 ## Motivation:
 Type 1 diabetes mellitus (DM1) is usually detected using blood or urine analysis by detecting the level of glucose in the blood. After which, the patient spends a lot of time measuring the blood glucose level around 5 times a day. This method is painful and inconvenient. Hence,  our project aims to detect blood glucose level by making use of ketones levels in the breath which represents a less painful method. 
 
