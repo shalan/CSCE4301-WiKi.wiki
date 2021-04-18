@@ -5,6 +5,7 @@ In this project, a fitness band is going to be implemented using the Nucleo STM3
 * Humidity
 * Number of steps
 The collected information is going to be displayed on the LCD monitor. There is going to be a threshold for the heart rate, if this threshold is exceeded, there is going to be an alarming sound produced to warn the user. 
+
 GitHub Repo: https://github.com/TareKhalifa/ES-Project-2
 ## Components Needed
 ### Hardware Components
