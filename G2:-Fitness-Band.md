@@ -19,3 +19,4 @@ This is the list of the hardware components needed for this project:
 Link to the Design: https://drive.google.com/file/d/11WUha3LWfkSP37eBVvpeYVWoM3kDh9J1/view?usp=sharing
 
 ## Initial Presentation Video
+![alt text](https://i.ibb.co/BtBYT0H/175027894-287605846166429-7134057404359335240-n.png)
