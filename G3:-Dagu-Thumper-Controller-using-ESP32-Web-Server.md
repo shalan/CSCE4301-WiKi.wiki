@@ -6,6 +6,7 @@
 # Project Idea and Flow 
 Github Repo: https://github.com/TheRealStraits/CSCE4301-Project-2
 # Initial Design
+![image](https://drive.google.com/file/d/17-JaKV2HoV87tGWRiLzqS2xR8B6yZCAV/view?usp=sharing)
 # Required Components
 ### Hardware: 
 * STM32 Nucleo Board (L432KC)
