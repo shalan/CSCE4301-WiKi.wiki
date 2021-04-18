@@ -1,10 +1,10 @@
-Project 2 proposal
+###Project 2 proposal
 
 By: Marwan Abbas
 
 Omar Abu Gabal
 
-![](https://github.com/marwaneltoukhy/cooperative-scheduler/blob/main/Aspose.Words.48a9896e-7f27-4d77-ae5b-6e929b80d0f3.001.png)Our project proposal is using Loomo, the Segway robot, the robot already comes preinstalled with an application that converts it from a Segway to a robot that can recognize people and follow them. We are planning on building an application on top of the application preinstalled, that would use all the functionality that Loomo provides. We are going to develop an application that help people navigate to a desired location, we are planning on doing that on campus, where we are going to have a docking station (starting point) for students to wake up Loomo by saying “Hey Loomo” or “Okay Loomo”, then tell them where they are planning to go, example “take me to SSE” then ride Loomo, our application will navigate the student to SSE, using only left and right turns, that means that the user has to get Loomo to walk straight. After Loomo arrives at the destination it will go back on its own to the docking station after the user gets off. 
+Our project proposal is using Loomo, the Segway robot, the robot already comes preinstalled with an application that converts it from a Segway to a robot that can recognize people and follow them. We are planning on building an application on top of the application preinstalled, that would use all the functionality that Loomo provides. We are going to develop an application that help people navigate to a desired location, we are planning on doing that on campus, where we are going to have a docking station (starting point) for students to wake up Loomo by saying “Hey Loomo” or “Okay Loomo”, then tell them where they are planning to go, example “take me to SSE” then ride Loomo, our application will navigate the student to SSE, using only left and right turns, that means that the user has to get Loomo to walk straight. After Loomo arrives at the destination it will go back on its own to the docking station after the user gets off. 
 
 The application will have only 1 starting point, but several ending points, each time a user needs to take Loomo on a trip, Loomo must be in the docking station (starting point). The application flow is as follows:
 
@@ -12,7 +12,7 @@ To get Loomo familiar with the end points, we are planning to use the applicatio
 
 We are also planning on giving Loomo a kind of personality that is interactive with students, like facial expressions, asking for help if stuck in a place or giving people a funny attitude, to appeal to students.
 
-
+![](https://github.com/marwaneltoukhy/cooperative-scheduler/blob/main/Aspose.Words.48a9896e-7f27-4d77-ae5b-6e929b80d0f3.001.png)
 
 
 
