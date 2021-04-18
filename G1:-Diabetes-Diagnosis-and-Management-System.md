@@ -40,7 +40,7 @@ The chemical decomposition analysis of organic compounds in the breath can provi
 - UART for the HC-05 Bluetooth module.
 - SPI for the Mq138 sensor.
 
-### Expected Challenges 
+## Expected Challenges 
 - Mechanical mechanism for the implementation of the glucose/Insulin pumps using electric signals ( we have a linear actuator and a normal medical injection as an initial solution in mind for now) 
 
-[Proposal Video](...)
+[Proposal Video](https://drive.google.com/drive/folders/1H34OITt9hodRVB5oyUGctqFtEQAOrgpa?usp=sharing)
