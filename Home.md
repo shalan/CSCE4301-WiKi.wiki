@@ -10,5 +10,5 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G7: Car Obstacle Detection and Rerouting](https://github.com/shalan/CSCE4301-WiKi/wiki/G7-Car-Obstacle-Detection-and-Rerouting)
 
 **Spring 2021 Projects:**
+* [G1: Diabetes Diagnosis and Management System] (https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Diabetes-Diagnosis-and-Management-System)
 * [G2: Fitness Band](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Fitness-Band)
-* [G1: 
