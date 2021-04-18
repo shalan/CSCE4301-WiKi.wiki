@@ -16,4 +16,6 @@ This is the list of the hardware components needed for this project:
 * Buzzer 
 
 ## Initial System Design
-![](https://drive.google.com/file/d/11WUha3LWfkSP37eBVvpeYVWoM3kDh9J1/view?usp=sharing)
+Link to the Design: https://drive.google.com/file/d/11WUha3LWfkSP37eBVvpeYVWoM3kDh9J1/view?usp=sharing
+
+## Initial Presentation Video
