@@ -17,6 +17,19 @@ This is the list of the hardware components needed for this project:
 
 ## Initial System Design
 ![alt text](https://i.ibb.co/BtBYT0H/175027894-287605846166429-7134057404359335240-n.png)
-
+### Inputs:
+* EGC Oximeter to measure the pulse of the user.
+* Accelerometer to measure the steps the user is walking.
+* Temperature and Humidity Sensor to measure the ambient temperature and the humidity of the air to provide the user with weather details.
+### Processing:
+* The ADC of the microcontroller will convert the received analog values from the sensors to digital values to be processed by the microcontroller.
+* When the values of the heart rate monitor exceed a certain threshold, the microcontroller will trigger the buzzer to alarm the user.
+* The microntroller will send the values to the LCD monitor so they can be displayed to the user.
+### Outputs:
+* LCD Monitor
+* Buzzer
+### Communication:
+* The three sensors will transmit data to the microcontroller using I2C protocol.
+* The microcontroller will send data to the LCD Monitor using I2C protocol.
 ## Initial Presentation Video
 Link to Video: https://drive.google.com/file/d/1NLI5KUsdD9AfIiT6ZDZ2axOaACTywNjs/view?usp=sharing
