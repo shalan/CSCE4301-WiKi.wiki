@@ -37,9 +37,10 @@ In this project, we will use two STM32 Nucleo boards because the number of pins 
 
 
 ### UART:
-The Universal Asynchronous Receiver/Transmitter protocol (UART) is used to communicate between the two microcontrollers. The board connected to the keypad will transform the user input (e.g. the minimum and maximum light intensity of the LEDs) to the other board. Also, the information regarding the energy consumption and its costs is sent to the board connected to the LCD.
+The Universal Asynchronous Receiver/Transmitter protocol (UART) is used to communicate between the two microcontrollers. The board connected to the keypad will transform the user input to the other board. Also, the information regarding the energy consumption and its costs is sent to the board connected to the LCD.
+
 General flow:
-Each computer is connected to an STM32 L432KC MCU using UART2. The first one is connected to the circuit with the IR sensors, LEDs, resistors, etc. (the street model), and the other to the LCD and keypad (user interface). Both MCUs communicate together using UART. The user inputs the initial specifications which are received by the microcontroller connected directly to the keypad then transmits it to the other microcontroller to apply it to the LEDs. Whenever any interrupts occur to the system (cars pass by), the second microcontroller detects the change and produces the corresponding output to this interrupt. It also transmits the needed information to the other board which is connected directly to the LCD, to display the updated costs and energy consumption. 
+Each computer is connected to an STM32 L432KC MCU using UART2. The first one is connected to the circuit with the IR sensors, LEDs, resistors, etc. (the street model), and the other to the LCD and keypad (user interface). Both MCUs communicate together using UART. The user inputs the initial specifications which are received by the microcontroller connected directly to the keypad then transmits it to the other microcontroller to apply it to the LEDs. Whenever any interrupts occur to the system (people pass by), the second microcontroller detects the change and produces the corresponding output to this interrupt. It also transmits the needed information to the other board which is connected directly to the LCD, to display the updated costs and energy consumption. 
 
 ## Circuit Design
 
