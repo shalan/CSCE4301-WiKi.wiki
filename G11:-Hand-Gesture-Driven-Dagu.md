@@ -1,7 +1,7 @@
 ## Authors
-- Samah Hussein > 900172660
-- Eman Darwish  > 900172070
-- Mohamed Shehawy > 900172170
+- Samah Hussein - 900172660
+- Eman Darwish  - 900172070
+- Mohamed Shahawy - 900172170
 
 ## Project Motivation
 
