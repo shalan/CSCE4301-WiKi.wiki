@@ -40,7 +40,7 @@ Inertial measurement unit (IMU): BNO055
 
 Keil uVision 5
 
-STM 32 Cube programmer 
+STM 32 Cube MX
 
 ## Proposed Architecture
 ![System_Architecture](https://github.com/hysamah/ES_project2/blob/main/ES_P2_Architecture.jpg)
