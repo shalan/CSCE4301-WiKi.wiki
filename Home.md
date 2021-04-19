@@ -14,7 +14,7 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G2: Fitness Band](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Fitness-Band)
 * [G3: Dagu Thumper Controller using ESP32 Web Server](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Dagu-Thumper-Controller-using-ESP32-Web-Server)
 * [G4: Liquid Level Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4---Liquid-Level-Monitoring-System)
-* [G5: Smart Hallway](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Smart-Hallway)
+* [G5: Smart Hallway](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-SmartHallway)
 * [G6: Loomo Indoor Transportation](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-loomo-indoor-transportation)
 * [G7: Mine Detector](https://github.com/shalan/CSCE4301-WiKi/wiki/Mine-Detector)
 * [G8: Password Based Door Lock System](https://github.com/shalan/CSCE4301-WiKi/wiki/G8:-Password-Based-Door-Lock-System)
