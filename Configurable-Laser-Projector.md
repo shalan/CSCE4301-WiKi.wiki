@@ -44,4 +44,4 @@ The user could also be presented with a 100x100 matrix and advised to choose the
 - Nucleo STM32L432K
 - ESP32
 
-Initial proposal video: https://youtu.be/DWtlM8h95Sk
+Initial proposal video: https://youtu.be/x6aMFqxfclY
