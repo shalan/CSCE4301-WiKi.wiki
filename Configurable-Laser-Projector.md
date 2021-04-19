@@ -17,8 +17,10 @@ This is to be connected to another board to host a simple webpage. When this web
 ## Design
 Front view of mirror unit:
 ![front view](https://i.imgur.com/9hnxBpw.png)
+
 Side view of mirror unit:
 ![Side view](https://i.imgur.com/QIQ8I5m.png)
+
 Architecture of system:
 ![Architecture](https://i.imgur.com/blHkZS7.png)
 
