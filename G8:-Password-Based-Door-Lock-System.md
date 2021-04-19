@@ -31,4 +31,3 @@ This is a password based door locking system circuit designed using STM32l432kc 
 ## Initial System Design
 
 
-
