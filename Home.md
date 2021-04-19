@@ -13,4 +13,5 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G1: Diabetes Diagnosis and Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Diabetes-Diagnosis-and-Management-System)
 * [G2: Fitness Band](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Fitness-Band)
 * [G3: Dagu Thumper Controller using ESP32 Web Server](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Dagu-Thumper-Controller-using-ESP32-Web-Server)
+* [G7: Mine Detector](https://github.com/shalan/CSCE4301-WiKi/wiki/Mine-Detector)
 * [G11: Gesture Driven Dagu](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:-Gesture-Driven-Dagu)
