@@ -27,6 +27,7 @@ In this project, we are planning to use Segway Loomo primarily making use of the
 ### Actuators
 * Speakers
 * Wheel Motors  
+* LCD Screen: for output displaying and debugging purposes.   
 ![Hardware Platform](https://i.imgur.com/Ue1aABD.png) 
 
 
