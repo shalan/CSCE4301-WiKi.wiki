@@ -38,10 +38,10 @@ Also, the web page would not be provided with a regular jpeg image. Instead, it 
 The user could also be presented with a 100x100 matrix and advised to choose the vertices of the shape on it.
 
 ## Components
-- 2x stepper motor
-- Stepper motor controller
+- 2x stepper motor: https://ram-e-shop.com/product/step-39hz34-610/
+- Stepper motor controller: https://uge-one.com/tb6560-stepper-motor-driver-3a.html/
 - 2x small mirrors
 - Nucleo STM32L432K
-- ESP32
+- ESP32: https://ram-e-shop.com/product/kit-esp32-esp32s
 
 Initial proposal video: https://youtu.be/x6aMFqxfclY
