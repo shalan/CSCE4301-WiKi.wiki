@@ -52,3 +52,6 @@ This system demonstrates a Password based Door Lock System using STM32l432kc Mic
 ## Expected Challenges:
 * Receiving data from user as we will try to enable the user to create password at the beginning.
 * Sending signal to allow the Servo Motor to work
+
+### Link for short presentation
+https://drive.google.com/file/d/1_QvPrNRB5fkZt5riAR7BM_xWUSAOQpFg/view?usp=sharing
