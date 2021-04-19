@@ -3,7 +3,7 @@
 GitHub repo link: 
 https://github.com/chrisamgad/Project2-EmbeddedSystems
 
-Folder link:
+Folder containing Presentation and slides link:
 https://drive.google.com/drive/folders/1Xi24b90M7S0XWpfNvOQFmxRoCfGsfB9i
 
 
