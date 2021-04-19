@@ -1,7 +1,4 @@
-                                                      # Password Based Door Lock System
-
-***
-
+# Password Based Door Lock System
 ***
 
 ## Contributors:
