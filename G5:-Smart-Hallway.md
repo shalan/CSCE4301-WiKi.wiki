@@ -16,7 +16,8 @@ Going into more detail, we have a long street with 8 LEDs on the side acting as 
 ### Hardware
 * STM32L432KC MicroController Unit
 
-* 9x LEDs
+* 8x LEDs
+* 1x Buzzer
 * 8x IR Emitter Diode (Transmitter)
 * 8x IR Receiver Module (Receiver)
 * Resistors
@@ -26,7 +27,7 @@ Going into more detail, we have a long street with 8 LEDs on the side acting as 
 
 ## System Architecture
 
-https://drive.google.com/file/d/15veVSkqlQk2XM-U8fpAyWf5LeOaYdK1q/view?usp=sharing
+https://drive.google.com/file/d/1oqQ8rdD62uMQ66OZfm138rZX03Wgep0x/view?usp=sharing
 
 ### IR Sensors:
 The infrared(IR) sensor consists of two components: IR LED and a photodiode. IR LED is responsible for transmitting IR rays in all directions that are invisible to the human eye. The photodiode produces a signal whenever it detects infrared rays. It is active low, which means the output signal is high unless there are detected infrared rays. In this setup, each IR LED has a corresponding photodiode right across the hallway, which means that the photodiode always outputs a high signal. When a person moves, it blocks the infrared signals produced by the IR LED from the photodiode, which means that the photodiode produces an output signal and therefore action is taken by the MCU to produce the corresponding output signals to turn on the 3 LEDs ahead of the moving person in the hallway. The LEDs are then turned off after a fixed amount of time after the person passes them.
