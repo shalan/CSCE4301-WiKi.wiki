@@ -74,5 +74,5 @@ This will enhance Dagu stability and response accuracy to the gestures. In addit
 -	April 29th: Integrated system 
 -	May 2nd: Testing and Tuning the whole system + debugging 
 
-## Video Proposal
-Link: https://drive.google.com/file/d/1EnIiMBmNBOamcwJSLoqgMYOJxMPbvT_O/view?usp=sharing
+## project Proposal Video:
+[Hand Gesture Driven Dagu proposal](https://drive.google.com/file/d/1EnIiMBmNBOamcwJSLoqgMYOJxMPbvT_O/view?usp=sharing)
