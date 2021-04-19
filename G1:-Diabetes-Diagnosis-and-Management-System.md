@@ -41,6 +41,10 @@ The chemical decomposition analysis of organic compounds in the breath can provi
 - SPI for the Mq138 sensor.
 
 ## Expected Challenges 
-- Mechanical mechanism for the implementation of the glucose/Insulin pumps using electric signals ( we have a linear actuator and a normal medical injection as an initial solution in mind for now) 
+- Mechanical mechanism for the implementation of the glucose/Insulin pumps using electric signals; we have a linear actuator and a normal medical injection as an initial solution in mind for now.)
+
+## References
+- [Application of MQ-138 Semiconductor Sensor for Breath Acetone Detection](https://www.researchgate.net/publication/329890530_Application_of_MQ-138_Semiconductor_Sensor_for_Breath_Acetone_Detection)
+- [Blood Glucose Level Measurement from Breath Analysis](https://publications.waset.org/10009492/blood-glucose-level-measurement-from-breath-analysis)\
 
 [Proposal Video](https://drive.google.com/drive/folders/1H34OITt9hodRVB5oyUGctqFtEQAOrgpa?usp=sharing)
