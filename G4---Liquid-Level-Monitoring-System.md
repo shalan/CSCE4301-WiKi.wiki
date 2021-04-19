@@ -1,7 +1,10 @@
 # Project2- Liquid level Monitoring System
 
+GitHub repo link: 
+https://github.com/chrisamgad/Project2-EmbeddedSystems
 
-
+Folder link:
+https://drive.google.com/drive/folders/1Xi24b90M7S0XWpfNvOQFmxRoCfGsfB9i
 
 
 Embedded Systems
@@ -32,7 +35,7 @@ The main idea is to develop a liquid level indicator, a simple mechanism to meas
 * Cooling towers use water level indicators to monitor water levels in a tank and take corrective actions based on the level of water. 
 ***
 ## Advantages:
-* Without liquid level indicators in a liquid tank, you would have to manually check whether enough liquid is in the tank, and should your tank ever go below some depth threshold, it could mean your final results may be incorrect, and even sometimes cause disasters. Liquid level indicators allow you to remotely monitor liquid levels and take corrective actions automatically so you can focus on more important issues.
+* Without liquid level indicators in a liquid tank, you would have to manually check whether enough liquid is in the tank, and should your tank ever go above a level threshold, it could mean your final results may be incorrect, and even sometimes cause disasters. Liquid level indicators allow you to remotely monitor liquid levels and take corrective actions automatically so you can focus on more important issues.
 * Accurate
 * Power Saver
 * Money Saver
