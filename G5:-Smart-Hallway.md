@@ -27,7 +27,7 @@ Going into more detail, we have a long street with 8 LEDs on the side acting as 
 
 ## System Architecture
 
-![System-Architecture](https://drive.google.com/file/d/1oqQ8rdD62uMQ66OZfm138rZX03Wgep0x/view?usp=sharing)
+![System-Architecture](https://imgur.com/7YK5Bg4)
 
 ### IR Sensors:
 The infrared(IR) sensor consists of two components: IR LED and a photodiode. IR LED is responsible for transmitting IR rays in all directions that are invisible to the human eye. The photodiode produces a signal whenever it detects infrared rays. It is active low, which means the output signal is high unless there are detected infrared rays. In this setup, each IR LED has a corresponding photodiode right across the hallway, which means that the photodiode always outputs a high signal. When a person moves, it blocks the infrared signals produced by the IR LED from the photodiode, which means that the photodiode produces an output signal and therefore action is taken by the MCU to produce the corresponding output signals to turn on the 3 LEDs ahead of the moving person in the hallway. The LEDs are then turned off after a fixed amount of time after the person passes them.
@@ -48,9 +48,9 @@ Each computer is connected to an STM32 L432KC MCU using UART2. The first one is 
 ![Circuit-Design](https://i.imgur.com/WmDUPcL.png)
 
 ### Key:
-- Orange: 8x IR Emitter Diode (Transmitter)
-- Blue: 8x IR Receiver Module
-### Description:
+Orange: 8x IR Emitter Diode (Transmitter)
+Blue: 8x IR Receiver Module
+
 The circuit diagram is separated into 2 parts. The first part is the hallway part and the second part is the control part. In the first part, the hallway part, we will be using a microcontroller of type STM32 L432KC. This part will be responsible for detecting whether someone passes between the I. R. emitter (orange) and receiver (blue). Whenever someone passes between them, the LED will turn on. A person is detected in front of the LED when the value detected continuously by the I. R. receiver is blocked. This is also used to measure the number of people in the hallway, which is then compared to maximum number required for safe social distancing. If the number exceeds the maximum limit, the buzzer will be triggered.
 
 In the second part, there is a keypad and LCD display. The keypad is used to take user inputs and the LCD displays used to display the pre-set values by the user and more information about energy consumption, cost, the number of hallway lights that are on, social distancing information, etc. Both microcontroller units communicate with each other, exchanging data and variables using UART.
