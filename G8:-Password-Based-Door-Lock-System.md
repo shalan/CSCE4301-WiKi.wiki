@@ -6,6 +6,8 @@
 - Zaki Elsayed 900171230
 
 ***
+## Github Repo:
+https://github.com/a9aly/Door-Lock-System
 
 ## Project Description:
 This is a password based door locking system circuit designed using STM32l432kc microcontroller, where a secure password will act as a door unlocking system. This project is an integration of mechanical and electronic devices and are highly intelligent. An automatic lock system consists of electronic control assembly, which controls the output load through a password and this output load is the Servo Motor
