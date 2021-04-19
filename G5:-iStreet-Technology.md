@@ -1,5 +1,3 @@
-## iStreet
-
 ## Authors:
 * Eman Negm - 90070312
 * Ramy ElGendi - 900170269
