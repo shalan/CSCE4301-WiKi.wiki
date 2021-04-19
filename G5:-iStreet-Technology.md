@@ -55,5 +55,6 @@ The circuit diagram is separated into 2 parts. The first part is the street part
 In the second part, there is a keypad and LCD display. The keypad is used to take user inputs and the LCD displays used to display the pre-set values by the user and more information about energy consumption, cost, the number of street lights that are on, the speed limit, minimum and maximum light intensity, etc. Both microcontroller units communicate with each other, exchanging data and variables using UART.
 
 ### Presentation Video: 
+https://youtu.be/s2tDVStk0zc
 
 ## Thank you!
