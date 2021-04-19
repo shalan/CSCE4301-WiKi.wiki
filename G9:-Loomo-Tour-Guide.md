@@ -1,5 +1,5 @@
 # Loomo Tour Guide
-The main idea of this project is to design a conceptual robot tour guide for an art gallery using Segway Loomo. The robot's task is to take the name of the art piece the user is wishing to visit. Then, Loomo shall take them to the exhibit they asked to see, and give them a brief description about the history of the art piece, e.x. artist, period, location ..etc. 
+The main idea of this project is to design a conceptual robot tour guide for an art gallery using Segway Loomo. The robot's task is to take the name of the art piece the user is wishing to visit. Then, Loomo shall take them to the exhibit they asked to see, and give them a brief description about the history of the art piece, e.x. artist, period, location ..etc.
 
 ## Motivation 
 Social robots has been recently used to serve multiple purposes, like personal assistance and performing tasks within the domain of domestic services and healthcare. Currently, there is a growing interest in the use of tour guide mobile robots in various environments such as museums, exhibitions and fairs, to provide help for the visitors by offering them a set of services, such as giving them general tours, helping them find points of interest, and providing information about different exhibits.
@@ -15,6 +15,7 @@ Social robots has been recently used to serve multiple purposes, like personal a
 ![Logic Design](https://i.imgur.com/Y2jsA25.png)
 
 ### System Design
+![System Design](https://i.imgur.com/HXbgxBY.png)
 
 ## Hardware Platform   
 In this project, we are planning to use Segway Loomo primarily making use of the following sensors and actuators, as shown in the figure:
@@ -25,8 +26,8 @@ In this project, we are planning to use Segway Loomo primarily making use of the
 * The main HD camera: which is mounted next to the robot face, with a wide-angle of 104 degrees FOV.
 ### Actuators
 * Speakers
-* Wheel Motors
-![Hardware Platform](https://i.imgur.com/QGIAqHA.png) 
+* Wheel Motors  
+![Hardware Platform](https://i.imgur.com/Ue1aABD.png) 
 
 
 ## Software Platform 
@@ -46,11 +47,15 @@ we'll use the Loomo SDK mainly focusing on the:
 3. Third Milestone (Point-to-Point Mapping Feature): In this milestone, we shall add the feature of the robot being able to direct the users to their desired art piece from a any point in the exhibition.
 4. Fourth Milestone (Mapping & Localization Feature): By using the camera sensor and RealSense module.
 
+## References
+* Liebl, Johanna. “Segway Robot Loomo As A Tour Guide.” 
+* Segway Robotics. [Segway Robot Loomo Documentation](https://developer.segwayrobotics.com/developer/documents/segway-robot-overview.html). 
+
 
 ## Proposal Video
-Kindly, find the proposal video at this link.
+Kindly, find the proposal video at [this link](https://drive.google.com/file/d/1foOe66EDGX7r4gehLcNGmYwh58q4fUl_/view?usp=sharing).
 
 ## Team Members
-* Hadeel Mabrouk
-* Samah Ayman
-* Israa Fahmy
+* Hadeel Mabrouk - 900163213
+* Israa Fahmy - 900171831
+* Samah Ayman - 900171848
