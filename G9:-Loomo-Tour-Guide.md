@@ -54,7 +54,7 @@ we'll use the Loomo SDK mainly focusing on the:
 
 
 ## Proposal Video
-Kindly, find the proposal video at [this link](https://drive.google.com/file/d/1foOe66EDGX7r4gehLcNGmYwh58q4fUl_/view?usp=sharing).
+Kindly, find the proposal video at [this link](https://drive.google.com/file/d/1foOe66EDGX7r4gehLcNGmYwh58q4fUl_/view?usp=sharing).  
 For the slides, check [this link](https://drive.google.com/file/d/1M-g5JhZSnqB3LKiKBddfGtiu3rjULKN2/view?usp=sharing).
 
 ## Team Members
