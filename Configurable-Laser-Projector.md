@@ -1,7 +1,7 @@
 # Configurable laser drawing projector with STM32L4
 
 ## Idea
-Laser applications have become omnipresent. These applications vary from kids’ toys to laser cutters. One of those applications is drawing with a laser beam on a surface.
+Lasers have proved to be convenient in various applications, including projection. More specifically, the ability to draw line art using a single laser beam.
 
 ## Motivation
 - A single laser projector can be more efficient compared to traditional projectors when drawing line art
