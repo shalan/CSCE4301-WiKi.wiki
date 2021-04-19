@@ -1,5 +1,5 @@
 # Loomo Tour Guide
-The main idea of this project is to design a conceptual robot tour guide for an art gallery using Segway Loomo. The robot's task is to take the name of the art piece the user is wishing to visit. Then, Loomo shall take them to the exhibit they asked to see, and give them a brief description about the history of the art piece, e.x. artist, period, location ..etc.
+The main idea of this project is to design a conceptual robot tour guide for an art gallery using Segway Loomo. The robot's task is to take the name of the art piece the user is wishing to visit. Then, Loomo shall take them to the exhibit they asked to see, and give them a brief description about the history of the art piece, e.x. artist, period, location ..etc. Check our GitHub repo at [this link](https://github.com/HadeelMabrouk/Embedded-Project-2).
 
 ## Motivation 
 Social robots has been recently used to serve multiple purposes, like personal assistance and performing tasks within the domain of domestic services and healthcare. Currently, there is a growing interest in the use of tour guide mobile robots in various environments such as museums, exhibitions and fairs, to provide help for the visitors by offering them a set of services, such as giving them general tours, helping them find points of interest, and providing information about different exhibits.
