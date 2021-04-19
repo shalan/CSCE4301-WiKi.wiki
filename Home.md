@@ -18,3 +18,4 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G11: Gesture Driven Dagu](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:-Gesture-Driven-Dagu)
 * [G8: Password Based Door Lock System](https://github.com/shalan/CSCE4301-WiKi/wiki/G8:-Password-Based-Door-Lock-System)
 * [G13: Configurable Laser Projector](https://github.com/shalan/CSCE4301-WiKi/wiki/G13:-Configurable-Laser-Projector)
+* [G13: Automated House Plant Care](https://github.com/YusufSherif/ES-Irrigation-System/wiki/Automated-House-Plant-Care)
