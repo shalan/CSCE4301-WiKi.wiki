@@ -29,7 +29,7 @@ Going into more detail, we have a long street with 8 LEDs on the side acting as 
 
 ## System Architecture
 
-![](https://drive.google.com/file/d/15veVSkqlQk2XM-U8fpAyWf5LeOaYdK1q/view?usp=sharing)
+https://drive.google.com/file/d/15veVSkqlQk2XM-U8fpAyWf5LeOaYdK1q/view?usp=sharing
 
 ### IR Sensors:
 The infrared(IR) sensor consists of two components: IR LED and a photodiode. IR LED is responsible for transmitting IR rays in all directions that are invisible to the human eye. The photodiode produces a signal whenever it detects infrared rays. It is active low, which means the output signal is high unless there are detected infrared rays. In this setup, each IR LED has a corresponding photodiode right across the street, which means that the photodiode always outputs a high signal. When a car moves, it blocks the infrared signals produced by the IR LED from the photodiode, which means that the photodiode produces an output signal and therefore action is taken by the MCU to produce the corresponding output signals to turn on the 3 LEDs ahead of the moving car in street. The LEDs are then turned off after a fixed amount of time after the vehicle passes them. This happens only when the whole system does not operate in an environment with low light intensity simulating the real-life street as the street lights only operate at night. 
@@ -46,14 +46,17 @@ Each computer is connected to an STM32 L432KC MCU using UART2. The first one is 
 
 ## Circuit Design
 
+https://crcit.net/c/672a51e4db6743438d306a17ec919472
 
-
+### Key:
 Red: LED Transistors
 Orange: 8x IR Emitter Diode (Transmitter)
 Blue: 8x IR Receiver Module
 
-Link:	https://crcit.net/c/672a51e4db6743438d306a17ec919472
-
 The circuit diagram is separated into 2 parts. The first part is the street part and the second part is the control part. In the first part, the street part, we will be using a microcontroller of type STM32 L432KC. This part will be responsible for detecting whether an object passes between the I. R. emitter (orange) and receiver (blue). Whenever an object passes between them, the LED will increase its intensity to the maximum pre-set by the user (e.g. 95%). In that case, that first LED to detect the object and the two ones in front of it will light up to show the car driver the way ahead of it. The resistors are used to control the voltage across the components. The exact values of them depend on our tests and those available in the market. An object is detected in front of the LED when the value detected continuously by the I. R. receiver is blocked. This is also used to measure the speed of the vehicles, which is then compared to the speed limit i.e. acts as a radar.
 
 In the second part, there is a keypad and LCD display. The keypad is used to take user inputs and the LCD displays used to display the pre-set values by the user and more information about energy consumption, cost, the number of street lights that are on, the speed limit, minimum and maximum light intensity, etc. Both microcontroller units communicate with each other, exchanging data and variables using UART.
+
+### Presentation Video: 
+
+## Thank you!
