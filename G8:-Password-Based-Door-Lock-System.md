@@ -29,5 +29,29 @@ This is a password based door locking system circuit designed using STM32l432kc 
 ***
 
 ## Initial System Design
+![](https://user-images.githubusercontent.com/82115784/115173576-e07a9c80-a0c7-11eb-9cb1-2ac7dc950910.png)
+
+## Input
+* Entering Password on Keypad
+
+## Output
+* LCD Display will produce correct password or incorrect password
+* Alarm will produce sound
+* Servo Motor will work If password is correct
+
+***
+## Communication:
+* User will enter password on Keypad
+* Keypad will send password to the STM32l432kc Microcontroller
+* STM32l432kc Microcontroller will send to the LCD Display correct or incorrect
+* Servo Motor will work if correct
+
+## How it works:
+This system demonstrates a Password based Door Lock System using STM32l432kc Microcontroller, if the correct code or password is entered, the door is opened and the concerned person is allowed access to the secured area. Again, if another person arrives, it will ask to enter the password. If the password is wrong, then door would remain closed, denying access to the person.
 
 
+***
+
+## Expected Challenges:
+* Receiving data from user as we will try to enable the user to create password at the beginning.
+* Sending signal to allow the Servo Motor to work
