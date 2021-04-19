@@ -25,10 +25,12 @@ Also, the web page would not be provided with a regular jpeg image. Instead, it 
 The user could also be presented with a 100x100 matrix and advised to choose the vertices of the shape on it.
 
 ## Design
-
-![Front view](https://imgur.com/9hnxBpw)
-![Side view](https://imgur.com/QIQ8I5m)
-![System architecture](https://imgur.com/blHkZS7)
+Front view of mirror unit:
+![front view](https://i.imgur.com/9hnxBpw.png)
+Side view of mirror unit:
+![Side view](https://i.imgur.com/QIQ8I5m.png)
+Architecture of system:
+![Architecture](https://i.imgur.com/blHkZS7.png)
 
 ## Components
 - 2x stepper motor
