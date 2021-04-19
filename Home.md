@@ -15,6 +15,7 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G3: Dagu Thumper Controller using ESP32 Web Server](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Dagu-Thumper-Controller-using-ESP32-Web-Server)
 * [G4: Liquid Level Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4---Liquid-Level-Monitoring-System)
 * [G5: iStreet](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-iStreet)
+* [G6: Loomo Indoor Transportation](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-loomo-indoor-transportation)
 * [G7: Mine Detector](https://github.com/shalan/CSCE4301-WiKi/wiki/Mine-Detector)
 * [G8: Password Based Door Lock System](https://github.com/shalan/CSCE4301-WiKi/wiki/G8:-Password-Based-Door-Lock-System)
 * [G9: Loomo Tour Guide](https://github.com/shalan/CSCE4301-WiKi/wiki/G9:-Loomo-Tour-Guide)
@@ -22,4 +23,3 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G11: Hand Gesture Driven Dagu](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:-Hand-Gesture-Driven-Dagu)
 * [G12: Configurable Laser Projector](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Configurable-Laser-Projector)
 * [G13: Automated House Plant Care](https://github.com/YusufSherif/ES-Irrigation-System/wiki/Automated-House-Plant-Care)
-* [G14: Loomo Indoor Transportation](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-loomo-indoor-transportation)
