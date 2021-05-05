@@ -6,14 +6,17 @@ In this project, a fitness band is going to be implemented using the Nucleo STM3
 * Number of steps
 The collected information is going to be displayed on the LCD monitor. There is going to be a threshold for the heart rate, if this threshold is exceeded, there is going to be an alarming sound produced to warn the user. 
 
-GitHub Repo: https://github.com/TareKhalifa/ES-Project-2
 ## Components Needed
 ### Hardware Components
-* Heart Rate Monitoring: MAX30100 EGC Oximeter sensor – Heart Rate Sensor (I2C)
-* Temperature Sensor: AM2320(I2C) or DS3231(I2C)
-* Accelerometer: ADXL 335(I2C) or GPS: Ublox NEO-6m GPS Module
-* LCD Monitor: QC1602 v2.0 (I2C)
-* Nucleo STM32L432KC
+* Heart Rate Monitoring: 
+    * MAX30100
+    * MAX30102
+    * AD8232
+* Temperature Sensor and RTC: DS3231(I2C)
+* Humidity: DHT11 sensor 
+* Accelerometer: ADXL 345 (I2C) 
+* LCD Monitor: 0.96 OLED Display
+* Nucleo STM32
 * Buzzer 
 ### Software Components
 * CubeMX
@@ -36,3 +39,5 @@ GitHub Repo: https://github.com/TareKhalifa/ES-Project-2
 * The microcontroller will send data to the LCD Monitor using I2C protocol.
 ## Initial Presentation Video
 Link to Video: https://drive.google.com/file/d/1NLI5KUsdD9AfIiT6ZDZ2axOaACTywNjs/view?usp=sharing
+
+![alt text](https://http://i.ibb.co/4dTQwJk/current.png)
