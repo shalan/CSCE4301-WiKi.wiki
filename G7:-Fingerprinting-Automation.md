@@ -23,7 +23,7 @@ until now The application  have only 1 starting point, and the map is being hard
 - To control the dagu to stop at certain points to collect the finger prints
 - Creating a feedback loob between the esp32 and stm32 to stop and start the movement of the car when we are not collecting the fingerprint.
 
-We believe that this project would be beneficial for not only university students trying to navigate through their massive campus, like in the AUC. But we also this this project could be used in shopping malls, to navigate people to their desired location, for example the user can go to Loomo and say “Take me to Zara” and Loomo will navigate the user to Zara. Also, it is scalable, developers can build on this application to get Loomo more intelligent, for example enhance the obstacle detection, or detect where the elevators are. We are going to make the paths and directions static, so you have a limited amount of end points, but a developer willing to extend on our application might make Loomo’s end points dynamic and the user can change them easily. 
+We believe that this project would be beneficial because it will reduce the overhead of collecting the RSSI "WIFI signal strength at different location" to build the fingerprint of the building. by automating this process researchers can concentrate more on the different algorithms and techniques in which they can create to reduce the absolute mean error between the user location and the estimated location and try to create better techniques that can be robust to environment changes and can be generalized to different building at different locations. 
 
 
 ## Presentation Link
