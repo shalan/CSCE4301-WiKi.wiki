@@ -24,6 +24,13 @@ until now The application  have only 1 starting point, and the map is being hard
 
 ## Architecture:
 
+### Architecture of the whole system:
+![](https://github.com/marwaneltoukhy/embed_proj2/blob/main/archi.png)
+
+### Black box architecture:
+![](https://github.com/marwaneltoukhy/embed_proj2/blob/main/black_box.png)
+
+### Architecture of STM32 with dagu:
 ![](https://github.com/marwaneltoukhy/embed_proj2/blob/main/proto_desing_1.PNG)
 
 
@@ -37,4 +44,4 @@ We believe that this project would be beneficial because it will reduce the over
 
 
 ## Presentation Link
-https://docs.google.com/presentation/d/1u3IaCTZgwSQuIqUljbGZ0EYZxk7S4TBtium53y9VgLg/edit?usp=sharing
+https://drive.google.com/file/d/1tfSCS1q_egZYdxbkJUDPdCJWKFP4syyZ/view?usp=sharing
