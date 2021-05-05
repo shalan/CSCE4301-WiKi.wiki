@@ -28,3 +28,5 @@ A LOOMO Robot will be used to navigate a  piece of land to detect metals and the
 ## Project Description Video:
 https://drive.google.com/file/d/17FALKoZjGOPYIMrTXOBjxfTtTVREsEOV/view?usp=sharing
 
+## Initial Prototype Video
+https://drive.google.com/file/d/1qWX9UHMXGOloJEWX9RHMugyQMy2w_mY2/view?usp=sharing
