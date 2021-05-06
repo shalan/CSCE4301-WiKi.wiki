@@ -44,7 +44,7 @@ Each computer is connected to an STM32 L432KC MCU using UART2. The first one is 
 
 ## Circuit Design
 
-![Circuit-Design](https://files.fm/f/nzvsxmxnw)
+![Circuit-Design](https://files.fm/f/nzvsxmxnw.png)
 
 ### Key:
 - Orange: 8x IR Emitter Diode (Transmitter)
