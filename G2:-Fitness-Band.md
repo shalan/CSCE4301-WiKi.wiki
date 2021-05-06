@@ -39,5 +39,27 @@ The collected information is going to be displayed on the LCD monitor. There is 
 * The microcontroller will send data to the LCD Monitor using I2C protocol.
 ## Initial Presentation Video
 Link to Video: https://drive.google.com/file/d/1NLI5KUsdD9AfIiT6ZDZ2axOaACTywNjs/view?usp=sharing
+## Current Circuit
+![alt text](https://i.ibb.co/4dTQwJk/current.png)
+## What has been achieved so far?
+* Measuring the number of steps
+* Measuring the temperature
+* RTC
+* Displaying those 3 values on the OLED screen
+## Demo Video:
+https://drive.google.com/file/d/1Rvp0v-eiQUCg7r-bVMzAHm0exDvMAFfP/view?usp=sharing
+## Technical Challenges:
+So now, we are going to discuss our main technical challenges. The main technical challenge we faced was in the MAX30100 sensor, which should be used for measuring the heart rate. We tried working with the sensor on our microcontroller(STM32L432KC). In order to prove that the problem was not with our code or connections, but with the sensor, we tried using the sensor with the Arduino Uno which has a much simpler IDE and has libraries for the sensor. We also tried to use the sensor with Raspberry PI 4, however, those trials were not successful. After doing some research we discovered that the main problem was with the I2C. The I2C in the MAX30100 sensor is designed for a 1.8 high voltage. That is incompatible with our microcontroller since the I2C has a logic at 5V. 
 
-![alt text](https://http://i.ibb.co/4dTQwJk/current.png)
+![alt text](https://i.ibb.co/8gmcHkK/circ.png)
+
+MAX30100 Sensor I2C Design Problem: Proposed Solution
+In order to solve this problem, some blogs suggested removing the 3 resistors that were highlighted in the diagram and connect the SDA, SCL and the INT lines to 5V with 4.7K Ohm pull up resistors. That will be our first trial to solve the problem. If the problem is not solved, we are going to try to use the MAX30102 sensor, which is from the same family of sensors, however, we couldn’t find online sources that point out the same design problem in the sensor. 
+
+![alt text](https://i.ibb.co/xHPW3mw/circ.png)
+
+Accelerometer: calculating no. of steps:
+We had another challenge with the pedometer. The pedometer measures the acceleration in X, Y and Z directions. Maximum and minimum values for each axis are measured. Theoretically, the step is defined happening if there is a negative slope of the acceleration plot. The average sample is calculated for each 2 consecutive samples, if it is above a certain threshold, this is declared as a new step.
+
+## Next Steps
+After discussing the technical challenges, those are the steps we will work on. First, we will work on measuring the heart rate. In the worst case scenario, we will use the AD8232 sensor to measure the heart rate. Also, we are going to measure the humidity using the DHT11 sensor. Then, we are going to use the buzzer to make an alarming sound if the heart rate exceeded a certain threshold. 
