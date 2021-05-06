@@ -13,7 +13,7 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G1: Diabetes Diagnosis and Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Diabetes-Diagnosis-and-Management-System)
 * [G2: Fitness Band](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Fitness-Band)
 * [G3: Dagu Thumper Controller using ESP32 Web Server](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Dagu-Thumper-Controller-using-ESP32-Web-Server)
-* [G4: Tank Water Level Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4---Liquid-Level-Monitoring-System)
+* [G4: Tank Water Level Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4-Tank-Water-Level-System)
 * [G5: SmartHallway](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-SmartHallway)
 * [G6: Fingerprinting Automation](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Fingerprinting-Automation)
 * [G7: Mine Detector](https://github.com/shalan/CSCE4301-WiKi/wiki/Mine-Detector)
