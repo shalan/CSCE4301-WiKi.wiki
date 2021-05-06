@@ -68,7 +68,7 @@ So far, in the hallway unit, we have set up the first and last PIR sensors (2 ou
 
 In the control unit, the keypad is used to enter the limit of number of people and the number of light bulbs to light up for an individual. The LCD is set up, however, it is not fully complete now. Instead, the user is prompted and is able to see the data inputted on TeraTerm.
 
-##Github repo:
+## Github repo:
 https://github.com/ramyelgendi/ES-Project2
 
 ## Thank you!
