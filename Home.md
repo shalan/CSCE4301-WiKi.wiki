@@ -18,7 +18,7 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G6: Fingerprinting Automation](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Fingerprinting-Automation)
 * [G7: Mine Detector](https://github.com/shalan/CSCE4301-WiKi/wiki/Mine-Detector)
 * [G8: Password Based Door Lock System](https://github.com/shalan/CSCE4301-WiKi/wiki/G8:-Password-Based-Door-Lock-System)
-* [G9: Dagu Thumper Tour Guide](https://github.com/shalan/CSCE4301-WiKi/wiki/G9:-Loomo-Tour-Guide)
+* [G9: Dagu Thumper Tour Guide](https://github.com/shalan/CSCE4301-WiKi/wiki/G9:-Dagu-Thumper-Tour-Guide)
 * [G10: Car Parking System](https://github.com/ZahraaShehabeldin/Embedded-Project-2/wiki)
 * [G11: Hand Gesture Driven Dagu](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:-Hand-Gesture-Driven-Dagu)
 * [G12: Configurable Persistance of Vision Fan Display](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Configurable-Persistance-of-Vision-Fan-Display)
