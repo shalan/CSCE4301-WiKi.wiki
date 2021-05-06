@@ -55,5 +55,32 @@ This system demonstrates a Password based Door Lock System using STM32l432kc Mic
 * Receiving data from user as we will try to enable the user to create password at the beginning.
 * Sending signal to allow the Servo Motor to work
 
+***
+## Flow Chart
+
+![Flowchart](https://user-images.githubusercontent.com/74613419/117281535-0b087b80-ae64-11eb-9a3a-283398b631b5.jpg)
+
+## Connections
+
+![182284661_4626591174024365_6132463707628377762_n](https://user-images.githubusercontent.com/74613419/117281726-3d19dd80-ae64-11eb-992f-4900c0deaff1.jpg)
+
+![image](https://user-images.githubusercontent.com/74613419/117281904-6dfa1280-ae64-11eb-9d6a-785e86078d2d.png)
+
+
+## Current Challenges
+
+#### Inconsistent readings from the keypad?
+Code optimization or Using pull-up resistors on each row to avoid intermediate voltage.
+#### LCD Display connections need improvement?
+Solder header pins.
+
+## Next Milestones
+
+Providing user interface to set and insert password and activating buzzer as an alarm for wrong password entery. 
+
+Auto-locking the door when there is no one in a certain range from the door for 10 seconds using “Ultrasonic Sensor”.
+
+Using mobile phone to pass password to the system and unlock the door.
+
 ### Link for short presentation
 https://drive.google.com/file/d/1_QvPrNRB5fkZt5riAR7BM_xWUSAOQpFg/view?usp=sharing
