@@ -1,4 +1,8 @@
 # Persistance of Vision Fan Display
+
+## Repository
+https://github.com/solomspd/Embedded-Project-2
+
 A novel approach to creating images is through a Persistance Of Vision (POV) fan display.
 
 Essentially, it is a fixture of a platform mounted on a motor that spins at high speeds so that you can no longer see the individual LED lights.
@@ -28,12 +32,39 @@ This speed control is carried out very simply with an Arduino that is only there
 ## Challenges
 - A clear challenge in accomplishing this is a mechanical one; getting the hardware physically configured correctly and ensuring stability at high speeds.
 - Synchronizing the display with the period of a single revolution of the motor so the image can appear to stay in place.
-- MCU will be rotating with the LEDs so it will be d
 
 ## Limitations
 - Distortion will be induced in any image that we attempt to display. This distortion is due to the fact that the LEDs are of different distances from the centre of the rotating circle. So, LEDs that are far from the centre will have a bigger arc to move within. For example, when displaying the letter E, the upper edge will look wider than the lower ones.
 
 - The length and resolution of messages capable of being displayed. We can update the LEDs only as fast as the MCU allows and remains readable. Thus, we can allow only a specific number of letters based time each letter takes to display. The resolution of a character is limited according to the number of LEDs on the rotating edge.
+
+
+# Prototype
+
+![prototype image](https://github.com/solomspd/Embedded-Project-2/blob/master/proposals/front_proto.png)
+
+## How it works
+The circular fan is divided up into sectors; the number of sectors is determined by the user and the speed of the STM3L432.
+Each sector defines the configuration of the LEDs for that slice.
+This allows us to create an array, each 8-bits (a bit for the state of each LED) that defines the image to be displayed on the fan.
+
+We keep track of the period of a single rotation with an IR sensor that triggers every time it approaches the stand. Capturing the time between these triggers can allow to know the RPM and accordingly how much time each sector should take up.
+
+These events all happen according to interrupts. The updating of sectors takes place through an update interrupt; making sure every sector takes exactly the same amount of time. A capture interrupt is used to know when the IR sensor triggers.
+
+## Workarounds and challenges
+
+The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Nevertheless, this should be replaced with a much more accurate hall effect sensor and neodymium magnet.
+
+## Next milestone
+- Flesh out the webpage and make the display fully configurable.
+- Add double buffering to eliminate tearing.
+- Currently, the prototype is mechanically held together with electrical tape and hope. Replace all of it with proper 3D printer parts.
+- Add text animations
+
+## Potential feature
+- Addressable RGB strip to display colour images
+- display custom GIFs
 
 
 ## Components
