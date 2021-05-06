@@ -52,7 +52,7 @@ Keil uVision 5
 STM 32 Cube programmer 
 
 ## Used Architecture
-![Getting Started](Media/ES_P2_Architecture.jpg)
+![Getting Started](https://github.com/hysamah/ES_project2/blob/main/Media/ES_P2_Architecture.jpg)
 
 
 ## Interfacing with the Bluetooth module
@@ -75,19 +75,19 @@ The HC-05 modules were configured using AT commands to pair with each other and 
 - AT+UART=9600,1,0 (Select a baud rate of 9600)
 
 
- ![Bluetooth](https://github.com/hysamah/ES_project2/tree/main/Media/Bluetooth_config.png)
+ ![Bluetooth](https://github.com/hysamah/ES_project2/blob/main/Media/Bluetooth_config.png)
 
 
 ## Glove Controller Side
 
-![glove_mx](https://github.com/hysamah/ES_project2/tree/main/Media/Glove_side_mx.jpg)
+![glove_mx](https://github.com/hysamah/ES_project2/blob/main/Media/Glove_side_mx.jpg)
 ### Implementation Specs
 
 For this side we used 3 different peripherals of the MCU; ADC, UART, and I2C, to interface with different sensors. 
 #### ADC
 ADC1 peripheral is used to get readings from the flex sensor. The flex sensor acts like a variable resistor whose resistance changes by flexing it. It produces analog readings within a certain voltage that are handled by the ADC. Bending the sensor in different directions has a different effect on the value read from the ADC output. One direction increases the readings while the other reduces them significantly. After connecting the sensor we tested it in different voltage divider circuits until we tuned the sensor values to certain thresholds at bent and neutral positions. 
 
-![Flex](https://github.com/hysamah/ES_project2/tree/main/Media/Flex_sensor_connections.jpg)
+![Flex](https://github.com/hysamah/ES_project2/blob/main/Media/Flex_sensor_connections.jpg)
 
 #### I2C 
 I2C3 peripheral is used to interface with the BNO055 IMU sensor. This sensor produces angular values for its current orientation in 3 directions. We used Two of the given reading values for our purpose; the Pitch and Roll. 
@@ -99,7 +99,7 @@ UART1 is used in connection with the Bluetooth module in order to send the motio
 Sent over this connection is the motion value to be communicated to the Pololu motor controller. These motion values are encoded into a fixed size message which is the string values of the motion bytes. An alignment byte is sent at the beginning of the message such that the receiver can aim to receive the complete message from start to end.
   
 
-![Flex](https://github.com/hysamah/ES_project2/tree/main/Media/UART_msg.png)
+![Flex](https://github.com/hysamah/ES_project2/blob/main/Media/UART_msg.png)
 
 
 ### API Details
@@ -109,11 +109,11 @@ The main driver function for the glove side is
 Inside this function, the data from the flex sensor is read. if the read value exceeds the neutral threshold to indicate "neutral", it proceeds to send braking motion bytes to the Dagu. Otherwise, on receiving "bent" values the function proceeds to read values from the IMU sensor to check if the angles indicate forward motion or rotation. The speed values are made proportional to the IMU angle readings (Greater angle leads to higher speed in a certain direction) 
 
 ### Connections 
-![glove_mx](https://github.com/hysamah/ES_project2/tree/main/Media/Glove_side_conn.jpg)
+![glove_mx](https://github.com/hysamah/ES_project2/blob/main/Media/Glove_side_conn.jpg)
 
 ## Dagu 4WD Side
 
-![dagu_mx](https://github.com/hysamah/ES_project2/tree/main/Media/Dagu_side_mx.jpg)
+![dagu_mx](https://github.com/hysamah/ES_project2/blob/main/Media/Dagu_side_mx.jpg)
 
 ### Implementation Specs
 
