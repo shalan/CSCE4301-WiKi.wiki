@@ -47,7 +47,6 @@ Each computer is connected to an STM32 L432KC MCU using UART2. The first one is 
 ![Circuit-Design](https://i.imgur.com/Gbu8HSF.png)
 
 ### Key:
-- Orange: 8x PIR Sensors
 - Red: Buzzer
 
 ## Technical Challenges
