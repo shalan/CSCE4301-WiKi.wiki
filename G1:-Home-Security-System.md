@@ -1,4 +1,4 @@
-# Diabetes Diagnosis and Management
+# Home Security System 
 ## Authors:
 - Donia Ghazy - 900172124
 - Marwan Eid - 900171885
