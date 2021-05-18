@@ -74,7 +74,16 @@ Security nowadays is a matter of vital importance especially in homes and local 
 - UART for the communication between the ESP32 Cam and the STM32.
 - Wi-Fi for the communication between the ESP32 Cam and any user Device in order to view the images.
 
+## Limitations:
+- The Esp32 Cam should be placed into a specific angle in order to detect people's faces clearly.  
+- Esp32 cam is limited to only one client.
+- We host the images the SPIFFS meaning that it stores a limited number of images, so in our project we only save one image at a time.
+- Images on the server are not automatically refreshed but we need to do it refresh it manually every time to get the latest captured photo.
 
+## Future work:
+- To overcome the problem of SPIFFS, we could use the micro SD port in the ESP32 cam and store the images to it. This will give the room to store more images. 
+- Instead of using LEDs, we could use a relay module and mounting some real lamps.  
+- We could Implement more functionalities in the web server such as adding support to multiple clients using a network of esp32 cams. This will provide coverage to a higher range from different angles.  
 
 ## Expected Challenges 
 
