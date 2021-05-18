@@ -1,17 +1,26 @@
 # Home Security System 
 ## Authors:
-- Donia Ghazy - 900172124
-- Marwan Eid - 900171885
-- Mohammed Abuelwafa - 900172603
+- Donia Ghazy - https://github.com/doniaGhazy
+- Marwan Eid - https://github.com/marwan-eid
+- Mohammed Abuelwafa - https://github.com/Osos3006
 
-[GitHub Repo](https://github.com/doniaGhazy/Project2)
+[GitHub Repo] (https://github.com/Osos3006/Home-Security-System)
 ## Motivation:
-Type 1 diabetes mellitus (DM1) is usually detected using blood or urine analysis by detecting the level of glucose in the blood. After which, the patient spends a lot of time measuring the blood glucose level around 5 times a day. This method is painful and inconvenient. Hence,  our project aims to detect blood glucose level by making use of ketones levels in the breath which represents a less painful method. 
 
-## Theory behind the measurement:
-![Theory](https://www.ncbi.nlm.nih.gov/corecgi/tileshop/tileshop.fcgi?p=PMC3&id=555254&s=73&r=1&c=1)\
+Security nowadays is a matter of vital importance especially in homes and local stores for example. There are multiple systems developed for the purpose of security monitoring and protection. Cameras and smart lock systems are implemented in such places to enhance their security and to prevent thefts and heists as well. A home security system protecting one’s family and property and deterring burglars would offer one piece of mind whether s/he is sleeping or away from home.
 
-The chemical decomposition analysis of organic compounds in the breath can provide an indication of glucose level. With the help of a suitable VOC sensor connected to STM32 and some data processing, the composition of ketone bodies, ethanol, methanol and other exogenous compounds can be analyzed. The monitoring of the ketone bodies provides an efficient means of monitoring diabetic level for its convenience and non-invasive diagnosis. Here the VOC data after its acquisition and processing using STM32 has been transmitted to a mobile phone via Bluetooth communication and the result has been analyzed and displayed using a BLE terminal software. This is the theory behind the diagnosis and glucose measurement part. However, we can extend the system using a negative feedback loop to take actions based on the glucose readings. For example, we can make an insulin/glucose pump mechanism that can be triggered using an output signal from a GPIO pin based on the glucose reading to implement an ON-OFF control algorithm given the glucose normal blood thresholds (< 140 mg/dl). We intend to simulate the pump mechanism in software. However, we are not sure regarding the implementation yet.
+## Proposed Solution:
+- Our project uses a Passive Infrared Radiation (PIR) sensor, a camera, a buzzer, a led , an ESP32 cam module for wifi connectivity and having a webserver to implement a home security system.
+- The PIR sensor detects the change in infrared radiation of warm blooded moving objects in its detection range (7 meters). Such change will be reflected as a digital output generated from the sensor.
+- When the system is running and a burglar gets into the detection range of the PIR system, the following happens:
+1.  the camera is triggered and an instant picture of the burglar is sent to the owner (through a web server.)
+2. The buzzer rings imitating an electronic alarm 
+3. the led will be turned ON representing the lightings of the House. 
+
+
+
+
+
 
 ## Components:
 ### Hardware Components:
