@@ -136,6 +136,7 @@ by a period of 3 seconds where the Sensor does not capture any motion. the senso
 - We could Implement more functionalities in the web server such as adding support to multiple clients using a network of esp32 cams. This will provide coverage to a higher range from different angles.  
 
 ## Expected Challenges 
+- We had to use Arduino IDE for the ESP32 cam not the STM (our main MCU) as it has ready used libraries and it is hard and time consuming to implement ESP32 on our main MCU.
 
 
 ## References
