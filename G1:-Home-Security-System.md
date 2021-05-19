@@ -137,7 +137,14 @@ by a period of 3 seconds where the Sensor does not capture any motion. the senso
 - A mobile application that reads the input from the webserver that connects multiple units of out system can be developed as well. 
 
 ## Challenges 
-- We had to use Arduino IDE for the ESP32 cam not the STM (our main MCU) as it has ready used libraries and it is hard and time consuming to implement ESP32 on our main MCU.
+
+- We had to use Arduino IDE for the ESP32 cam not the Keil uVision (our main MCU IDE) as it has ready to use libraries and we found it difficult and time consuming to implement the ESP32 webserver and Camera interfacing on the ESP using Pure C on keil without any support from the community. however, the open source community recommended the use of the available libraries on Arduino IDE and that it can be used for production code. 
+
+- The ESP32-CAM have no USB interface which made it difficult to program it, debug it and test the code on its own since the process of programming it includes connecting GPIO-0 and GND. then uploading the code while pressing reset in a specific point of time, then you have to disconnect the GPIO-0 and GND. Finally, you have to reset the system again in order for it to function. Moreover, the ESP32-CAM reset button is on the bottom of the board which made it not friendly for being fixated on the breadboard. hence, we depended on a primitive setup in order to fix the components for testing.
+
+- This project was our third attempt for the semester since we had difficulties in the first attempt because the components were not available in Egypt and the second project idea was not feasible. hence, we were stressed in a very short time span to implement our project, test it and present it. 
+
+
 
 
 ## References
@@ -146,4 +153,4 @@ by a period of 3 seconds where the Sensor does not capture any motion. the senso
 - [ESP-CAM Web Server Interface](https://randomnerdtutorials.com/esp32-cam-take-photo-display-web-server/)
 
 
-[Proposal Video](https://drive.google.com/file/d/1L-SXRmnElNCd3v1SGlqkPrnsnj8uyt0u/view)
+[Proposal Video](https://drive.google.com/drive/folders/1H34OITt9hodRVB5oyUGctqFtEQAOrgpa?usp=sharing)
