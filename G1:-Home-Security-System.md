@@ -22,46 +22,6 @@ Security nowadays is a matter of vital importance especially in homes and local 
 ## System block Diagram:
 ![diagram](https://i.imgur.com/6Iu2arD.jpg)
 
-
-
-## Components:
-### Hardware Components:
-- STM32l432kc → main MCU 
-
-![stm32](https://www.st.com/bin/ecommerce/api/image.PF263436.en.feature-description-include-personalized-no-cpn-medium.jpg)
-
-* STM32 is an ARM cortex M4 based processor 
-* it is used as Our main microcontroller as a central processing unit where it gets the input from the sensor, sends the output signals to the buzzer and the LED, and communicate to the ESP32 cam when to capture the Photos 
- 
-- Ai-Thinker ESP32-CAM module
-
-![ESP](https://i1.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/03/ESP32-CAM-pinout-1.png?resize=547%2C235&quality=100&strip=all&ssl=1)
-
-* The ESP-32 CAM provides the system with Wi-Fi connectivity 
-* The ESP-32 CAM takes the character 'c' from the STM32l432kc through the UART link implemented on GPIO-16 ( UART 2 in ESP32-cam only has an RX which is on GPIO-16), then it takes an image using the OV260 camera module mounted on it, stores the image on the SPI flash file system (SPIFFS)
-* The ESP-32 CAM enables the system to have a web-server which provides the backend for the user interface. it basically gets the image from the SPIFFS and display it to the user. Moreover, we added an extra functionality for the user to be able to take a picture whenever he wants and display it even without having the alarm triggered in case he wants to check out his outdoors or heard something suspicious.
-- Active Buzzer 
-
-
-![Buzzer](https://c1.neweggimages.com/ProductImage/AK7R_1_201908101335452878.jpg)
-
-* the buzzer in our system imitates a real electronic alarm in order to produce sound when a burglar is detected.
-
-- LED
-
-![led](https://5.imimg.com/data5/DN/SE/MY-3299289/5mm-led-light-emitting-diode-500x500.jpg)
-
-* The LED in out system imitates a the lightings of a house where they are triggered using the GPIO output ON signal from the stm32l432kc. In real world context and a production level product would have a relay module that takes this output and lights the lightings of the house.
-- HC-SR501 → PIR motion detection sensor
-- USB-to-TTL Module
-### Software Components:
-- Keil uVision5
-- STM32CubeMX
-- Arduino IDE 
-
-## System Design:
-![Schematic](https://i.ibb.co/xSNsG41/ES-P1-schematic.png)
-
 ### Input:
 - Existence of a warm blooded person using the PIR sensor 
 
@@ -73,6 +33,96 @@ Security nowadays is a matter of vital importance especially in homes and local 
 ### Communication:
 - UART for the communication between the ESP32 Cam and the STM32.
 - Wi-Fi for the communication between the ESP32 Cam and any user Device in order to view the images.
+
+## Components:
+### Hardware Components:
+1. STM32l432kc → main MCU 
+
+![stm32](https://www.st.com/bin/ecommerce/api/image.PF263436.en.feature-description-include-personalized-no-cpn-medium.jpg)
+
+* STM32 is an ARM cortex M4 based processor 
+* it is used as Our main microcontroller as a central processing unit where it gets the input from the sensor, sends the output signals to the buzzer and the LED, and communicate to the ESP32 cam when to capture the Photos 
+ 
+2. Ai-Thinker ESP32-CAM module
+
+![ESP](https://i1.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/03/ESP32-CAM-pinout-1.png?resize=547%2C235&quality=100&strip=all&ssl=1)
+
+* The ESP-32 CAM provides the system with Wi-Fi connectivity 
+* The ESP-32 CAM takes the character 'c' from the STM32l432kc through the UART link implemented on GPIO-16 ( UART 2 in ESP32-cam only has an RX which is on GPIO-16), then it takes an image using the OV260 camera module mounted on it, stores the image on the SPI flash file system (SPIFFS)
+* The ESP-32 CAM enables the system to have a web-server which provides the backend for the user interface. it basically gets the image from the SPIFFS and display it to the user. Moreover, we added an extra functionality for the user to be able to take a picture whenever he wants and display it even without having the alarm triggered in case he wants to check out his outdoors or heard something suspicious.
+3. Active Buzzer 
+
+
+![Buzzer](https://c1.neweggimages.com/ProductImage/AK7R_1_201908101335452878.jpg)
+
+* the buzzer in our system imitates a real electronic alarm in order to produce sound when a burglar is detected.
+
+4. LED
+
+![led](https://5.imimg.com/data5/DN/SE/MY-3299289/5mm-led-light-emitting-diode-500x500.jpg)
+
+* The LED in out system imitates a the lightings of a house where they are triggered using the GPIO output ON signal from the stm32l432kc. In real world context and a production level product would have a relay module that takes this output and lights the lightings of the house.
+5. HC-SR501 → PIR motion detection sensor
+
+![PIR](https://www.electronicwings.com/public/images/user_images/images/Sensor%20%26%20Modules/PIR%20Sensor/PIR%20Sensor.jpg)
+* The PIR sensor has 3 Pins ( VCC , GND, Digital Output). The digital Output is 1 when it detects a warm blooded person.
+* It has two modes:
+ 1.  the repeatable mode which recapture motion as it occurs after the duration of High time ends. However, two detections are separated
+by a period of 3 seconds where the Sensor does not capture any motion. the sensor is on the repeatable mode by default and it suits our application.
+ 2. the non-repeatable mode which only captures the first instance of motion and sets the output to high for the delay adjust duration, then it goes to low. 
+* The Sensor has a Delay time adjust which adjusts the period of high time when motion is detected from 5 seconds to 5 minutes. For the purposes of our application, we adjusted it to be 35 seconds.
+* The sensor has a sensitivity adjust which adjusts the detection range between 3 meters and 7 meters. we adjusted it to the maximum which is 7 meters for maximum detection range. 
+* More about the theory of operation can be found [here](https://osoyoo.com/2017/07/27/arduino-lesson-pir-motion-sensor/)
+6. USB-to-TTL Module
+<img src="https://sc01.alicdn.com/kf/H963930e63152448f95872461a5e81bf37/234439048/H963930e63152448f95872461a5e81bf37.jpg" width="250" height="250">
+
+* The USB-to-TTL Module provides an interface for programming the ESP32-CAM (by connecting the UART interface in addition connecting the GPIO-0 on the ESP32-CAM to ground and pressing reset while uploading the code). Moreover, it provides an interface for Debugging Messages. 
+
+### Software Components:
+- Keil uVision5
+- STM32CubeMX
+<img src="https://i.ibb.co/QPTvD25/CubeMX.png" width="500" height="400">
+
+
+- Arduino IDE 
+
+# System Implementation:
+
+## Circuit:
+
+<img src="https://i.ibb.co/MD0BL6w/c6088830-6e10-4474-b74d-573d65594590.jpg" width="500" height="400">
+
+<img src="https://i.ibb.co/xqmX9h9/f1ff9324-0563-48ba-93b8-fefe3c2f806f.jpg" width="500" height="400">
+
+* motion detected
+
+<img src="https://i.ibb.co/tccy5Jv/motion-detected.png" width="500" height="400">
+
+* No motion 
+
+<img src="https://i.ibb.co/rG3Nm63/No-motion.png" width="500" height="400">
+
+* ESP32 validation that it is connected to STM32. otherwise it loops waiting for the UART connection which is critical to the system. 
+
+
+<img src="https://i.ibb.co/fSRKTny/STM-BROKEN.png" width="500" height="400">
+
+* ESP32 connected to Wi-Fi + saving images 
+
+
+<img src="https://i.ibb.co/rdrXRr6/connect-to-wifi-save-image.png" width="500" height="400">
+
+
+* Web Server preview 
+
+
+<img src="https://i.ibb.co/SQ0kfX7/Capture.png" width="500" height="400">
+
+
+
+
+<img src="https://i.ibb.co/CJfqmnv/room.png" width="500" height="400">
+
 
 ## Limitations:
 - The Esp32 Cam should be placed into a specific angle in order to detect people's faces clearly.  
@@ -89,7 +139,9 @@ Security nowadays is a matter of vital importance especially in homes and local 
 
 
 ## References
-- [Application of MQ-138 Semiconductor Sensor for Breath Acetone Detection](https://www.researchgate.net/publication/329890530_Application_of_MQ-138_Semiconductor_Sensor_for_Breath_Acetone_Detection)
-- [Blood Glucose Level Measurement from Breath Analysis](https://publications.waset.org/10009492/blood-glucose-level-measurement-from-breath-analysis)
+- [PIR sensor Theory (1)](https://osoyoo.com/2017/07/27/arduino-lesson-pir-motion-sensor/)
+- [PIR sensor Theory (2)](https://components101.com/sensors/hc-sr501-pir-sensor)
+- [ESP-CAM Web Server Interface](https://randomnerdtutorials.com/esp32-cam-take-photo-display-web-server/)
+
 
 [Proposal Video](https://drive.google.com/drive/folders/1H34OITt9hodRVB5oyUGctqFtEQAOrgpa?usp=sharing)
