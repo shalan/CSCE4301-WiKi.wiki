@@ -153,4 +153,6 @@ by a period of 3 seconds where the Sensor does not capture any motion. the senso
 - [ESP-CAM Web Server Interface](https://randomnerdtutorials.com/esp32-cam-take-photo-display-web-server/)
 
 
-[Proposal Video](https://drive.google.com/drive/folders/1H34OITt9hodRVB5oyUGctqFtEQAOrgpa?usp=sharing)
+## Presentation
+[Presentation Video](https://drive.google.com/drive/folders/1H34OITt9hodRVB5oyUGctqFtEQAOrgpa?usp=sharing)
+[Slides] (https://docs.google.com/presentation/d/1SmR-bazTPTJB2a8tqhuuUM6-uZVxIajpBRcfrtBjAu8/edit?usp=sharing)
