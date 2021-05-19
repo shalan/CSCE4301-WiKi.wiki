@@ -48,7 +48,7 @@ Security nowadays is a matter of vital importance especially in homes and local 
 ![ESP](https://i1.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/03/ESP32-CAM-pinout-1.png?resize=547%2C235&quality=100&strip=all&ssl=1)
 
 * The ESP-32 CAM provides the system with Wi-Fi connectivity 
-* The ESP-32 CAM takes the character 'c' from the STM32l432kc through the UART link implemented on GPIO-16 ( UART 2 in ESP32-cam only has an RX which is on GPIO-16), then it takes an image using the OV260 camera module mounted on it, stores the image on the SPI flash file system (SPIFFS)
+* The ESP-32 CAM takes the character 'c' from the STM32l432kc through the UART link implemented on GPIO-16 (UART 2 in ESP32-cam only has an RX which is on GPIO-16), then it takes an image using the OV260 camera module mounted on it, stores the image on the SPI flash file system (SPIFFS)
 * The ESP-32 CAM enables the system to have a web-server which provides the backend for the user interface. it basically gets the image from the SPIFFS and display it to the user. Moreover, we added an extra functionality for the user to be able to take a picture whenever he wants and display it even without having the alarm triggered in case he wants to check out his outdoors or heard something suspicious.
 3. Active Buzzer 
 
@@ -80,11 +80,95 @@ by a period of 3 seconds where the Sensor does not capture any motion. the senso
 
 ### Software Components:
 - Keil uVision5
+
+```Buzz()```:
+
+* This function turns the buzzer on and is triggered if the PIR sensor detects motion.
+  	
+```Light()```:
+
+* This function turns the LED on and is triggered if the PIR sensor detects motion.
+
+```main()```:
+
+* This function includes code that reads the output pin of the PIR sensor to detect whether there is motion or not. In case there is no motion detected, the buzzer and the LED are turned off. If, however, motion is detected, both are turned on, and a flag is sent to the ESP32-CAM to capture a picture every other small delay.
+
 - STM32CubeMX
 <img src="https://i.ibb.co/QPTvD25/CubeMX.png" width="500" height="400">
 
 
 - Arduino IDE 
+
+### Libraries:
+
+1. [Wifi.h](https://github.com/arduino-libraries/WiFi)
+ 
+* With the Arduino Wi-Fi Shield, this library allows an Arduino board to connect to the internet.
+
+* We use it for connecting the ESP32-CAM to the machine’s local network. 
+
+2. [ESPAsyncWebServer.h](https://github.com/me-no-dev/ESPAsyncWebServer)
+
+*  An Async HTTP and WebSocket Server for ESP8266 Arduino.
+
+*  We use it for building the web server.
+
+3. [SPIFFS.h](https://github.com/pellepl/spiffs)
+
+* SPIFFS is a file system intended for SPI NOR flash devices on embedded targets.
+
+* We use SPIFFS in order for the photos captured to be saved in it.
+
+### Functions:
+
+```CapturePhoto():```
+
+* The capturePhoto() function is a JavaScript function that is triggered upon clicking the “CAPTURE PHOTO” button on the web page. The function sends a request on the /capture URL to the ESP32 so that it captures a new photo.
+
+```Setup():```
+
+In the setup() function, the following is done:
+
+* Serial communication is initialized.
+
+```Serial.begin(115200); ```
+*  The ESP32-CAM is connected to the machine’s local network.
+
+```WiFi.begin(ssid, password);```
+* SPIFFS is initialized.
+
+``` SPIFFS.begin();```
+* Configurations and initializations for the OV2640 camera module are done.
+* Cases for when the ESP32-CAM receives a request on a URL are then handled.
+ 1.  If the ESP32-CAM receives a request on the root / URL, the HTML text to build the home web page with the “CAPTURE PHOTO” and “REFRESH PAGE” buttons is sent back to the client.
+
+ 2.  If the “CAPTURE PHOTO” button is pressed on the web server, a request is sent to the ESP32 /capture URL. Then we set a flag to capture a new picture.
+
+ 3. If there is a request on the /saved-photo URL, the photo saved in SPIFFS is sent to the connected client.
+
+* The web server is started.
+
+```Loop():```
+
+* ```capturePhotoSaveSpiffs(void):```
+
+1. This function is called when the flag to capture a new picture is set to true.
+2. The function captures a new photo with the camera and saves it to SPIFFS.
+
+* ``` checkPhoto(fs::FS &fs):```
+
+1. This function is used in the capturePhotoSaveSpiffs() function to check whether the captured photo was successfully saved to SPIFFS or not. If not, another photo is captured again.
+
+Not using FreeRTOS was a compromise between the system complexity versus its stability at code changes, WCRT, and priorities. We chose not to complicate the system by adding RTOS since we are not expected to add future changes to the code.
+
+
+
+
+
+
+
+
+
 
 # System Implementation:
 
