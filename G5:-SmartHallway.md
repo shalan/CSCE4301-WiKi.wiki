@@ -64,9 +64,8 @@ Each computer is connected to an STM32 L432KC MCU using UART2. The first one is 
 
 ## Current Status:
 
-So far, in the hallway unit, we have set up the first and last PIR sensors (2 out of 8). If they detect an object, their corresponding LEDs light up. Also, when the limit of number of people is received or exceeded, the buzzer is turned on. 
-
-In the control unit, the keypad is used to enter the limit of number of people and the number of light bulbs to light up for an individual. The LCD is set up, however, it is not fully complete now. Instead, the user is prompted and is able to see the data inputted on TeraTerm.
+- We tried setting up a web server, but the code won't compile on our stm32l4 chip, all tutorials we found were for stm32f4.
+- We decided to use bluetooth instead of wifi. We are now working on configuring HC-05 for master-slave connections.
 
 ## Demo Videos:
 
