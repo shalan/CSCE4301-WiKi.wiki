@@ -1,20 +1,21 @@
-# Mine Detector (Current Status 5/5/2021)
+# Mine Detector (Final Status 5/5/2021)
 
 ## Project Description:
 The aim of this project is to use a robot that would traverse a field and while traversing it would detect if there are any mines in that field in the range of 40 cm. After detecting the existence of a mine, it will send the current location to a mobile phone; thus marking that location as unsafe. Afterwards, it would continue traversing the rest of the field until it is done. This mine detector can be utilized in areas where lots of mines were planted during a time of war, but were never taken out until our day. 
 ### How it works:
-We will be using the LOOMO Robot in order to traverse the field. We will have a metal detector sensor connected to a lower area of the robot to make it closest to the ground. When the metal detector senses a metal, it will send a signal to the microcontroller. The Microcontroller will then get the current location from the GPS module and send it to the designated mobile phone using a Bluetooth module. In addition, the Microcontroller will sound a buzzer for further warning of a mine. The LOOMO robot will be manually controlled by another mobile phone. 
+We will be using the LOOMO Robot in order to traverse the field. We will have a metal detector sensor connected to a lower area of the robot to make it closest to the ground. When the metal detector senses a metal, it will send a signal to the microcontroller. The Microcontroller will then get the current location from the GPS module and send it to the designated mobile phone using a Bluetooth module. In addition, the Microcontroller will sound a buzzer for further warning of a mine. The LOOMO robot is controlled via voice commands that are hardcoded into the robot and moves according to the coordinate system. 
 ## Software Requirements:
 1. CubeMX
 2. Keil uVision
 3. Android Application called Serial Bluetooth Terminal
+4. Android Studio
 ## Hardware Requirements:
 1. Microcontroller (STM32L432KCU6)
 2. Metal Detector sensor: Works by a magnetic field being created around the coil. Whenever the magnetic field is interrupted by a metal, a signal is sent back indicating a metal is detected. 
 ![](https://cdn.shopify.com/s/files/1/0672/9409/products/metal_sensor_large_8ee7dd0e-3bfc-4587-8c52-1ca3972a393e.jpg?v=1429096423)
 3. GPS Module (RXM-SG GPS Module w/Ext Antenna (#28505): Uses the external antenna to acquire and lock 3 or more satellites to provide the current position.
 <br> ![](http://www.innovativeelectronics.com/images/img_prod/prod_242/rxm_sg_gps.jpg)
-4. Buzzer
+4. Speaker
 5. Wires
 6. Breadboard
 7. Android Phone
