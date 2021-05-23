@@ -3,7 +3,7 @@
 ## Project Description:
 The aim of this project is to use a robot that would traverse a field and while traversing it would detect if there are any mines in that field in the range of 40 cm. After detecting the existence of a mine, it will send the current location to a mobile phone; thus marking that location as unsafe. Afterwards, it would continue traversing the rest of the field until it is done. This mine detector can be utilized in areas where lots of mines were planted during a time of war, but were never taken out until our day. 
 ### How it works:
-We will be using the LOOMO Robot in order to traverse the field. We will have a metal detector sensor connected to a lower area of the robot to make it closest to the ground. When the metal detector senses a metal, it will send a signal to the microcontroller. The Microcontroller will then get the current location from the GPS module and send it to the designated mobile phone using a Bluetooth module. In addition, the Microcontroller will sound a buzzer for further warning of a mine. The LOOMO robot is controlled via voice commands that are hardcoded into the robot and moves according to the coordinate system. 
+We will be using the LOOMO Robot in order to traverse the field. We will have a metal detector sensor connected to a lower area of the robot to make it closest to the ground. When the metal detector senses a metal, it will send a signal to the microcontroller. The Microcontroller will then get the current location from the GPS module and send it to the designated mobile phone using a Bluetooth module. In addition, the Microcontroller will sound a buzzer for further warning of a mine. The LOOMO robot is controlled via voice commands that are hardcoded into the robot using Android Studio and moves according to the coordinate system.  
 ## Software Requirements:
 1. CubeMX
 2. Keil uVision
@@ -21,6 +21,8 @@ We will be using the LOOMO Robot in order to traverse the field. We will have a 
 7. Android Phone
 9. Bluetooth module (UART to Bluetooth Bridge): Used to send the coordinates of of the metal detected to the mobile phone by the use of an application (Serial Bluetooth Terminal) which connects the mobile phone to the module. We used the HM-10 module in our implementation.
 <br> ![](https://nettigo.eu/system/images/2944/original.JPG?1532525047)
+10. Power Bank
+11. Battery
 
 ## Initial Design (1st prototype):
 For the first prototype, we were not able to operate the LOOMO Robot in order to traverse the field, however, we hope to operate it by the time of the final submission. Our implementation for this prototype has a metal detector sensor connected to a 12 V battery. A signal is taken from this sensor ( 1 or 0) indicating the presence of a metal or not and it is connected to a GPIO Input Pin on the STM32 microcontroller. When the metal detector senses a metal, a buzzer is triggered and a signal to the microcontroller. Based on this signal, the Microcontroller will then get the current location from the GPS module and its antenna which uses 3 or more satellites to acquire the location and sends it to the designated mobile phone using a Bluetooth module. We downloaded an Android application called Serial Bluetooth Terminal in order to be able to see the location on the phone. This is done by connecting the GPS module to UART1 in order to receive the location and UART2 to transmit the location to the mobile phone. 
