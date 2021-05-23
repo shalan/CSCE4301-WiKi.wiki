@@ -64,8 +64,16 @@ https://drive.google.com/file/d/1L8RX38MQEqVZyCdHmSMh2jF81ZyUehWg/view?usp=shari
 ## Project Prototype Video:
 https://drive.google.com/file/d/1qWX9UHMXGOloJEWX9RHMugyQMy2w_mY2/view?resourcekey
 
-## Final Prototype Video
+## Final Demo Video
 https://drive.google.com/file/d/1unqwvTUAAfQ9kOfLiNdyAANT1dk96CVH/view?usp=sharing
 
 ## Final Block Diagram
 ![Final_Prototype](https://user-images.githubusercontent.com/58788527/119273716-785e2f80-bc0c-11eb-8185-120f86dacd2b.png)
+
+## Movements Videos
+1. Turn right - https://drive.google.com/file/d/1W2_RBnowDraVUuo_kMOm6Im5I44izvwx/view?usp=sharing
+2. Turn left - https://drive.google.com/file/d/14iigBAR1Nj-Te9kTv2J0pOi7sxcEhbgR/view?usp=sharing
+3. Rotate right - https://drive.google.com/file/d/1FxGMbgXL0ho11lGCZSjVIDJr8LH19sdL/view?usp=sharing
+4. Rotate left - https://drive.google.com/file/d/1hNYP1SQBnjIi220o4clTr9xjdbDt0KNj/view?usp=sharing
+5. Move forward - https://drive.google.com/file/d/1YFiWCr5phwQz5p2tpYYSIWH4Z9vQtLZO/view?usp=sharing
+6. Move backward - https://drive.google.com/file/d/1Xh3Wd-DoaV2J2f__3bloo1kLKwXfi4m6/view?usp=sharing
