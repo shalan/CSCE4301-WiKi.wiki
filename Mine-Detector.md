@@ -58,6 +58,14 @@ Due to metal being present under the ground (wires and pipes), we decreased the 
 ## Possible Upgrades:
 There are ways to improve on our project, but we could not implement them due to the time and resource constraints. For example, having a coil that is as wide as the LOOMO itself in order to make sure that the LOOMO is 100% protected. 
 
+## Movements Videos
+1. Turn right - https://drive.google.com/file/d/1W2_RBnowDraVUuo_kMOm6Im5I44izvwx/view?usp=sharing
+2. Turn left - https://drive.google.com/file/d/14iigBAR1Nj-Te9kTv2J0pOi7sxcEhbgR/view?usp=sharing
+3. Rotate right - https://drive.google.com/file/d/1FxGMbgXL0ho11lGCZSjVIDJr8LH19sdL/view?usp=sharing
+4. Rotate left - https://drive.google.com/file/d/1hNYP1SQBnjIi220o4clTr9xjdbDt0KNj/view?usp=sharing
+5. Move forward - https://drive.google.com/file/d/1YFiWCr5phwQz5p2tpYYSIWH4Z9vQtLZO/view?usp=sharing
+6. Move backward - https://drive.google.com/file/d/1Xh3Wd-DoaV2J2f__3bloo1kLKwXfi4m6/view?usp=sharing
+
 ## Block Diagram:
 https://drive.google.com/file/d/1L8RX38MQEqVZyCdHmSMh2jF81ZyUehWg/view?usp=sharing 
 
@@ -70,10 +78,4 @@ https://drive.google.com/file/d/1unqwvTUAAfQ9kOfLiNdyAANT1dk96CVH/view?usp=shari
 ## Final Block Diagram
 ![Final_Prototype](https://user-images.githubusercontent.com/58788527/119273716-785e2f80-bc0c-11eb-8185-120f86dacd2b.png)
 
-## Movements Videos
-1. Turn right - https://drive.google.com/file/d/1W2_RBnowDraVUuo_kMOm6Im5I44izvwx/view?usp=sharing
-2. Turn left - https://drive.google.com/file/d/14iigBAR1Nj-Te9kTv2J0pOi7sxcEhbgR/view?usp=sharing
-3. Rotate right - https://drive.google.com/file/d/1FxGMbgXL0ho11lGCZSjVIDJr8LH19sdL/view?usp=sharing
-4. Rotate left - https://drive.google.com/file/d/1hNYP1SQBnjIi220o4clTr9xjdbDt0KNj/view?usp=sharing
-5. Move forward - https://drive.google.com/file/d/1YFiWCr5phwQz5p2tpYYSIWH4Z9vQtLZO/view?usp=sharing
-6. Move backward - https://drive.google.com/file/d/1Xh3Wd-DoaV2J2f__3bloo1kLKwXfi4m6/view?usp=sharing
+
