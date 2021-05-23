@@ -64,8 +64,7 @@ Each computer is connected to an STM32 L432KC MCU using UART2. The first one is 
 
 ## Current Status:
 
-- We tried setting up a web server, but the code won't compile on our stm32l4 chip, all tutorials we found were for stm32f4.
-- We decided to use bluetooth instead of wifi. We are now working on configuring HC-05 for master-slave connections.
+- We changed our web server chip from ESP8266 to ESP32 and we will use Arduino IDE to set up the web server, but all computations and other components will be linked to the stm32. We are currently working on the flow and will update the wiki page once we finish.
 
 ## Demo Videos:
 
