@@ -34,6 +34,7 @@ Click [Here](https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-p
 
 ### ESP WROOM-32:
 
+The programmable chip is used to connect the nodes (which are the STM boards used on different computers) using Wifi. The 
 ![System-Architecture](https://i.imgur.com/a/6f0TtZ3.png)
 
 
@@ -76,5 +77,11 @@ Each computer is connected to an STM32 L432KC MCU using UART2. The first one is 
 
 ## Github repo:
 https://github.com/ramyelgendi/ES-Project2
+
+## References:
+https://randomnerdtutorials.com/esp32-esp-now-wi-fi-web-server/
+https://circuits4you.com/2018/12/31/esp32-hardware-serial2-example/
+https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/uart.html
+https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf
 
 ## Thank you!
