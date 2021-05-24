@@ -80,6 +80,6 @@ The IR sensor is not quite good. It experiences many false positives; meaning a 
 - [ESP32 DevKit](https://ram-e-shop.com/product/kit-esp32-esp32s/)
 
 ## Refrences 
-- [ESP32 IDF documentation] (https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/)
-- [ESP32 I2C master] (http://www.lucadentella.it/en/2017/10/09/esp32-23-i2c-basic/)
+- [IDF documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/)
+- [ESP32 I2C master](http://www.lucadentella.it/en/2017/10/09/esp32-23-i2c-basic/)
 - [HTTP Requests](https://developer.mozilla.org/en-US/docs/Learn/Forms/Sending_and_retrieving_form_data)
