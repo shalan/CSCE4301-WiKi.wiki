@@ -30,10 +30,10 @@ The passive infrared sensor (PIR sensor) is responsible for detecting any motion
 
 Click [Here](https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-proximity-motion-sensor.pdf) for Datasheet.
 
-
 ### ESP WROOM-32:
 
-The programmable chip is used to connect the nodes (which are the STM boards used on different computers) using Wifi. The 
+The programmable chip is used to connect the nodes (which are the STM boards used on different computers) using Wifi. The Chip was programmed on Arduino IDE just to send and receive data. No computation was done on this board, they were all done on the STM32.
+
 ![ESP-32Chip](https://i.imgur.com/StXU5RU.jpg)
 
 
@@ -50,28 +50,30 @@ Going into more detail, we have three central nodes: the server node, the entran
 
 ![Circuit-Design](https://i.imgur.com/ngX2gVb.png)
 
-### Key:
-- Red: Buzzer
-
 ## Technical Challenges
 
 ### Solved:
-* We were not able to use IR transmitters and receivers (needed a lens to direct the IR rays uniformly)
-* We used instead the PIR sensor (motion detector) which had unfamiliar aspects that we needed to setup such as sensitivity and delay
+* We were not able to use IR transmitters and receivers LEDs(needed a lens to direct the IR rays uniformly), is we used the IR Sensor Module
+* We used the PIR sensor (motion detector) which had unfamiliar aspects that we needed to setup such as sensitivity and delay
 * We used a 4x4 keypad which requires not so simple connections, so we developed a class for it to detect the GPIO pins connected to the rows and columns and outputs the corresponding key pressed in an array.
+* We used ESP32 to send and receive via ESP-Now protocol, which works on WiFi.
 
-### Unsolved:
-* UART connection between both microcontrollers
-* LCD Display 
+### Future Work:
+* Fix delay between ESP32 sending and receiving
+* Upload data on web server instead of displaying over terra-term
 
 ## Current Status:
 
 - We changed our web server chip from ESP8266 to ESP32 and we will use Arduino IDE to set up the web server, but all computations and other components will be linked to the stm32. We are currently working on the flow and will update the wiki page once we finish.
 
-## Demo Videos:
+# Demo Videos First Milestone:
 
-### Control unit: https://youtu.be/_R8E__G3rLY
-### Hallway unit: https://drive.google.com/file/d/1LbL7LdtcYgN_8OKbb80ukJCqRX-63Dz0/view?usp=sharing
+-  Control unit: https://youtu.be/_R8E__G3rLY
+-  Hallway unit: https://drive.google.com/file/d/1LbL7LdtcYgN_8OKbb80ukJCqRX-63Dz0/view?usp=sharing
+
+# Demo Videos Final Milestone:
+
+-  
 
 ## Github repo:
 https://github.com/ramyelgendi/ES-Project2
