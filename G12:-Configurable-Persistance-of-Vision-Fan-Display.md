@@ -58,7 +58,7 @@ The ESP32 was programmed using PlatformIO with IoT Development Framework to host
 
 ## Workarounds and challenges
 
-The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Nevertheless, this should be replaced with a much more accurate hall effect sensor and neodymium magnet.
+The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Trying to use the hall effect didn't work as the locally avilabe sensor is poor.
 
 ## Next milestone
 - Flesh out the webpage and make the display fully configurable.
@@ -84,3 +84,8 @@ The IR sensor is not quite good. It experiences many false positives; meaning a 
 - [12V battery](https://ram-e-shop.com/product/battery-li-12v-3000mah/)
 - [220Ohms resistors](https://ram-e-shop.com/product/fixed-resistances-44/)
 - [ESP32 DevKit](https://ram-e-shop.com/product/kit-esp32-esp32s/)
+
+## Refrences 
+- [ESP32 IDF documentation] (https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/)
+- [ESP32 I2C master] (http://www.lucadentella.it/en/2017/10/09/esp32-23-i2c-basic/)
+- [HTTP Requests](https://developer.mozilla.org/en-US/docs/Learn/Forms/Sending_and_retrieving_form_data)
