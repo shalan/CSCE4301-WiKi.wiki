@@ -14,15 +14,13 @@ Going into more detail, we have a long hallway with 8 LEDs acting as ceiling lig
 * Keil µVision
 
 ### Hardware
-* STM32L432KC MicroController Unit
-
-* 8x LEDs
+* 3x STM32L432KC MicroController Unit
+* 3x LEDs
 * 1x Buzzer
-* 8x PIR Sensors
+* 3x PIR Sensors
 * 4x 1K Ohm Resistors
-* 16x2 LCD Display
 * 4x4 Keypad
-* Potentiometer
+* 3x ESP WROOM-32 Chips
 
 ## System Architecture
 
@@ -32,6 +30,11 @@ Going into more detail, we have a long hallway with 8 LEDs acting as ceiling lig
 The passive infrared sensor (PIR sensor) is responsible for detecting any motion detection. Whenever any object passes by it, it sends a signal to the microcontroller that a moving object was detected. It is active high, which means that the output signal is low unless there is motion. In this setup, each PIR sensor has a corresponding LED. When a person moves, the PIR sensor produces an output signal and therefore action is taken by the MCU to produce the corresponding output signals to turn on the specified number of LEDs ahead of the moving person in the hallway. The LEDs are then turned off after a fixed amount of time after the person passes them.
 
 Click [Here](https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-proximity-motion-sensor.pdf) for Datasheet.
+
+
+###ESP WROOM-32:
+
+![System-Architecture](https://imgur.com/a/6f0TtZ3.jpg)
 
 
 ### Microcontrollers:
