@@ -65,7 +65,7 @@ This effectively eliminated any instance of an array being read from and written
 
 ## Workarounds and challenges
 
-The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Trying to use the hall effect didn't work as the locally available sensor's quality is poor.
+The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Trying to use the hall effect didn't work as the locally available sensor's quality is poor and had unsuitable sensitivity.
 
 ## Potential feature
 - Addressable RGB strip to display color images
@@ -74,17 +74,17 @@ The IR sensor is not quite good. It experiences many false positives; meaning a 
 
 ## Components
 
-- [DC motor 13k rpm](https://ram-e-shop.com/product/dc-12v-80w-13000rpm-775-motor/)
-- [Motor Driver](https://ram-e-shop.com/product/kit-l298-red/)
+- [DC motor 13k rpm](https://ram-e-shop.com/product/dc-12v-80w-13000rpm-775-motor/) to drive the blade
+- [Motor Driver](https://ram-e-shop.com/product/kit-l298-red/) to adjust the speed of the motor
 - Stand and Blade (custom fabricated)
-- [IR sensor](https://ram-e-shop.com/product/kit-object-ir/)
-- [LEDs](https://ram-e-shop.com/product/led-rr/)
-- Nucleo STM32L432KC
-- [Arduino uno](https://ram-e-shop.com/product/kit-arduino-uno/)
-- [9v Battery](https://ram-e-shop.com/product/9v-battery-energizer-alkaline/)
-- [12V battery](https://ram-e-shop.com/product/battery-li-12v-3000mah/)
-- [220Ohms resistors](https://ram-e-shop.com/product/fixed-resistances-44/)
-- [ESP32 DevKit](https://ram-e-shop.com/product/kit-esp32-esp32s/)
+- [IR sensor](https://ram-e-shop.com/product/kit-object-ir/) to detect a rotation
+- [LEDs](https://ram-e-shop.com/product/led-rr/) as pixels for the display
+- Nucleo STM32L432KC to drive the display
+- [Arduino uno](https://ram-e-shop.com/product/kit-arduino-uno/) to adjust the speed of the blade motor
+- [9v Battery](https://ram-e-shop.com/product/9v-battery-energizer-alkaline/) to power the components on the blade
+- [12V battery](https://ram-e-shop.com/product/battery-li-12v-3000mah/) to power the on blade components
+- [220Ohms resistors](https://ram-e-shop.com/product/fixed-resistances-44/) to drive the LED
+- [ESP32 DevKit](https://ram-e-shop.com/product/kit-esp32-esp32s/) as a webserver
 
 ## Refrences 
 - [IDF documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/)
