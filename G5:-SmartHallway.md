@@ -21,6 +21,11 @@ SmartHallway is the future for smart buildings. Our project idea revolves around
 * 4x4 Keypad
 * 3x ESP WROOM-32 Chips
 
+## How to build
+- First, in arduino files run the "GetReceiverBoardMAC" code to get the server's Mac address then paste it in the sender's code (also in arduino), specifically in the following files: "ESP32Node" and "ESP32EntranceExit"
+
+- Make sure to change all WiFi SSID and passwords in the code.
+- Run all of the arduino codes first, then connect to the STM using the connections shown in circuit diagram. 
 ## System Architecture
 
 ![System-Architecture](https://i.imgur.com/W02nOae.png)
@@ -30,7 +35,7 @@ The passive infrared sensor (PIR sensor) is responsible for detecting any motion
 
 Click [Here](https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-proximity-motion-sensor.pdf) for Datasheet.
 
-### ESP WROOM-32:
+### ESP-32S NodeMCU:
 
 The programmable chip is used to connect the nodes (which are the STM boards used on different computers) using Wifi. The Chip was programmed on Arduino IDE just to send and receive data. No computation was done on this board, they were all done on the STM32.
 
@@ -50,28 +55,35 @@ Going into more detail, we have three central nodes: the server node, the entran
 
 ![Circuit-Design](https://i.imgur.com/ngX2gVb.png)
 
-## Technical Challenges
+## Limitations
+
+### Current:
+* Delay between ESP32s
+* PIR Sensor was used for the LEDs node but it stopped working at the last moments so we had to use IR sensors also on LED node. The code can be modified easily for PIR.
+* We only found 3 ESP32 nodes, therefore, we tried to fit our code (specially in demo) to work with 3. That is why we built our code in a modular way so that if we need to add more LEDs, we will just upload the LEDs code and it will work. Same thing if we want to add another entrance/exit for the hallway, we will just replicate the EntranceExit Node.
 
 ### Solved:
 * We were not able to use IR transmitters and receivers LEDs(needed a lens to direct the IR rays uniformly), is we used the IR Sensor Module
 * We used the PIR sensor (motion detector) which had unfamiliar aspects that we needed to setup such as sensitivity and delay
 * We used a 4x4 keypad which requires not so simple connections, so we developed a class for it to detect the GPIO pins connected to the rows and columns and outputs the corresponding key pressed in an array.
 * We used ESP32 to send and receive via ESP-Now protocol, which works on WiFi.
+* Our ESP32 chip had a bug that the code was not being uploaded to it. We fixed it by connecting a 10microF capacitor to the enable pin.
 
 ### Future Work:
 * Fix delay between ESP32 sending and receiving
 * Upload data on web server instead of displaying over terra-term
+* Modify PIR code for LED node.
 
 ## Current Status:
 
 - We changed our web server chip from ESP8266 to ESP32 and we will use Arduino IDE to set up the web server, but all computations and other components will be linked to the stm32. We are currently working on the flow and will update the wiki page once we finish.
 
-# Demo Videos First Milestone:
+## Demo Videos First Milestone:
 
 -  Control unit: https://youtu.be/_R8E__G3rLY
 -  Hallway unit: https://drive.google.com/file/d/1LbL7LdtcYgN_8OKbb80ukJCqRX-63Dz0/view?usp=sharing
 
-# Demo Videos Final Milestone:
+## Demo Video Final Milestone:
 
 -  
 
