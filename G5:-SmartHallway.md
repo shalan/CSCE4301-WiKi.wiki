@@ -34,7 +34,7 @@ Click [Here](https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-p
 
 ### ESP WROOM-32:
 
-![System-Architecture](https://i.imgur.com/a/6f0TtZ3.jpg)
+![System-Architecture](https://i.imgur.com/a/6f0TtZ3.png)
 
 
 ### Microcontrollers:
