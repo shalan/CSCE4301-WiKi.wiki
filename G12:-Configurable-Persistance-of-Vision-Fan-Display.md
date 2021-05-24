@@ -54,7 +54,9 @@ We keep track of the period of a single rotation with an IR sensor that triggers
 These events all happen according to interrupts. The updating of sectors occurs through an update interrupt; making sure every sector takes exactly the same amount of time. A capture interrupt is used to know when the IR sensor triggers.
 
 The ESP32 was programmed using PlatformIO with IoT Development Framework to host the web page, receive input from the user and send it to the Nucleo as an I2C master. 
+
 We set up a web server with a very minimalistic  UI to avoid high power consumption. It can be accessed by typing the IP of the ESP32 on your local network. This will send a GET request that will load the page. The input form sends a POST request to the ESP32, and with some string manipulation, we will have the user message. To improve the performance and reduce the overhead, we implemented this web server using ESP-IDF, not Arduino libraries. 
+
 For the I2C master to work, it uses a command link which is a logical element containing all the actions that are needed to interact with the slave. The link is basically a queue and the commands should be queued to it. I2C master sends queued commands and The task will be blocked until all the commands have been sent out.
 
 To avoid tearing and corruption when updating the currently displayed text, we implemented a double buffer; similar to what is used to implement vertical sync in monitors. Essentially, the text being displayed is being read from 1 array and the text being sent to the Nucleo is being written to a different array. When the transfer is complete, we switch the 2 arrays so that the one with the new text is used to display the image and the array with the old text is used to store the next string being sent.
