@@ -8,9 +8,9 @@ A novel approach to creating images is through a Persistance Of Vision (POV) fan
 Essentially, it is a fixture of a platform mounted on a motor that spins at high speeds so that you can no longer see the individual LED lights.
 Then, the LEDs would light up at certain intervals so that it seems to the human eye that there is 1 cohesive image.
 
-Beyond this base functionality, there can be a webpage that allows a user to input a string of text or perhaps even an image that will be correctly processed and displayed on the POV display.
+Beyond this base functionality, there can be a webpage that allows a user to input a string of text that will be correctly processed and displayed on the POV display.
 
-This display can have the ability to not only display text, including a digital clock, but also any art such as an analogue clock.
+This display can have the ability to not only display text, including a digital clock, but also any art such as an analog clock.
 
 The display should also be able to support any speed of rotation and be able to cope with dynamically changing it.
 
@@ -22,9 +22,9 @@ The IR sensor is needed since we are using a dumb DC motor to drive the blade so
 To resolve this, we use an IR sensor to keep track of how much time a single revolution takes.
 
 The ESP32 MCU is there so that it can communicate with the Nucleo, updating it with new visuals requested by the user.
-The ESP32 will also serve the front end to the user in the form of a webpage where they can enter new text or graphics.
+The ESP32 will also serve the front end to the user in the form of a webpage where they can enter new text.
 
-Beyond the blade, the DC motor is operates using a motor driver so that we can control its speed.
+Beyond the blade, the DC motor operates using a motor driver so that we can control its speed.
 This speed control is carried out very simply with an Arduino that is only there to supply the motor driver with a PWM signal so we can dynamically change the speed of the motor.
 
 ![architecture of system](https://github.com/solomspd/Embedded-Project-2/blob/master/proposals/schematic.png)
@@ -34,7 +34,7 @@ This speed control is carried out very simply with an Arduino that is only there
 - Synchronizing the display with the period of a single revolution of the motor so the image can appear to stay in place.
 
 ## Limitations
-- Distortion will be induced in any image that we attempt to display. This distortion is due to the fact that the LEDs are of different distances from the centre of the rotating circle. So, LEDs that are far from the centre will have a bigger arc to move within. For example, when displaying the letter E, the upper edge will look wider than the lower ones.
+- Distortion will be induced in any image that we attempt to display. This distortion is due to the fact that the LEDs are of different distances from the center of the rotating circle. So, LEDs that are far from the center will have a bigger arc to move within. For example, when displaying the letter E, the upper edge will look wider than the lower ones.
 
 - The length and resolution of messages capable of being displayed. We can update the LEDs only as fast as the MCU allows and remains readable. Thus, we can allow only a specific number of letters based time each letter takes to display. The resolution of a character is limited according to the number of LEDs on the rotating edge.
 
@@ -52,6 +52,8 @@ This allows us to create an array, each 8-bits (a bit for the state of each LED)
 We keep track of the period of a single rotation with an IR sensor that triggers every time it approaches the stand. Capturing the time between these triggers can allow to know the RPM and accordingly how much time each sector should take up.
 
 These events all happen according to interrupts. The updating of sectors takes place through an update interrupt; making sure every sector takes exactly the same amount of time. A capture interrupt is used to know when the IR sensor triggers.
+
+
 
 ## Workarounds and challenges
 
