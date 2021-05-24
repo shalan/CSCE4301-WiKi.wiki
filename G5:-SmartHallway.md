@@ -32,9 +32,9 @@ The passive infrared sensor (PIR sensor) is responsible for detecting any motion
 Click [Here](https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-proximity-motion-sensor.pdf) for Datasheet.
 
 
-###ESP WROOM-32:
+### ESP WROOM-32:
 
-![System-Architecture](https://imgur.com/a/6f0TtZ3.jpg)
+![System-Architecture](https://i.imgur.com/a/6f0TtZ3.jpg)
 
 
 ### Microcontrollers:
