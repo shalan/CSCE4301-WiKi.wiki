@@ -1,7 +1,7 @@
 ## Authors:
-* (Eman Negm)[https://github.com/emannegm9]
-* (Ramy ElGendi)[https://github.com/ramyelgendi]
-* (Salma Wafa)[https://github.com/salmawafa]
+* [Eman Negm](https://github.com/emannegm9)
+* [Ramy ElGendi](https://github.com/ramyelgendi)
+* [Salma Wafa](https://github.com/salmawafa)
 
 ## Proposed Idea and Flow
 SmartHallway is the future for smart buildings. Our project idea revolves around the need to save energy and electricity. Since hallway lights are an ever-lasting reason for energy loss, we have decided to solve this problem. The idea of the SmartHallway is a hallway that has detectors to be able to tell whether people are passing or not and where they are. Based on that, it lights up an appropriate number of ceiling lights to help them see in the parts of the hallway they are passing through at any given moment in time. Otherwise, the lights are off. The hallway is monitored through a web server that shows the amount of energy consumption, how many lights are on, and how much that costs. Also, the number of people in the hallway is constantly calculated and compared to the appropriate number according to the social-distancing restrictions. If the number of people exceeds that limit, a buzzer is turned on. 
