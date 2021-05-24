@@ -44,7 +44,7 @@ This speed control is carried out very simply with an Arduino that is only there
 ![prototype image](https://github.com/solomspd/Embedded-Project-2/blob/master/proposals/front_proto.png)
 ![First Word!](https://github.com/solomspd/Embedded-Project-2/blob/master/pic1.jpeg)
 ![Second Word!](https://github.com/solomspd/Embedded-Project-2/blob/master/pic2.jpeg)
-
+![Webpage](https://cdn.discordapp.com/attachments/822888716535463946/846298184040579112/unknown.png)
 ## How it works
 The circular fan is divided up into sectors; the number of sectors is determined by the user and the speed of the STM3L432.
 Each sector defines the configuration of the LEDs for that slice.
