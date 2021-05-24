@@ -18,7 +18,7 @@ The display should also be able to support any speed of rotation and be able to 
 All logic will be placed inside the rotating blade itself so that we do not need to worry about power delivery to the MCU controller and for them to have their own independent battery rotating with them.
 So within the blade would be the LED strip, the Nucleo MCU and the ESP32 MCU.
 The Nucleo MCU will be the heart of the system, is directly connected to both the strip and an IR sensor.
-The IR sensor is needed since we are using a dumb DC motor to drive the blade so there is no way of knowing the RPM of the motor.
+The IR sensor is needed since we are using a dumb DC motor to drive the blade, so there is no way of knowing the RPM of the motor.
 To resolve this, we use an IR sensor to keep track of how much time a single revolution takes.
 
 The ESP32 MCU is there so that it can communicate with the Nucleo, updating it with new visuals requested by the user.
@@ -47,12 +47,13 @@ This speed control is carried out very simply with an Arduino that is only there
 ## How it works
 The circular fan is divided up into sectors; the number of sectors is determined by the user and the speed of the STM3L432.
 Each sector defines the configuration of the LEDs for that slice.
-This allows us to create an array, each 8-bits (a bit for the state of each LED) that defines the image to be displayed on the fan.
+This allows us to create an array, each 8-bits (a bit for the state of each LED), that defines the image to be displayed on the fan.
 
 We keep track of the period of a single rotation with an IR sensor that triggers every time it approaches the stand. Capturing the time between these triggers can allow to know the RPM and accordingly how much time each sector should take up.
 
-These events all happen according to interrupts. The updating of sectors takes place through an update interrupt; making sure every sector takes exactly the same amount of time. A capture interrupt is used to know when the IR sensor triggers.
+These events all happen according to interrupts. The updating of sectors occurs through an update interrupt; making sure every sector takes exactly the same amount of time. A capture interrupt is used to know when the IR sensor triggers.
 
+The ESP32 was programmed using PlatformIO with IoT Development Framework to host the web page, receive input from the user and send it to the Nucleo as an I2C master. We set up a web server with a very minimalistic  UI to avoid high power consumption. It can be accessed by typing the IP of the esp32 on your local network. This will send a get request that will load the page. The input form sends a post request to the ESP32, and with some string manipulation, we will have the user message. To improve the performance and reduce the overhead, we implemented this web server using ESP-IDF, not Arduino libraries. For the I2C master to work, it uses a command link which is a logical element containing all the actions that are needed to interact with the slave.
 
 
 ## Workarounds and challenges
@@ -66,7 +67,7 @@ The IR sensor is not quite good. It experiences many false positives; meaning a 
 - Add text animations
 
 ## Potential feature
-- Addressable RGB strip to display colour images
+- Addressable RGB strip to display color images
 - display custom GIFs
 
 
