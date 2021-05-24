@@ -38,7 +38,7 @@ Click [Here](https://cdn-learn.adafruit.com/downloads/pdf/pir-passive-infrared-p
 ### ESP WROOM-32:
 
 The programmable chip is used to connect the nodes (which are the STM boards used on different computers) using Wifi. The 
-![System-Architecture](https://i.imgur.com/a/6f0TtZ3.png)
+![System-Architecture]([img]https://i.imgur.com/StXU5RU.jpg)
 
 
 ### Microcontrollers:
