@@ -64,7 +64,7 @@ This effectively eliminated any instance of an array being read from and written
 
 ## Workarounds and challenges
 
-The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Trying to use the hall effect didn't work as the locally available sensor is poor.
+The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Trying to use the hall effect didn't work as the locally available sensor's quality is poor.
 
 ## Potential feature
 - Addressable RGB strip to display color images
