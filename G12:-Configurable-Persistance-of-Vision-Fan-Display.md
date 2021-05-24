@@ -58,13 +58,7 @@ The ESP32 was programmed using PlatformIO with IoT Development Framework to host
 
 ## Workarounds and challenges
 
-The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Trying to use the hall effect didn't work as the locally avilabe sensor is poor.
-
-## Next milestone
-- Flesh out the webpage and make the display fully configurable.
-- Add double buffering to eliminate tearing.
-- Currently, the prototype is mechanically held together with electrical tape and hope. Replace all of it with proper 3D printer parts.
-- Add text animations
+The IR sensor is not quite good. It experiences many false positives; meaning a single approach of the sensor would appear as 6 triggers. We solved this with "debouncing", ignoring periods between triggers that are less than a certain threshold. Trying to use the hall effect didn't work as the locally available sensor is poor.
 
 ## Potential feature
 - Addressable RGB strip to display color images
