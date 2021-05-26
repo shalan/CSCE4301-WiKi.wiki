@@ -2,19 +2,17 @@
 
 ## Project Idea 
 
-The idea behind our project is to implement a Dagu Thumper controller using a Web Server. What we essentially want to accomplish is to control the Dagu Thumper from a mobile device through WiFi. Not to mention, that we hope to also add some form of could control as well where the Thumper can be controlled from a cloud service dashboard. 
-
-Moreover, The Dagu Thumper is also going to be interfaced with an Ultrasonic Sensor that is constantly monitoring the front of the Dagu Thumper where it reads the distance between it and any obstacles in its way. This prevents any potential collisions of the Dagu Thumper and any obstacles around it such as walls, ground elements or any other hurdles.
+The idea behind our project is to implement a Dagu Thumper controller using Bluetooth. What we essentially want to accomplish is to control the Dagu Thumper from a mobile device through a Bluetooth terminal. Moreover, The Dagu Thumper is also going to be interfaced with an Ultrasonic Sensor that is constantly monitoring the front of the Dagu Thumper where it reads the distance between it and any obstacles in its way. This prevents any potential collisions of the Dagu Thumper and any obstacles around it such as walls, ground elements or any other hurdles. Finally, we would like to implement some form of speed control where the user can dictate how fast they want the Thumper to be.
 
 ## Initial Design 
 
 ### Full System Flow
 
-In this diagram, we detail how the full system will function. The flow starts with the User Interface on a mobile device or web browser. The Dagu Thumper is connected to the internet via the ESP32. Once the ESP32 establishes a connection with the internet, it obtains its own IP address. From there, the user has two methods in order to connect to the ESP. The first method will be by connecting to the ESP directly (locally from the same network) by inputting the ESP32 IP address in the browser URL to which they are going to be met with a web page hosted by the ESP in which they can control the Thumper. The other method will be by accessing the ESP through the cloud. This will be done by accessing the chosen cloud service's dashboard and issuing commands to the Thumper from there. 
+In this diagram, we detail how the full system will function. The flow starts with the User Interface on a mobile device. The Dagu Thumper is connected to a Blueooth module which makes it detectable by other Bluetooth devices. Once the module establishes a connection with the user's device, the user can start issuing commands to the Thumper. There are 6 different commands that the user can issue; moving forward, backwards, right and left, stopping and finally increasing or decreasing the speed. 
 
-All commands will be handled by the ESP and sent to the Nucleo Microcontroller that is interfaced with the Dagu Thumper. The Nucleo board is also interfaced with an ultrasonic sensor that is fitted at the forefront of the Thumper in order to detect any obstacles it might collide into. If the sensor detects any hurdles it will bring the Thumper to a complete stop.
+All commands will be relayed by the Bluetooth module to the Nucleo Microcontroller that is interfaced with the Dagu Thumper. The Nucleo board is also interfaced with an ultrasonic sensor that is fitted at the forefront of the Thumper in order to detect any obstacles it might collide into. If the sensor detects any hurdles it will bring the Thumper to a complete stop. The Microcontroller will process the command (in the form of a character; more info on that in the project Git Repo) that came from the Bluetooth module and issue the necessary commands to the Thumper in order to move it accordingly.
 
-![System Flow](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Application%20Flow.JPG?raw=true)
+![System Flow](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Application%20Flow.PNG?raw=true)
 
 ### Hardware Interfacing
 
