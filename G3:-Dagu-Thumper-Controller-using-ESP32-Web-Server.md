@@ -106,7 +106,9 @@ Implementing the speed control feature
 
 ### References
 
-There are no references that have been used at this time.
+- STM32L432KC Datasheet : https://www.st.com/resource/en/datasheet/stm32l432kc.pdf
+- STM32L$ HAL Library : https://www.st.com/resource/en/user_manual/dm00173145-description-of-stm32l4l4-hal-and-lowlayer-drivers-stmicroelectronics.pdf
+- Pololu Trex Motor Controller Datasheet : https://www.pololu.com/docs/pdf/0J1/TReX.pdf
 
 ## Project Authors:
  
