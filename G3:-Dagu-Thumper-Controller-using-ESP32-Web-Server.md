@@ -28,7 +28,7 @@ Finally, for speed control, the STM32 will store the commands that were relayed 
 
 This is what the final product looks like. As you can see the Thumper has the ultrasonic sensor set up at the front of the Chassis to detect any obstacles ahead of it. Moreover, the entire circuitry is power by portable battery pack, while the Dagu Thumper is powered by a 10000 mAh LiPo Battery. All the system functionalities were working as expected, and the Thumper was able to respond to any command without failure. The bluetooth module was not very powerful and the user had to remain at a distance of around 3 to 4 meters in order to stay connected to the Thumper.
 
-FreeRTOPS was not used for this project, since we did not have the time to implement all of the necessary tasks properly.
+FreeRTOS was not used for this project, since we did not have the time to implement all of the necessary tasks properly.
 
 ![Ultrasonic Sensor](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/US%20on%20Thumper.jpg?raw=true)
 
