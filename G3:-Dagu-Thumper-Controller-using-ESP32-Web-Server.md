@@ -1,4 +1,4 @@
-# Dagu Thumper Controller using ESP32 Web Server
+# Dagu Thumper Controller
 
 ## Project Idea 
 
