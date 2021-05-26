@@ -54,6 +54,20 @@ The entire system will be integrated together and we will have implemented and s
 #### MS3 - Additional Features
 Implementing the speed control feature
 
+## Technical Challenges
+
+- Linking the Bluetooth module & the STM32 together using UART
+- Charging the Dagu Thumper battery
+- Making sure the commands are only sent to the Thumper once
+- Setting up speed control
+
+## Future Work
+
+- Setting up sensors on all sides to introduce spatial awareness
+- Introducing a self driving system, where the Thumper can navigate an area autonomously without colliding
+- Connecting camera to our System to allow for Remote control of the thumper
+- Emulate modern vehicles and implement a self parking system
+
 ## System Features
 
 - Thumper control via Bluetooth
@@ -78,12 +92,17 @@ Implementing the speed control feature
 
 ## Resources & References
 
+### Github Repository
+
+- Repository Link : https://github.com/TheRealStraits/CSCE4301-Project-2
+
 ### Resources
 
 - Github Repository : https://github.com/TheRealStraits/CSCE4301-Project-2
 - Project Proposal Video : https://drive.google.com/file/d/1jW4KzDAYhKMScj7hfQAD8ujCGsgFxqV4/view?usp=sharing
 - Project Proposal Presentation : https://docs.google.com/presentation/d/1I3anrDK2ykZDB3A3sIEO6Q_jjPMRf2CL5wisl5256LE/edit?usp=sharing
 - Project Final Presentation Video : https://drive.google.com/file/d/1gkUv7B809ixWi0IsKn23aPVpXlXW0pKN/view?usp=sharing
+- Project Demonstration Videos : 
 
 ### References
 
