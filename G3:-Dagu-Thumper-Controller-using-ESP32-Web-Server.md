@@ -29,50 +29,52 @@ Finally, for speed control, the STM32 will store the commands that were relayed 
 ### Inputs
 
 - Movement commands from the HM-10 Blueooth module as bytes
+- Echo measurements from the Ultrasonic sensor
 
 ### Processing 
 
-1. Data incoming from the server or the cloud are processed and converted into characters
-2. The characters are sent via the UART from the ESP32 to the Nucleo board
+1. Data incoming from the bluetooth module are processed and converted into characters
+2. The characters are sent via the UART from the module to the Nucleo board
 3. The Nucleo board takes the character input and issues the proper movement commands to the Dagu Thumper using the UART
-4. The ultrasonic takes distance readings every 500 ms and stops the Thumper in case any obstacles are detected at a certain distance
+4. The Nucleo increases the speed of the Thumper if the same command is issued twice in succession
+5. The ultrasonic takes distance readings every 50 ms and stops the Thumper in case any obstacles are detected at a certain distance
 
 ### Outputs
 
 - Dagu Thumper movement in the desired direction
 - Dagu Thumper avoiding collisions with any obstacles
+- Dagu Thumper speed control
 
 ## Project Milestones
 
 #### MS1 - Full Hardware Interfacing (Ultrasonic Sensor & Dagu Thumper) 
 The Thumper and Ultrasonic sensor will have been interfaced with the Nucleo board and collision detection will be implemented
-#### MS2 - Web Server Setup and ESP Interfacing
-The ESP32 will be fully set up as a Web Server and will be able to send commands to the STM32 Nucleo board
-#### MS3 - Full System Integration & Cloud Integration
-The entire system will be integrated together and we will have implemented and set up the cloud control in the ESP32
+#### MS2 - Full System Integration
+The entire system will be integrated together and we will have implemented and set up the bluetooth module
+#### MS3 - Additional Features
+Implementing the speed control feature
 
 ## System Features
 
-- Thumper control via a Web Server using the ESP32
-- Thumper control via a Cloud Server using an IoT cloud service
-- Thumper monitoring via a Web Server using the ESP32
+- Thumper control via Bluetooth
 - Thumper collision avoidance using the ultrasonic sensor
+- Thumper speed control
 
 ## Required Components
 
 ### Hardware:
  
 * STM32 Nucleo Board (L432KC)
-* ESP32 Node
+* HM-10 Bluetooth Module
 * HC-SR04 Ultrasonic Sensor 
 * Dagu Thumper
 * Pololu TReX Motor Controller
+* Android Mobile Phone
 
 ### Software:
  
 * CubeMX
 * Keil uVision
-* Arduino IDE
 
 ## Resources & References
 
@@ -80,7 +82,8 @@ The entire system will be integrated together and we will have implemented and s
 
 - Github Repository : https://github.com/TheRealStraits/CSCE4301-Project-2
 - Project Proposal Video : https://drive.google.com/file/d/1jW4KzDAYhKMScj7hfQAD8ujCGsgFxqV4/view?usp=sharing
-- Project Proposal Presentation: https://docs.google.com/presentation/d/1I3anrDK2ykZDB3A3sIEO6Q_jjPMRf2CL5wisl5256LE/edit?usp=sharing
+- Project Proposal Presentation : https://docs.google.com/presentation/d/1I3anrDK2ykZDB3A3sIEO6Q_jjPMRf2CL5wisl5256LE/edit?usp=sharing
+- Project Final Presentation Video : https://drive.google.com/file/d/1gkUv7B809ixWi0IsKn23aPVpXlXW0pKN/view?usp=sharing
 
 ### References
 
