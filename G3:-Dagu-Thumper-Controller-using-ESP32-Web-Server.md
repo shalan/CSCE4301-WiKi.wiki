@@ -123,9 +123,9 @@ Implementing the speed control feature
 
 ## Project Authors:
  
-* Ashraf Ibrahim         900152964 
-* Nourhan Mokbel         900162020
-* Saif El Din Abbas      900161322
+* Ashraf Ibrahim       
+* Nourhan Mokbel         
+* Saif El Din Abbas     
 
 
 #### Extra Notes 
