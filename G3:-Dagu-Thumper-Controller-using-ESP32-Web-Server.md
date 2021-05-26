@@ -16,18 +16,19 @@ All commands will be relayed by the Bluetooth module to the Nucleo Microcontroll
 
 ### Hardware Interfacing
 
-The way in which we are going to be interfacing our hardware is pretty straightforward. We have two processing elements that need to be connected to each other; the ESP32 & the STM32 Nucleo. While both elements are considered microcontrollers, the main processing unit will be the STM32. Essentially, the ESP is only set up as a Web Server which retrieves any information coming to it and relays it to the Nucleo board for processing. Both of these components will be interfaced to each other using asynchronous communication via UART2. 
+The way in which we are going to be interfacing our hardware is pretty straightforward. We have two processing elements that need to be connected to each other; the Bluetooth module (HM-10) & the STM32 Nucleo. The main processing unit will be the STM32. Essentially, the Bluetooth is only set up as a gateway which retrieves any information coming to it and relays it to the Nucleo board for processing. Both of these components will be interfaced to each other using asynchronous communication via UART1. 
 
-As for the rest of the components; the ultrasonic sensor and the Thumper, they will be interfaced exclusively with the Nucleo board. Any information coming to the Nucleo from the ESP32 will be processed and relayed as movement commands to the Dagu Thumper. Moreover, the ultrasonic sensor will be interface with Nucleo through regular GPIO input and output pins. The ultrasonic sensor's echo pin will be connected to a Timer channel pin on the STM32 set in input capture mode. This aids us in capturing when the Echo pin was triggered and when it was disabled. The ultrasonic sensor will be sending distance measurements to the Nucleo board every 500ms.
+As for the rest of the components; the ultrasonic sensor and the Thumper, they will be interfaced exclusively with the Nucleo board. Any information coming to the Nucleo from the HM-10 will be processed and relayed as movement commands to the Dagu Thumper. Moreover, the ultrasonic sensor will be interfaced with the Nucleo through regular GPIO input and output pins. The ultrasonic sensor's echo pin will be connected to a Timer channel pin on the STM32 set in input capture mode. This aids us in capturing when the Echo pin was triggered and when it was disabled. The ultrasonic sensor will be sending distance measurements to the Nucleo board every 50ms.
 
-![System Flow](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Hardware%20Interface.JPG?raw=true)
+Finally, for speed control, the STM32 will store the commands that were relayed to it by the HM-10 in a memory buffer, in order to remember the last commands. If the user was to input the same command twice in succession (notably the forward command), this will increment the speed at which the Dagu Thumper operates. Otherwise, it will just process the command normally. Furthermore, the user also has the ability to decrease the speed of the Thumper if they wish using a special command.
+
+![System Flow](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Hardware%20Interface.PNG?raw=true)
 
 ## System Inputs & Outputs
 
 ### Inputs
 
-- Movement commands from the cloud in the form of JSON Objects
-- Movement commands from the Web Server
+- Movement commands from the HM-10 Blueooth module as bytes
 
 ### Processing 
 
