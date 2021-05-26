@@ -275,8 +275,6 @@ Not using FreeRTOS was a compromise between the system complexity versus its sta
 
 [Final system working Presentation Video](https://drive.google.com/file/d/1DP7ZXKHaYc8dApzmEjHeYnpTyuE7WUV4/view?usp=sharing)
 
-[Final Demo Presentation Video](https://drive.google.com/file/d/1DP7ZXKHaYc8dApzmEjHeYnpTyuE7WUV4/view?usp=sharing)
+[Final Demo Presentation Video](https://drive.google.com/file/d/1udUhbroGyEFzpP8eViLb2a7bpc-aLlgq/view?usp=sharing)
 
 [Slides](https://docs.google.com/presentation/d/1-mAV8R1xnsgdCC_5jdVkTzcj8KsvIuzWH_uqOgVHZxU/edit#slide=id.gdccce0e770_0_455)
-
-
