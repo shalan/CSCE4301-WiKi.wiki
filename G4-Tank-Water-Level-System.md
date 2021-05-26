@@ -124,16 +124,15 @@ It carries a metal protection cap filled with silicon gel to ensure protection a
 
 ![Picture1](https://user-images.githubusercontent.com/75340968/119527759-ecb9df80-bd80-11eb-94e4-bd9022257450.png)
 
-* 10 - 1100 mbar absolute pressure range
-* 6 coefficients for software compensation stored on-
-chip
-* Piezoresistive silicon micromachined sensor
-* Integrated miniature pressure sensor 6.2 x 6.4 mm
-* 16 Bit ADC
-* 3-wire serial interface
+* Pressure linear range: 10 - 1100 mbar
+* SPI serial interface used for all communications with a microcontroller
+* Integrated pressure sensor small sized (6.2 x 6.4 mm)
 * 1 system clock line (32.768 kHz)
-* Low voltage and low power consumption
-* High Endurance (HE version)
+* 16 Bit ADC
+* Power Saver
+* Low voltage
+* Durable
+
 
 ## Block Diagram
 ![WhatsApp Image 2021-05-25 at 5 22 41 PM](https://user-images.githubusercontent.com/75340968/119525363-b9765100-bd7e-11eb-8834-3c9c7e4ca9ce.jpeg)
@@ -180,7 +179,7 @@ Since the gravitational field and density of water are constants, we are able to
 ![Screen Shot 2021-05-25 at 7 48 35 PM](https://user-images.githubusercontent.com/75340968/119544968-8ccc3480-bd92-11eb-9a56-9ee33d4e272b.png)
 
 ## Future Work
-For future Engineers, the system can include a message that will be sent to the particular authorized person when the water level is below the required level. 
+For future engineers, the system can include a message that will be sent to the particular authorized person when the water level is below the required level. 
 
 We believe that our project is beneficial as the world’s water resources become increasingly stressed, so our tank water level monitoring system become more crucial. It is possible for future work to be utilized in a centralized control of all the dams using wireless technology under the control of the government which would be beneficial to the whole country.
 
