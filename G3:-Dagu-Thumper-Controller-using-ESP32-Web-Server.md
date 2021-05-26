@@ -4,9 +4,9 @@
 
 The idea behind our project is to implement a Dagu Thumper controller using Bluetooth. What we essentially want to accomplish is to control the Dagu Thumper from a mobile device through a Bluetooth terminal. Moreover, The Dagu Thumper is also going to be interfaced with an Ultrasonic Sensor that is constantly monitoring the front of the Dagu Thumper where it reads the distance between it and any obstacles in its way. This prevents any potential collisions of the Dagu Thumper and any obstacles around it such as walls, ground elements or any other hurdles. Finally, we would like to implement some form of speed control where the user can dictate how fast they want the Thumper to be.
 
-## Initial Design 
+## Project Design 
 
-### Full System Flow
+### System Architecture
 
 In this diagram, we detail how the full system will function. The flow starts with the User Interface on a mobile device. The Dagu Thumper is connected to a Blueooth module which makes it detectable by other Bluetooth devices. Once the module establishes a connection with the user's device, the user can start issuing commands to the Thumper. There are 6 different commands that the user can issue; moving forward, backwards, right and left, stopping and finally increasing or decreasing the speed. 
 
@@ -22,7 +22,18 @@ As for the rest of the components; the ultrasonic sensor and the Thumper, they w
 
 Finally, for speed control, the STM32 will store the commands that were relayed to it by the HM-10 in a memory buffer, in order to remember the last commands. If the user was to input the same command twice in succession (notably the forward command), this will increment the speed at which the Dagu Thumper operates. Otherwise, it will just process the command normally. Furthermore, the user also has the ability to decrease the speed of the Thumper if they wish using a special command.
 
-![System Flow](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Hardware%20Interface.PNG?raw=true)
+![Hardware Interface](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Hardware%20Interface.PNG?raw=true)
+
+### Development 
+
+This is what the final product looks like. As you can see the Thumper has the ultrasonic sensor set up at the front of the Chassis to detect any obstacles ahead of it. Moreover, the entire circuitry is power by portable battery pack, while the Dagu Thumper is powered by a 10000 mAh LiPo Battery. All the system functionalities were working as expected, and the Thumper was able to respond to any command without failure. The bluetooth module was not very powerful and the user had to remain at a distance of around 3 to 4 meters in order to stay connected to the Thumper.
+
+![Ultrasonic Sensor](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/US%20on%20Thumper.jpg?raw=true)
+
+![Motor Controller](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Thumper%20Controller.jpg?raw=true)
+
+![Final Product](https://github.com/TheRealStraits/CSCE4301-Project-2/blob/main/Diagrams/Full%20Thumper.jpg?raw=true)
+
 
 ## System Inputs & Outputs
 
@@ -102,7 +113,7 @@ Implementing the speed control feature
 - Project Proposal Video : https://drive.google.com/file/d/1jW4KzDAYhKMScj7hfQAD8ujCGsgFxqV4/view?usp=sharing
 - Project Proposal Presentation : https://docs.google.com/presentation/d/1I3anrDK2ykZDB3A3sIEO6Q_jjPMRf2CL5wisl5256LE/edit?usp=sharing
 - Project Final Presentation Video : https://drive.google.com/file/d/1gkUv7B809ixWi0IsKn23aPVpXlXW0pKN/view?usp=sharing
-- Project Demonstration Videos : 
+- Project Demonstration Videos : https://drive.google.com/drive/folders/1NMwUzRIaQVBFp5LmWZcDhNTx5rzMnmeL?usp=sharing
 
 ### References
 
