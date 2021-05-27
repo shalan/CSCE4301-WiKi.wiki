@@ -2,22 +2,20 @@
 In this project, a fitness band is going to be implemented using the Nucleo STM32L432KC micro-controller and a group of sensors. The fitness band is going to collect the following information: 
 * Heart Rate
 * Temperature
-* Humidity
 * Number of steps
-The collected information is going to be displayed on the LCD monitor. There is going to be a threshold for the heart rate, if this threshold is exceeded, there is going to be an alarming sound produced to warn the user. 
-
+The collected information is going to be displayed on the LCD monitor. 
+The steps and heart rate will be displayed on a web server.
+A LED is blinked if the daily goal is reached.
 ## Components Needed
 ### Hardware Components
 * Heart Rate Monitoring: 
-    * MAX30100
     * MAX30102
-    * AD8232
 * Temperature Sensor and RTC: DS3231(I2C)
-* Humidity: DHT11 sensor 
 * Accelerometer: ADXL 345 (I2C) 
 * LCD Monitor: 0.96 OLED Display
 * Nucleo STM32
-* Buzzer 
+* ESP32
+* LED
 ### Software Components
 * CubeMX
 * Keil uVision
