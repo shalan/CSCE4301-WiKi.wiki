@@ -4,9 +4,14 @@ In this project, a fitness band is going to be implemented using the Nucleo STM3
 * Temperature
 * Number of steps
 
-The collected information is going to be displayed on the LCD monitor. 
+The collected information is going to be displayed on the LED monitor. 
 The steps and heart rate will be displayed on a web server.
 A LED is blinked if the daily goal is reached.
+
+## System Diagram
+
+<img src="https://i.ibb.co/WfHNXXK/192120545-559483108372919-4248482154184749217-n.png"/>
+
 ## Components Needed
 ### Hardware Components
 * LCD Monitor: 0.96 OLED Display
@@ -14,6 +19,8 @@ A LED is blinked if the daily goal is reached.
 * ESP32
 * LED
 * ### DS3231:
+![alt text](https://cdn.shopify.com/s/files/1/0672/9409/products/ds3231-rtc.png?v=1578177227)
+
 •The DS3231 is a low-cost, extremely accurate I2C real-time clock (RTC) with an integrated temperature-compensated crystal oscillator (TCXO) and crystal. 
 It incorporates a battery input and maintains accurate timekeeping when main power to the device is interrupted. 
 The clock operates in either the 24-hour or 12-hour format with an active-low AM/PM indicator. The DS3231 RTC has a built-in alarm functions as well as a temperature sensor. 
@@ -72,6 +79,8 @@ The DS3231 has a Real-Time clock that counts seconds, minutes, hours, date of th
 •	Then, it is passed to hexaToAscii function to convert the value into Ascii so that it could be displayed.
 
 * ## Heart Rate Sensor (MAX30102)
+<img src="https://electropeak.com/pub/media/catalog/product/cache/fa232c603e0403143aafcf902b42df2f/_/s/_s_e_sen-22-005-1.jpg" width="400" height="400" />
+
 * MAX30102 is a pulse oximeter that we use to measure the heart rate of the user.
 * The sensor shines a light through the skin, then reads back the reflected light to measure the blood flow.
 * The measured blood flow indicates how many beats per minute there are.
@@ -88,6 +97,8 @@ The DS3231 has a Real-Time clock that counts seconds, minutes, hours, date of th
 * So we multiply (samples/minute) *  (samples/beat) to get beats/minute (bpm).
 
 * ## ESP32:
+<img src="https://images-na.ssl-images-amazon.com/images/I/61RixSStGBL._AC_SL1000_.jpg" width="400" height="400" />
+
 * We are using the ESP32 as a webserver to display our sensor readings that we get from the stm32 MCU.
 * First we get the values we want to send from the stm32 and send them over UART each with an id to identify which value is being sent.
 * In our case we sent 1 for the heart rate and 2 for the number of steps.
@@ -96,6 +107,8 @@ The DS3231 has a Real-Time clock that counts seconds, minutes, hours, date of th
 * The page auto refreshes every 2 seconds to make sure the current displayed values are always up to date.
 
 * ## Accelerometer: ADXL 345 (I2C) 
+<img src="https://components101.com/asset/sites/default/files/components/ADXL345-Accelerometer-Module.jpg" width="500" height="333" />
+
 ### Description:
 • The ADXL345 is a low-power, complete 3-axis Micro Electro-Mechanical System. 
 
@@ -164,9 +177,12 @@ Link to Video: https://drive.google.com/file/d/1NLI5KUsdD9AfIiT6ZDZ2axOaACTywNjs
 ## Prototype Demo Video:
 https://drive.google.com/file/d/1Rvp0v-eiQUCg7r-bVMzAHm0exDvMAFfP/view?usp=sharing
 ## Final Circuit:
-![alt text](https://i.ibb.co/qRZfqtR/Picture1.png)
+![alt text](https://i.ibb.co/Zz3Zzbt/192102916-497275594932144-2805342142864678019-n.png)
 ## Final Demo:
 https://drive.google.com/file/d/1EmY8mwXyZJKOsBeBLNb0nM642s4Nr5P8/view?usp=sharing
+
+## Final Presentation:
+https://drive.google.com/drive/folders/1krpi-uHM0iI3UUIrVHf4TGSxWjNYV5SS?usp=sharing
 
 ## Conclusion
 * We implemented a prototype for a fit band that measures ambient temperature, heart rate and number of steps. 
