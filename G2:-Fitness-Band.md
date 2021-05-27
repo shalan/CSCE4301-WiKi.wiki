@@ -46,10 +46,10 @@ It is a Digital Temperature Sensor with ±3°C accuracy.
 
 •	Then, the final value of temperature is calculated by adding the value of the MSB of temperature to the shifted by 6 LSB value and multiplying it by 0.25
 
-* ### RTC : DS3231(I2C)
-## Operation:
+* ## RTC : DS3231(I2C)
+### Operation:
 The DS3231 has a Real-Time clock that counts seconds, minutes, hours, date of the month, month, day of the week, and year, with leap-year compensation valid up to 2100.
-## Configuration:
+### Configuration:
 1.	Write the value of seconds to register 0x00. 
 
 2.	Use HAL_I2C_Master_Transmit to transmit the values to register 0xD0
@@ -66,7 +66,7 @@ The DS3231 has a Real-Time clock that counts seconds, minutes, hours, date of th
 
 8.	Use HAL_I2C_Receive to read the seconds, minutes, and hours values.
 
-Output:
+### Output:
 •	The output is the values of seconds, minutes, and hours in hexadecimal.
 
 •	Then, it is passed to hexaToAscii function to convert the value into Ascii so that it could be displayed.
