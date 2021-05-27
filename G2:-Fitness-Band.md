@@ -18,7 +18,14 @@ A LED is blinked if the daily goal is reached.
 * Nucleo STM32
 * ESP32
 * LED
-* ### DS3231:
+* DS3231:
+* ## Nucleo STM32L432KC:
+<img src="https://cdn-reichelt.de/bilder/web/xxl_ws/A300/NUCLEO_L432KC_01.png" width="400" height="400" />
+
+### Configuration:
+<img src="https://i.ibb.co/SJQvjpV/192257017-2994295410799858-7231297659618842066-n.png" />
+
+* ## DS3231:
 ![alt text](https://cdn.shopify.com/s/files/1/0672/9409/products/ds3231-rtc.png?v=1578177227)
 
 •The DS3231 is a low-cost, extremely accurate I2C real-time clock (RTC) with an integrated temperature-compensated crystal oscillator (TCXO) and crystal. 
