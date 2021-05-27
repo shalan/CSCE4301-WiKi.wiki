@@ -53,7 +53,7 @@ Keil uVision 5
 STM 32 Cube programmer 
 
 ## Used Architecture
-![Getting Started](Media/ES_P2_Architecture.jpg)
+![Getting Started](https://github.com/hysamah/ES_project2/tree/main/Media/ES_P2_Architecture.jpg)
 
 
 ## Interfacing with the Bluetooth module
@@ -76,19 +76,19 @@ The HC-05 modules were configured using AT commands to pair with each other and 
 - AT+UART=9600,1,0 (Select a baud rate of 9600)
 
 
- ![Bluetooth](Media/Bluetooth_config.png)
+ ![Bluetooth](https://github.com/hysamah/ES_project2/tree/main/Media/Bluetooth_config.png)
 
 
 ## Glove Controller Side
 
-![glove_mx](Media/glove_side_MX.png)
+![glove_mx](https://github.com/hysamah/ES_project2/tree/main/Media/glove_side_MX.png)
 ### Implementation Specs
 
 For this side we used 4 different peripherals of the MCU; ADC, UART, I2C, and GPIO to interface with different sensors. 
 #### ADC
 ADC1 peripheral is used to get readings from the flex sensor. The flex sensor acts like a variable resistor whose resistance changes by flexing it. It produces analog readings within a certain voltage that are handled by the ADC. Bending the sensor in different directions has a different effect on the value read from the ADC output. One direction increases the readings while the other reduces them significantly. After connecting the sensor we tested it in different voltage divider circuits until we tuned the sensor values to certain thresholds at bent and neutral positions. 
 
-![Flex](Media/Flex_sensor_connections.jpg)
+![Flex](https://github.com/hysamah/ES_project2/tree/main/Media/Flex_sensor_connections.jpg)
 
 
 #### UART 
@@ -96,7 +96,7 @@ UART1 is used in connection with the Bluetooth module in order to send the motio
 Sent over this connection is the motion value to be communicated to the Pololu motor controller. These motion values are encoded into a fixed size message which is the string values of the motion bytes. An alignment byte is sent at the beginning of the message such that the receiver can aim to receive the complete message from start to end.
   
 
-![Flex](Media/UART_msg.png)
+![Flex](https://github.com/hysamah/ES_project2/tree/main/Media/UART_msg.png)
 
 
 #### I2C 
@@ -136,12 +136,12 @@ void SysTick_Handler(void)
 
 ### Connections 
 
-![glove connections](Media/Glove_side_conn.jpg)
-![glove_mx](Media/golve_connections.png)
+![glove connections](https://github.com/hysamah/ES_project2/tree/main/Media/Glove_side_conn.jpg)
+![glove_mx](https://github.com/hysamah/ES_project2/tree/main/Media/golve_connections.png)
 
 ## Dagu 4WD Side
 
-![dagu_mx](Media/Dagu_cubeMX.jpeg)
+![dagu_mx](https://github.com/hysamah/ES_project2/tree/main/Media/Dagu_cubeMX.jpeg)
 
 ### Implementation Specs
 
@@ -203,7 +203,7 @@ The proportional–integral–derivative (PID) control loop provides angular fee
 ### Glove prototyping
 We designed a glove equipped with the specified components to ease the control of the dagu
 
-![glove_mx](Media/golve_prototype.jpeg)
+![glove_mx](https://github.com/hysamah/ES_project2/tree/main/Media/golve_prototype.jpeg)
 
 ## Final Hand-Gestures video:
 [Hand Gesture Driven Dagu Demo](https://drive.google.com/file/d/1Cj_-AGyR_HFJMkBtRRDh9JXT5KEECCbx/view?usp=drivesdk)
