@@ -133,14 +133,6 @@ Link to Video: https://drive.google.com/file/d/1NLI5KUsdD9AfIiT6ZDZ2axOaACTywNjs
 ![alt text](https://i.ibb.co/4dTQwJk/current.png)
 ## Prototype Demo Video:
 https://drive.google.com/file/d/1Rvp0v-eiQUCg7r-bVMzAHm0exDvMAFfP/view?usp=sharing
-## Technical Challenges:
-The main technical challenge we faced was in the MAX30100 sensor, which should be used for measuring the heart rate. We tried working with the sensor on our microcontroller(STM32L432KC). In order to prove that the problem was not with our code or connections, but with the sensor, we tried using the sensor with the Arduino Uno which has a much simpler IDE and has libraries for the sensor. We also tried to use the sensor with Raspberry PI 4, however, those trials were not successful. After doing some research we discovered that the main problem was with the I2C. The I2C in the MAX30100 sensor is designed for a 1.8 high voltage. That is incompatible with our microcontroller since the I2C has a logic at 5V. 
-
-![alt text](https://i.ibb.co/8gmcHkK/circ.png)
-
-MAX30100 Sensor I2C Design Problem: Proposed Solution
-In order to solve this problem, some blogs suggested removing the 3 resistors that were highlighted in the diagram and connect the SDA, SCL and the INT lines to 5V with 4.7K Ohm pull up resistors. That will be our first trial to solve the problem. If the problem is not solved, we are going to try to use the MAX30102 sensor, which is from the same family of sensors, however, we couldn’t find online sources that point out the same design problem in the sensor. 
-
-![alt text](https://i.ibb.co/xHPW3mw/circ.png)
-
-
+## Final Presentation Video:
+## Final Demo:
+https://drive.google.com/file/d/1EmY8mwXyZJKOsBeBLNb0nM642s4Nr5P8/view?usp=sharing
