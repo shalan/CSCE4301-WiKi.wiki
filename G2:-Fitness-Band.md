@@ -102,6 +102,9 @@ The DS3231 has a Real-Time clock that counts seconds, minutes, hours, date of th
 * After we get the average inter-arrival time, we can now get the heart rate by using the equation: bpm = (60*25)/avg inter-arrival.
 * We use this equation because the average interarrival time is just the average number of sample we have to wait between every peak (beat) and the next, and we have 25 samples per second so we have 25*60 samples per minute.
 * So we multiply (samples/minute) *  (samples/beat) to get beats/minute (bpm).
+* For example, if we take the diagram below, we have 3 peaks with inter-arrival times of 18 and 22.
+* The average inter-arrival time is now 20, so the heart rate is (25 * 60) / 20 = 75 bpm.
+<img src="https://i.ibb.co/PmBQfpy/192035025-1190713361379689-2014508003744052149-n.png"/>
 
 * ## ESP32:
 <img src="https://images-na.ssl-images-amazon.com/images/I/61RixSStGBL._AC_SL1000_.jpg" width="400" height="400" />
