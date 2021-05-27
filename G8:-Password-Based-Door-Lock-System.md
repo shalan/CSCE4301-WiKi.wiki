@@ -107,8 +107,18 @@ Link for presentation:
 https://drive.google.com/file/d/1gNHlCwkZpUsNdF1QvZrVAzDLdOZh-J1j/view?usp=sharing
 
 ### Milestone 3: Finalized project.
-
 Final Demo
+https://drive.google.com/file/d/1GTTRV4BRQ5Ibrempgn3UVgtp5dj9P2ku/view?usp=sharing
+
+Demo goes as following:
+
+1 - First, I choose to unlock the door and I input the correct pin numbers, so the servo motor rotates "representing unlocking the door".
+
+2 - Distances readings are taken and time remaining is updated every 2 seconds for 10 seconds period. I pass my hand in front of the sensor and the period starts over again. After the end of the period the lock locks itself. 
+
+3 - Then I test resetting the password, I enter the right pin and I am allowed to set a new pin, otherwise I see a message that I entered a wrong pin and am not allowed to change the current pin.
+
+4 - After 3 wrong pin entry trials, the buzzer goes on and produce a tone that never goes silent unless I put the right pin.   
 ### 
 
 ### References
