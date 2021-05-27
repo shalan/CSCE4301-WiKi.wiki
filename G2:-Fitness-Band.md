@@ -9,7 +9,6 @@ The steps and heart rate will be displayed on a web server.
 A LED is blinked if the daily goal is reached.
 ## Components Needed
 ### Hardware Components
-* Heart Rate Monitoring: MAX30102
 ### DS3231:
 •The DS3231 is a low-cost, extremely accurate I2C real-time clock (RTC) with an integrated temperature-compensated crystal oscillator (TCXO) and crystal. 
 It incorporates a battery input and maintains accurate timekeeping when main power to the device is interrupted. 
@@ -155,6 +154,5 @@ Link to Video: https://drive.google.com/file/d/1NLI5KUsdD9AfIiT6ZDZ2axOaACTywNjs
 ![alt text](https://i.ibb.co/4dTQwJk/current.png)
 ## Prototype Demo Video:
 https://drive.google.com/file/d/1Rvp0v-eiQUCg7r-bVMzAHm0exDvMAFfP/view?usp=sharing
-## Final Presentation Video:
 ## Final Demo:
 https://drive.google.com/file/d/1EmY8mwXyZJKOsBeBLNb0nM642s4Nr5P8/view?usp=sharing
