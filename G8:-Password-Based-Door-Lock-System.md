@@ -92,7 +92,7 @@ With the increased demand for smart systems that provides more flexibility and s
 ## Connections
 
 ![Project Final](https://user-images.githubusercontent.com/74613419/119765494-a7e29580-beb3-11eb-9f1a-e1f986071c76.jpg)
-![image](https://user-images.githubusercontent.com/74613419/119766774-eb3e0380-beb5-11eb-9f06-c46eb3cd4092.png)
+![image](https://user-images.githubusercontent.com/74613419/119776545-5e02ab00-bec5-11eb-9aa1-4e893a4e61e5.png)
 
 ## Milestones
 
