@@ -9,12 +9,16 @@ The steps and heart rate will be displayed on a web server.
 A LED is blinked if the daily goal is reached.
 ## Components Needed
 ### Hardware Components
-### DS3231:
+* LCD Monitor: 0.96 OLED Display
+* Nucleo STM32
+* ESP32
+* LED
+* ### DS3231:
 •The DS3231 is a low-cost, extremely accurate I2C real-time clock (RTC) with an integrated temperature-compensated crystal oscillator (TCXO) and crystal. 
 It incorporates a battery input and maintains accurate timekeeping when main power to the device is interrupted. 
 The clock operates in either the 24-hour or 12-hour format with an active-low AM/PM indicator. The DS3231 RTC has a built-in alarm functions as well as a temperature sensor. 
 Address and data are transferred serially through an I2C bidirectional bus.
-## Temperature Sensor: DS3231(I2C)
+* ## Temperature Sensor: DS3231(I2C)
 ### Description:
 It is a Digital Temperature Sensor with ±3°C accuracy.
 ### Operation:
@@ -42,7 +46,7 @@ It is a Digital Temperature Sensor with ±3°C accuracy.
 
 •	Then, the final value of temperature is calculated by adding the value of the MSB of temperature to the shifted by 6 LSB value and multiplying it by 0.25
 
-### RTC : DS3231(I2C)
+* ### RTC : DS3231(I2C)
 ## Operation:
 The DS3231 has a Real-Time clock that counts seconds, minutes, hours, date of the month, month, day of the week, and year, with leap-year compensation valid up to 2100.
 ## Configuration:
@@ -67,7 +71,7 @@ Output:
 
 •	Then, it is passed to hexaToAscii function to convert the value into Ascii so that it could be displayed.
 
-## Heart Rate Sensor (MAX30102)
+* ## Heart Rate Sensor (MAX30102)
 * MAX30102 is a pulse oximeter that we use to measure the heart rate of the user.
 * The sensor shines a light through the skin, then reads back the reflected light to measure the blood flow.
 * The measured blood flow indicates how many beats per minute there are.
@@ -83,7 +87,7 @@ Output:
 * We use this equation because the average interarrival time is just the average number of sample we have to wait between every peak (beat) and the next, and we have 25 samples per second so we have 25*60 samples per minute.
 * So we multiply (samples/minute) *  (samples/beat) to get beats/minute (bpm).
 
-## ESP32:
+* ## ESP32:
 * We are using the ESP32 as a webserver to display our sensor readings that we get from the stm32 MCU.
 * First we get the values we want to send from the stm32 and send them over UART each with an id to identify which value is being sent.
 * In our case we sent 1 for the heart rate and 2 for the number of steps.
@@ -91,7 +95,7 @@ Output:
 * We have our webserver hosted on the ESP32 which has our readings which we can then access over wifi on our phones.
 * The page auto refreshes every 2 seconds to make sure the current displayed values are always up to date.
 
-## Accelerometer: ADXL 345 (I2C) 
+* ## Accelerometer: ADXL 345 (I2C) 
 ### Description:
 • The ADXL345 is a low-power, complete 3-axis Micro Electro-Mechanical System. 
 
@@ -128,7 +132,7 @@ Output:
 
 4. Read values from Register 0x32 to Register 0x37 to get the acceleration values on the X, Y, and Z- axes.
 
-### Output:
+### Algorithm:
 
 •	The output values are periodically measured acceleration values on the three axes. 
 
@@ -140,11 +144,16 @@ Output:
 
 • A step is counted when the average total acceleration is more than the preset threshold value.
 
+### Algorithm Limitations:
+•	This algorithm is not accurate enough to detect the correct number of steps.
 
-* LCD Monitor: 0.96 OLED Display
-* Nucleo STM32
-* ESP32
-* LED
+•	This is because it detects all types of movement without giving consideration to the movement pattern that dictates if a step was taken.
+
+•	For example, it can detect the hand movement as a step since it is only measuring acceleration.
+
+•	To get accurate results, pattern detection machine learning algorithms will be more suitable.
+
+
 ### Software Components
 * CubeMX
 * Keil uVision
