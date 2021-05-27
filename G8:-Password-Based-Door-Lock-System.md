@@ -78,11 +78,77 @@ With the increased demand for smart systems that provides more flexibility and s
 11 - If calculated distance is less than ~ 100cm (1m) "Someone is passing", the period of 10 seconds starts over.
 ***
 
+## Servo Motor
+
+Timer Setup (with 50Hz output and 20ms cycle)
+
+My clock frequency is 4MHZ.
+
+To get 50HZ ->> 4MHz/[(1+799)(1+99)] = 50Hz 
+
+Then I need to change the duty cycle as mentioned below and according to values in data sheet to rotate the motor for 90 degrees.
+ 
+**Timer Setup**
+
+![image](https://user-images.githubusercontent.com/74613419/119799546-74683100-bedc-11eb-9ccb-62dac78262f0.png)
+
+**Coding** 
+
+![image](https://user-images.githubusercontent.com/74613419/119799259-32d78600-bedc-11eb-84a1-872045da0960.png)
+
+## LCD 
+We are using LCD 16*2 in 4 bit mode to allow more space for other peripherals in our microcontroller. In this mode we send data as upper 4bits (D4-D7) at once.
+
+### LCD APIs
+
+**LCD_INIT**
+
+![image](https://user-images.githubusercontent.com/74613419/119794384-c9557880-bed7-11eb-9fae-c84b250db28a.png)
+
+**LCD_SEND_DATA**
+
+![image](https://user-images.githubusercontent.com/74613419/119796800-f86ce980-bed9-11eb-80df-15141b946161.png)
+
+**LCD_Clear_Screen**
+
+![image](https://user-images.githubusercontent.com/74613419/119795440-c313cc00-bed8-11eb-8cd0-b4fbe6c7abfc.png)
+
+**LCD_Mark_DATA**
+
+![image](https://user-images.githubusercontent.com/74613419/119796010-49301280-bed9-11eb-8a5c-d43ceb01ce94.png)
+
+**LCD_Print_String**
+
+![image](https://user-images.githubusercontent.com/74613419/119796371-9ca26080-bed9-11eb-9b10-17dd65298d85.png)
+
+**LCD_Print_Charachter**
+
+![image](https://user-images.githubusercontent.com/74613419/119797713-c3ad6200-beda-11eb-8a11-408457a2a42c.png)
+
+**LCD_Move_Cursor**
+
+![image](https://user-images.githubusercontent.com/74613419/119798386-606fff80-bedb-11eb-9c4a-14e6f144b659.png)
+
+**LCD_Print_Start_Message**
+
+![image](https://user-images.githubusercontent.com/74613419/119798582-91503480-bedb-11eb-9a23-67a44467b964.png)
+
+**LCD_Asking_User_Input**
+
+![image](https://user-images.githubusercontent.com/74613419/119798726-b17ff380-bedb-11eb-803f-309852b3de21.png)
+
+For More Details You Can Check Links in Reference Under LCD.
+
 ## Challenges:
 * LCD communications.
 * Servo Motor application.
 * Integrating all components and using parallel timers for different purposes.
 * Surely Wiring.
+
+## Limitations and some possible modifications:
+* User cannot unlock the door without having Bluetooth on his mobile phone. "Keypad can solve this situation".
+* In case of power failure, password resets to its default value again '1,1,1,1'. "Either provide an alternative electric source in cases of emergency or provide a memory to keep passwords".
+* It is better to replace the ultrasonic sensor with infrared sensor to detect infrared radiations in the surrounding environment and detect the presence of anyone around the door, to activate auto lock.
 
 ***
 ## Flow Chart
@@ -99,16 +165,20 @@ With the increased demand for smart systems that provides more flexibility and s
 ### Milestone 1: Delivered Project Idea, initial design and needed components.
 
 Link for presentation:
-https://drive.google.com/file/d/1_QvPrNRB5fkZt5riAR7BM_xWUSAOQpFg/view?usp=sharing
+Video: https://drive.google.com/file/d/1_QvPrNRB5fkZt5riAR7BM_xWUSAOQpFg/view?usp=sharing
+
+Slides: https://drive.google.com/file/d/1qtrtT6t22YvlvgQRgkdDXzheQyB7dB2h/view?usp=sharing
 
 ### Milestone 2: Presenting current progress, issues and proposed solutions.
 
 Link for presentation:
-https://drive.google.com/file/d/1gNHlCwkZpUsNdF1QvZrVAzDLdOZh-J1j/view?usp=sharing
+Video: https://drive.google.com/file/d/1gNHlCwkZpUsNdF1QvZrVAzDLdOZh-J1j/view?usp=sharing
+
+Slides: https://drive.google.com/file/d/1dnXGEMY6RVx7bOdLDq9_yzasSQSWkWGV/view?usp=sharing
 
 ### Milestone 3: Finalized project.
 Final Demo
-https://drive.google.com/file/d/1GTTRV4BRQ5Ibrempgn3UVgtp5dj9P2ku/view?usp=sharing
+Video: https://drive.google.com/file/d/1GTTRV4BRQ5Ibrempgn3UVgtp5dj9P2ku/view?usp=sharing
 
 Demo goes as following:
 
@@ -142,8 +212,13 @@ Pictures showing some LCD outputs:
 2- HC-SR04 Datasheet
 http://web.eece.maine.edu/~zhu/book/lab/HC-SR04%20User%20Manual.pdf
 
-3- LCD 1602 Datasheet
+3- LCD
+
+1602 Datasheet
 https://www.waveshare.com/datasheet/LCD_en_PDF/LCD1602.pdf
+
+Interfacing LCD16x2 with AVR ATmega16/ATmega32 in 4-bit mode
+https://www.electronicwings.com/avr-atmega/interfacing-lcd-16x2-in-4-bit-mode-with-atmega-16-32-
 
 4- STM32l432kc Datasheet
 https://www.st.com/resource/en/datasheet/stm32l432kc.pdf
