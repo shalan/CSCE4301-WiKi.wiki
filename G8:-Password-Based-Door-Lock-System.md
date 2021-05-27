@@ -119,6 +119,20 @@ Demo goes as following:
 3 - Then I test resetting the password, I enter the right pin and I am allowed to set a new pin, otherwise I see a message that I entered a wrong pin and am not allowed to change the current pin.
 
 4 - After 3 wrong pin entry trials, the buzzer goes on and produce a tone that never goes silent unless I put the right pin.   
+
+Pictures showing some LCD outputs:
+
+![WhatsApp Image 2021-05-27 at 8 20 50 AM (3)](https://user-images.githubusercontent.com/74613419/119776071-c43afe00-bec4-11eb-9536-c7e3011c1eaa.jpeg)
+
+![WhatsApp Image 2021-05-27 at 8 20 50 AM (2)](https://user-images.githubusercontent.com/74613419/119776122-d7e66480-bec4-11eb-9191-0a9a7e12233b.jpeg)
+
+![WhatsApp Image 2021-05-27 at 8 20 50 AM (1)](https://user-images.githubusercontent.com/74613419/119776159-e0d73600-bec4-11eb-8a4a-e8917a3b2019.jpeg)
+
+![WhatsApp Image 2021-05-27 at 8 25 40 AM](https://user-images.githubusercontent.com/74613419/119776402-2eec3980-bec5-11eb-95fa-fa45f0e146a8.jpeg)
+
+![WhatsApp Image 2021-05-27 at 8 20 50 AM](https://user-images.githubusercontent.com/74613419/119776197-eaf93480-bec4-11eb-8556-1cd121251cdc.jpeg)
+
+
 ### 
 
 ### References
