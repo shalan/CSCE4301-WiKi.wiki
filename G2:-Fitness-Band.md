@@ -154,5 +154,7 @@ Link to Video: https://drive.google.com/file/d/1NLI5KUsdD9AfIiT6ZDZ2axOaACTywNjs
 ![alt text](https://i.ibb.co/4dTQwJk/current.png)
 ## Prototype Demo Video:
 https://drive.google.com/file/d/1Rvp0v-eiQUCg7r-bVMzAHm0exDvMAFfP/view?usp=sharing
+## Final Circuit:
+![alt text](https://i.ibb.co/qRZfqtR/Picture1.png)
 ## Final Demo:
 https://drive.google.com/file/d/1EmY8mwXyZJKOsBeBLNb0nM642s4Nr5P8/view?usp=sharing
