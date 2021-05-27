@@ -167,3 +167,11 @@ https://drive.google.com/file/d/1Rvp0v-eiQUCg7r-bVMzAHm0exDvMAFfP/view?usp=shari
 ![alt text](https://i.ibb.co/qRZfqtR/Picture1.png)
 ## Final Demo:
 https://drive.google.com/file/d/1EmY8mwXyZJKOsBeBLNb0nM642s4Nr5P8/view?usp=sharing
+
+## Conclusion
+* We implemented a prototype for a fit band that measures ambient temperature, heart rate and number of steps. 
+* The values of the ambient temperature, heart rate, number of steps and the Real-Time clock are displayed on the 0.96 OLED Display. 
+* The values of the heart rate and the number of steps are displayed on a web server using Esp32.
+* The project had certain limitations. These limitations are:
+ 1. The SPO2 levels are not measured.
+ 2.  The calculation of the steps using the ADXL345 is not accurate since it needs pattern detection to consider the correct movement and calculate steps accurately.
