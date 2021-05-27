@@ -10,50 +10,79 @@
 https://github.com/a9aly/Door-Lock-System
 
 ## Project Description:
-This is a password based door locking system circuit designed using STM32l432kc microcontroller, where a secure password will act as a door unlocking system. This project is an integration of mechanical and electronic devices and are highly intelligent. An automatic lock system consists of electronic control assembly, which controls the output load through a password and this output load is the Servo Motor
+With the increased demand for smart systems that provides more flexibility and security, people started looking for alternatives to replace their old downgraded systems. In Our project we aim to provide one of these smart solutions that provide more security, which is a password based door locking system circuit designed using STM32l432kc microcontroller. A secure password will act as a door unlocking system instead of keys. Our project will be an integration of mechanical and electronic devices and it will consist of electronic control assembly, which controls the output load through a password and this output load is the Servo Motor.
 
 ***
 
 ## Hardware Components:
-* STM32l432kc microcontroller
+* STM32l432kc Microcontroller
 * 16*2 LCD Display
-* Alarm or Buzzer
-* Key Pad
+* Active Buzzer
+* Mobile Phone "Supports Bluetooth"
 * Servo Motor
+* HC05 or HC06 module
+* Ultrasonic Sensor HC-SR04
+* Optional:
+
+  USB to TTL Serial Converter "Replaces Mobile Phone"
 
 ## Software Components
 * Keil uVision
 * CubeMX
-
+* Bluetooth Terminal on Mobile Phone
+* Optional:
+ 
+  Tera Term "In USB to TTL Serial Converter Case"
 ***
 
-## Initial System Design
-![](https://user-images.githubusercontent.com/82115784/115173576-e07a9c80-a0c7-11eb-9cb1-2ac7dc950910.png)
+## System Design
+![Method Draw Image](https://user-images.githubusercontent.com/74613419/119763103-2b4db800-beaf-11eb-8b1e-adfdb3cf60c3.png)
 
 ## Input
-* Entering Password on Keypad
+* Entering Password Via Mobile Phone Keypad "Only numbers 0-9 are acceptable".
+* Distance between the door and surroundings for auto-lock technique.
 
 ## Output
-* LCD Display will produce correct password or incorrect password
-* Alarm will produce sound
-* Servo Motor will work If password is correct
-
+* LCD Display providing user interface.
+* Buzzer produce an alarm in case of wrong password entry for many times.
+* Servo Motor locks and unlocks the door.
+* Duration remaining for the door until it locks again.
 ***
 ## Communication:
-* User will enter password on Keypad
-* Keypad will send password to the STM32l432kc Microcontroller
-* STM32l432kc Microcontroller will send to the LCD Display correct or incorrect
-* Servo Motor will work if correct
+* LCD display instructions to user.
+* User will interface with the STM32l432kc via mobile keypad.
+* STM32l432kc analyzes and computes user input to produce output. 
+* Servo Motor acts as door lock/unlock.
 
 ## How it works:
-This system demonstrates a Password based Door Lock System using STM32l432kc Microcontroller, if the correct code or password is entered, the door is opened and the concerned person is allowed access to the secured area. Again, if another person arrives, it will ask to enter the password. If the password is wrong, then door would remain closed, denying access to the person.
+1 - The user is asked whether he wants to enter pin to unlock the door or reset pin "which is by default it's 1,1,1,1".
 
+2 - User enters his choice through mobile keypad.
 
+3 - In case the user wants to unlock the door: if pins match, PWM signal is generated with certain PWM to rotate the servo motor.
+
+4 - if pins does not match the user has 2 more chances to re-enter pin before an alarm starts buzzing.
+
+5 - To stop the buzzer the user has to enter the correct password.
+
+6 - In case the user wants to reset the pin: he is asked to enter the old pin.
+
+7 - If pins match, user is asked to enter the new password.
+
+8 - If pins does not match, the user has only 2 more chances to re-enter pin before an alarm starts buzzing with the same stopping condition mentioned above.
+
+9 - While the door is open and with the aid of ultrasonic sensor, the distance between the door and any passing object is calculated.
+
+10 - If calculated distance is more than ~ 100cm (1m) "No one is passing", the LCD display time remaining until the door is locked and door is locked after 10 seconds.
+
+11 - If calculated distance is less than ~ 100cm (1m) "Someone is passing", the period of 10 seconds starts over.
 ***
 
-## Expected Challenges:
-* Receiving data from user as we will try to enable the user to create password at the beginning.
-* Sending signal to allow the Servo Motor to work
+## Challenges:
+* LCD communications.
+* Servo Motor application.
+* Integrating all components and using parallel timers for different purposes.
+* Surely Wiring.
 
 ***
 ## Flow Chart
@@ -62,25 +91,24 @@ This system demonstrates a Password based Door Lock System using STM32l432kc Mic
 
 ## Connections
 
-![182284661_4626591174024365_6132463707628377762_n](https://user-images.githubusercontent.com/74613419/117281726-3d19dd80-ae64-11eb-992f-4900c0deaff1.jpg)
+![Project Final](https://user-images.githubusercontent.com/74613419/119765494-a7e29580-beb3-11eb-9f1a-e1f986071c76.jpg)
+![image](https://user-images.githubusercontent.com/74613419/119766774-eb3e0380-beb5-11eb-9f06-c46eb3cd4092.png)
 
-![image](https://user-images.githubusercontent.com/74613419/117281904-6dfa1280-ae64-11eb-9d6a-785e86078d2d.png)
+## Milestones
 
+### Milestone 1: Delivered Project Idea, initial design and needed components.
 
-## Current Challenges
-
-#### Inconsistent readings from the keypad?
-Code optimization or Using pull-up resistors on each row to avoid intermediate voltage.
-#### LCD Display connections need improvement?
-Solder header pins.
-
-## Next Milestones
-
-Providing user interface to set and insert password and activating buzzer as an alarm for wrong password entery. 
-
-Auto-locking the door when there is no one in a certain range from the door for 10 seconds using “Ultrasonic Sensor”.
-
-Using mobile phone to pass password to the system and unlock the door.
-
-### Link for short presentation
+Link for presentation:
 https://drive.google.com/file/d/1_QvPrNRB5fkZt5riAR7BM_xWUSAOQpFg/view?usp=sharing
+
+### Milestone 2: Presenting current progress, issues and proposed solutions.
+
+Link for presentation:
+https://drive.google.com/file/d/1gNHlCwkZpUsNdF1QvZrVAzDLdOZh-J1j/view?usp=sharing
+
+### Milestone 3: Finalized project.
+
+Final Demo
+### 
+
+### References
