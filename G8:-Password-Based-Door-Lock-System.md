@@ -136,10 +136,14 @@ Pictures showing some LCD outputs:
 ### 
 
 ### References
-1- http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf
+1- Servo Motor Datasheet
+ http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf
 
-2- https://learn-eu-central-1-prod-fleet01-xythos.learn.cloudflare.blackboardcdn.com/5f15839720bc3/1676470?X-Blackboard-Expiration=1622116800000&X-Blackboard-Signature=5i1nG5ljC1ShXi1%2F6NgJJLDQ7SgUZD910sPzSc%2Fbtms%3D&X-Blackboard-Client-Id=300501&response-cache-control=private%2C%20max-age%3D21600&response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27PWM%2520output%2520%2526%2520input%2520capture%2520-%2520ultrasonic%2520Sensor%2520with%2520STM32.pdf&response-content-type=application%2Fpdf&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20210527T060000Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Credential=AKIAZH6WM4PL5M5HI5WH%2F20210527%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Signature=ba7463a72c11d7b91380f10b3095a158d95071713f42bc27d05dcdc198ca3cb3
+2- HC-SR04 Datasheet
+http://web.eece.maine.edu/~zhu/book/lab/HC-SR04%20User%20Manual.pdf
 
-3- https://learn-eu-central-1-prod-fleet01-xythos.learn.cloudflare.blackboardcdn.com/5f15839720bc3/1676475?X-Blackboard-Expiration=1622116800000&X-Blackboard-Signature=3oWh%2BfznfYA5CHlhnY2EIgwS%2FpPIoHlIN1Z%2B9nGf0G8%3D&X-Blackboard-Client-Id=300501&response-cache-control=private%2C%20max-age%3D21600&response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27HC-SR04%2520User%2520Guide.pdf&response-content-type=application%2Fpdf&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20210527T060000Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Credential=AKIAZH6WM4PL5M5HI5WH%2F20210527%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Signature=25600f22a9d357309767257157db93c775f0acf952fcf9e0d56a91bcdf0ff781
+3- LCD 1602 Datasheet
+https://www.waveshare.com/datasheet/LCD_en_PDF/LCD1602.pdf
 
-4- 
+4- STM32l432kc Datasheet
+https://www.st.com/resource/en/datasheet/stm32l432kc.pdf
