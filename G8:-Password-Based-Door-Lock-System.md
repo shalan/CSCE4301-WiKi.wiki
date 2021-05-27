@@ -59,7 +59,7 @@ With the increased demand for smart systems that provides more flexibility and s
 
 2 - User enters his choice through mobile keypad.
 
-3 - In case the user wants to unlock the door: if pins match, PWM signal is generated with certain PWM to rotate the servo motor.
+3 - In case the user wants to unlock the door: if pins match, PWM signal is generated with certain duty cycle to rotate the servo motor.
 
 4 - if pins does not match the user has 2 more chances to re-enter pin before an alarm starts buzzing.
 
