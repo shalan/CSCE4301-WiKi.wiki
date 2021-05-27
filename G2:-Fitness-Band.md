@@ -68,7 +68,29 @@ Output:
 
 •	Then, it is passed to hexaToAscii function to convert the value into Ascii so that it could be displayed.
 
+## Heart Rate Sensor (MAX30102)
+* MAX30102 is a pulse oximeter that we use to measure the heart rate of the user.
+* The sensor shines a light through the skin, then reads back the reflected light to measure the blood flow.
+* The measured blood flow indicates how many beats per minute there are.
+* To get the number of beats per minute we first have to get the number of peaks or spikes which correspond to a beat each as blood flows the most then.
+* For that, the sensor takes 25 samples per second. But since a person’s heartbeat is between 60-100 on average, that means we will get slightly more than one peak per second.
+* That is why we take 100 samples over 4 seconds. This means that we now will have an average of about 5 peaks to get our average from.
+* Now to get the average heart rate, we first have to get the peaks and to do that we get the maximum value of our sample which is greater than the surrounding values.
+* We then remove peaks that are too close to each other as they are most likely fluctuations in the reading.
+* After that what we have is a clean array of peaks and their index number (sample number).
+* Since we now have a sorted array of peaks, we can now get the interarrival time (sample number) by subtracting the index of each one from the one after it.
+* Then we average these values to get the average inter-arrival time.
+* After we get the average inter-arrival time, we can now get the heart rate by using the equation: bpm = (60*25)/avg inter-arrival.
+* We use this equation because the average interarrival time is just the average number of sample we have to wait between every peak (beat) and the next, and we have 25 samples per second so we have 25*60 samples per minute.
+* So we multiply (samples/minute) *  (samples/beat) to get beats/minute (bpm).
 
+## ESP32:
+* We are using the ESP32 as a webserver to display our sensor readings that we get from the stm32 MCU.
+* First we get the values we want to send from the stm32 and send them over UART each with an id to identify which value is being sent.
+* In our case we sent 1 for the heart rate and 2 for the number of steps.
+* Then on the esp32 we received those values and put them in their correct variables.
+* We have our webserver hosted on the ESP32 which has our readings which we can then access over wifi on our phones.
+* The page auto refreshes every 2 seconds to make sure the current displayed values are always up to date.
 
 ## Accelerometer: ADXL 345 (I2C) 
 ### Description:
