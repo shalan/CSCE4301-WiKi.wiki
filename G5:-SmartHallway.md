@@ -98,7 +98,7 @@ Going into more detail, we have three central nodes: the server node, the entran
 -  https://www.youtube.com/watch?v=rQcFynyWk3U
 
 ## Github repo:
-https://github.com/ramyelgendi/ES-Project2
+https://github.com/ramyelgendi/Smart-Hallway-Embedded-Project
 
 ## References:
 https://randomnerdtutorials.com/esp32-esp-now-wi-fi-web-server/
