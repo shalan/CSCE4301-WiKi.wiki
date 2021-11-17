@@ -23,5 +23,6 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G11: Hand Gesture Driven Dagu](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:-Hand-Gesture-Driven-Dagu)
 * [G12: Configurable Persistance of Vision Fan Display](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Configurable-Persistance-of-Vision-Fan-Display)
 * [G13: Automated House Plant Care](https://github.com/YusufSherif/ES-Irrigation-System/wiki/Automated-House-Plant-Care)
+
 **FALL 2021 Projects:**
 * [G2: Automated Pet Feeder](https://github.com/marwanH1998/PetFeeder)
