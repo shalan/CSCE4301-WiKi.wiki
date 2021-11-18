@@ -5,7 +5,8 @@ We aim to provide a low-cost alternative to existing RPM services that caters fo
 # System Features
 ## Our system is comprised of Four main features:
 
-**1. Monitoring Vital Signals **
+
+**1. Monitoring vital signals**
 Report heart rate, oxygen level and blood pressure in real-time to the caregiver and alert in case data exceeds pre-defined thresholds
 
 **2. 24-hour location tracking**
@@ -17,7 +18,7 @@ Remind patients of pre-set medication times with a specified pre-configured voic
 **4. SOS buttons for emergencies**
 Special SOS button is to be used by the patient in case of discomfort or when facing any adverse situation to send their location to their caregiver to be able to intervene immediately
 
-System Design 
+# System Design 
 ![](https://github.com/Dinamarei/RPM/blob/main/Screen%20Shot%202021-11-18%20at%209.51.51%20PM.png)
 
 ## Hardware Components 
