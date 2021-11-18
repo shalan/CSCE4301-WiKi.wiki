@@ -25,6 +25,7 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G13: Automated House Plant Care](https://github.com/YusufSherif/ES-Irrigation-System/wiki/Automated-House-Plant-Care)
 
 **FALL 2021 Projects:**
+* [G1: Smart-Secured-Lock-System](https://github.com/ashrakatkh/Smart-Secured-Lock-System)
 * [G2: Automated Pet Feeder](https://github.com/marwanH1998/PetFeeder)
 * [G3: Contactless Elevator](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Contactless-Elevator)
 * [G4: Biometric Authentication System](https://github.com/andrewkamal/Biometric-Authentication-System)
