@@ -8,3 +8,26 @@ https://github.com/MohamedEl-Naggar/Contactless-Elevator
 * Mohamed Barakat
 * Abdelrahman Anis
 
+# Description:
+Most existing elevators use buttons which contact the user's skin directly. So, Elevator buttons accumulate many viruses & bacteria due to frequent contact with different people. We propose a new contactless elevator user interface to minimize the transmission of viruses & bacteria. We will utilize infrared sensors to implement touchless elevator buttons.
+
+# Diagram:
+
+![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/Capture.JPG)
+
+# Components:
+
+## **Hardware**
+
+* STM32L432KC MCU
+* 6 LEDs 
+* 6 Sensors (Infrared Object Detection Sensors FC-51) 
+* DC Motor (Servomotor)
+* 7-Segment Display
+* Buzzer
+
+## **Software**
+
+* Keil uVision
+* Stm32CubeMX
+* Teraterm
