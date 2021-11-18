@@ -35,12 +35,12 @@ Special SOS button is to be used by the patient in case of discomfort or when fa
 	•	LED indicators
 
 
-Sample Use Cases 
+# Sample Use Cases 
 ![](https://github.com/Dinamarei/RPM/blob/main/Screen%20Shot%202021-11-18%20at%209.46.11%20PM.png)
 
-Patient A is diagnosed with dementia and can make an attempt to leave their homes and wander away into life-threatening situations. With the help of our system, a caregiver can be more assured knowing that the patient is continually monitored and in safe hands. If the GPS tracker detects that a person is detected outside of the pre-defined zone, the exact location is sent as an SMS to their caregiver.
+Patient A is diagnosed with dementia and can make an attempt to leave their homes and wander away into life-threatening situations. With the help of our system, a caregiver can be more assured knowing that the patient is continually monitored and in safe hands. If the GPS tracker detects that a person is outside of the pre-defined zone, the exact location is sent as an SMS to their caregiver.
 
-Patient B is diagnosed with a cardiovascular disease and for patients with high blood pressure the treatment is typically ongoing and involves one or more medications. Hence, our RPS system can be used to monitor the vitals of the patient consistently and schedule medication timings that can be altered to accommodate to adjustments and alert the caretaker. 
+Patient B is diagnosed with a cardiovascular disease and for patients with high blood pressure the treatment is typically ongoing and involves one or more medications. Hence, our RPS system can be used to monitor the vitals of the patient consistently and schedule medication timings that can be altered to accommodate to adjustments and alert the caregiver. 
 
 
 
