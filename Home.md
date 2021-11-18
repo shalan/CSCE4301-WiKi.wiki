@@ -30,5 +30,5 @@ Welcome to the CSCE4301-WiKi wiki!
 * [G3: Contactless Elevator](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Contactless-Elevator)
 * [G4: Biometric Authentication System](https://github.com/andrewkamal/Biometric-Authentication-System)
 * [G5: Remote Patient Monitoring](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Remote-Patient-Monitoring-(RPM)-System)
-* [G6: Smart Traffic Light Systm] (https://github.com/shalan/CSCE4301-WiKi.wiki.git)
+* [G6: Smart Traffic Light System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:--Smart-Traffic-Light-System-using-GSM-module)
 
