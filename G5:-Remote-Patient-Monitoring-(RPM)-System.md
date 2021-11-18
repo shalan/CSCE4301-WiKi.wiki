@@ -3,7 +3,7 @@ Health care industry new comers and legacy players alike are vying to contribute
 We aim to provide a low-cost alternative to existing RPM services that caters for two basic needs a) The need to detect patient’s vital signals and medication doses timely and b) The need to notify caregivers in due time in case of life-threatening situations.
 
 # System Features
-## Our system is comprised of Four main features:
+## Our system is comprised of four main features:
 
 
 **1. Monitoring vital signals**
