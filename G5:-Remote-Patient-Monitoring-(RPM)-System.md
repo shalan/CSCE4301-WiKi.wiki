@@ -1,7 +1,7 @@
 Group Members
-Dina Marei
-Omar Ali 
-Osama Wahsh 
+Dina Marei\
+Omar Ali\
+Osama Wahsh\ 
 
 # Project Idea
 Health care industry new comers and legacy players alike are vying to contribute to the growing market of Remote Patient monitoring Systems(RPM) especially after the pandemic. RPM services leverage technology to offer healthcare delivery by gathering patient’s data outside of traditional healthcare settings; a technology that proves extremely useful in line with social distancing requirements that limit people’s physical visits to their healthcare providers. 
