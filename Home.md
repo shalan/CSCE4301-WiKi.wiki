@@ -26,4 +26,5 @@ Welcome to the CSCE4301-WiKi wiki!
 
 **FALL 2021 Projects:**
 * [G2: Automated Pet Feeder](https://github.com/marwanH1998/PetFeeder)
+* [G3: Contactless Elevator](https://github.com/MohamedEl-Naggar/Contactless-Elevator)
 * [G4: Biometric Authentication System](https://github.com/andrewkamal/Biometric-Authentication-System)
