@@ -20,7 +20,7 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 
 * The web server which receives emergency signals and keeps checking the coordinates of the vehicle in order to change the traffic lights.
 
-* The microcontroller which handles the lights and is used within the network.
+* The traffic lights.
 
 ## Project Components
 1. Ambulance: Tracked using a GPS module and coordinates are communicated to the webserver using GSM module.
