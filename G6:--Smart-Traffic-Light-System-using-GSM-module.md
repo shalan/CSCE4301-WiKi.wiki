@@ -46,6 +46,11 @@ Many emergencies/services can easily get delayed during rush hours, and while so
    * $GPRMC (Global Positioning Recommended Minimum Coordinates) provides the time, date, latitude, longitude, altitude and estimated velocity.
    * $GPGGA sentence provides essential fix data which provide 3D location and accuracy data, UTC of position fix, Latitude, Direction of latitude, Longitude, Direction of longitude
 
+4. Working with GSM/GPRS Module
+* We bought 3 GSM/GPRS modules to be used for public internet access.
+* Also we figured out the APN (Access Point Name) and credentials to access the internet through the GPRS module.
+* Started experimenting with GSM/GPRS with the AT commands
+
 ## Currently Working On:
 * Making the webserver asynchronous so it handles many connections (traffic lights) simultaneously.
 * Buying a hosting plan and domain name for the server to be accessed outside the local network.
