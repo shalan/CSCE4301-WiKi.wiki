@@ -64,7 +64,7 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 * ESP32
 * 3 Vodafone SIM Cards (for communication within the network)
 * GPS: Ublox NEO 6m SKU 165
-* LEDs
+* 3 LEDs (green, yellow and red, one for each traffic light)
 ## Software Components 
 * Keil Vision - used for traffic lights logic implementation
 * STMCube32MX - used for configuration of UART and GPIO pins in traffic lights implementation
