@@ -23,7 +23,7 @@ Remind patients of pre-set medication times with a specified pre-configured voic
 Special SOS button is to be used by the patient in case of discomfort or when facing any adverse situation to send their location to their caregiver to be able to intervene immediately
 
 # System Design 
-
+![](file:///C:/Users/DELL/Downloads/di.drawio%20(8).png)
 
 ## Hardware Components 
 * ESP32 WROM
