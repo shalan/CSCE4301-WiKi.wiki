@@ -15,6 +15,7 @@ We are using the golden hour rule as our motivation for this project. The golden
 Many emergencies/services can easily get delayed during rush hours, and while some of these services can afford the latency of waiting in traffic, other emergencies cannot, and thus, our project is a smart traffic light control system that utilizes a GSM module to aid in the efficient handling of these emergencies/services. It can aid in proper scheduling of arrival and tracking the location of the dispatched car. 
 ## Updated Block Diagram
 
+![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/Screen%20Shot%202021-11-26%20at%2011.03.13%20PM.png)
 
 ## Project Components
 1. Ambulance: Tracked using a GPS module and coordinates are communicated to the webserver using GSM module.
