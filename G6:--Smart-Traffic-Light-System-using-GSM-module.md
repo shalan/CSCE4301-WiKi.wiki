@@ -16,9 +16,11 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 ## Updated Block Diagram
 
 ![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/Screen%20Shot%202021-11-26%20at%2011.03.13%20PM.png)
-An ambulance which acts as the vehicle. Its coordinates are checked by the web server to see if it nears the traffic lights, and the relevant steps are performed accordingly.
-The web server which receives emergency signals and keeps checking the coordinates of the vehicle in order to change the traffic lights.
-The microcontroller which handles the lights and is used within the network.
+* An ambulance which acts as the vehicle. Its coordinates are checked by the web server to see if it nears the traffic lights, and the relevant steps are performed accordingly.
+
+* The web server which receives emergency signals and keeps checking the coordinates of the vehicle in order to change the traffic lights.
+
+* The microcontroller which handles the lights and is used within the network.
 
 ## Project Components
 1. Ambulance: Tracked using a GPS module and coordinates are communicated to the webserver using GSM module.
