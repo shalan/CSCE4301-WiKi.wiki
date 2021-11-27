@@ -47,7 +47,7 @@ Many emergencies/services can easily get delayed during rush hours, and while so
    * $GPGGA sentence provides essential fix data which provide 3D location and accuracy data, UTC of position fix, Latitude, Direction of latitude, Longitude, Direction of longitude
 
 ## Currently Working On:
-* Making the webserver asynchronous so it handles two connections (traffic lights) simultaneously.
+* Making the webserver asynchronous so it handles many connections (traffic lights) simultaneously.
 * Buying a hosting plan and domain name for the server to be accessed outside the local network.
 * Integrating GPRS into the project for communication within the network.
 
