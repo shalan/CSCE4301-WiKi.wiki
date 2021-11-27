@@ -32,3 +32,13 @@ Most existing elevators use buttons which contact the user's skin directly. So, 
 
 # Flowchart:
 ![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/Blank%20diagram.png)
+
+# Code Structure:
+## **FreeRTOS**
+* Real-time System
+* Task Synchronization
+
+## **Tasks**
+* request_elevator(): Manages the elevator requests at the different floors. (Requests from outside the elevator)
+* request_floor(): Manages the floor requests. (Requests from inside the elevator)
+* handle_requests(): To handle the different kinds of requests, based on their timing and priority, and decide which floor the elevator should be sent to.
