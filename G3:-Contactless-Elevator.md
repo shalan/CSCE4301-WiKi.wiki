@@ -22,8 +22,6 @@ Most existing elevators use buttons which contact the user's skin directly. So, 
 * STM32L432KC MCU
 * 6 LEDs 
 * 6 Sensors (Infrared Object Detection Sensors FC-51) 
-* DC Motor (Servomotor)
-* 7-Segment Display
 * Buzzer
 
 ## **Software**
