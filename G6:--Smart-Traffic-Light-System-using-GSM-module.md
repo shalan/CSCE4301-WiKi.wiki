@@ -35,6 +35,17 @@ Many emergencies/services can easily get delayed during rush hours, and while so
    * Through the use of three external LEDs (green, yellow, and red) connected to STM, the relevant traffic light is enabled according to the logic.
    * We also used CubeMx for the configuration of UART and the GPIO pins.
 
+3. Working with GPS Module
+   * In order to implement a practical solution that can be implemented in real life scenarios, we decided to integrate GPS module.
+   * The GPS module connects to a microcontroller using a UART serial connection 
+   * It sends data in NMEA-0183 messages format.
+   * NMEA-0183 have 2 checksum bytes at the end of most messages, which is of huge importance in our application.
+   * We researched how to navigate NMEA-0183 messages 
+   * NMEA-0183 messages let external devices use selected data collected or computed by the GNSS receiver.
+   * Currently considering several NMEA sentences to process, in order to find which one suits our needs best.
+   * $GPRMC (Global Positioning Recommended Minimum Coordinates) provides the time, date, latitude, longitude, altitude and estimated velocity.
+   * $GPGGA sentence provides essential fix data which provide 3D location and accuracy data, UTC of position fix, Latitude, Direction of latitude, Longitude, Direction of longitude
+
 ## Currently Working On:
 * Making the webserver asynchronous so it handles two connections (traffic lights) simultaneously.
 * Buying a hosting plan and domain name for the server to be accessed outside the local network.
