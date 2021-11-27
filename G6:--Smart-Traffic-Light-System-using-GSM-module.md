@@ -52,9 +52,9 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 * Started experimenting with GSM/GPRS with the AT commands
 
 ## Currently Working On:
-* Making the webserver asynchronous so it handles many connections (traffic lights) simultaneously.
+* Making the webserver asynchronous so it handles multiple requests simultaneously.
 * Buying a hosting plan and domain name for the server to be accessed outside the local network.
-* Integrating GPRS into the project for communication within the network.
+* Integrating GPRS into the project for communication within public networks because we now only use within WiFi which has limited range.
 
 
 
