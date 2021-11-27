@@ -66,9 +66,9 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 * GPS: Ublox NEO 6m SKU 165
 * LEDs
 ## Software Components 
-* Keil Vision
-* STMCube32MX
+* Keil Vision - used for traffic lights logic implementation
+* STMCube32MX - used for configuration of UART and GPIO pins in traffic lights implementation
 * Tera Term
-* Arduino IDE
+* Arduino IDE - used for web server implementation
 
 
