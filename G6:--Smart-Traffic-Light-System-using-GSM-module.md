@@ -12,19 +12,44 @@ We are using the golden hour rule as our motivation for this project. The golden
 
 Many emergencies/services can easily get delayed during rush hours, and while some of these services can afford the latency of waiting in traffic, other emergencies cannot, and thus, our project is a smart traffic light control system that utilizes a GSM module to aid in the efficient handling of these emergencies/services. It can aid in proper scheduling of arrival and tracking the location of the dispatched car. 
 ## Updated Block Diagram
-![](https://drive.google.com/drive/my-drive)
+
+
+## Project Components
+1. Ambulance: Tracked using a GPS module and coordinates are communicated to the webserver using GSM module.
+2. Asynchronous Web Server: Sends signal to microcontroller specifying change to occur.
+3. Traffic Light: Responsible for the timely response to the signal provided by the webserver.
+
 ## Status Update
+1. Setting up ESP32 as a web server:
+   * ESP32 board works on Arduino IDE
+   * It can be accessed locally by reading over WiFi and responding over WiFi
+   * Keeps listening for the traffic emergency signal that will be sent over using GSM.
+   * After receiving the emergency signal, a loop starts where the webserver keeps accessing the GPS coordinates of the vehicle.
+   * When the vehicle is near the traffic lights, the webserver sends a signal over to the microcontroller to turn the traffic light green for a predefined amount of time.
+
+2. Traffic lights logic:
+   * We have implemented the logic of the traffic lights in Keil Vision.
+   * Through the use of three external LEDs (green, yellow, and red) connected to STM, the relevant traffic light is enabled according to the logic.
+   * We also used CubeMx for the configuration of UART and the GPIO pins.
+
+## Currently Working On:
+* Making the webserver asynchronous so it handles two connections (traffic lights) simultaneously.
+* Buying a hosting plan and domain name for the server to be accessed outside the local network.
+* Integrating GPRS into the project for communication within the network.
+
+
+
 ## Hardware Components 
-	•	STM32L432KC Microcontroller
-	•	GSM/GPRS: A6 Quad band 
-	•	ESP32
-        •	3 Vodafone SIM Cards (for communication within the network)
-        •	GPS: Ublox NEO 6m SKU 165
-	•	LEDs
+* STM32L432KC Microcontroller
+* GSM/GPRS: A6 Quad band 
+* ESP32
+* 3 Vodafone SIM Cards (for communication within the network)
+* GPS: Ublox NEO 6m SKU 165
+* LEDs
 ## Software Components 
-	•	Keil Vision
-	•	STMCube32MX
-	•	Tera Term
-        •	Arduino IDE
+* Keil Vision
+* STMCube32MX
+* Tera Term
+* Arduino IDE
 
 
