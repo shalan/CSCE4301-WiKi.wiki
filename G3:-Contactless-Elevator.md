@@ -31,3 +31,6 @@ Most existing elevators use buttons which contact the user's skin directly. So, 
 * Keil uVision
 * Stm32CubeMX
 * Teraterm
+
+# Flowchart:
+![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/Blank%20diagram.png)
