@@ -31,6 +31,7 @@ Special SOS button is to be used by the patient in case of discomfort or when fa
 * Heart-rate + SpiO2 sensor
 * Push buttons
 * Buzzer/ MP3 module 
+* GPS module
 
 ## Project Phases:
 We have decided to phase our project according to the following:\
