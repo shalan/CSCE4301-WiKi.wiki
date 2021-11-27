@@ -23,7 +23,6 @@ Remind patients of pre-set medication times with a specified pre-configured voic
 Special SOS button is to be used by the patient in case of discomfort or when facing any adverse situation to send their location to their caregiver to be able to intervene immediately
 
 # System Design 
-![](file:///C:/Users/DELL/Downloads/di.drawio%20(8).png)
 
 ## Hardware Components 
 * ESP32 WROM
@@ -46,7 +45,7 @@ Phase 4: Integration and Testing
 - Phase 1 is done. Final design is the one shown above in this page.
 - Phase 2 - Medication reminders feature has been implemented with the use of Real-Time-Clock to 
 fire an alarm for the interval set by the user. 
-- Phase 3- The system can now connect over Wifi to the Cayenne Cloud System.
+- Phase 3- The system can now connect over Wi-fi to the Cayenne Cloud System.
 
 
 
