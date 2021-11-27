@@ -4,6 +4,8 @@ Mohamed El Awadly\
 Nouran Abdelkarim\
 Omar Elewa
 
+## Github Repository
+[Repo](https://github.com/omarelewa/ES-Smart-Traffic/tree/master)
 ## Motivation
 
 We are using the golden hour rule as our motivation for this project. The golden hour rule says that there is a golden hour between life and death. If you are critically injured you have less than 60 minutes to survive. You might not die right then but something has happened in your body that is irreparable.
