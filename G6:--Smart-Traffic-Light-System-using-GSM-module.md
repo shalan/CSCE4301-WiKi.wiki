@@ -108,3 +108,4 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 ## Milestone 3
 
 **An update on our Block Diagram:**
+![SmallBlockDia](https://user-images.githubusercontent.com/61537641/144681307-51d47f9b-007c-4670-a3fe-fd978b4d49b0.PNG)
