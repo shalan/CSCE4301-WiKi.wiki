@@ -104,3 +104,7 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 - STMCube32MX - used for configuration of UART and GPIO pins in traffic lights implementation
 - Tera Term
 - Arduino IDE - used for web server implementation
+
+## Milestone 3
+
+**An update on our Block Diagram:**
