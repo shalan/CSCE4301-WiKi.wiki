@@ -91,8 +91,9 @@ Many emergencies/services can easily get delayed during rush hours, and while so
   - Trying to automate the process by having the STM32 send the AT commands to the GSM module. Currently outputs gibberish.
 
 ## Circuit
+![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/unnamed%20(1).jpeg)
 
-
+![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/unnamed%20(1)2.jpeg)
 
 ## Hardware Components
 
