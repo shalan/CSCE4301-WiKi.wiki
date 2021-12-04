@@ -93,6 +93,9 @@ Many emergencies/services can easily get delayed during rush hours, and while so
   - Signal is not perfect as the GSM model we use requires an antenna for better signal.
   - Trying to automate the process by having the STM32 send the AT commands to the GSM module. Currently outputs gibberish.
 
+## Currently Working On
+  - Further debugging of the code as our code is still not able to communicate with the GSM module seamlessly.
+
 ## Circuit
 ![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/unnamed%20(1).jpeg)
 
