@@ -78,6 +78,9 @@ Many emergencies/services can easily get delayed during rush hours, and while so
      - AT: checking if a connection is established. The response should be OK.
      - AT+CMGF=1: enables text mode.
      - AT+CNMI=2,2,0,0,0: reveals the content of the message sent, the number of the sender, and the time of receipt.
+
+![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/Screen%20Shot%202021-12-04%20at%203.47.25%20AM.png)
+
   3. Authentication: 
      - We check for the validity of the message by checking the phone number and message content. If the content is not ‘pass’ 
        or the number is not the specific number that is predefined, then nothing happens.
@@ -95,6 +98,8 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 
 ![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/unnamed%20(1)2.jpeg)
 
+## Demo
+[Traffic Light Demo](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/eb20ea56-8d87-4fec-9c24-b686681ef2c8.MP4)
 ## Hardware Components
 
 - STM32L432KC Microcontroller
@@ -107,6 +112,13 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 - Keil Vision - used for traffic lights logic implementation
 - STMCube32MX - used for configuration of UART and GPIO pins in traffic lights implementation
 - Tera Term
+
+## References
+[GSM Module Datasheet](https://www.smart-prototyping.com/image/data/9_Modules/101756%20Wireless%20A6C/A6_A7_A6C_datasheet-EN.pdf)
+[AT - Receving SMS](https://www.developershome.com/sms/howToReceiveSMSUsingPC.asp)
+[Calling GSM Module - Test](https://how2electronics.com/call-sms-using-gsm-module-arduino/)
+[Interfacing GSM Module](https://www.circuitstoday.com/interface-gsm-module-with-arduino)
+[GSM Tutorial](https://lastminuteengineers.com/sim800l-gsm-module-arduino-tutorial/)
 
 
 
