@@ -114,11 +114,11 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 - Tera Term
 
 ## References
-[GSM Module Datasheet](https://www.smart-prototyping.com/image/data/9_Modules/101756%20Wireless%20A6C/A6_A7_A6C_datasheet-EN.pdf)
-[AT - Receving SMS](https://www.developershome.com/sms/howToReceiveSMSUsingPC.asp)
-[Calling GSM Module - Test](https://how2electronics.com/call-sms-using-gsm-module-arduino/)
-[Interfacing GSM Module](https://www.circuitstoday.com/interface-gsm-module-with-arduino)
-[GSM Tutorial](https://lastminuteengineers.com/sim800l-gsm-module-arduino-tutorial/)
+[GSM Module Datasheet](https://www.smart-prototyping.com/image/data/9_Modules/101756%20Wireless%20A6C/A6_A7_A6C_datasheet-EN.pdf)/
+[AT - Receving SMS](https://www.developershome.com/sms/howToReceiveSMSUsingPC.asp)/
+[Calling GSM Module - Test](https://how2electronics.com/call-sms-using-gsm-module-arduino/)/
+[Interfacing GSM Module](https://www.circuitstoday.com/interface-gsm-module-with-arduino)/
+[GSM Tutorial](https://lastminuteengineers.com/sim800l-gsm-module-arduino-tutorial/)/
 
 
 
