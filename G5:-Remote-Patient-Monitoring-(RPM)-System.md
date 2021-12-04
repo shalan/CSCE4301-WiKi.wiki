@@ -48,6 +48,8 @@ Phase 4: Integration and Testing
 fire an alarm for the interval set by the user. 
 - Phase 3- The system can now connect over Wi-fi to the Cayenne Cloud System.
 
+## Progress 2 Update:
+- Phase 2- Support for max30102 has been added, as well as supporting an SOS button that sends an alarm and display an SOS message on the terminal.\
 
 
 ## Project Repo updated code
