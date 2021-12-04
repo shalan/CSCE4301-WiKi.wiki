@@ -32,67 +32,73 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 
 ## Updated Block Diagram
 
-![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/Screen%20Shot%202021-11-26%20at%2011.03.13%20PM.png)
-
-- An ambulance which acts as the vehicle. Its coordinates are checked by the web server to see if it nears the traffic lights, and the relevant steps are performed accordingly.
-
-- The web server which receives emergency signals and keeps checking the coordinates of the vehicle in order to change the traffic lights.
-
-- The traffic lights.
+![SmallBlockDia](https://user-images.githubusercontent.com/61537641/144681307-51d47f9b-007c-4670-a3fe-fd978b4d49b0.PNG)
 
 ## Project Components
 
-1. Ambulance: Tracked using a GPS module and coordinates are communicated to the webserver using GSM module.
-2. Asynchronous Web Server: Sends signal to microcontroller specifying change to occur.
-3. Traffic Light: Responsible for the timely response to the signal provided by the webserver.
+1. Traffic Light: Responsible for the timely response to the signal provided by the GSM module.
 
 ## Status Update
+### Milestone 2 
+ 1. Setting up ESP32 as a web server:
 
-1. Setting up ESP32 as a web server:
+    - ESP32 board works on Arduino IDE
+    - It can be accessed locally by reading over WiFi and responding over WiFi
+    - Keeps listening for the traffic emergency signal that will be sent over using GSM.
+    - After receiving the emergency signal, a loop starts where the webserver keeps accessing the GPS coordinates of the vehicle.
+    - When the vehicle is near the traffic lights, the web server sends a signal over to the microcontroller to turn the traffic light green for a predefined amount of time.
 
-   - ESP32 board works on Arduino IDE
-   - It can be accessed locally by reading over WiFi and responding over WiFi
-   - Keeps listening for the traffic emergency signal that will be sent over using GSM.
-   - After receiving the emergency signal, a loop starts where the webserver keeps accessing the GPS coordinates of the vehicle.
-   - When the vehicle is near the traffic lights, the webserver sends a signal over to the microcontroller to turn the traffic light green for a predefined amount of time.
+ 2. Traffic lights logic:
 
-2. Traffic lights logic:
-
-   - We have implemented the logic of the traffic lights in Keil Vision.
-   - Through the use of three external LEDs (green, yellow, and red) connected to STM, the relevant traffic light is enabled according to the logic.
+    - We have implemented the logic of the traffic lights in Keil Vision.
+    - Through the use of three external LEDs (green, yellow, and red) connected to STM, the relevant traffic light is enabled according to the logic.
    - We also used CubeMx for the configuration of UART and the GPIO pins.
 
-3. Working with GPS Module
+ 3. Working with GPS Module
+    - In order to implement a practical solution that can be implemented in real life scenarios, we decided to integrate GPS module.
+    - The GPS module connects to a microcontroller using a UART serial connection
+    - It sends data in NMEA-0183 messages format.
+    - NMEA-0183 have 2 checksum bytes at the end of most messages, which is of huge importance in our application.
+    - We researched how to navigate NMEA-0183 messages
+    - NMEA-0183 messages let external devices use selected data collected or computed by the GNSS receiver.
+    - Currently considering several NMEA sentences to process, in order to find which one suits our needs best.
+    - $GPRMC (Global Positioning Recommended Minimum Coordinates) provides the time, date, latitude, longitude, altitude and estimated velocity.
+  - $GPGGA sentence provides essential fix data which provide 3D location and accuracy data, UTC of position fix, Latitude, Direction of latitude, Longitude, Direction of longitude
 
-   - In order to implement a practical solution that can be implemented in real life scenarios, we decided to integrate GPS module.
-   - The GPS module connects to a microcontroller using a UART serial connection
-   - It sends data in NMEA-0183 messages format.
-   - NMEA-0183 have 2 checksum bytes at the end of most messages, which is of huge importance in our application.
-   - We researched how to navigate NMEA-0183 messages
-   - NMEA-0183 messages let external devices use selected data collected or computed by the GNSS receiver.
-   - Currently considering several NMEA sentences to process, in order to find which one suits our needs best.
-   - $GPRMC (Global Positioning Recommended Minimum Coordinates) provides the time, date, latitude, longitude, altitude and estimated velocity.
-   - $GPGGA sentence provides essential fix data which provide 3D location and accuracy data, UTC of position fix, Latitude, Direction of latitude, Longitude, Direction of longitude
+ 4. Working with GSM Module
 
-4. Working with GSM/GPRS Module
+ - We got 3 GSM modules from the workshop to be used for public internet access.
+ - Also we figured out the APN (Access Point Name) and credentials to access the internet through the GPRS module.
+ - Started experimenting with GSM with the AT commands
+### Milestone 3
+  1. SMS: 
+    - We were initially going to use a web server and have the system accessible through the Internet but we decided to use SMS instead, which 
+      would make authentication easier and is already secure.
+  2. AT Commands used:
+     - AT: checking if a connection is established. The response should be OK.
+     - AT+CMGF=1: enables text mode.
+     - AT+CNMI=2,2,0,0,0: reveals the content of the message sent, the number of the sender, and the time of receipt.
+  3. Authentication: 
+     - We check for the validity of the message by checking the phone number and message content. If the content is not ‘pass’ 
+       or the number is not the specific number that is predefined, then nothing happens.
+  4. Overriding the Traffic Light:
+     - When the message is authenticated, an interrupt is sent by UART to override the cycle of traffic lights.
 
-- We bought 3 GSM/GPRS modules to be used for public internet access.
-- Also we figured out the APN (Access Point Name) and credentials to access the internet through the GPRS module.
-- Started experimenting with GSM/GPRS with the AT commands
+## Difficulties Faced:
 
-## Currently Working On:
+  - Understanding and dealing with the AT commands, and eventually finding the proper commands needed to get to the contents of the message.
+  - Signal is not perfect as the GSM model we use requires an antenna for better signal.
+  - Trying to automate the process by having the STM32 send the AT commands to the GSM module. Currently outputs gibberish.
 
-- Making the webserver asynchronous so it handles multiple requests simultaneously.
-- Buying a hosting plan and domain name for the server to be accessed outside the local network.
-- Integrating GPRS into the project for communication within public networks because we now only use within WiFi which has limited range.
+## Circuit
+
+
 
 ## Hardware Components
 
 - STM32L432KC Microcontroller
-- GSM/GPRS: A6 Quad band
-- ESP32
+- GSM: A6 Quad-band
 - 3 Vodafone SIM Cards (for communication within the network)
-- GPS: Ublox NEO 6m SKU 165 [GPS](https://store.fut-electronics.com/products/ublox-neo-6m-gps-module)
 - 3 LEDs (green, yellow and red, one for each traffic light)
 
 ## Software Components
@@ -100,10 +106,6 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 - Keil Vision - used for traffic lights logic implementation
 - STMCube32MX - used for configuration of UART and GPIO pins in traffic lights implementation
 - Tera Term
-- Arduino IDE - used for web server implementation
 
-## Milestone 3
 
-**Updated Block Diagram:**
 
-![SmallBlockDia](https://user-images.githubusercontent.com/61537641/144681307-51d47f9b-007c-4670-a3fe-fd978b4d49b0.PNG)
