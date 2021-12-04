@@ -7,10 +7,12 @@ Osama Wahsh
 
 # Project Idea
 Health care industry new comers and legacy players alike are vying to contribute to the growing market of Remote Patient monitoring Systems(RPM) especially after the pandemic. RPM services leverage technology to offer healthcare delivery by gathering patient’s data outside of traditional healthcare settings; a technology that proves extremely useful in line with social distancing requirements that limit people’s physical visits to their healthcare providers. 
-We aim to provide a low-cost alternative to existing RPM services that caters for two basic needs a) The need to detect patient’s vital signals and medication doses timely and b) The need to notify caregivers in due time in case of life-threatening situations.
+We aim to provide a low-cost alternative to existing RPM services that caters for two basic needs\ 
+a) The need to detect patient’s vital signals and medication doses timely\
+b) The need to notify caregivers in due time in case of life-threatening situations.
 
 # System Design 
-![](https://github.com/Dinamarei/RPM/blob/main/diagram.png?raw=true)
+![](https://github.com/Dinamarei/RPM/blob/main/Holtar%20ECG%20(6).png)
 ## Hardware Components 
 * STM32L432KC Microcontroller
 * HC05 TTL Module
@@ -30,14 +32,18 @@ In the systolic process of the human heart, the heart pumps blood that increases
 * Oxygenated Blood - absorbs more infrared light and passes more red light.
 * Deoxygenated Blood - absorbs red light and passes more infrared light. 
 The Max30102 is used to measure the rates above and send them to the Microcontroller over I2C Communication.
-
+![https://github.com/Dinamarei/RPM/blob/main/Holtar%20ECG%20(2).png](https://github.com/Dinamarei/RPM/blob/main/Holtar%20ECG%20(2).png)
 
 **How do we process the samples?**\
-In order to calculate the BPM, we need to calculate the number of spikes in a curve corresponding to a beat. MAX30102 takes 25 samples/sec, which is less than the person's heartbeat that typically ranges between 60-100 BPM. We extend this to take 100 samples over 4 seconds to get 5 peaks to be averaged. Applying a triangular peak finding algorithm, we get the maximum peak (provided that its neighboring elements are less). Peaks that are too close to each other are removed. Afterwards, We calculate the inter-arrival time IAT of the samples, and average this time.
-We plug this average into the equation **(60*samplingrate/avg-inter-arrival)**, where the sampling rate is that of the sensor (25 samples/sec) converted to minutes and the average inter-arrival time is the amount of samples in one beat.
+* In order to calculate the BPM, we need to calculate the number of spikes in a curve corresponding to a beat. MAX30102 takes 25 samples/sec, which is less than the person's heartbeat that typically ranges between 60-100 BPM.We extend this to take 100 samples over 4 seconds to get 5 peaks to be averaged.\
+* Applying a triangular peak finding algorithm, we get the maximum peak (provided that its neighboring elements are less). Peaks that are too close to each other are removed. Afterwards, We calculate the inter-arrival time IAT of the samples, and average this time.\
+* We plug this average into the equation **(60*samplingrate/avg-inter-arrival)**, where the sampling rate is that of the sensor (25 samples/sec) converted to minutes and the average inter-arrival time is the amount of samples in one beat.
+
+
 
 **2. 24-hour location tracking**
 Our system design has been altered to accommodate for cases when the caregiver is not able to connect to Wifi that would have previously been on another Microcontroller. The new design choice actually saves cost by relieving the need to use a GPS module, and using the built-in GPS capability of the phone. By creating a simple processing sketch and running it, we have our GPS coordinates ready to be sent to the cloud.
+![https://github.com/Dinamarei/RPM/blob/main/phone.png](https://github.com/Dinamarei/RPM/blob/main/phone.png)
 
 **3. Medication Reminders.**
 Remind patients of pre-set medication times with a specified pre-configured voice message for each medication
@@ -52,6 +58,7 @@ The SOS button feature is realized with the use of a push button that when press
 For the first prototype of our project we were able to successfully implement the following functionalities:
 * Measuring the heart rate of the patient using MAX30102
 * Offloading the GPS coordinates using Processing on Android Phone
+* Pushing all data to the cloud and creating the caregiver's interface
 * Generate medication reminders based on pre-set values, trigger a buzzer and demonstrate on UART
 * Introduce SOS button functionality by triggering a buzzer and demonstrating on UART
 
