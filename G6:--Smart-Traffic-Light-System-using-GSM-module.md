@@ -1,7 +1,4 @@
 # Smart Traffic System
-
-Supervised by Dr. Mohamed Shalan at The American University in Cairo
-
 - [Smart Traffic System](#smart-traffic-system)
   - [Group Members](#group-members)
   - [Github Repository](#github-repository)
