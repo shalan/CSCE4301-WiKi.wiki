@@ -62,7 +62,7 @@ For the first prototype of our project we were able to successfully implement th
 * Generate medication reminders based on pre-set values, trigger a buzzer and demonstrate on UART
 * Introduce SOS button functionality by triggering a buzzer and demonstrating on UART
 
-Video:
+Video: https://drive.google.com/file/d/1aRTBfHZ8EV59fFIUoyj9mDxI8jzyWQOM/view?usp=sharing 
 
 
 # Next Steps 
