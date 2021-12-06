@@ -63,6 +63,7 @@ For the first prototype of our project we were able to successfully implement th
 
 # Circuit design
 ![](https://github.com/Dinamarei/RPM/blob/main/prog2/cubemex.png?raw=true)
+![](https://github.com/Dinamarei/RPM/blob/main/images/circ.PNG?raw=true)
 
 
 Video: https://drive.google.com/file/d/1aRTBfHZ8EV59fFIUoyj9mDxI8jzyWQOM/view?usp=sharing 
