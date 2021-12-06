@@ -70,6 +70,7 @@ Many emergencies/services can easily get delayed during rush hours, and while so
  - We got 3 GSM modules from the workshop to be used for public internet access.
  - Also we figured out the APN (Access Point Name) and credentials to access the internet through the GPRS module.
  - Started experimenting with GSM with the AT commands
+
 ### Milestone 3
   1. SMS: 
     - We were initially going to use a web server and have the system accessible through the Internet but we decided to use SMS instead, which 
@@ -105,18 +106,23 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 [Traffic Light Demo](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/eb20ea56-8d87-4fec-9c24-b686681ef2c8.MP4)
 
 [AT Commands Demo](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/GSM%20Module.mp4)
-## Hardware Components
+
+## Updated Hardware Components
 
 - STM32L432KC Microcontroller
 - GSM: A6 Quad-band
-- 3 Vodafone SIM Cards (for communication within the network)
+- 2 Vodafone SIM Cards (for communication within the network)
 - 3 LEDs (green, yellow and red, one for each traffic light)
+- 3 100ohms resistors to limit the current flowing to the LEDs.
 
-## Software Components
+## Updated Software Resources
 
-- Keil Vision - used for traffic lights logic implementation
+- Keil Micro-Vision - used for traffic lights logic implementation
 - STMCube32MX - used for configuration of UART and GPIO pins in traffic lights implementation
-- Tera Term
+- Tera Term - Used as a serial terminal
+- Arduino IDE - Used for the easily configured serial monitor
+- STM32CubeIDE - Alternative to Keil Micro-Vision on macOS systems
+- Visual Studio Code - For using the collaboration functionality
 
 ## References
 [GSM Module Datasheet](https://www.smart-prototyping.com/image/data/9_Modules/101756%20Wireless%20A6C/A6_A7_A6C_datasheet-EN.pdf)\
