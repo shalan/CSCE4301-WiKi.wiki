@@ -11,8 +11,6 @@ https://github.com/MohamedEl-Naggar/Contactless-Elevator
 # Description:
 Most existing elevators use buttons which contact the user's skin directly. So, Elevator buttons accumulate many viruses & bacteria due to frequent contact with different people. We propose a new contactless elevator user interface to minimize the transmission of viruses & bacteria. We will utilize infrared sensors to implement touchless elevator buttons.
 
-
-
 # Components:
 
 ## **Hardware**
@@ -35,6 +33,12 @@ Most existing elevators use buttons which contact the user's skin directly. So, 
 ## **FreeRTOS**
 * Real-time System
 * Task Synchronization
+
+## **Stm configuration**
+![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/Capture.PNG)
+
+## **Circuit**
+![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/WhatsApp%20Image%202021-12-06%20at%2010.47.29.jpeg)
 
 ## **Tasks**
 request_elevator():
