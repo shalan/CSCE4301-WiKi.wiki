@@ -39,8 +39,23 @@ Most existing elevators use buttons which contact the user's skin directly. So, 
 * Task Synchronization
 
 ## **Tasks**
-* request_elevator(): Manages the elevator requests at the different floors. (Requests from outside the elevator)
-* request_floor(): Manages the floor requests. (Requests from inside the elevator)
-* handle_requests(): To handle the different kinds of requests, based on their timing and priority, and decide which floor the elevator should be sent to.
+request_elevator():
+
+* Manages the external requests (elevator requests at the different floors)
+* If a hand is placed in front of the sensor for 2 seconds or more, it generates a request for the elevator
+* Handles outputs that indicate that the requests were fulfilled
+
+request_floor(): 
+
+* Manages the internal requests (floor requests from inside the elevator)
+* Validates users' requests:
+* * Warns the user if their hand was placed in front of two sensors at the same time
+* * If input is valid, it generates a request and output indicating the request was fulfilled
+
+handle_requests(): 
+
+* Receives the generated requests
+* Decides which request to be fulfilled first (Currently on a First In, First Out (FIFO) basis)
+* Sends signal for the elevator to move or to open the doors
 
 [Prototype Demo](https://drive.google.com/file/d/1RyABBeeg1uxc4MRGbwbXGJ6KJOpXi05q/view?usp=sharing)
