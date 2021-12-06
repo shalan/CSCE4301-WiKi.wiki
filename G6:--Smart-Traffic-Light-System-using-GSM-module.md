@@ -88,11 +88,46 @@ Many emergencies/services can easily get delayed during rush hours, and while so
   4. Overriding the Traffic Light:
      - When the message is authenticated, an interrupt is sent by UART to override the cycle of traffic lights.
 
-## Difficulties Faced:
+## Implementation Notes
 
+### Highlighted Configurations
+  - For the UART interfaced with the GSM module, we used a baud rate of 115200.
+  - We noted that the messages are terminated using a carriage return character followed by a new line character "\r\n".
+
+### AT Commands
   - Understanding and dealing with the AT commands, and eventually finding the proper commands needed to get to the contents of the message.
+  - We faced a difficulty of communicating the GSM module with our STM32, as when we use a serial terminal on our computers to communicate with the GSM module the communication runs smoothly, however, in our C source code, we are still facing difficulties with correcting the data types in order to receive correct strings to be processed.
+
+### GSM Module
   - Signal is not perfect as the GSM model we use requires an antenna for better signal.
   - Trying to automate the process by having the STM32 send the AT commands to the GSM module. Currently outputs gibberish.
+
+### Traffic Lights Function
+
+```
+void traffic_lights_on(int rounds) {
+	switch (rounds % 4) {
+	case 0:
+		HAL_GPIO_WritePin(GPIOB, Red_Pin | Yellow_Pin, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(GPIOB, Green_Pin, GPIO_PIN_SET);
+		HAL_Delay(GREEN_ON_TIME);
+		break;
+	case 1:
+	case 3:
+		HAL_GPIO_WritePin(GPIOB, Red_Pin | Green_Pin, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(GPIOB, Yellow_Pin, GPIO_PIN_SET);
+		HAL_Delay(YELLOW_ON_TIME);
+		break;
+	case 2:
+		HAL_GPIO_WritePin(GPIOB, Yellow_Pin | Green_Pin, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(GPIOB, Red_Pin, GPIO_PIN_SET);
+		HAL_Delay(RED_ON_TIME);
+		break;
+	}
+	//rounds++;
+}
+```
+  
 
 ## Currently Working On
   - Further debugging of the code as our code is still not able to communicate with the GSM module seamlessly.
