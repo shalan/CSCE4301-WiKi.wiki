@@ -127,6 +127,41 @@ void traffic_lights_on(int rounds) {
 	//rounds++;
 }
 ```
+
+### Functions Responsible For Sending AT Commands
+
+```
+void AT_SEND_RECEIVE(char AT[AT_BUFFER], UART_HandleTypeDef *huart1,
+		uint8_t OK[OK_BUFFER]) {
+	snprintf(AT, AT_BUFFER, "AT\r\n");
+	HAL_UART_Transmit(&*huart1, (uint8_t*) AT, AT_BUFFER, TRANSMIT_DELAY);
+	HAL_Delay(TRANSMIT_DELAY);
+	HAL_UART_Receive_IT(&*huart1, OK, OK_BUFFER);
+}
+```
+```
+void AT_CMGF_SEND_RECEIVE(char AT_CMGF[AT_CMGF_BUFFER],
+		UART_HandleTypeDef *huart1, uint8_t OK_AT_CMGF[OK_BUFFER]) {
+	snprintf(AT_CMGF, AT_CMGF_BUFFER, "AT+CMGF=1\r\n");
+	HAL_UART_Transmit(&*huart1, (uint8_t*) AT_CMGF, AT_CMGF_BUFFER,
+			TRANSMIT_DELAY);
+	HAL_Delay(2 * TRANSMIT_DELAY);
+	HAL_UART_Receive_IT(&*huart1, OK_AT_CMGF, OK_BUFFER);
+}
+```
+```
+void AT_CNMI_SEND_RECEIVE(char AT_CNMI[AT_CNMI_BUFFER],
+		UART_HandleTypeDef *huart1, uint8_t message_1[MESSAGE_BUFFER],
+		uint8_t message_2[MESSAGE_BUFFER]) {
+	snprintf(AT_CNMI, AT_CNMI_BUFFER, "AT+CNMI=2,2,0,0,0\r\n");
+	HAL_UART_Transmit(&*huart1, (uint8_t*) AT_CNMI, MESSAGE_BUFFER,
+			TRANSMIT_DELAY);
+	HAL_Delay(2 * TRANSMIT_DELAY);
+	HAL_UART_Receive_IT(&*huart1, message_1, MESSAGE_BUFFER);
+	HAL_UART_Receive_IT(&*huart1, message_2, MESSAGE_BUFFER);
+}
+
+```
   
 
 ## Currently Working On
