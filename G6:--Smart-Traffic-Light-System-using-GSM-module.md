@@ -1,4 +1,5 @@
 # Smart Traffic System
+
 - [Smart Traffic System](#smart-traffic-system)
   - [Group Members](#group-members)
   - [Github Repository](#github-repository)
@@ -7,9 +8,28 @@
   - [Updated Block Diagram](#updated-block-diagram)
   - [Project Components](#project-components)
   - [Status Update](#status-update)
-  - [Currently Working On:](#currently-working-on)
-  - [Hardware Components](#hardware-components)
-  - [Software Components](#software-components)
+    - [Milestone 2 _(check Milestone 3 for the modified version)_](#milestone-2-check-milestone-3-for-the-modified-version)
+      - [~~Setting up ESP32 as a web server~~](#setting-up-esp32-as-a-web-server)
+      - [Traffic lights logic](#traffic-lights-logic)
+      - [~~Working with GPS Module~~](#working-with-gps-module)
+      - [Working with GSM Module](#working-with-gsm-module)
+    - [Milestone 3](#milestone-3)
+      - [SMS](#sms)
+      - [AT Commands used](#at-commands-used)
+      - [Authentication](#authentication)
+      - [Overriding the Traffic Light](#overriding-the-traffic-light)
+  - [Implementation Notes](#implementation-notes)
+    - [Highlighted Configurations](#highlighted-configurations)
+    - [AT Commands](#at-commands)
+    - [GSM Module](#gsm-module)
+    - [Traffic Lights Function](#traffic-lights-function)
+    - [Functions Responsible For Sending AT Commands](#functions-responsible-for-sending-at-commands)
+  - [Currently Working On](#currently-working-on)
+  - [Circuit Illustrations](#circuit-illustrations)
+  - [Demo](#demo)
+  - [Updated Hardware Components](#updated-hardware-components)
+  - [Updated Software Resources](#updated-software-resources)
+  - [References](#references)
 
 ## Group Members
 
@@ -36,95 +56,112 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 
 ## Project Components
 
-1. Traffic Light: Responsible for the timely response to the signal provided by the GSM module.
+- Traffic Light: Responsible for the timely response to the signal provided by the GSM module.
 
 ## Status Update
-### Milestone 2 
- 1. Setting up ESP32 as a web server:
 
-    - ESP32 board works on Arduino IDE
-    - It can be accessed locally by reading over WiFi and responding over WiFi
-    - Keeps listening for the traffic emergency signal that will be sent over using GSM.
-    - After receiving the emergency signal, a loop starts where the webserver keeps accessing the GPS coordinates of the vehicle.
-    - When the vehicle is near the traffic lights, the web server sends a signal over to the microcontroller to turn the traffic light green for a predefined amount of time.
+### Milestone 2 _(check Milestone 3 for the modified version)_
 
- 2. Traffic lights logic:
+#### ~~Setting up ESP32 as a web server~~
 
-    - We have implemented the logic of the traffic lights in Keil Vision.
-    - Through the use of three external LEDs (green, yellow, and red) connected to STM, the relevant traffic light is enabled according to the logic.
-   - We also used CubeMx for the configuration of UART and the GPIO pins.
+- ESP32 board works on Arduino IDE
+- It can be accessed locally by reading over WiFi and responding over WiFi
+- Keeps listening for the traffic emergency signal that will be sent over using GSM.
+- After receiving the emergency signal, a loop starts where the webserver keeps accessing the GPS coordinates of the vehicle.
 
- 3. Working with GPS Module
-    - In order to implement a practical solution that can be implemented in real life scenarios, we decided to integrate GPS module.
-    - The GPS module connects to a microcontroller using a UART serial connection
-    - It sends data in NMEA-0183 messages format.
-    - NMEA-0183 have 2 checksum bytes at the end of most messages, which is of huge importance in our application.
-    - We researched how to navigate NMEA-0183 messages
-    - NMEA-0183 messages let external devices use selected data collected or computed by the GNSS receiver.
-    - Currently considering several NMEA sentences to process, in order to find which one suits our needs best.
-    - $GPRMC (Global Positioning Recommended Minimum Coordinates) provides the time, date, latitude, longitude, altitude and estimated velocity.
-  - $GPGGA sentence provides essential fix data which provide 3D location and accuracy data, UTC of position fix, Latitude, Direction of latitude, Longitude, Direction of longitude
+- When the vehicle is near the traffic lights, the web server sends a signal over to the microcontroller to turn the traffic light green for a predefined amount of time.
 
- 4. Working with GSM Module
+#### Traffic lights logic
 
- - We got 3 GSM modules from the workshop to be used for public internet access.
- - Also we figured out the APN (Access Point Name) and credentials to access the internet through the GPRS module.
- - Started experimenting with GSM with the AT commands
+- We have implemented the logic of the traffic lights in Keil Vision.
+- Through the use of three external LEDs (green, yellow, and red) connected to STM, the relevant traffic light is enabled according to the logic.
+- We also used CubeMx for the configuration of UART and the GPIO pins.
+
+#### ~~Working with GPS Module~~
+
+- In order to implement a practical solution that can be implemented in real life scenarios, we decided to integrate GPS module.
+- The GPS module connects to a microcontroller using a UART serial connection
+- It sends data in NMEA-0183 messages format.
+- NMEA-0183 have 2 checksum bytes at the end of most messages, which is of huge importance in our application.
+- We researched how to navigate NMEA-0183 messages
+- NMEA-0183 messages let external devices use selected data collected or computed by the GNSS receiver.
+- Currently considering several NMEA sentences to process, in order to find which one suits our needs best.
+- $GPRMC (Global Positioning Recommended Minimum Coordinates) provides the time, date, latitude, longitude, altitude and estimated velocity.
+
+- $GPGGA sentence provides essential fix data which provide 3D location and accuracy data, UTC of position fix, Latitude, Direction of latitude, Longitude, Direction of longitude
+
+#### Working with GSM Module
+
+- We got 3 GSM modules from the workshop to be used for public internet access.
+- Also we figured out the APN (Access Point Name) and credentials to access the internet through the GPRS module.
+- Started experimenting with GSM with the AT commands
 
 ### Milestone 3
-  1. SMS: 
-    - We were initially going to use a web server and have the system accessible through the Internet but we decided to use SMS instead, which 
-      would make authentication easier and is already secure.
-  2. AT Commands used:
-     - AT: checking if a connection is established. The response should be OK.
-     - AT+CMGF=1: enables text mode.
-     - AT+CNMI=2,2,0,0,0: reveals the content of the message sent, the number of the sender, and the time of receipt.
+
+Some modifications to our original plan were applied as a recommended by our supervisor Dr. Mohamed Shalan, due to time constraints and difficulty to get acquainted with 2 new modules, GPS module and GSM module.
+
+#### SMS
+
+- We were initially going to use a web server and have the system accessible through the Internet but we decided to use SMS instead, which
+    would make authentication easier and is already secure.
+
+#### AT Commands used
+
+- **"AT"** - checking if a connection is established. The response should be OK.
+- **"AT+CMGF=1"** - enables text mode.
+- **"AT+CNMI=2,2,0,0,0"** - reveals the content of the message sent, the number of the sender, and the time of receipt.
 
 ![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/Screen%20Shot%202021-12-04%20at%203.47.25%20AM.png)
 
-  3. Authentication: 
-     - We check for the validity of the message by checking the phone number and message content. If the content is not ‘pass’ 
-       or the number is not the specific number that is predefined, then nothing happens.
-  4. Overriding the Traffic Light:
-     - When the message is authenticated, an interrupt is sent by UART to override the cycle of traffic lights.
+#### Authentication
+
+- We check for the validity of the message by checking the phone number and message content. If the content is not ‘pass’
+     or the number is not the specific number that is predefined, then nothing happens.
+
+#### Overriding the Traffic Light
+
+- When the message is authenticated, an interrupt is sent by UART to override the cycle of traffic lights.
 
 ## Implementation Notes
 
 ### Highlighted Configurations
-  - For the UART interfaced with the GSM module, we used a baud rate of 115200.
-  - We noted that the messages are terminated using a carriage return character followed by a new line character "\r\n".
+
+- For the UART interfaced with the GSM module, we used a baud rate of 115200.
+- We noted that the messages are terminated using a carriage return character followed by a new line character "\r\n".
 
 ### AT Commands
-  - Understanding and dealing with the AT commands, and eventually finding the proper commands needed to get to the contents of the message.
-  - We faced a difficulty of communicating the GSM module with our STM32, as when we use a serial terminal on our computers to communicate with the GSM module the communication runs smoothly, however, in our C source code, we are still facing difficulties with correcting the data types in order to receive correct strings to be processed.
+
+- Understanding and dealing with the AT commands, and eventually finding the proper commands needed to get to the contents of the message.
+- We faced a difficulty of communicating the GSM module with our STM32, as when we use a serial terminal on our computers to communicate with the GSM module the communication runs smoothly, however, in our C source code, we are still facing difficulties with correcting the data types in order to receive correct strings to be processed.
 
 ### GSM Module
-  - Signal is not perfect as the GSM model we use requires an antenna for better signal.
-  - Trying to automate the process by having the STM32 send the AT commands to the GSM module. Currently outputs gibberish.
+
+- Signal is not perfect as the GSM model we use requires an antenna for better signal.
+- Trying to automate the process by having the STM32 send the AT commands to the GSM module. Currently outputs gibberish.
 
 ### Traffic Lights Function
 
 ```
 void traffic_lights_on(int rounds) {
-	switch (rounds % 4) {
-	case 0:
-		HAL_GPIO_WritePin(GPIOB, Red_Pin | Yellow_Pin, GPIO_PIN_RESET);
-		HAL_GPIO_WritePin(GPIOB, Green_Pin, GPIO_PIN_SET);
-		HAL_Delay(GREEN_ON_TIME);
-		break;
-	case 1:
-	case 3:
-		HAL_GPIO_WritePin(GPIOB, Red_Pin | Green_Pin, GPIO_PIN_RESET);
-		HAL_GPIO_WritePin(GPIOB, Yellow_Pin, GPIO_PIN_SET);
-		HAL_Delay(YELLOW_ON_TIME);
-		break;
-	case 2:
-		HAL_GPIO_WritePin(GPIOB, Yellow_Pin | Green_Pin, GPIO_PIN_RESET);
-		HAL_GPIO_WritePin(GPIOB, Red_Pin, GPIO_PIN_SET);
-		HAL_Delay(RED_ON_TIME);
-		break;
-	}
-	//rounds++;
+ switch (rounds % 4) {
+ case 0:
+  HAL_GPIO_WritePin(GPIOB, Red_Pin | Yellow_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, Green_Pin, GPIO_PIN_SET);
+  HAL_Delay(GREEN_ON_TIME);
+  break;
+ case 1:
+ case 3:
+  HAL_GPIO_WritePin(GPIOB, Red_Pin | Green_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, Yellow_Pin, GPIO_PIN_SET);
+  HAL_Delay(YELLOW_ON_TIME);
+  break;
+ case 2:
+  HAL_GPIO_WritePin(GPIOB, Yellow_Pin | Green_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, Red_Pin, GPIO_PIN_SET);
+  HAL_Delay(RED_ON_TIME);
+  break;
+ }
+ //rounds++;
 }
 ```
 
@@ -132,47 +169,52 @@ void traffic_lights_on(int rounds) {
 
 ```
 void AT_SEND_RECEIVE(char AT[AT_BUFFER], UART_HandleTypeDef *huart1,
-		uint8_t OK[OK_BUFFER]) {
-	snprintf(AT, AT_BUFFER, "AT\r\n");
-	HAL_UART_Transmit(&*huart1, (uint8_t*) AT, AT_BUFFER, TRANSMIT_DELAY);
-	HAL_Delay(TRANSMIT_DELAY);
-	HAL_UART_Receive_IT(&*huart1, OK, OK_BUFFER);
+  uint8_t OK[OK_BUFFER]) {
+ snprintf(AT, AT_BUFFER, "AT\r\n");
+ HAL_UART_Transmit(&*huart1, (uint8_t*) AT, AT_BUFFER, TRANSMIT_DELAY);
+ HAL_Delay(TRANSMIT_DELAY);
+ HAL_UART_Receive_IT(&*huart1, OK, OK_BUFFER);
 }
 ```
+
 ```
 void AT_CMGF_SEND_RECEIVE(char AT_CMGF[AT_CMGF_BUFFER],
-		UART_HandleTypeDef *huart1, uint8_t OK_AT_CMGF[OK_BUFFER]) {
-	snprintf(AT_CMGF, AT_CMGF_BUFFER, "AT+CMGF=1\r\n");
-	HAL_UART_Transmit(&*huart1, (uint8_t*) AT_CMGF, AT_CMGF_BUFFER,
-			TRANSMIT_DELAY);
-	HAL_Delay(2 * TRANSMIT_DELAY);
-	HAL_UART_Receive_IT(&*huart1, OK_AT_CMGF, OK_BUFFER);
+  UART_HandleTypeDef *huart1, uint8_t OK_AT_CMGF[OK_BUFFER]) {
+ snprintf(AT_CMGF, AT_CMGF_BUFFER, "AT+CMGF=1\r\n");
+ HAL_UART_Transmit(&*huart1, (uint8_t*) AT_CMGF, AT_CMGF_BUFFER,
+   TRANSMIT_DELAY);
+ HAL_Delay(2 * TRANSMIT_DELAY);
+ HAL_UART_Receive_IT(&*huart1, OK_AT_CMGF, OK_BUFFER);
 }
 ```
+
 ```
 void AT_CNMI_SEND_RECEIVE(char AT_CNMI[AT_CNMI_BUFFER],
-		UART_HandleTypeDef *huart1, uint8_t message_1[MESSAGE_BUFFER],
-		uint8_t message_2[MESSAGE_BUFFER]) {
-	snprintf(AT_CNMI, AT_CNMI_BUFFER, "AT+CNMI=2,2,0,0,0\r\n");
-	HAL_UART_Transmit(&*huart1, (uint8_t*) AT_CNMI, MESSAGE_BUFFER,
-			TRANSMIT_DELAY);
-	HAL_Delay(2 * TRANSMIT_DELAY);
-	HAL_UART_Receive_IT(&*huart1, message_1, MESSAGE_BUFFER);
-	HAL_UART_Receive_IT(&*huart1, message_2, MESSAGE_BUFFER);
+  UART_HandleTypeDef *huart1, uint8_t message_1[MESSAGE_BUFFER],
+  uint8_t message_2[MESSAGE_BUFFER]) {
+ snprintf(AT_CNMI, AT_CNMI_BUFFER, "AT+CNMI=2,2,0,0,0\r\n");
+ HAL_UART_Transmit(&*huart1, (uint8_t*) AT_CNMI, MESSAGE_BUFFER,
+   TRANSMIT_DELAY);
+ HAL_Delay(2 * TRANSMIT_DELAY);
+ HAL_UART_Receive_IT(&*huart1, message_1, MESSAGE_BUFFER);
+ HAL_UART_Receive_IT(&*huart1, message_2, MESSAGE_BUFFER);
 }
 
 ```
   
-
 ## Currently Working On
-  - Further debugging of the code as our code is still not able to communicate with the GSM module seamlessly.
 
-## Circuit
+- Further debugging of the code as our code is still not able to communicate with the GSM module seamlessly.
+- Integrate FreeRTOS to take over the scheduling of our program, by splitting our program into 2 tasks running simultaneously.
+
+## Circuit Illustrations
+
 ![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/unnamed%20(1).jpeg)
 
 ![](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/unnamed%20(1)2.jpeg)
 
 ## Demo
+
 [Traffic Light Demo](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/eb20ea56-8d87-4fec-9c24-b686681ef2c8.MP4)
 
 [AT Commands Demo](https://github.com/omarelewa/ES-Smart-Traffic/blob/master/GSM%20Module.mp4)
@@ -193,13 +235,17 @@ void AT_CNMI_SEND_RECEIVE(char AT_CNMI[AT_CNMI_BUFFER],
 - Arduino IDE - Used for the easily configured serial monitor
 - STM32CubeIDE - Alternative to Keil Micro-Vision on macOS systems
 - Visual Studio Code - For using the collaboration functionality
+- STM32 HAL Library
+- CMSIS Modules
 
 ## References
-[GSM Module Datasheet](https://www.smart-prototyping.com/image/data/9_Modules/101756%20Wireless%20A6C/A6_A7_A6C_datasheet-EN.pdf)\
-[AT - Receving SMS](https://www.developershome.com/sms/howToReceiveSMSUsingPC.asp)\
-[Calling GSM Module - Test](https://how2electronics.com/call-sms-using-gsm-module-arduino/)\
-[Interfacing GSM Module](https://www.circuitstoday.com/interface-gsm-module-with-arduino)\
-[GSM Tutorial](https://lastminuteengineers.com/sim800l-gsm-module-arduino-tutorial/)\
 
-
-
+[GSM Module Datasheet](https://www.smart-prototyping.com/image/data/9_Modules/101756%20Wireless%20A6C/A6_A7_A6C_datasheet-EN.pdf)
+[AT - Receving SMS](https://www.developershome.com/sms/howToReceiveSMSUsingPC.asp)
+[Calling GSM Module - Test](https://how2electronics.com/call-sms-using-gsm-module-arduino/)
+[Interfacing GSM Module](https://www.circuitstoday.com/interface-gsm-module-with-arduino)
+[GSM Tutorial](https://lastminuteengineers.com/sim800l-gsm-module-arduino-tutorial/)
+[STM32CubeIDE] (<https://www.st.com/en/development-tools/stm32cubeide.html>)
+[STM32CubeMX] (<https://www.st.com/en/development-tools/stm32cubemx.html>)
+[Keil Micro-vision] (<https://www2.keil.com/mdk5/uvision/>)
+[STM32CubeL4] (<https://github.com/STMicroelectronics/STM32CubeL4>)
