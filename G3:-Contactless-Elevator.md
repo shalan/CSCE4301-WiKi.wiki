@@ -59,3 +59,6 @@ handle_requests():
 * Sends signal for the elevator to move or to open the doors
 
 [Prototype Demo](https://drive.google.com/file/d/1RyABBeeg1uxc4MRGbwbXGJ6KJOpXi05q/view?usp=sharing)
+
+References:
+[stm32 datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf)
