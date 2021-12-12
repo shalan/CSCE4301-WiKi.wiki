@@ -38,7 +38,7 @@ Most existing elevators use buttons which contact the user's skin directly. So, 
 ![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/Capture.PNG)
 
 ## **Circuit**
-![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/WhatsApp%20Image%202021-12-06%20at%2010.47.29.jpeg)
+![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/circuit.jpeg)
 
 ## **Tasks**
 request_elevator():
