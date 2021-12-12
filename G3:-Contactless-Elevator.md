@@ -62,6 +62,8 @@ handle_requests():
 
 [Prototype Demo](https://drive.google.com/file/d/1NlmrpBbz8J_54Y5JU7PmCWxHZi3i8n57/view?usp=sharing)
 
+[Slides](https://docs.google.com/presentation/d/1RgeUVc1pOAIswsxYElLA5HQPsSrmf2Wv/edit?usp=sharing&ouid=116938565731541364527&rtpof=true&sd=true)
+
 References:
 
 [stm32 datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf)
