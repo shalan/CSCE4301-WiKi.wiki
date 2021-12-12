@@ -57,7 +57,7 @@ request_floor():
 handle_requests(): 
 
 * Receives the generated requests
-* Decides which request to be fulfilled first (Currently on a First In, First Out (FIFO) basis)
+* Decides which request to be fulfilled first based on our scheduling algorithm
 * Sends signal for the elevator to move or to open the doors
 
 [Prototype Demo](https://drive.google.com/file/d/1RyABBeeg1uxc4MRGbwbXGJ6KJOpXi05q/view?usp=sharing)
