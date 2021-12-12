@@ -60,7 +60,7 @@ handle_requests():
 * Decides which request to be fulfilled first based on our scheduling algorithm
 * Sends signal for the elevator to move or to open the doors
 
-[Prototype Demo](https://drive.google.com/file/d/1RyABBeeg1uxc4MRGbwbXGJ6KJOpXi05q/view?usp=sharing)
+[Prototype Demo](https://drive.google.com/file/d/1NlmrpBbz8J_54Y5JU7PmCWxHZi3i8n57/view?usp=sharing)
 
 References:
 
