@@ -212,7 +212,10 @@ void AT_CNMI_SEND_RECEIVE(char AT_CNMI[AT_CNMI_BUFFER],
 }
 
 ```
-
+### FreeRTOS Tasks
+- We have two tasks: TrafficLightsHandle() and myTask03Start().
+- TrafficLightsHandle() is responsible for the simulation of the traffic lights.
+- myTask03Start() is responsible for receiving data over UART and parsing the info.
 ### Current Status
 
 We faced technical difficulties that resulted in several hurdles:
