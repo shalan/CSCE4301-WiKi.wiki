@@ -18,13 +18,14 @@
       - [AT Commands used](#at-commands-used)
       - [Authentication](#authentication)
       - [Overriding the Traffic Light](#overriding-the-traffic-light)
+    - [Milestone 4](#milestone-4)
   - [Implementation Notes](#implementation-notes)
     - [Highlighted Configurations](#highlighted-configurations)
     - [AT Commands](#at-commands)
     - [GSM Module](#gsm-module)
     - [Traffic Lights Function](#traffic-lights-function)
     - [Functions Responsible For Sending AT Commands](#functions-responsible-for-sending-at-commands)
-  - [Currently Working On](#currently-working-on)
+    - [Current Status](#current-status)
   - [Circuit Illustrations](#circuit-illustrations)
   - [Demo](#demo)
   - [Updated Hardware Components](#updated-hardware-components)
@@ -210,6 +211,19 @@ void AT_CNMI_SEND_RECEIVE(char AT_CNMI[AT_CNMI_BUFFER],
 }
 
 ```
+
+### Current Status
+
+We faced technical difficulties that resulted in several hurdles:
+
+- First we had many changes to the plan as we the requirements were changed twice during the three weeks time frame.
+- Dealing with the cellular service provider was very time consuming as we found out that the SIM cards were not working properly.
+- The Module used (A6_mini) that we were provided lacked antennas which enhanced the strength of the connection.
+- There are more than 100 AT commands, which can be used to communicate with the SIM card.
+- 30+ AT commands are directly related to how we can access the SMS messages on the SIM card.
+- Too much time was spent on figuring out technologies that were omitted from our final project.
+  - NMEA and GPS module interfacing.
+  - Web server technologies and GPRS interfacing.
 
 ## Circuit Illustrations
 
