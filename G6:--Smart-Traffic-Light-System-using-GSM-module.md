@@ -122,6 +122,15 @@ Some modifications to our original plan were applied as a recommended by our sup
 
 - When the message is authenticated, an interrupt is sent by UART to override the cycle of traffic lights.
 
+### Milestone 4
+
+* The GSM module is working when it is connected with the computer on its own.
+* We can manipulate it using the serial terminal on our phones.
+* However when the STM32 and the GSM are connected, it doesn't work.
+* We have implemented the FreeRTOS.
+
+The STM32 doesn't read the GSM module as expected at all. We tried changing the jumpers and the baud rate (9600 and 115200). We also tried using parity bits and tried not using them. 
+
 ## Implementation Notes
 
 ### Highlighted Configurations
