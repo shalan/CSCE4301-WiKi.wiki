@@ -26,6 +26,7 @@
     - [Traffic Lights Function](#traffic-lights-function)
     - [Functions Responsible For Sending AT Commands](#functions-responsible-for-sending-at-commands)
     - [Current Status](#current-status)
+    - [Problems with the SIM card](#problems-with-the-sim-card)
   - [Circuit Illustrations](#circuit-illustrations)
   - [Demo](#demo)
   - [Updated Hardware Components](#updated-hardware-components)
@@ -224,6 +225,14 @@ We faced technical difficulties that resulted in several hurdles:
 - Too much time was spent on figuring out technologies that were omitted from our final project.
   - NMEA and GPS module interfacing.
   - Web server technologies and GPRS interfacing.
+
+### Problems with the SIM card
+
+- Every cellular service provider has a different pattern of messages and communication procedures.
+  - For example Vodafone Egypt sends countless amount of messages whenever the SIM card is powered on.
+  - Also they recycle phone numbers as many other messages were sent in the form of notifications that someone tried to call this number.
+  - Whenever we turned on the module we also received many phone calls.
+  - This made the testing and debugging phases extremely challenging.
 
 ## Circuit Illustrations
 
