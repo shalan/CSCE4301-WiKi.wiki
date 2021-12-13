@@ -210,11 +210,6 @@ void AT_CNMI_SEND_RECEIVE(char AT_CNMI[AT_CNMI_BUFFER],
 }
 
 ```
-  
-## Currently Working On
-
-- Further debugging of the code as our code is still not able to communicate with the GSM module seamlessly.
-- Integrate FreeRTOS to take over the scheduling of our program, by splitting our program into 2 tasks running simultaneously.
 
 ## Circuit Illustrations
 
