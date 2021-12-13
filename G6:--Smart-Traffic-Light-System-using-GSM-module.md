@@ -52,7 +52,7 @@ Many emergencies/services can easily get delayed during rush hours, and while so
 
 ## Updated Block Diagram
 
-![SmallBlockDia](https://user-images.githubusercontent.com/61537641/144681307-51d47f9b-007c-4670-a3fe-fd978b4d49b0.PNG)
+![BlockDiagram](https://user-images.githubusercontent.com/61537641/145774559-a903c097-e885-49fd-95b5-de27b0608a3a.PNG)
 
 ## Project Components
 
