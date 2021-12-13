@@ -40,6 +40,14 @@ Most existing elevators use buttons which contact the user's skin directly. So, 
 ## **Circuit**
 ![](https://github.com/MohamedEl-Naggar/Contactless-Elevator/blob/main/circuit.jpeg)
 
+## **Sensor**
+![](https://microless.com/cdn/products/57e367f70f79ff14f2670d7dafe6c746-hi.jpg)
+* The Flying Fish is the perfect infrared obstacle and distance sensor to detect objects at an angle of 35° and a distance of 2 to 30 cm
+* The principle is simple - an infrared LED lights up and the next photodiode measures the reflection
+* With the potentiometer you can set the distance to trigger, while two LEDs indicate whether the module is on and whether the set distance has been reached.
+* It has an optimal size of 45mm x 13mm x 8mm
+
+
 ## **Tasks**
 request_elevator():
 
