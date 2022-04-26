@@ -2,13 +2,13 @@ Welcome to the CSCE4301-WiKi wiki!
 
 This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/)'s CSCE4301 students.
 
-**Fall 2020 Projects:**
-* [G1: IoT Based AC Controller Unit](https://github.com/shalan/CSCE4301-WiKi/wiki/G1---IoT-Based-AC-Controller-Unit)
-* [G2: Voice Controlled Thumper](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Voice-Controlled-Thumper)
-* [G3: LaserTag system](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-LaserTag-system)
-* [G4: Temperature Humidity Soil Moisture Sensor](https://github.com/shalan/CSCE4301-WiKi/wiki/G4---Temperature-Humidity-Soil-Moisture-Sensor)
-* [G5: Smart Digital Balance](https://github.com/shalan/CSCE4301-WiKi/wiki/G5---Smart-Digital-Balance)
-* [G6: Online ECG Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-Online-ECG-Monitoring-System)
+**FALL 2021 Projects:**
+* [G1: Smart-Secured-Lock-System](https://github.com/ashrakatkh/Smart-Secured-Lock-System)
+* [G2: Automated Pet Feeder](https://github.com/marwanH1998/PetFeeder/wiki/Project-Wiki#petfeeder)
+* [G3: Contactless Elevator](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Contactless-Elevator)
+* [G4: Biometric Authentication System](https://github.com/andrewkamal/Biometric-Authentication-System)
+* [G5: Remote Patient Monitoring](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Remote-Patient-Monitoring-(RPM)-System)
+* [G6: Smart Traffic Light System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:--Smart-Traffic-Light-System-using-GSM-module)
 
 **Spring 2021 Projects:**
 * [G1: Home Security System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Home-Security-System)
@@ -25,11 +25,10 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G12: Configurable Persistance of Vision Fan Display](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Configurable-Persistance-of-Vision-Fan-Display)
 * [G13: Automated House Plant Care](https://github.com/YusufSherif/ES-Irrigation-System/wiki/Automated-House-Plant-Care)
 
-**FALL 2021 Projects:**
-* [G1: Smart-Secured-Lock-System](https://github.com/ashrakatkh/Smart-Secured-Lock-System)
-* [G2: Automated Pet Feeder](https://github.com/marwanH1998/PetFeeder/wiki/Project-Wiki#petfeeder)
-* [G3: Contactless Elevator](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Contactless-Elevator)
-* [G4: Biometric Authentication System](https://github.com/andrewkamal/Biometric-Authentication-System)
-* [G5: Remote Patient Monitoring](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Remote-Patient-Monitoring-(RPM)-System)
-* [G6: Smart Traffic Light System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:--Smart-Traffic-Light-System-using-GSM-module)
-
+**Fall 2020 Projects:**
+* [G1: IoT Based AC Controller Unit](https://github.com/shalan/CSCE4301-WiKi/wiki/G1---IoT-Based-AC-Controller-Unit)
+* [G2: Voice Controlled Thumper](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Voice-Controlled-Thumper)
+* [G3: LaserTag system](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-LaserTag-system)
+* [G4: Temperature Humidity Soil Moisture Sensor](https://github.com/shalan/CSCE4301-WiKi/wiki/G4---Temperature-Humidity-Soil-Moisture-Sensor)
+* [G5: Smart Digital Balance](https://github.com/shalan/CSCE4301-WiKi/wiki/G5---Smart-Digital-Balance)
+* [G6: Online ECG Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-Online-ECG-Monitoring-System)
