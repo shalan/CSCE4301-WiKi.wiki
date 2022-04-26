@@ -1,6 +1,6 @@
 Welcome to the CSCE4301-WiKi wiki!
 
-This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/) 's CSCE4301 students.
+This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/)'s CSCE4301 students.
 
 **Fall 2020 Projects:**
 * [G1: IoT Based AC Controller Unit](https://github.com/shalan/CSCE4301-WiKi/wiki/G1---IoT-Based-AC-Controller-Unit)
@@ -9,7 +9,6 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G4: Temperature Humidity Soil Moisture Sensor](https://github.com/shalan/CSCE4301-WiKi/wiki/G4---Temperature-Humidity-Soil-Moisture-Sensor)
 * [G5: Smart Digital Balance](https://github.com/shalan/CSCE4301-WiKi/wiki/G5---Smart-Digital-Balance)
 * [G6: Online ECG Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-Online-ECG-Monitoring-System)
-* [G7: Car Obstacle Detection and Rerouting](https://github.com/shalan/CSCE4301-WiKi/wiki/G7-Car-Obstacle-Detection-and-Rerouting)
 
 **Spring 2021 Projects:**
 * [G1: Home Security System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Home-Security-System)
