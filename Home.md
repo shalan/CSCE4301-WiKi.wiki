@@ -1,5 +1,7 @@
 Welcome to the CSCE4301-WiKi wiki!
 
+This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/) 's CSCE4301 students.
+
 **Fall 2020 Projects:**
 * [G1: IoT Based AC Controller Unit](https://github.com/shalan/CSCE4301-WiKi/wiki/G1---IoT-Based-AC-Controller-Unit)
 * [G2: Voice Controlled Thumper](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Voice-Controlled-Thumper)
