@@ -1,10 +1,10 @@
 # G6: Smart Lighting System
 
 ### authors
-**Kareem Kassab  900182771**
-**Elsayed Zaki  900181637**
-**Mohamed Roshdy  900183935**
-**Abdelharman Fawzy  900183004**
+**Kareem Kassab  900182771** <br>
+**Elsayed Zaki  900181637** <br>
+**Mohamed Roshdy  900183935**<br>
+**Abdelharman Fawzy  900183004**<br>
 
 ### github repo:
 
