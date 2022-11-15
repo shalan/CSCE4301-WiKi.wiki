@@ -4,6 +4,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 
 **FALL 2022 Projects:**
 * [G1: Street Light Automation System](https://github.com/Menna235/EmbeddedProjectGroup1/wiki/G1:-Street-light-Automation-System)
+* [G3: Smart Lab System](https://github.com/Andrew-Hany/Smart_Lab_System/wiki)
 * [G4: Smart Home Automation](https://github.com/markadil2001/SmartHomeAutomation/blob/main/README.md)
 * [G5: RFID-Based Class Attendance Logging](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-RFID-Based-Class-Attendance-Logging)
 * [G6: Smart Lighting System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Smart-Lighting-System)
