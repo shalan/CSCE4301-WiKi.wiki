@@ -4,6 +4,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 
 **FALL 2022 Projects:**
 * [G5: RFID-Based Class Attendance Logging](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-RFID-Based-Class-Attendance-Logging)
+* [G6: Smart Lighting System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Smart-Lighting-System)
 * [G7: Car Auto Parking System](https://github.com/nadatamerr/Embedded-Systems-Project/wiki/G7:-Car-Auto-Parking-System)
 
 **FALL 2021 Projects:**
