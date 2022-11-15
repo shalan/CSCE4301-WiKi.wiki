@@ -3,6 +3,7 @@ Welcome to the CSCE4301-WiKi wiki!
 This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/)'s CSCE4301 students.
 
 **FALL 2022 Projects:**
+* [G5: RFID-Based Class Attendance Logging](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-RFID-Based-Class-Attendance-Logging)
 * [G7: Car Auto Parking System](https://github.com/nadatamerr/Embedded-Systems-Project/wiki/G7:-Car-Auto-Parking-System)
 
 **FALL 2021 Projects:**
