@@ -52,6 +52,11 @@ a smart lighting system will be needed in all of the future's smart homes. The s
 - light on/off on clap (higher intensity sound)
 - machine learning model to light on, off, intensity up, intensity down, and frequency lighting.
 
+
+![image](https://user-images.githubusercontent.com/57846377/204669973-d09e84c4-8e4b-47cf-a774-81e68088406b.png)
+
+
+
 ### Challenges faced:
 - could not find a way yet to integrate the machine learning model on the circuit with its own mic (in an actual system, its not practical at all to need a laptop with its mic to run the model, it needs to be deployed to the actual embedded system).
 - data received from the light sensor is not very accurate and thus affects the target intensity.
