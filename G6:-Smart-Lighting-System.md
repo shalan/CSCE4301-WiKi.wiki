@@ -40,3 +40,23 @@ a smart lighting system will be needed in all of the future's smart homes. The s
 - STM32CubeMX
 - Keil µVision
 
+## Phase1 Update:
+### Design Update:
+ two major modifications were done in this phase
+1- we decided to implement a smarter machine learning model to enable more features of turning lights on/off and brighter/dimmer instead of a simple DSP clap because it can cause lights to go on and off on any high intensity sound.
+
+2- we discarded the infrared sensor and followingly the turn lights on/off based on people entering the room because the smarter model
+### Done so far:
+- light on/off based on natural light
+- light on/off on clap (higher intensity sound)
+- machine learning model to light on, off, intensity up, intensity down, and frequency lighting.
+
+### Challenges faced:
+- could not find a way yet to integrate the machine learning model on the circuit with its own mic (in an actual system, its not practical at all to need a laptop with its mic to run the model, it needs to be deployed to the actual embedded system).
+- data received from the light sensor is not very accurate and thus affects the target intensity.
+
+### ToDo in Phase 2:
+- integrating the ESP32
+- measuring consumption/analytics and sending them
+-  scheduling lights on/off with timers
+- deploying model on chip + using mic on chip
