@@ -43,6 +43,7 @@ a smart lighting system will be needed in all of the future's smart homes. The s
 ## Phase1 Update:
 ### Design Update:
  two major modifications were done in this phase
+
 1- we decided to implement a smarter machine learning model to enable more features of turning lights on/off and brighter/dimmer instead of a simple DSP clap because it can cause lights to go on and off on any high intensity sound.
 
 2- we discarded the infrared sensor and followingly the turn lights on/off based on people entering the room because the smarter model
