@@ -1,4 +1,5 @@
-# RFID-Based PC Login 
+# RFID-Based Class Attendance Logging
+[GitHub Repo](https://github.com/nyuriumuri/RFIDAttendanceLogger)
 ## Group Members
 1. Adham Meligy - 900181762
 2. Ahmad Shaaban - 900171600
@@ -7,15 +8,26 @@
 
 ## Project Description 
 
-Attendance roll calls often take excess lecture time, especially for classes with a large number of students. Our proposal is to automate the roll call process by using RFID Scanners to scan Student IDs as they enter class. The microcontroller records scanned Student IDs and sends them to a dedicated webserver by the end of class (or after a set deadline). 
+Attendance roll calls often take excess lecture time, especially for classes with a large number of students. Our proposal is to automate the roll call process by using RFID Scanners to scan Student IDs as they enter class. The microcontroller hosts a webserver which broadcasts scanned Student IDs to connected clients. 
 
-## Components 
+The project comes in two parts:
+1) The hardware circuit responsible for scanning and broadcasting IDs
+2) The web client which displays attendance 
 
+## Circuit Design
+![Circuit](https://github.com/nyuriumuri/RFIDAttendanceLogger/blob/master/AttendanceLogger.drawio.png?raw=true)
 
+## First Prototype
 
-| Component Name        | Description        | Image |
-| ------------- |:-------------:| -----:|
-| RC522 RFID Reader      | Standard RFID Reader for reading student IDs | ![image](https://user-images.githubusercontent.com/81811871/201974436-131013e5-b84c-41ee-a61f-4f6a44572990.png) |
-| Jumper Wires     | Wires for connecting the RFID reader with the Arduino     |   ![image](https://user-images.githubusercontent.com/81811871/201975930-83cb5ce8-52b3-4e09-bc50-17cb969e7555.png) |
-| ESP32 | Micro controller with embedded wifi for sending attendance logs to a dedicated web server.   |   ![image](https://user-images.githubusercontent.com/81811871/201978044-37f830d4-c58d-45e8-881c-725bd2dd1a6d.png) |
+- [x] Interfaced RC522 with ESP32 Micro Controller
+- [x] ESP32 broadcast RFIDs over websocket
+- [x] Implemented minimal client to display attendance
+- [ ] Add buzzer and LEDs to indicate circuit status
+- [ ] Persistent storage for attendance data
+- [ ] Battery power source
+- [ ] Change ESP32's wifi credentials without re-uploading the program
+
+## Used libraries & references
+- [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer.git)
+- [Arduino MFRC522 v2](https://github.com/OSSLibraries/Arduino_MFRC522v2.git)
 
