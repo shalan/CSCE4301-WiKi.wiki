@@ -41,6 +41,10 @@ a smart lighting system will be needed in all of the future's smart homes. The s
 - Keil µVision
 
 ## Phase1 Update:
+![Demo1](blob:https://web.whatsapp.com/aaac8e96-7abf-4464-a2c1-67ca52df6d31)
+# Demo 1:
+https://drive.google.com/drive/u/0/folders/1edW1XKyQb-ulQsgd0SlEA5-SkaUFtDj7
+
 ### Design Update:
  two major modifications were done in this phase
 
