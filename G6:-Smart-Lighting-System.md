@@ -91,4 +91,5 @@ The board contains an on-board microphone which makes it a perfect choice for ou
 
 ##Update system design
 
-![image](https://ibb.co/CKf8Sfn)
+![SystemDesign](https://user-images.githubusercontent.com/92397424/208532200-da3be9a4-3b6c-44bd-9372-304cb05cf2b7.PNG)
+)
