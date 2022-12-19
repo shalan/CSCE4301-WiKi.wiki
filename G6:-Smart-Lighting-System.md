@@ -88,3 +88,7 @@ The board contains an on-board microphone which makes it a perfect choice for ou
 * A report of power consumption and other power-related statistics is sent to the user periodically in order to enable him to monitor the power usage in the system and give the user more insights on how much power the system consumes.
 * A scheduling system that allows the user to make the LEDs in the system turn on at certain periods throughout the day.
 *The system can adjust to the lights in the surrounding environment, meaning that it can detect if there is too much light around and turn off the LEDs in order to save power, it can also detect if it is dark around and turn on the LEDs accordingly.
+
+##Update system design
+
+![image](https://ibb.co/CKf8Sfn)
