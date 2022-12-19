@@ -93,3 +93,9 @@ The board contains an on-board microphone which makes it a perfect choice for ou
 
 ![SystemDesign](https://user-images.githubusercontent.com/92397424/208532200-da3be9a4-3b6c-44bd-9372-304cb05cf2b7.PNG)
 )
+
+##How the System looks in real life:
+
+##How the system works:
+
+##demo videos of the system:
