@@ -69,4 +69,22 @@ https://drive.google.com/drive/u/0/folders/1edW1XKyQb-ulQsgd0SlEA5-SkaUFtDj7
 - integrating the ESP32
 - measuring consumption/analytics and sending them
 -  scheduling lights on/off with timers
-- deploying model on chip + using mic on chip
+- deploying model on-chip + using mic on chip
+
+
+
+## Phase 2 Update:
+
+### Design Update:
+One major design choice was made for the project as we decided to use Arduino Nano 33 BLE board as the main board in our design as it is more suitable to host the machine learning model for our project. 
+The board contains an on-board microphone which makes it a perfect choice for our project as it allows us to take the input (the user's voice) run the model on it and take decisions based on it. The board also supports WIFI which eliminates the need to use the ESP32 board in order to communicate with the user through Whatsapp or any other platform.
+
+##Challenges Faced:
+
+
+##Overview of the implemented features in the project:
+*A smart house lighting system that allows the user to control the LEDs in the system through voice commands (on, off, up, down).
+*A smart machine learning model that converts the user's voice to instructions that control the state of the lights in the system.
+*A report of power consumption and other power-related statistics is sent to the user periodically in order to enable him to monitor the power usage in the system and give the user more insights on how much power the system consumes.
+*A scheduling system that allows the user to make the LEDs in the system turn on at certain periods throughout the day.
+*The system can adjust to the lights in the surrounding environment, meaning that it can detect if there is too much light around and turn off the LEDs in order to save power, it can also detect if it is dark around and turn on the LEDs accordingly.
