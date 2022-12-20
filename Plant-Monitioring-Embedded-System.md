@@ -2,21 +2,22 @@
 
 ## Table of contents
 
-* [Introduction ](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#-introduction)
-* [Background and Motivation](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#Background-and-Motivation)
-* [Problem Statement](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#problem-statement)
-* [Solution](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#solution)
-* [Features](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#features)
-* [Scale of the project](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#scale-of-the-project)
-* [Architecture](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#architecture)
-* [Iterations](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#Iterations)
-* [Benefits](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#benefits)
-* [Dashboard](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#dashboard)
-* [Conclusion and Future Work](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#Conclusion-and-Future-Work)
-* [Demo video](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#Demo-video)
-* [Authors](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#authors)
-* [Limitations](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#limitations)
-* [Supervisor](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#supervisor)
+* [Introduction ](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#-introduction)
+* [Background and Motivation](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#background-and-motivation)
+* [Problem Statement](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#problem-statement)
+* [Solution](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#solution)
+* [Features](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#features)
+* [Scale of the project](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#scale-of-the-project)
+* [Architecture](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#architecture)
+* [Iterations](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#Iterations)
+* [Benefits](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#benefits)
+* [Dashboard](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#dashboard)
+* [Conclusion and Future Work](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#Conclusion-and-Future-Work)
+* [Demo video](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#Demo-video)
+* [Authors](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#authors)
+* [Limitations](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#limitations)
+* [Supervisor](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#supervisor)
+* [Repo link](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#Repo-link)
 # Introduction
 
 Plant monitoring is a fundamental component of agriculture industries since it allows for controlling the growth of plants for the best possible output. Automating the process of plant monitoring and managing the environmental factors will ease the complexity of such process and will influence the growth of the plant and, consequently, its output. In this proposal a plant monitoring system is presented to provide feedback for the user on a web app. The proposal includes a detailed description of the problem, architecture of the system and the components used.
