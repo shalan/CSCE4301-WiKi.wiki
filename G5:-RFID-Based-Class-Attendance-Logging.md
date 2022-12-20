@@ -15,8 +15,9 @@ Using cheap and widely available components, we create a logging system which:
 
 ## Software
 ![software tools used](https://user-images.githubusercontent.com/31044841/208577703-c33f1c8a-0d87-4d8b-84b8-126a758e1836.jpg)
-* Arduino IDE
-* Svelte (using TypeScript and JavaScript)
+- Arduino IDE
+- SvelteKit (using TypeScript)
+- PocketBase (For storing data) 
 
 ## Hardware
 ### 1. ESP32 MCU
@@ -32,6 +33,8 @@ Using cheap and widely available components, we create a logging system which:
 
 ## System Block Diagram
 ![Block Diagram](https://user-images.githubusercontent.com/31044841/208582031-e89dc092-05a1-48b8-941f-8bf97a99d038.png)
+
+Communication between the hardware components and the webserver is implemented through MQTT. 
 
 ## Progress I:
 - [x] Interfaced RC522 with ESP32 Micro Controller
