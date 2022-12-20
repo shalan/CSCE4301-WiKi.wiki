@@ -65,7 +65,7 @@ Using cheap and widely available components, we create a logging system which:
 ## References and Libraries:
 - [ESP32 Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf)
 - [RCC522 Datasheet](http://www.handsontec.com/dataspecs/RC522.pdf)
-- [RFID Attendance Logger Repo] (https://github.com/nyuriumuri/RFIDAttendanceLogger.git)
-- [Web Server Repo] (https://github.com/nyuriumuri/attendance-logger-web.git)
+- [RFID Attendance Logger Repo](https://github.com/nyuriumuri/RFIDAttendanceLogger.git)
+- [Web Server Repo](https://github.com/nyuriumuri/attendance-logger-web.git)
 - [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer.git)
 - [Arduino MFRC522 v2](https://github.com/OSSLibraries/Arduino_MFRC522v2.git)
