@@ -7,6 +7,7 @@
 **Abdelharman Fawzy  900183004**<br>
 
 ### github repo:
+<a href="https://github.com/kareemikassab7/Smart_Lighting_System"> github repo</a>
 
 ## Proposed Idea:
 
