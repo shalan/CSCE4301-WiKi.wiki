@@ -12,7 +12,7 @@
 * [Iterations](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#Iterations)
 * [Benefits](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#benefits)
 * [Dashboard](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#dashboard)
-* [Conclusion and Future Work](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#Conclusion-and-Future-Work)
+* [Conclusion and Future Work](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#conlusion-and-future-work)
 * [Demo video](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#Demo-video)
 * [Authors](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#authors)
 * [Limitations](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#limitations)
