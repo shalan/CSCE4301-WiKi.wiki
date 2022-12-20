@@ -2,7 +2,7 @@
 
 ## Table of contents
 
-* [Introduction ](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#-introduction)
+* [Introduction ](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#introduction)
 * [Background and Motivation](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#background-and-motivation)
 * [Problem Statement](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#problem-statement)
 * [Solution](https://github.com/shalan/CSCE4301-WiKi/wiki/Plant-Monitioring-Embedded-System#solution)
