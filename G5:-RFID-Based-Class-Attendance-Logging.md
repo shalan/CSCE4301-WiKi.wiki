@@ -5,6 +5,10 @@
 3. Amr Abdalla - 900172775
 4. Mohamed Mansour - 900172822
 
+## Repos
+- [ESP32 Attendance Logger Repo](https://github.com/nyuriumuri/RFIDAttendanceLogger.git)
+- [Web Server Repo](https://github.com/nyuriumuri/attendance-logger-web.git)
+
 ## Motivation
 Traditional methods of attendance logging (roll call, pen and paper, etc) are cumbersome. They take away time from lecturing, can be easily tampered with. In addition, traditional logging methods require additional bookkeeping to be compiled into meaningful data which reflects trends such as student attendance/absence ratios. In this project, we suggest and prototype a solution which utilizes cheaply and readily available NFC Student ID cards to automate the process of attendance logging.
 ## Solution
@@ -82,7 +86,5 @@ Users can download attendance data for a course on a spreadsheet:
 ## References and Libraries:
 - [ESP32 Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf)
 - [RCC522 Datasheet](http://www.handsontec.com/dataspecs/RC522.pdf)
-- [RFID Attendance Logger Repo](https://github.com/nyuriumuri/RFIDAttendanceLogger.git)
-- [Web Server Repo](https://github.com/nyuriumuri/attendance-logger-web.git)
 - [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer.git)
 - [Arduino MFRC522 v2](https://github.com/OSSLibraries/Arduino_MFRC522v2.git)
