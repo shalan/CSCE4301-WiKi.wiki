@@ -17,7 +17,6 @@
 * [Authors](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#authors)
 * [Limitations](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#limitations)
 * [Supervisor](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System#supervisor)
-
 # Introduction
 
 Plant monitoring is a fundamental component of agriculture industries since it allows for controlling the growth of plants for the best possible output. Automating the process of plant monitoring and managing the environmental factors will ease the complexity of such process and will influence the growth of the plant and, consequently, its output. In this proposal a plant monitoring system is presented to provide feedback for the user on a web app. The proposal includes a detailed description of the problem, architecture of the system and the components used.
@@ -185,3 +184,6 @@ The system is now able to monitor the soil moisture level in two average sized p
 # Supervisor
 
 * [Mohamed Shalan](https://github.com/shalan)
+
+# Repo link
+[Plant-Monitioring-Embedded-System](https://github.com/mohamedleithy/Plant-Monitioring-Embedded-System)
