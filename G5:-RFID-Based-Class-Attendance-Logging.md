@@ -36,6 +36,19 @@ Using cheap and widely available components, we create a logging system which:
 
 Communication between the hardware components and the webserver is implemented through MQTT. 
 
+## Web Interface
+
+### Logging Page
+![image](https://user-images.githubusercontent.com/81811871/208611919-37f96801-1b6a-460c-92b4-b5959af5fc79.png)
+
+
+Users can download attendance data for a course on a spreadsheet:
+![image](https://user-images.githubusercontent.com/81811871/208611757-c1a002e0-35be-4ccc-9b00-50df745dd957.png)
+
+## Demo
+
+[Demo Video](https://drive.google.com/file/d/1FEtrBdS6fDU6jxxaYv6VAPlF837HeVEf/view)
+
 ## Progress I:
 - [x] Interfaced RC522 with ESP32 Micro Controller
 - [x] ESP32 broadcast RFIDs over websocket
@@ -59,6 +72,7 @@ Communication between the hardware components and the webserver is implemented t
 * Implement the email notification System
 * Improve the 3D Printed Case
 * Visualize the data collected over time to illustrate trends in a dashboard
+* Deploying webserver and database to a hosting service
 
 ## Limitations: 
 * Time Constraints
