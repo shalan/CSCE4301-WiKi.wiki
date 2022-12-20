@@ -129,10 +129,11 @@ The board contains an on-board microphone which makes it a perfect choice for ou
 ### final design
 ![image](https://user-images.githubusercontent.com/57846377/208568431-2147d1ed-58c0-481e-a679-c89e8fbb0a57.png)
 
-
-### How the System looks in real life:
 ### System Flow:
+![image](https://user-images.githubusercontent.com/57846377/208563731-b9eb917e-914c-496d-b5e2-6bb05b2c212b.png)
+
 ### Demo videos of the system:
+https://youtu.be/nhetrHVt4G4
 ## 6. Limitations and Future work
 ### Limitations
 - system currently doesnt support adding more rooms dynamically
