@@ -1,5 +1,3 @@
-# Guest Residency OTP System
-
 ## Authors
 
 | Name | ID |
