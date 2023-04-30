@@ -1,0 +1,58 @@
+# Smart Building Light Automation System
+
+
+## Table of Contents
+- [Introduction](#introduction)
+- [Team Members](#team-members)
+- [System Overview](#system-overview)
+  - [Hardware Components](#hardware-components)
+  - [Software Components](#software-components)
+- [Implementation](#implementation)
+- [Future Enhancements](#future-enhancements)
+
+## Introduction
+
+This embedded systems project aims to develop an intelligent light automation solution for modern buildings. By utilizing advanced motion sensors and microcontroller technology, the system will automatically control the lights, turning them on only when people are detected in the area. This innovative approach not only enhances energy efficiency and sustainability but also reduces operational costs for building owners.
+
+## Team Members
+
+| Name              | Github           |
+|-------------------|------------------|
+| Salma Abdellatif  | [Salma Abdellatif](https://github.com/salma-abdellatif) |
+| Linah Rashed      | [Linah Rashed](https://github.com/linah-rashed)       |
+| Alaa El Kady      | [Alaa El Kady](https://github.com/alaa-el-kady)       |
+| Ahmed Shalaby     | [Ahmed Shalaby](https://github.com/ahmed-shalaby)     |
+
+## System Overview
+### Hardware Components
+- STM32 Nucleo-32: STM32L432KC<br>
+<img src="https://m.media-amazon.com/images/I/41FNParLXSL._AC_.jpg" alt="STM32 Nucleo-32" width="200">
+
+- Light Dependent Resistor (LDR) Sensor<br>
+<img src="https://cdn.shopify.com/s/files/1/0672/9409/products/ldr_large_large_404ef181-2db8-42e1-ac3d-1e370603240c_1024x1024.jpg?v=1429039924" alt="LDR Sensor" width="200">
+
+- LEDs<br>
+<img src="https://res.cloudinary.com/rsc/image/upload/b_rgb:FFFFFF,c_pad,dpr_1.0,f_auto,h_758,q_auto,w_1350/c_pad,h_758,w_1350/F7088035-01?pgw=1&pgwact=1" alt="LEDs" width="200">
+
+- IR Obstacle Avoidance Sensor<br>
+<img src="https://m.media-amazon.com/images/I/61xM-KUh-uL._AC_UF894,1000_QL80_.jpg" alt="IR Obstacle Avoidance Sensor" width="200">
+
+### Software Components
+- Keil uVision 5
+- STM32CubeMX
+
+## Implementation
+
+The implementation of the Intelligent Light Automation System consists of the following steps:
+
+1. Initialize the microcontroller peripherals and sensors.
+2. Configure the LDR sensor to measure the ambient light levels.
+3. Configure the IR Obstacle Avoidance Sensor to detect the presence of people in the area.
+4. Use the microcontroller to process the sensor data and control the LEDs accordingly.
+5. Continuously monitor the area for changes in light levels and people's presence.
+
+## Future Enhancements
+
+- Integration with other building systems, such as HVAC and security.
+- Implementation of a user interface for advanced control and monitoring.
+- Addition of energy consumption statistics and reporting features.
