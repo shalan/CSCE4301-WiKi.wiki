@@ -2,7 +2,7 @@
 
 
 ## Table of Contents
-- [Introduction](#introduction)
+- [Proposal](#Proposal)
 - [Team Members](#team-members)
 - [System Overview](#system-overview)
   - [Hardware Components](#hardware-components)
@@ -10,7 +10,7 @@
 - [Implementation](#implementation)
 - [Future Enhancements](#future-enhancements)
 
-## Introduction
+## Proposal
 
 This embedded systems project aims to develop an intelligent light automation solution for modern buildings. By utilizing advanced motion sensors and microcontroller technology, the system will automatically control the lights, turning them on only when people are detected in the area. This innovative approach not only enhances energy efficiency and sustainability but also reduces operational costs for building owners.
 
