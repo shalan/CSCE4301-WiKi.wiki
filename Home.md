@@ -5,6 +5,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 **Spring 2023 Projects:**
 * [G1: Museum Anti-theft System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Museum-Anti-theft-System)
 * [G2: Guest Residency OTP System](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Guest-Residency-OTP-System)
+* [G3: Guest Residency OTP System](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Smart-Dustbin-Management-System)
 
 **FALL 2022 Projects:**
 * [G1: Street Light Automation System](https://github.com/Menna235/EmbeddedProjectGroup1/wiki/G1:-Street-light-Automation-System)
