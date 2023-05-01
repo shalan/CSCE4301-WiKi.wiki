@@ -24,5 +24,5 @@ Our proposed project is a smart dustbin management system that aims to improve w
 | :---: | :---: | :---: |
 |Nucleo STM32 board for the MCU| ![STM32](https://uge-one.com/image/cache/catalog/catalog/nucleo-f401re-stm32-nucleo-64-development-board-with-stm32f401re-mcu-1100x1100w.webp) | [click here](https://store.fut-electronics.com/products/nucleo-l432kc-stm32-arm-cortex-processing-board?_pos=3&_sid=48ed8e505&_ss=r)|
 |ultrasonic sensors| ![ultrasonic sensors](https://www.ampere-electronics.com/wp-content/uploads/2021/02/HC-SR04-Ultrasonic-Sensor-Module.jpg.webp)| [click here](https://www.ampere-electronics.com/product/hc-sr04-ultrasonic-sensor-module-3/)|
-|GSM A6 Module| ![GSM Module](https://uge-one.com/image/cache/catalog/0%200%201%201%20By%20UGE/sim800l-gprs-gsm-ultra-small-module-1100x1100.webp) | []()|
 |LEDs| ![LEDs](https://cdn.shopify.com/s/files/1/0672/9409/products/LED-Green-5mm.jpg?v=1625532218) | [click here](https://store.fut-electronics.com/products/green-round-led-diode-5-mm?_pos=6&_sid=a07cdfe6a&_ss=r)|
+|GSM A6 Module| ![GSM](https://img.joomcdn.net/b8b891cd9bf05ad29f3bed25bb0a312b1f5d9df2_original.jpeg) | [click here](https://www.joom.com/en/products/6023b6aaf2760d010681017d?variant_id=6023b6aaf2760d000681017f)|
