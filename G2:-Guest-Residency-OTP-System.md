@@ -24,3 +24,4 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 
 ## Initial Design
+<img width="421" alt="Screenshot 2023-05-01 at 21 10 13" src="https://user-images.githubusercontent.com/64090007/235503543-ef9c748c-0316-41ff-9a46-90a3eaccb037.png">
