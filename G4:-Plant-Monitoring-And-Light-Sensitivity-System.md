@@ -9,7 +9,7 @@
 | Youssef Abouelenin | 90018... |
 
 ## Project Proposal
-Our proposed project is to 
+We looked through the previous projects list and felt that we could improve on last semester's Plant Monitoring System project. We hope to achieve this by adding water sprayer, to cool down the plants during high temperatures, which would be able to prevent plant death and fire as seen in Europe over the last few years.[^1](https://www.theguardian.com/environment/ng-interactive/2022/jul/26/how-europe-has-been-hit-by-record-fire-damage-and-temperatures) In addition to a Light Sensor to activate an artificial light source for the plants in times of poor lighting, which will prove very beneficial as Sunlight is essential for the plants growth and vitality.[^2](https://royalcitynursery.com/the-importance-of-sun-exposure/)
 
 ## Initial Design
 ![Untitled Workspace (2)](https://user-images.githubusercontent.com/98087465/235549007-86dbb88a-ccbf-40f5-8d35-2819fa193417.jpg)
