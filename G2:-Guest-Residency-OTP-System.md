@@ -41,4 +41,5 @@ Our proposed project aims to solve the problem of security and convenience home 
 ## Sequence
 
 
-![Sequence Diagram](https://user-images.githubusercontent.com/64151548/235521960-273deecd-cbc5-4304-9e12-993a29ef64ff.png)
+![Sequence Diagram](https://user-images.githubusercontent.com/64151548/235522190-edeb7b25-58f0-4609-bf65-8196640fea5d.png)
+
