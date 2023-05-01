@@ -13,8 +13,9 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 
 ## Components
-| STM32 Nucleo-32: STM32L432KC |
+| System Components |
 | :---: |
+| STM32 Nucleo-32: STM32L432KC |
 | ESP 32 |
 | USB |
 | Wires |
