@@ -31,5 +31,8 @@ The proposal is to create a system that can be used in museums to prevent theft 
 The following diagrams show the architecture of the system from both hardware and software perspectives.
 ### Block Diagram
 
-
+![System Block Diagram]()
 This diagram shows the main hardware components of our system and how they are integrated together. First and foremost, the STM32 Nucleo MCU is driven by a power supply to operate it remotely. It supplies the Vdd for the buzzer, LEDs, and the voltage divider circuit which will be discussed shortly. The buzzer and LEDs serve as our alarm system. This Alarm system can be controlled by the user via the keypad in order to authorize themselves. The voltage divider circuit is the one responsible for measuring changes that may happen to museum artifacts. The voltage is dropped across the resistor and force-sensitive resistor. As the weight of the artifact decreases, the resistance increases which decreases the voltage input at the Analog to Digital Converter pin at the STM.
+
+### Flowchart
+![System Flowchart]()
