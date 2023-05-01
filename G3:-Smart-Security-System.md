@@ -1,3 +1,5 @@
+
+
 # Smart Security System
 
 ## Group Members
@@ -11,7 +13,8 @@
 Home and office security is a top priority for individuals and organizations alike. Traditional security systems can be expensive and complex to set up. This project aims to develop a cost-effective, versatile, and easy-to-implement security solution using Raspberry Pi 4, providing users with essential security features, such as motion detection, virtual line/wall crossing detection, and face detection. The system will enable users to monitor their premises effectively and receive real-time alerts. In addition to this, the system will also include a low-power operation mode when security is not needed to be excessive to save energy during the times in which the users are active. 
 
 ## Initial Design
-![Temp_plate svg](https://user-images.githubusercontent.com/64085426/235540756-bdeb7d2d-1b60-4613-8766-685b700499fe.png)
+
+![Project_diagram drawio](https://user-images.githubusercontent.com/70941685/235547781-dd1750b6-12c0-4d58-bca4-f6177dad9e0d.png)
 ## Identified Components
 ### Hardware Components
 | Component | Image | Link |
