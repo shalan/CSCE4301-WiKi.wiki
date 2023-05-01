@@ -13,7 +13,6 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 
 ## Components
-| components |
 | :---: |
 | STM32 Nucleo-32: STM32L432KC |
 | ESP 32 |
