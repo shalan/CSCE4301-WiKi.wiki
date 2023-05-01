@@ -22,6 +22,7 @@ Our proposed project aims to solve the problem of security and convenience home 
 | Keypad |
 | Solenoid (Linear Motion) |
 | Buzzer |
+| Camera |
 
 
 ## Initial Design
