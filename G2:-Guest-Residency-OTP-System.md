@@ -26,4 +26,4 @@ Our proposed project aims to solve the problem of security and convenience home 
 ## Initial Design
 
 ## System Diagram
-![System Diagram](https://shorturl.at/joILS)
+![Untitled Diagram drawio](https://user-images.githubusercontent.com/64090007/235507903-ad0b5327-329e-40c1-980b-d7aca3e606ed.png)
