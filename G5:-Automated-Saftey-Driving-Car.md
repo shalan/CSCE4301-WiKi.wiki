@@ -12,7 +12,7 @@
 
 ## Presented To & Supervised By:
 
-Dr Mohamed Shaalan
+Dr Mohamed Shalan
 
 
 
