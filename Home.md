@@ -5,6 +5,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 **Spring 2023 Projects:**
 * [G1: Museum Anti-theft System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Museum-Anti-theft-System)
 * [G2: Guest Residency OTP System](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Guest-Residency-OTP-System)
+* [G5: Automated Saftey Driving Car](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Automated-Saftey-Driving-Car)
 * [G6: Smart Building Light Automation System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Smart-Building-Light-Automation-System)
 * [G7: Adaptive Cruise Control in a Car](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Adaptive-Cruise-Control-in-a-Car)
 * [G8: Smart Dustbin Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G8:-Smart-Dustbin-Management-System)
