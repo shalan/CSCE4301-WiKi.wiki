@@ -12,7 +12,8 @@
 Our proposed project is to 
 
 ## Initial Design
-![Untitled Workspace](https://user-images.githubusercontent.com/98087465/235546280-9f0cade3-a5bf-4748-9d05-bb2dd030fca6.jpg)
+![Untitled Workspace (1)](https://user-images.githubusercontent.com/98087465/235548889-270de132-bd75-49a4-801b-80cd86ce9317.jpg)
+
 
 ## Identified Components with example links
 * [STM32NUCLEO-L432KC](https://www.st.com/en/evaluation-tools/nucleo-l432kc.html)
