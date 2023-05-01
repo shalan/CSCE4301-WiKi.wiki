@@ -41,7 +41,7 @@ This embedded systems project aims to develop an intelligent light automation so
 - Keil uVision 5
 - STM32CubeMX
 
-## Implementation
+## Initial design
 
 The implementation of the Intelligent Light Automation System consists of the following steps:
 
