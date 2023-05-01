@@ -35,4 +35,11 @@ The following diagrams show the architecture of the system from both hardware an
 This diagram shows the main hardware components of our system and how they are integrated together. First and foremost, the STM32 Nucleo MCU is driven by a power supply to operate it remotely. It supplies the Vdd for the buzzer, LEDs, and the voltage divider circuit which will be discussed shortly. The buzzer and LEDs serve as our alarm system. This Alarm system can be controlled by the user via the keypad in order to authorize themselves. The voltage divider circuit is the one responsible for measuring changes that may happen to museum artifacts. The voltage is dropped across the resistor and force-sensitive resistor. As the weight of the artifact decreases, the resistance increases which decreases the voltage input at the Analog to Digital Converter pin at the STM.
 
 ### Flowchart
-![Flowchart](https://user-images.githubusercontent.com/62829528/235503126-fd9825af-dace-4419-9d73-28d38619eaa8.jpg)
+![Flowchart](https://user-images.githubusercontent.com/62829528/235503126-fd9825af-dace-4419-9d73-28d38619eaa8.jpg)\
+This flowchart illustrates how different modules interact with each other on the software level. At the beginning, the main module will keep polling for the force sensor reading. If the reading decreases than a certain threshold, which means the artifact is being tampered with, then it will check for the authorization of the user. The user can authorize themselves through the attached keypad. If the password mismatches then there is a security breach in the system and the alarm will trigger. The alarm is composed of a buzzer, LED, and ESP32 Camera to identify the thief. Otherwise, then the access was authorized and the theft is eliminated.
+
+## Timeline
+1. Experiment with the sensor to determine the correct amount of resistance in the voltage divider circuit and start integrating it with the MCU ADC peripheral.
+2. Integrating the alarm system as it is dependent on the FSR readings.
+3. Integrating the keypad module with the system to allow for authorized access.
+4. Setting up a web server and linking it to the ESP32 camera to be able to identify the user in case of a breach.
