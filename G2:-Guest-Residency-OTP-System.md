@@ -36,3 +36,9 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 ![Flow Chart](https://user-images.githubusercontent.com/64150430/235511480-d060b65d-724c-4c4d-a9cc-63b7d1af7882.png)
 
+
+
+## Sequence
+
+
+![Sequence Diagram](https://user-images.githubusercontent.com/64151548/235521960-273deecd-cbc5-4304-9e12-993a29ef64ff.png)
