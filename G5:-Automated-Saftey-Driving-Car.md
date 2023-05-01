@@ -11,13 +11,21 @@
 
 
 
-## The proposal 
+## Problem Statement
 
-This project aims to support partial autonomous driving safety procedures to ensure the car abides by the traffic rules and road conditions. The system will use the line followers to make sure that the wheels will not cross the 2 lanes the car is navigating in between. There will be another safety feature to measure distance between the car and any abject in front it in order to detect it and stop the car accordingly. Hence, this increases safety and alarming conditions to the self driving car. 
+"According to the World Health Organization (WHO), over 1.35 are killed each year due to traffic accidents, these accidents stem from the human errors and lack of following traffic rules. There are trials to increase the safety procedures by automated systems that capitalizes on cameras but this can be brought to failure due to the poor vision and conditions that affect the camera and its efficiency. Consequently, different reliable systems are approached to handle this problem in a safer way.
+
+## Background & Motivation
+
+With the aforementioned numbers regarding death tolls due to traffic accidents, These traffic accidents are largely dependent on and caused by the lack of abiding by traffic rules. Hence, with the increase of demand on embedded systems especially in the automotive industry, we got motivated to explore more about the industry based on what we learned in the course so far as well as the lab to develop a model categorized Partial autonomous driving systems that can increase safety features for a self driving car. 
+
+## The Proposed Solution 
+
+This project aims to support partial autonomous driving safety procedures to ensure the car abides by the traffic rules and road conditions. The system will use the line followers to make sure that the wheels will not cross the 2 lanes the car is navigating in between. There will be another safety feature to measure distance between the car and any abject in front it in order to detect it and stop the car accordingly. Hence, this increases safety and alarming conditions to the self driving car which can be incorporated later on a larger scope in a real time system. 
 
 ## The initial design
     
-# Identified components:
+## Identified components:
 | Hardware Components 
 | -------------
 | [STM32L432KC Microcontroller](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html)
