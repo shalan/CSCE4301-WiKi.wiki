@@ -1,6 +1,6 @@
 # Automated Safety Driving Car
 
-## Submitted By
+## Presented By
 
 | Name | ID |
 | :---: | :---:|
@@ -8,6 +8,11 @@
 | Kareem Amr   |   900192903 
 | Omar Mohey   |   900191479 
 | Ahmed Dardir |   900182176 
+
+
+## Presented To & Supervised By:
+
+Dr Mohamed Shaalan
 
 
 
