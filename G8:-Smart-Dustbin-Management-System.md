@@ -5,9 +5,9 @@
 | Name | ID | Github |
 | :---: | :---: | :---: |
 | Ahmed Fetyan | 900192501 | [Ahmed Fetyan](https://github.com/MidoMigo1)
-| Haggar Mito | 9001 | [Haggar Mito]()
+| Haggar Mito | 900192188 | [Haggar Mito]()
 | Mohammed Ebrahim | 9001 | [Mohammed Ebrahim]()
-| Mayada Shoman | 9001 | [Mayada Shoman]()
+| Mayada Shoman | 900181230 | [Mayada Shoman]()
 
 
 
