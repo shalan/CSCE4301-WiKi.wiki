@@ -8,7 +8,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G3: Smart Security System](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Smart-Security-System)
 * [G5: Automated Saftey Driving Car](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Automated-Saftey-Driving-Car)
 * [G6: Smart Building Light Automation System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Smart-Building-Light-Automation-System)
-* [G7: Adaptive Cruise Control in a Car](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Adaptive-Cruise-Control-in-a-Car)
+* [G7: Crazy Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Adaptive-Cruise-Control-in-a-Car)
 * [G8: Smart Dustbin Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G8:-Smart-Dustbin-Management-System)
 
 **FALL 2022 Projects:**
