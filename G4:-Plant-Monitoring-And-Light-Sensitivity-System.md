@@ -12,7 +12,8 @@
 Our proposed project is to 
 
 ## Initial Design
-![Untitled Workspace (1)](https://user-images.githubusercontent.com/98087465/235548889-270de132-bd75-49a4-801b-80cd86ce9317.jpg)
+![Untitled Workspace (2)](https://user-images.githubusercontent.com/98087465/235549007-86dbb88a-ccbf-40f5-8d35-2819fa193417.jpg)
+
 
 
 ## Identified Components with example links
