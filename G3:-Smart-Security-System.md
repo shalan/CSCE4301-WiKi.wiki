@@ -8,6 +8,7 @@
 |Omar Sheta|900193026|[omar-sheta](https://github.com/omar-sheta)|
 
 ## The Proposal
+Home and office security is a top priority for individuals and organizations alike. Traditional security systems can be expensive and complex to set up. This project aims to develop a cost-effective, versatile, and easy-to-implement security solution using Raspberry Pi 4, providing users with essential security features, such as motion detection, virtual line/wall crossing detection, and face detection. The system will enable users to monitor their premises effectively and receive real-time alerts. In addition to this, the system will also include a low-power operation mode when security is not needed to be excessive to save energy during the times in which the users are active. 
 
 ## Initial Design
 
