@@ -21,8 +21,7 @@ The proposal is to create a system that can be used in museums to prevent theft 
 | Component | Image | Link |
 | :---: | :---: | :---: |
 |Nucleo STM32 board for the MCU| | [click here](https://store.fut-electronics.com/products/nucleo-l432kc-stm32-arm-cortex-processing-board?_pos=3&_sid=48ed8e505&_ss=r)|
-|Force Sensitive Resistor Sensor|![resistor](https://user-images.githubusercontent.com/66432580/235497258-5cc2bf1f-8e61-44d3-b290-512529569edd.png)
- | [click here](https://store.fut-electronics.com/collections/force-pressure-flex-1/products/force-sensitive-resistor-square)|
+|Force Sensitive Resistor Sensor|![resistor](https://user-images.githubusercontent.com/66432580/235497258-5cc2bf1f-8e61-44d3-b290-512529569edd.png)| [click here](https://store.fut-electronics.com/collections/force-pressure-flex-1/products/force-sensitive-resistor-square)|
 |ESP32-Cam| ![2-4-removebg-preview](https://user-images.githubusercontent.com/66432580/235496678-6378ca16-247e-4a0b-861e-66bab241f407.png)| [click here](https://store.fut-electronics.com/collections/camera/products/esp32-cam-development-board-with-camera)|
 |Buzzer| ![buzzer-removebg-preview](https://user-images.githubusercontent.com/66432580/235496610-f835ca4a-a73e-4f93-ad77-c8923b01a184.png)| [click here](https://store.fut-electronics.com/products/buzzer-3-v?_pos=2&_sid=4215a7f5f&_ss=r)|
 |Keypad|![keypad-removebg-preview](https://user-images.githubusercontent.com/66432580/235496778-b364161d-8982-4cb6-9b9d-cf497cde767c.png)| [click here](https://store.fut-electronics.com/products/membrane-keypad-16-key-matrix-4x4?_pos=1&_sid=356c3914d&_ss=r)|
