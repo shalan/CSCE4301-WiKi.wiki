@@ -36,7 +36,7 @@ This project aims to support partial autonomous driving safety procedures to ens
 | [STM32L432KC Microcontroller](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html) | ![STM Microcontroller](https://i.postimg.cc/MGbvH8t4/STM.jpg) |
 | [Parallax 28034 line follower](https://www.distrelec.biz/en/infrared-line-follower-kit-parallax-28034/p/17334743) | ![Parallax Line Follower](https://i.postimg.cc/sDvQcqDQ/Parallax.jpg) |
 | [Ultrasonic Sensor HC-SR04](https://ram-e-shop.com/product/kit-ultrasonic-txrx/) | ![Ultrasonic Sensor](https://i.postimg.cc/wM3vwRH8/Ultrasonic.jpg) |
-| [The Pololu TReX Motor Controller](https://www.pololu.com/product/777) | ![Polulu Controller](https://i.postimg.cc/tg0ByFmk/polulu3.jpg) |
+| [The Pololu TReX Motor Controller](https://www.pololu.com/product/777) | ![Polulu Controller](https://i.postimg.cc/Bvs2MpVr/polulu4.jpg) |
 | [Dagu Wild Thumper 4WD Chassis](https://www.pololu.com/product/1567) | ![Dagu](https://i.postimg.cc/nrLsNw4W/Dagu.jpg) |
 | [Jumper Wires](https://ram-e-shop.com/product/ph60-mf-20cm/) | ![Wires](https://i.postimg.cc/59PQ8b1W/Jumper-Wires.jpg) |
-| [Bread Board](https://ram-e-shop.com/product/bb01-bread-board/) | ![Breadboard](https://i.postimg.cc/V6n4dv2w/Breadboard.jpg) |
+| [Bread Board](https://ram-e-shop.com/product/bb01-bread-board/) | ![Breadboard](https://i.postimg.cc/nr6D7Gmw/Breadboard2.jpg) |
