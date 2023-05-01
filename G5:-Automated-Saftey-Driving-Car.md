@@ -18,7 +18,7 @@ Dr Mohamed Shalan
 
 ## Problem Statement
 
-"According to the World Health Organization (WHO), over 1.35 are killed each year due to traffic accidents, these accidents stem from the human errors and lack of following traffic rules. There are trials to increase the safety procedures by automated systems that capitalizes on cameras but this can be brought to failure due to the poor vision and conditions that affect the camera and its efficiency. Consequently, different reliable systems are approached to handle this problem in a safer way.
+"According to the World Health Organization (WHO), over 1.35 Millions are killed each year due to traffic accidents, these accidents stem from the human errors and lack of following traffic rules. There are trials to increase the safety procedures by automated systems that capitalizes on cameras but this can be brought to failure due to the poor vision and conditions that affect the camera and its efficiency. Consequently, different reliable systems are approached to handle this problem in a safer way.
 
 ## Background & Motivation
 
