@@ -24,3 +24,4 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 
 ## Initial Design
+![System Diagram][https://shorturl.at/FKOQV]
