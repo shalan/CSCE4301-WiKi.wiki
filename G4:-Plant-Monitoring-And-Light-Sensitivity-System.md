@@ -12,9 +12,17 @@
 Our proposed project is to 
 
 ## Initial Design
-...
+![Untitled Workspace](https://user-images.githubusercontent.com/98087465/235546280-9f0cade3-a5bf-4748-9d05-bb2dd030fca6.jpg)
 
-## Identified Components
-...
+## Identified Components with example links
+* [STM32NUCLEO-L432KC](https://www.st.com/en/evaluation-tools/nucleo-l432kc.html)
+* [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/)
+* [Advanced Light Sensor - Digital](https://store.fut-electronics.com/products/advanced-light-sensor-digital)
+* [Soil Moisture Sensor](https://store.fut-electronics.com/products/soil-moisture-sensor)
+* [Waterproof Temperature Sensor (Digital)](https://store.fut-electronics.com/collections/temperature-humidity/products/waterproof-temperature-sensor-digital-1)
+* [Light bulb](https://www.amazon.eg/-/en/4pcs-Philips-Classic-Bulb-Yellow/dp/B09LSHCV3X/ref=asc_df_B09LSHCV3X/?tag=egoshpadde-21&linkCode=df0&hvadid=544932016266&hvpos=&hvnetw=g&hvrand=1049625250042749634&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1470772828741&psc=1)
+* [Dimmer Digital Switch](https://www.elecbee.com/en-31423-100W-Dimmer-Module-Dimmer-Circuit-Board-Switch-Desk-Lamp-Dimmer-Board?network=g&campaign=18719854073&adgroup=140153146062&creative=630917925115&keyword=&target=pla-296303633664&matchtype=&devicemodel=&placement=&feeditemid=&adpostition=&gclid=CjwKCAjwxr2iBhBJEiwAdXECw9v0dY-JgPTkPA-ewhHG02-Vc0mEhSgQbPIO4NinyE1lX-DoIvGsVhoCV_AQAvD_BwE)
+* [Water Sprayer](https://www.amazon.eg/%D9%85%D8%B6%D8%AE%D8%A9-%D8%B1%D8%B4%D8%A7%D8%B4-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D9%82%D8%A9-%D8%A3%D9%85%D8%A8%D9%8A%D8%B1-%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D9%82%D8%A9/dp/B0B3VPX8YV/ref=asc_df_B0B3VPX8YV/?tag=egoshpaddear-21&linkCode=df0&hvadid=544960911262&hvpos=&hvnetw=g&hvrand=6843516680304955848&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1934509672695&psc=1)
+* [Electric Water Valve](https://www.fruugo.eg/12v-g12-nc-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83-%D9%85%D8%AF%D8%AE%D9%84-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D9%8A%D9%94%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%81-%D8%A7%D9%84%D9%84%D9%88%D9%84%D8%A8%D9%8A-%D8%B5%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87/p-76979794-155532960?language=ar&ac=google&gclid=CjwKCAjwxr2iBhBJEiwAdXECw6ytNJk_Q6RycMumHcK2LkefEXC5i2zJldZbzdwxWNDfoocGF2OoFBoCbn4QAvD_BwE)
 
 
