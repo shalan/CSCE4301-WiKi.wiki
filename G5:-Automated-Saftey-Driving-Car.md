@@ -28,4 +28,5 @@ This project aims to support partial autonomous driving safety procedures to ens
 | [Dagu Wild Thumper 4WD Chassis](https://www.pololu.com/product/1567)
 | [Jumper Wires](https://ram-e-shop.com/product/ph60-mf-20cm/)
 | [Bread Board](https://ram-e-shop.com/product/bb01-bread-board/)
-| [SmartPhone]
+| SmartPhone
+| USB
