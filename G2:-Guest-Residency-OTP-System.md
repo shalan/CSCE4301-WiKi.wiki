@@ -27,10 +27,9 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 ## Initial Design
 
-## Architecture
+## System Component-Diagram
 
-![System Diagram drawio](https://user-images.githubusercontent.com/64090007/235507903-ad0b5327-329e-40c1-980b-d7aca3e606ed.png)
-
+![Untitled Diagram drawio-2](https://user-images.githubusercontent.com/64090007/235512057-bfd4c89a-b8f6-4be5-97f6-f06c6c7f83f1.png)
 ## Flowchart
 
 ![Flow Chart](https://user-images.githubusercontent.com/64150430/235511480-d060b65d-724c-4c4d-a9cc-63b7d1af7882.png)
