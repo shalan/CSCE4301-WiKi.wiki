@@ -10,7 +10,7 @@
 | Kirolos Mikhail | [KirolosAssaad](https://github.com/KirolosAssaad)
 
 ## Github Repo
-[here](https://github.com/mariamelsaqa/MuseumAntiTheftSystem)
+[https://github.com/mariamelsaqa/MuseumAntiTheftSystem](https://github.com/mariamelsaqa/MuseumAntiTheftSystem)
 
 ## The proposal 
 The proposal is to create a system that can be used in museums to prevent theft of works of art. The system will be composed of a camera that will be responsible for capturing the images of a thief when change in the pressure of the floor is detected, which shall also trigger an alarm. Admins will be able to see the images captured by the camera in real time through a web application. To turn of the alarm the admin will have to enter the correct password through a numberpad.
