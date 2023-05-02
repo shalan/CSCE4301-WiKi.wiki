@@ -3,9 +3,9 @@
 
 | Name | Github |
 -------|-------------
-| Mariam Taha |  |
-| Mostafa Sharkawy |  |
-| Yara Ali |  |
+| Mariam Taha | [MariamMTaha](https://github.com/MariamMTaha) |
+| Mostafa Sharkawy | |
+| Yara Ali |  [YaraYahia17](https://github.com/YaraYahia17) |
 | Youssef Abouelenin |  |
 
 ## Project Proposal
