@@ -9,7 +9,7 @@
 |Omar Sheta|[omar-sheta](https://github.com/omar-sheta)|
 
 ## The Proposal
-Home and office security is a top priority for individuals and organizations alike. Traditional security systems can be expensive and complex to set up. This project aims to develop a cost-effective, versatile, and easy-to-implement security solution using Raspberry Pi 4, providing users with essential security features, such as motion detection, virtual line/wall crossing detection, and face detection. The system will enable users to monitor their premises effectively and receive real-time alerts. In addition to this, the system will also include a low-power operation mode when security is not needed to be excessive to save energy during the times in which the users are active. 
+This project provides a home safety system that can detect and prevent water and gas leaks. Our system is designed to provide the user with peace of mind and protect their home from potential damage caused by water and gas leaks. This system prevents the hazards resulting from water or gas leakage at home by automatically detecting the leakage and closing the source immediately upon leakage detection. Our home safety system is easy to use and can be enabled or disabled based on the user's choice. It is designed to be highly reliable and provide the user with the relief that comes from knowing that their home is protected from potential water and gas leaks. 
 
 ## Initial Design
 
