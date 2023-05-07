@@ -1,12 +1,12 @@
 # Crazy Alarm System
 
 ## Team Members
-| Name  | ID | GitHub
-| ------------- | ------------- | ------------- |
-| Nada Atia | 900193555 | nada-dev
-| Mariam Fawzy | 900192318 | mariam606
-| Mira Shanouda | 900193016 | mirashanouda
-| Rawan Hamad | 900192388 | rawansameh
+| Name  | GitHub
+| ------------- | ------------- |
+| Nada Atia | nada-dev
+| Mariam Fawzy | mariam606
+| Mira Shanouda | mirashanouda
+| Rawan Hamad | rawansameh
 
 ## Proposal
 Alarms are important in our lives as they can help to make waking easier, and may help to reinforce natural circadian rhythms that strengthen the patterns of sleep and wakefulness. 
