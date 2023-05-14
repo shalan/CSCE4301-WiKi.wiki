@@ -33,12 +33,20 @@ This project provides a home safety system that can detect and prevent water and
 
 ## How it works
 
-Water Leak Detection: The Water Detection Sensor Module is placed in areas prone to water leaks, such as near sinks, washing machines, or pipes. When the sensor detects the presence of water, it sends a signal to the microcontroller.
+**Water Leak Detection:** The Water Detection Sensor Module is placed in areas prone to water leaks, such as near sinks, washing machines, or pipes. When the sensor detects the presence of water, it sends a signal to the microcontroller.
 
-Gas Leak Detection: The Natural Gas Sensor MQ135 is utilized to detect gas leaks within the home. It can detect various gases, including natural gas. Once a gas leak is detected, the sensor sends a signal to the microcontroller.
+**Gas Leak Detection:** The Natural Gas Sensor MQ135 is utilized to detect gas leaks within the home. It can detect various gases, including natural gas. Once a gas leak is detected, the sensor sends a signal to the microcontroller.
 
-Microcontroller Processing: The STM32L432KC microcontroller receives the signals from the water and gas sensors. It processes the signals and determines the appropriate actions to be taken based on the detected leak type.
+**Microcontroller Processing:** The STM32L432KC microcontroller receives the signals from the water and gas sensors. It processes the signals and determines the appropriate actions to be taken based on the detected leak type.
 
-Closing Solenoid Valve: If a water or a gas leak is detected, the microcontroller triggers the Solenoid Valve, which shuts off the supply to prevent further leakage.
+**Closing Solenoid Valve:** If a water or a gas leak is detected, the microcontroller triggers the Solenoid Valve, which shuts off the supply to prevent further leakage.
 
-Alert System: In case of either a water or gas leak, the Buzzer is activated to generate an audible alert, notifying the inhabitants of the potential hazard. 
+
+
+**Tower Pro micro:** acts as a place holder for the Solenoid Valve as it was not available.  
+
+**Alert System:** In case of either a water or gas leak, the Buzzer is activated to generate an audible alert, notifying the inhabitants of the potential hazard. 
+
+
+## Flow chart
+![Flowchart](https://github.com/shalan/CSCE4301-WiKi/assets/70941685/23ae8a1c-024a-4b6d-bfb6-c00ad34be29c)
