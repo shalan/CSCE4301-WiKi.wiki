@@ -31,4 +31,14 @@ This project provides a home safety system that can detect and prevent water and
 |[Buzzer](https://store.fut-electronics.com/products/buzzer-5v?_pos=1&_sid=785747732&_ss=r)|
 |[Resistors](https://store.fut-electronics.com/products/resistor-kit-1-4w-100piece?_pos=12&_sid=0ba964ddc&_ss=r)|
 
+## How it works
 
+Water Leak Detection: The Water Detection Sensor Module is placed in areas prone to water leaks, such as near sinks, washing machines, or pipes. When the sensor detects the presence of water, it sends a signal to the microcontroller.
+
+Gas Leak Detection: The Natural Gas Sensor MQ135 is utilized to detect gas leaks within the home. It can detect various gases, including natural gas. Once a gas leak is detected, the sensor sends a signal to the microcontroller.
+
+Microcontroller Processing: The STM32L432KC microcontroller receives the signals from the water and gas sensors. It processes the signals and determines the appropriate actions to be taken based on the detected leak type.
+
+Closing Solenoid Valve: If a water or a gas leak is detected, the microcontroller triggers the Solenoid Valve, which shuts off the supply to prevent further leakage.
+
+Alert System: In case of either a water or gas leak, the Buzzer is activated to generate an audible alert, notifying the inhabitants of the potential hazard. 
