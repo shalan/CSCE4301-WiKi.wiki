@@ -41,12 +41,31 @@ This project provides a home safety system that can detect and prevent water and
 
 **Closing Solenoid Valve:** If a water or a gas leak is detected, the microcontroller triggers the Solenoid Valve, which shuts off the supply to prevent further leakage.
 
-
-
 **Tower Pro micro:** acts as a place holder for the Solenoid Valve as it was not available.  
 
 **Alert System:** In case of either a water or gas leak, the Buzzer is activated to generate an audible alert, notifying the inhabitants of the potential hazard. 
 
 
 ## Flow chart
-![Flowchart](https://github.com/shalan/CSCE4301-WiKi/assets/70941685/23ae8a1c-024a-4b6d-bfb6-c00ad34be29c)
+
+<img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/23ae8a1c-024a-4b6d-bfb6-c00ad34be29c" width="50%">
+
+
+## Progress I
+
+### Water Sensor in action
+
+We developed a working initial prototype of the water sensor and valve As can be seen from the attached Images:
+
+The First Image is of the system with no water and we see that the system is off.
+
+<img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/fd6999d5-a00e-4d7a-90ec-04f633ae93cc" width="50%">
+
+The second Image is of introducing water to the system but still the system did not get into contact with it:
+
+<img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/2133e967-d95d-4280-ab2d-eefd5eddbe55" width="50%">
+
+The Third Image is when the sensor gets in contact with water and the led is turned on indicating that the sensor is active. Finally the Tower Pro micro starts turning indicating closing the valve. 
+
+<img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/de16c550-728b-42fe-838f-075b538509d8" width="50%">
+
