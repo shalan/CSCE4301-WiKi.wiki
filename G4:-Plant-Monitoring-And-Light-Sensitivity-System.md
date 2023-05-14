@@ -6,7 +6,7 @@
 | Mariam Taha | [MariamMTaha](https://github.com/MariamMTaha) |
 | Mostafa Sharkawy | [mshark17](https://github.com/mshark17)|
 | Yara Ali |  [YaraYahia17](https://github.com/YaraYahia17) |
-| Youssef Abouelenin | [youssefam56](https://github.com/youssefamr56) |
+| Youssef Abouelenin | [youssefamr56](https://github.com/youssefamr56) |
 
 ## Project Proposal
 We looked through the previous projects list and felt that we could add new features and improve on the Plant Monitoring system. Plant home owners often do not know how to care for their plants, either overwatering or underwatering them, or placing them in unsuitable light conditions. We aim to create a plant monitoring system to achieve optimal conditions for plants to grow. We hope to expand on previous semesters' work by adding a water sprayer, to solve overwatering and to regulate the plants temperature. This could be implemented on a wider scale to prevent plant death and fire as seen in Europe over the last few years.[^1](https://www.theguardian.com/environment/ng-interactive/2022/jul/26/how-europe-has-been-hit-by-record-fire-damage-and-temperatures) In addition, we will add a Light Sensor to activate an artificial light source for the plants in times of poor lighting, which will prove very beneficial as Sunlight is essential for the plants growth and vitality.[^2](https://royalcitynursery.com/the-importance-of-sun-exposure/)
