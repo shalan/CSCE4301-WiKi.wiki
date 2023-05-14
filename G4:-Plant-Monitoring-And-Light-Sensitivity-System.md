@@ -4,7 +4,7 @@
 | Name | Github |
 -------|-------------
 | Mariam Taha | [MariamMTaha](https://github.com/MariamMTaha) |
-| Mostafa Sharkawy | [Mostafa El Sharkawy](https://github.com/mshark17)|
+| Mostafa Sharkawy | [mshark17](https://github.com/mshark17)|
 | Yara Ali |  [YaraYahia17](https://github.com/YaraYahia17) |
 | Youssef Abouelenin |  |
 
