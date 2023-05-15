@@ -44,3 +44,16 @@ This flowchart illustrates how different modules interact with each other on the
 2. Integrating the alarm system as it is dependent on the FSR readings.
 3. Integrating the keypad module with the system to allow for authorized access.
 4. Setting up a web server and linking it to the ESP32 camera to be able to identify the user in case of a breach.
+
+## First Update
+We were able to get each component functional by its own, but we did not integrate them yet to have a fully functional system.
+1. The pressure sensor can detect when the artifact is removed and it turns on the alarm and the LED
+2. The ESP-32 camera is working and can take footage.
+3. The keypad is fully functional using polling.
+
+### Demo for the pressure sensor, buzzer and LED
+(https://drive.google.com/file/d/1byyxUyJoaMsg7M2wOEVusU479Gsoq4F6/view?usp=sharing)
+
+### Demo for the functional ESP-32 camera
+
+### Demo for the keypad
