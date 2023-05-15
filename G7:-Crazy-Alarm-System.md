@@ -40,6 +40,12 @@ A small 3V buzzer was used to sound the alarm after a specified time interval ha
 ## KeyPad
 To be able to detect whenever a key is pressed in the keypad, 4 GPIOs output are needed to drive the columns and 4 GPIO inputs to check which row was chosen by the user. First all columns are pulled to be high and then drive one column at a time to be low. A row is low when pressed. In each column when it is low, check if row is also low which means a key has been pressed.
 
+## LCD
+The LCD Module Display I2C 1602 QAPASS is connected to a Serial I2C module which allows for a serial connection with the STM32L432KC microcontroller. Only the 4 pins of the I2C module are connected to the microcontroller.
+
+# First Milestone
+The first milestone integrates all of these previous components with the Dagu Wild Thumper 4WD Chassis to implement the alarm system
+
 ## Movement
 To make sure that the movement is suitable for any space, the robot moves forward 1 meter, then rotates, then stops for a few seconds to allow the user to enter the riddle solution. 
 
