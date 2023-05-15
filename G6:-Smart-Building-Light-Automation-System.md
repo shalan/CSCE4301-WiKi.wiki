@@ -53,7 +53,7 @@ The implementation of the Intelligent Light Automation System consists of the fo
 
 ## Phase 1 Update
 
-- 
+https://drive.google.com/drive/u/0/folders/1jv1T3uHI30qkoAYL3z8aHjcQyWNJcZRz
 
 ## Github Repo
 
