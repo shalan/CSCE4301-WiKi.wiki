@@ -46,7 +46,7 @@ This flowchart illustrates how different modules interact with each other on the
 4. Setting up a web server and linking it to the ESP32 camera to be able to identify the user in case of a breach.
 
 ## First Update
-We were able to get each component functional by its own, but we did not integrate them yet to have a fully functional system.
+We were able to get each component functional on its own, but we did not integrate them yet to have a fully functional system.
 1. The pressure sensor can detect when the artifact is removed and it turns on the alarm and the LED
 2. The ESP-32 camera is working and can take footage.
 3. The keypad is fully functional using polling.
