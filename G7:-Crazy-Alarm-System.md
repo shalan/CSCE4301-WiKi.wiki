@@ -50,6 +50,9 @@ Link to repo: https://github.com/mariam606/crazy_alarm_system
 ## Movement
 To make sure that the movement is suitable for any space, the robot moves forward 1 meter, then rotates, then stops for a few seconds to allow the user to enter the riddle solution. 
 
+## Riddle
+The riddle displayed is a mathematical equation with random numbers generated every time. The user must write the answer then click 'A' on the keypad to indicate that he/she finished writing the answer. The LCD then displays whether answer is correct or wrong. If the answer is correct the buzzer stops ringing and car stops moving
+
 ## Integration 
 This is the demo of the integrated embedded system. 
 
