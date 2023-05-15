@@ -53,9 +53,7 @@ We were able to get each component functional by its own, but we did not integra
 
 ### Demo for the pressure sensor, buzzer and LED
 
-<figure class="video_container">
-  <iframe src="https://drive.google.com/file/d/1byyxUyJoaMsg7M2wOEVusU479Gsoq4F6/view?usp=sharing" frameborder="0" allowfullscreen="true"> </iframe>
-</figure>
+https://github.com/shalan/CSCE4301-WiKi/assets/64040952/2184452d-2bcc-4abb-b75b-08ca26b2d98a
 
 ### Demo for the functional ESP-32 camera
 
