@@ -34,6 +34,8 @@ We noticed that the alarms we use today are very traditional and as our brains p
 | Keil uVision 5
 | STM32CubeMX
 
+
+# How components are used
 ## Buzzer
 A small 3V buzzer was used to sound the alarm after a specified time interval has passed. The integrated Real Time Clock (RTC) in the STM32L432KC microcontroller was used to achieve this. The positive side of the buzzer was connected to a specified GPIO PIN in the microcontroller (PA5 in our case) and its negative was connected to the microcontroller's ground.
 
