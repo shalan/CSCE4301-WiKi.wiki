@@ -34,8 +34,8 @@ This embedded systems project aims to develop an intelligent light automation so
 - LEDs<br>
 <img src="https://res.cloudinary.com/rsc/image/upload/b_rgb:FFFFFF,c_pad,dpr_1.0,f_auto,h_758,q_auto,w_1350/c_pad,h_758,w_1350/F7088035-01?pgw=1&pgwact=1" alt="LEDs" width="200">
 
-- IR Obstacle Avoidance Sensor<br>
-<img src="https://m.media-amazon.com/images/I/61xM-KUh-uL._AC_UF894,1000_QL80_.jpg" alt="IR Obstacle Avoidance Sensor" width="200">
+- PIR Obstacle Avoidance Sensor<br>
+<img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.electronicwings.com%2Fsensors-modules%2Fpir-sensor&psig=AOvVaw0V2t_Y_fr-u2CawovwoPJI&ust=1684269237083000&source=images&cd=vfe&ved=0CBQQ3YkBahcKEwio4e-Alvj-AhUAAAAAHQAAAAAQAw" alt="PIR Sensor" width="200">
 
 ### Software Components
 - Keil uVision 5
