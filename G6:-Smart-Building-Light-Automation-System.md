@@ -20,7 +20,7 @@ This embedded systems project aims to develop an intelligent light automation so
 |-------------------|------------------|
 | Salma Abdellatif  | [Salma Abdellatif](https://github.com/salmaabdellatif) |
 | Linah Rashed      | [Linah Rashed](https://github.com/linah-rashed)       |
-| Alaa El Kady      | [Alaa El Kady](https://github.com/alaa-el-kady)       |
+| Alaa El Kady      | [Alaa El Kady](https://github.com/alaakady)       |
 | Ahmed Shalaby     | [Ahmed Shalaby](https://github.com/JimmyShalaby)     |
 
 ## System Overview
