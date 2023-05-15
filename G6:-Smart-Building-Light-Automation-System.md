@@ -51,6 +51,14 @@ The implementation of the Intelligent Light Automation System consists of the fo
 4. Use the microcontroller to process the sensor data and control the LEDs accordingly.
 5. Continuously monitor the area for changes in light levels and people's presence.
 
+## Phase 1 Update
+
+- 
+
+## Github Repo
+
+https://github.com/JimmyShalaby/Embedded
+
 ## Future Enhancements
 
 - Integration with other building systems, such as HVAC and security.
