@@ -52,7 +52,10 @@ We were able to get each component functional by its own, but we did not integra
 3. The keypad is fully functional using polling.
 
 ### Demo for the pressure sensor, buzzer and LED
-(https://drive.google.com/file/d/1byyxUyJoaMsg7M2wOEVusU479Gsoq4F6/view?usp=sharing)
+
+<figure class="video_container">
+  <iframe src="https://drive.google.com/file/d/1byyxUyJoaMsg7M2wOEVusU479Gsoq4F6/view?usp=sharing" frameborder="0" allowfullscreen="true"> </iframe>
+</figure>
 
 ### Demo for the functional ESP-32 camera
 
