@@ -14,7 +14,7 @@ Alarms are important in our lives as they can help to make waking easier, and ma
 We noticed that the alarms we use today are very traditional and as our brains prefer to be in the comfort zone, sometimes it is hard to overcome the urge to sleep and we sleep instead of waking up for our important meetings. We thought to implement a smart alarm system. The main component of this system is a car that is connected to some other sensors and I/O devices. One of the components connected to the car is a buzzer that is triggered when the current time matches a previously determined time using an RTC. At the same time, the car starts to move. In addition, the car is connected to a LCD that shows a riddle. To stop the buzzer and the car movement, the user should solve the riddle and input it to the system. This will make the person be more active as starting our day with some simple movements is the best thing to help us get up easily.
 
 ## Initial Design
-![Initial_Design](https://drive.google.com/file/d/1jCgR2WQz21nPWs_0FfPDmMg2dicQmmWq/view?usp=sharing)
+![Updated_Diagram](https://github.com/shalan/CSCE4301-WiKi/assets/67857016/261e0ea0-0fc0-4c2f-af32-2e49f39cb82a)
 
 ## Identified components:
 | Hardware Components 
@@ -34,3 +34,7 @@ We noticed that the alarms we use today are very traditional and as our brains p
 | -------------
 | Keil uVision 5
 | STM32CubeMX
+
+##Integration 
+https://github.com/shalan/CSCE4301-WiKi/assets/67857016/2ce321ea-a9a7-4a68-8621-49c1ecf9c352
+
