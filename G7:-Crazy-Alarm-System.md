@@ -46,7 +46,7 @@ To be able to detect whenever a key is pressed in the keypad, 4 GPIOs output are
 The LCD Module Display I2C 1602 QAPASS is connected to a Serial I2C module which allows for a serial connection with the STM32L432KC microcontroller. Only the 4 pins of the I2C module are connected to the microcontroller.
 
 # First Milestone
-The first milestone integrates all of these previous components with the Dagu Wild Thumper 4WD Chassis to implement the alarm system
+The first milestone integrates all of these previous components with the Dagu Wild Thumper 4WD Chassis to implement the alarm system           
 Link to repo: https://github.com/mariam606/crazy_alarm_system
 
 ## Movement
