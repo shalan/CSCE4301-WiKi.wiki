@@ -61,4 +61,6 @@ https://github.com/shalan/CSCE4301-WiKi/assets/64040952/c451e881-29cd-493e-a6ec-
 
 #### Demo for the keypad
 
+https://github.com/shalan/CSCE4301-WiKi/assets/64040952/f5dc4f0d-4087-4cec-902b-4667af6b2203
+
 ### Challenges 
