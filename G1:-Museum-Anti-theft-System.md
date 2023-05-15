@@ -68,6 +68,6 @@ The most challenging part was to get the ESP-32 camera functional as it was hard
 
 ### TO-DO
 1- Integrate the whole system.  
-2- The camera should capture a photo when the artifact is moved.  
+2- The camera should capture a photo and send it to a drive when the artifact is moved.  
 3- The alarm should be turned off when the passcode is entered correctly.  
 4- Test the system.  
