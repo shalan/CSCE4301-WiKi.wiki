@@ -56,7 +56,7 @@ The implementation of the Intelligent Light Automation System consists of the fo
 - Demo 1 Video:
 https://drive.google.com/drive/u/0/folders/1jv1T3uHI30qkoAYL3z8aHjcQyWNJcZRz
 
-![image](https://github.com/Linahrashed/Configs/blob/main/IMG_5075.HEIC)
+![image](https://github.com/Linahrashed/Configs/blob/main/IMG_5075.png)
 
 ## Github Repo
 
