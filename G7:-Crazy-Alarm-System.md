@@ -35,6 +35,7 @@ We noticed that the alarms we use today are very traditional and as our brains p
 | Keil uVision 5
 | STM32CubeMX
 
-##Integration 
+## Movement
+## Integration 
 https://github.com/shalan/CSCE4301-WiKi/assets/67857016/2ce321ea-a9a7-4a68-8621-49c1ecf9c352
 
