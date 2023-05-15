@@ -67,7 +67,7 @@ https://github.com/shalan/CSCE4301-WiKi/assets/64040952/f5dc4f0d-4087-4cec-902b-
 The most challenging part was to get the ESP-32 camera functional as it was hard to interface the ESP-32 camera.
 
 ### TO-DO
-1- Integrate the whole system.
-2- The camera should capture a photo when the artifact is moved.
-3- The alarm should be turned off when the passcode is entered correctly.
-4- Test the system. 
+1- Integrate the whole system.  
+2- The camera should capture a photo when the artifact is moved.  
+3- The alarm should be turned off when the passcode is entered correctly.  
+4- Test the system.  
