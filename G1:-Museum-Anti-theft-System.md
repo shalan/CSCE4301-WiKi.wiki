@@ -51,12 +51,14 @@ We were able to get each component functional by its own, but we did not integra
 2. The ESP-32 camera is working and can take footage.
 3. The keypad is fully functional using polling.
 
-### Demo for the pressure sensor, buzzer and LED
+#### Demo for the pressure sensor, buzzer and LED
 
 https://github.com/shalan/CSCE4301-WiKi/assets/64040952/2184452d-2bcc-4abb-b75b-08ca26b2d98a
 
-### Demo for the functional ESP-32 camera
+#### Demo for the functional ESP-32 camera
 
 https://github.com/shalan/CSCE4301-WiKi/assets/64040952/c451e881-29cd-493e-a6ec-a13399a0557c
 
-### Demo for the keypad
+#### Demo for the keypad
+
+### Challenges 
