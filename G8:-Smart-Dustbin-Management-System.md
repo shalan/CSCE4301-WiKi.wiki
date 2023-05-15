@@ -14,6 +14,8 @@
 ## The proposal 
 Our proposed project is a smart dustbin management system that aims to improve waste management and promote a cleaner environment. The system will use ultrasonic sensors placed in the dustbin to detect the level of waste. The data is then sent to a module that alerts those in charge that it's time for disposal through an SMS message and in addition, A LED light will be used to reflect that the dustbin has reached its peak level and the trash needs to be emptied. The project can be further improved later on for bigger waste containers using more or better sensors.
 
+## additional specifications 
+Our supposed bin is 
 
 
 ## The initial design
