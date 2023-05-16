@@ -41,3 +41,10 @@ This project aims to support partial autonomous driving safety procedures to ens
 | [Dagu Wild Thumper 4WD Chassis](https://www.pololu.com/product/1567) | ![Dagu](https://i.postimg.cc/nrLsNw4W/Dagu.jpg) |
 | [Jumper Wires](https://ram-e-shop.com/product/ph60-mf-20cm/) | ![Wires](https://i.postimg.cc/59PQ8b1W/Jumper-Wires.jpg) |
 | [Bread Board](https://ram-e-shop.com/product/bb01-bread-board/) | ![Breadboard](https://i.postimg.cc/nr6D7Gmw/Breadboard2.jpg) |
+
+## The First Milestone
+
+* Integrating the ESP32 Camera and checking the presence of captured frames and video working on the web server 
+* Integrating the Infrared sensors to try applying the lane detection
+* Object detection using the ultrasonic sensors
+* Link For Demo: [Demo](https://drive.google.com/drive/folders/1-3KJ91FfxfCk9-20nycJq1BGQrZUv5BV)
