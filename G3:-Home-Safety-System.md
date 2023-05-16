@@ -41,7 +41,7 @@ This project provides a home safety system that can detect and prevent water and
 
 **Closing Solenoid Valve:** If a water or a gas leak is detected, the microcontroller triggers the Solenoid Valve, which shuts off the supply to prevent further leakage.
 
-**Tower Pro micro:** acts as a place holder for the Solenoid Valve as it was not available.  
+**Servo micro:** acts as a place holder for the Solenoid Valve as it was not available.  
 
 **Alert System:** In case of either a water or gas leak, the Buzzer is activated to generate an audible alert, notifying the inhabitants of the potential hazard. 
 
