@@ -46,5 +46,13 @@ This project aims to support partial autonomous driving safety procedures to ens
 
 * Integrating the ESP32 Camera and checking the presence of captured frames and video working on the web server 
 * Integrating the Infrared sensors to try applying the lane detection
-* Object detection using the ultrasonic sensors
 * Link For Demo: [Demo](https://drive.google.com/drive/folders/1-3KJ91FfxfCk9-20nycJq1BGQrZUv5BV)
+
+## Next Steps
+
+* Implement The Lane Detection Algorithm.
+* Implement Image processing to handle the captured frames.
+* Communicate with stm32 from esp32 camera to send instructions to the Dagu Microcontroller based on image processing.
+* Implement the Ultrasonic Sensor to support object detection.
+
+
