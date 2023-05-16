@@ -1,4 +1,5 @@
 # Crazy Alarm System
+Link to repo: https://github.com/mariam606/crazy_alarm_system
 
 ## Team Members
 | Name  | GitHub
@@ -58,7 +59,6 @@ https://github.com/mariam606/crazy_alarm_system/assets/67865802/ade83742-e399-47
 
 # Second Milestone
 The first milestone integrates all of these previous components with the Dagu Wild Thumper 4WD Chassis to implement the alarm system           
-Link to repo: https://github.com/mariam606/crazy_alarm_system
 
 ## Movement
 To make sure that the movement is suitable for any space, the robot moves forward 1 meter, then rotates, then stops for a few seconds to allow the user to enter the riddle solution. 
@@ -77,4 +77,6 @@ https://github.com/mariam606/crazy_alarm_system/assets/67865802/93db8023-b4ba-4c
 
 ## Integration 
 This is the demo of the integrated embedded system. 
+
+
 https://github.com/shalan/CSCE4301-WiKi/assets/67857016/2ce321ea-a9a7-4a68-8621-49c1ecf9c352
