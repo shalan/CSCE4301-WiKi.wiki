@@ -53,6 +53,8 @@ The implementation of the Intelligent Light Automation System consists of the fo
 
 ## Phase 1 Update
 
+Simple implementation of the real life light automation system in a manner that automates an LED toggle. The LED lights up as a result of a condition composed of two parts: one relevant to the PIR sensor, and the other relevant to the LDR, essentially turning on the light when there is movement and it is dark. 
+
 - Demo 1 Video:
 https://drive.google.com/drive/u/0/folders/1jv1T3uHI30qkoAYL3z8aHjcQyWNJcZRz
 
