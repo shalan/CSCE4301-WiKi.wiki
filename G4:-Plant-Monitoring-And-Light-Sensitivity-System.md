@@ -37,5 +37,5 @@ So far, we were able to integrate all 3 sensors and the appear to be functioning
 [First Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
 
 ## Repository
-[Plant Monitoring And Light Sensitivity System](https://github.com/YaraYahia17/Plant-Monitoring-And-Light-Sensitivity-System)
+[Plant Monitoring And Light Sensitivity System](https://github.com/mshark17/Plant-Monitoring-and-Light-Sensitivity-System)
 
