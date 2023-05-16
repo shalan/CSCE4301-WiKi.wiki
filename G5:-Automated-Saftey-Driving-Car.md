@@ -54,5 +54,6 @@ This project aims to support partial autonomous driving safety procedures to ens
 * Implement Image processing to handle the captured frames.
 * Communicate with stm32 from esp32 camera to send instructions to the Dagu Microcontroller based on image processing.
 * Implement the Ultrasonic Sensor to support object detection.
+* Handle the testing for the whole system as well as verifying the real time functionality and requirements
 
 
