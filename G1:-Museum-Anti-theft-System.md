@@ -57,7 +57,7 @@ https://github.com/shalan/CSCE4301-WiKi/assets/64040952/2184452d-2bcc-4abb-b75b-
 
 #### Demo for the functional ESP-32 camera
 
-https://github.com/shalan/CSCE4301-WiKi/assets/64040952/c451e881-29cd-493e-a6ec-a13399a0557c
+[![Watch the video](https://user-images.githubusercontent.com/66432580/235498482-5766401c-70d7-4645-93e0-ec59ab4ba62f.png)](https://github.com/shalan/CSCE4301-WiKi/assets/66432580/a2958585-012a-4cca-92e1-f135b9437086)
 
 #### Demo for the keypad
 
