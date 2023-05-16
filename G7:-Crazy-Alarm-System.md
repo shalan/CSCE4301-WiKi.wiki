@@ -11,17 +11,18 @@
 ## Proposal
 Alarms are important in our lives as they can help to make waking easier, and may help to reinforce natural circadian rhythms that strengthen the patterns of sleep and wakefulness. 
 
-We noticed that the alarms we use today are very traditional and as our brains prefer to be in the comfort zone, sometimes it is hard to overcome the urge to sleep and we sleep instead of waking up for our important meetings. We thought to implement a smart alarm system. The main component of this system is a car that is connected to some other sensors and I/O devices. One of the components connected to the car is a buzzer that is triggered when the current time matches a previously determined time using an RTC. At the same time, the car starts to move. In addition, the car is connected to a LCD that shows a riddle. To stop the buzzer and the car movement, the user should solve the riddle and input it to the system. This will make the person be more active as starting our day with some simple movements is the best thing to help us get up easily.
+We noticed that the alarms we use today are very traditional and as our brains prefer to be in our comfort zone, sometimes it is hard to overcome the urge to sleep and we sleep instead of waking up for our important meetings. We thought to implement a smart alarm system. The main component of this system is a car that is connected to some other sensors and I/O devices. One of the components connected to the car is a buzzer that is triggered when the current time matches a previously determined time using an RTC. At the same time, the car starts to move. In addition, the car is connected to an LCD that shows a riddle. To stop the buzzer and the car movement, the user should solve the riddle and input it into the system. This will make the person more active as starting our day with some simple movements is the best thing to help us get up easily.
 
-## Initial Design
-![Updated_Diagram](https://github.com/shalan/CSCE4301-WiKi/assets/67857016/261e0ea0-0fc0-4c2f-af32-2e49f39cb82a)
+## Updated Block Diagram
+![Updated_Diagram](https://github.com/shalan/CSCE4301-WiKi/assets/67865802/1b39d7f6-5018-4d0a-83a8-e395fe46980b)
 
 ## Identified components:
 | Hardware Components 
 | -------------
 | [STM32L432KC Microcontroller](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html)
 | [USB A-to-C](https://ram-e-shop.com/product/usb-cable-micro-copy/)
-| [LCD Module Display I2C 1602 QAPASS](https://ram-e-shop.com/product/lcd-2x16-blue/)
+| [LCD (Character LCD 2×16) Blue 1602 QAPASS](https://ram-e-shop.com/product/lcd-2x16-blue/)
+| [I2C LCD Serial Interface Module](https://uge-one.com/i2c-lcd-serial-interface-module.html)
 | [Pmod KYPD: 16-button Keypad](https://www.amazon.co.uk/DIGILENT-410-195-410-195-16-Buttons-Keyboard/dp/B0792G3C45)
 | [The Pololu TReX Motor Controller](https://www.pololu.com/product/777)
 | [Dagu Wild Thumper 4WD Chassis](https://www.pololu.com/product/1567)
