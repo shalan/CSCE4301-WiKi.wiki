@@ -47,7 +47,7 @@ The implementation of the Intelligent Light Automation System consists of the fo
 
 1. Initialize the microcontroller peripherals and sensors.
 2. Configure the LDR sensor to measure the ambient light levels.
-3. Configure the IR Obstacle Avoidance Sensor to detect the presence of people in the area.
+3. Configure the PIR Sensor to detect the presence of people in the area.
 4. Use the microcontroller to process the sensor data and control the LEDs accordingly.
 5. Continuously monitor the area for changes in light levels and people's presence.
 
