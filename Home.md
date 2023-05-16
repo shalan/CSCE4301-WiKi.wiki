@@ -6,7 +6,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G1: Museum Anti-theft System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Museum-Anti-theft-System)
 * [G2: Guest Residency OTP System](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Guest-Residency-OTP-System)
 * [G3: Home Safety System](https://github.com/shalan/CSCE4301-WiKi/wiki/G3:-Home-Safety-System)
-* [G4: Plant Monitoring and Light Sensitivity Sensor](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System)
+* [G4: Plant Monitoring and Light Sensitivity System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System)
 * [G5: Automated Saftey Driving Car](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Automated-Saftey-Driving-Car)
 * [G6: Smart Building Light Automation System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Smart-Building-Light-Automation-System)
 * [G7: Crazy Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Crazy-Alarm-System)
