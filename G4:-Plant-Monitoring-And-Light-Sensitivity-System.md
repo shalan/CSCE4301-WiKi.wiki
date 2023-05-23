@@ -1,4 +1,10 @@
 # G4: Plant Monitoring and Light Sensitivity System
+
+## Table of contents
+
+* [Authors] (https://github.com/shalan/CSCE4301-WiKi/wiki/G4%3A-Plant-Monitioring-and-Light-Sensitivity-System#authors)
+
+# Introduction
 ##  Authors
 
 | Name | Github |
