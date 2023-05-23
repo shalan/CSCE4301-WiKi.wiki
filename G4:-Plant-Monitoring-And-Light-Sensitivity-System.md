@@ -1,6 +1,6 @@
 # G4: Plant Monitoring and Light Sensitivity System
 
-## Table of contents
+# Table of contents
 
 * [Authors ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#authors)
 * [Project Proposal ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#project-proposal)
@@ -10,7 +10,7 @@
 * [First Demo](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#first-demo)
 * [Repository](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#repository)
 
-##  Authors
+#  Authors
 
 | Name | Github |
 -------|-------------
@@ -19,14 +19,14 @@
 | Yara Ali |  [YaraYahia17](https://github.com/YaraYahia17) |
 | Youssef Abouelenin | [youssefamr56](https://github.com/youssefamr56) |
 
-## Project Proposal
+# Project Proposal
 Plant home owners often do not know how to care for their plants, either overwatering or underwatering them, or placing them in unsuitable light conditions. We aim to create a plant monitoring system to achieve optimal conditions for plants to grow. We looked through the previous projects list and felt that we could add new features and improve on the Plant Monitoring system. We hope to expand on previous semesters' work by adding a water sprayer, to solve overwatering and to regulate the plants temperature. This could be implemented on a wider scale to prevent plant death and fire as seen in Europe over the last few years.[^1](https://www.theguardian.com/environment/ng-interactive/2022/jul/26/how-europe-has-been-hit-by-record-fire-damage-and-temperatures) In addition, we will add a Light Sensor to activate an artificial light source for the plants in times of poor lighting, which will prove very beneficial as Sunlight is essential for the plants growth and vitality.[^2](https://royalcitynursery.com/the-importance-of-sun-exposure/)
 
-## Initial Design
+# Initial Design
 ![Untitled Workspace](https://github.com/shalan/CSCE4301-WiKi/assets/64726796/5aa8df21-208d-4fa9-87af-0c05ae0f59a5)
 
 
-## Identified Components
+# Identified Components
 
 |Component | Link |
 ----- | ----
@@ -46,12 +46,12 @@ For our first progress milestone, we integrated all 3 sensors needed; light, soi
 ## Final Demo
 ...
 
-#Video Demo
+# Video Demo
 ## First Demo
 [First Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
 
 ## Final Demo
 
-## Repository
+# Repository
 [Plant Monitoring And Light Sensitivity System](https://github.com/mshark17/Plant-Monitoring-and-Light-Sensitivity-System)
 
