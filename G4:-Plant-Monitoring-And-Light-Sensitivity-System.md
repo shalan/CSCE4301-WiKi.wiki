@@ -2,8 +2,13 @@
 
 ## Table of contents
 
-* [Authors ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4%3A-Plant-Monitioring-And-Light-Sensitivity-System#authors)
-* [Project Proposal ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4%3A-Plant-Monitioring-And-Light-Sensitivity-System#project-proposal)
+* [Authors ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#authors)
+* [Project Proposal ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#project-proposal)
+* [Initial Design](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#initial-design)
+* [Identified Components](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#identified-components)
+* [Progress](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#progress)
+* [First Demo](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#first-demo)
+* [Repository](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#repository)
 
 ##  Authors
 
