@@ -2,7 +2,7 @@
 
 ## Table of contents
 
-* [Authors ] (https://github.com/shalan/CSCE4301-WiKi/wiki/G4%3A-Plant-Monitioring-And-Light-Sensitivity-System#authors)
+* [Authors ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4%3A-Plant-Monitioring-And-Light-Sensitivity-System#authors)
 * [Project Proposal ](https://github.com/shalan/CSCE4301-WiKi/wiki/G4%3A-Plant-Monitioring-And-Light-Sensitivity-System#project-proposal)
 
 ##  Authors
