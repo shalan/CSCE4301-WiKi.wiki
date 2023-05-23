@@ -38,11 +38,19 @@ Light bulb | [link](https://www.amazon.eg/-/en/4pcs-Philips-Classic-Bulb-Yellow/
 Water Sprayer | [link](https://www.amazon.eg/%D9%85%D8%B6%D8%AE%D8%A9-%D8%B1%D8%B4%D8%A7%D8%B4-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D9%82%D8%A9-%D8%A3%D9%85%D8%A8%D9%8A%D8%B1-%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D9%82%D8%A9/dp/B0B3VPX8YV/ref=asc_df_B0B3VPX8YV/?tag=egoshpaddear-21&linkCode=df0&hvadid=544960911262&hvpos=&hvnetw=g&hvrand=6843516680304955848&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1934509672695&psc=1)
 Electric Water Pump | [link](https://www.amazon.eg/-/en/Micro-Submersible-Motor-Water-Pumps/dp/B0B7B42GD5/ref=asc_df_B0B7B42GD5/?tag=egoshpadde-21&linkCode=df0&hvadid=544990869016&hvpos=&hvnetw=g&hvrand=13876597576089108457&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1792888376781&psc=1)
 Potentiometer | [link](https://www.amazon.eg/-/en/Other-Potentiometer-10K-Ohm/dp/B091DX3483)
-## Progress
-So far, we were able to integrate all 3 sensors and the appear to be functioning correctly for the most part. The exception that we have noticed so far is the light sensor, that only detects if there is light or not.
 
+# Progress
+## First Demo
+For our first progress milestone, we integrated all 3 sensors needed; light, soil moisture, and temprature. All sensors appeared to be functioning correctly, apart from the light sensor that only indicated whether light was present or not but not the light intensity.
+
+## Final Demo
+...
+
+#Video Demo
 ## First Demo
 [First Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
+
+## Final Demo
 
 ## Repository
 [Plant Monitoring And Light Sensitivity System](https://github.com/mshark17/Plant-Monitoring-and-Light-Sensitivity-System)
