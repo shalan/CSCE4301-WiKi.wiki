@@ -38,7 +38,7 @@ This embedded systems project aims to develop an intelligent light automation so
 <img src="https://m.media-amazon.com/images/I/6147cjH0XxL._AC_SL1500_.jpg" alt="PIR Sensor" width="200">
 
 - Relay module <br>
-<img src=["https://www.google.com/url?sa=i&url=https%3A%2F%2Fstore.fut-electronics.com%2Fproducts%2Frelay-module-for-arduino-2-channels-5v&psig=AOvVaw0M0_HMsO6WY29RXvib9R1Z&ust=1685390446024000&source=images&cd=vfe&ved=0CBEQjRxqFwoTCNjvzenmmP8CFQAAAAAdAAAAABAD" alt="PIR Sensor"](https://cdn.shopify.com/s/files/1/0672/9409/products/New-2-Channel-5V-Relay-Module-Shield-Relay-Expansion-Board-for-Arduino-Uno-R3-ARM-PIC.jpg_640x640_b3db4c5a-1514-468d-9ae5-b049c2c3baa5.jpg?v=1575473648) width="200">
+<img src="https://cdn.shopify.com/s/files/1/0672/9409/products/New-2-Channel-5V-Relay-Module-Shield-Relay-Expansion-Board-for-Arduino-Uno-R3-ARM-PIC.jpg_640x640_b3db4c5a-1514-468d-9ae5-b049c2c3baa5.jpg?v=1575473648" alt="Relay Module" width="200">
 
 ### Software Components
 - Keil uVision 5
