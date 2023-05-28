@@ -28,8 +28,8 @@ This embedded systems project aims to develop an intelligent light automation so
 - STM32 Nucleo-32: STM32L432KC<br>
 <img src="https://m.media-amazon.com/images/I/41FNParLXSL._AC_.jpg" alt="STM32 Nucleo-32" width="200">
 
-- Light Dependent Resistor (LDR) Sensor<br>
-<img src="https://cdn.shopify.com/s/files/1/0672/9409/products/ldr_large_large_404ef181-2db8-42e1-ac3d-1e370603240c_1024x1024.jpg?v=1429039924" alt="LDR Sensor" width="200">
+- Photo-Resistor (LDR) Sensor<br>
+<img src="https://microohm-eg.com/wp-content/uploads/2021/12/5b42c599-photo-resistor-ldr-light-sensor-module-light-dependent-resistor-fun4u-1703-30-liyanazainurin96@16.jpg" alt="LDR Sensor" width="200">
 
 - LEDs<br>
 <img src="https://res.cloudinary.com/rsc/image/upload/b_rgb:FFFFFF,c_pad,dpr_1.0,f_auto,h_758,q_auto,w_1350/c_pad,h_758,w_1350/F7088035-01?pgw=1&pgwact=1" alt="LEDs" width="200">
