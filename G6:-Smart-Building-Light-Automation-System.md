@@ -71,6 +71,10 @@ We added the relay module to our light system to control higher voltage, such as
 
 ![image](https://github.com/Linahrashed/Configs/blob/main/Finalconfig.jpeg)
 
+-Final Demo Video: 
+https://drive.google.com/file/d/1zEdDNZGR8XqcXJ0ApIbPRaDf4va2asxm/view?usp=sharing 
+
+
 
 
 
@@ -78,7 +82,7 @@ We added the relay module to our light system to control higher voltage, such as
 
 https://github.com/JimmyShalaby/Embedded
 
-## Future Enhancements
+## Future Enhancements that could be implemented to our system
 
 - Integration with other building systems, such as HVAC and security.
 - Implementation of a user interface for advanced control and monitoring.
