@@ -37,6 +37,8 @@ This embedded systems project aims to develop an intelligent light automation so
 - PIR Obstacle Avoidance Sensor<br>
 <img src="https://m.media-amazon.com/images/I/6147cjH0XxL._AC_SL1500_.jpg" alt="PIR Sensor" width="200">
 
+- Relay module <br>
+<img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fstore.fut-electronics.com%2Fproducts%2Frelay-module-for-arduino-2-channels-5v&psig=AOvVaw0M0_HMsO6WY29RXvib9R1Z&ust=1685390446024000&source=images&cd=vfe&ved=0CBEQjRxqFwoTCNjvzenmmP8CFQAAAAAdAAAAABAD" alt="PIR Sensor" width="200">
 ### Software Components
 - Keil uVision 5
 - STM32CubeMX
