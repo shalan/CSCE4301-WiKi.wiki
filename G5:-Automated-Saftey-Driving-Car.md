@@ -26,7 +26,7 @@ With the aforementioned numbers regarding death tolls due to traffic accidents, 
 
 ## The Proposed Solution 
 
-This project aims to support partial autonomous driving safety procedures to ensure the car abides by the traffic rules and road conditions. The system will use the line followers to make sure that the wheels will not cross the 2 lanes the car is navigating in between. There will be another safety feature to measure distance between the car and any abject in front it in order to detect it and stop the car accordingly. Hence, this increases safety and alarming conditions to the self driving car which can be incorporated later on a larger scope in a real time system. 
+This project aims to support partial autonomous driving safety procedures to ensure the car abides by the traffic rules and road conditions. The system will use the ESP32 Fish-eye camera to implement edge detection make sure the care will remain navigating between the lanes. There will be another safety feature to measure distance between the car and any abject in front it in order to detect it and stop the car accordingly. Hence, this increases safety and alarming conditions to the self driving car which can be incorporated later on a larger scope in a real time system. 
 
 ## The initial design
 ![Initial Design](https://i.postimg.cc/3WMLtppd/bdiagram.png)
