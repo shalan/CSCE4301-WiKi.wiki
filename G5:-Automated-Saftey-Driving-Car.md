@@ -65,6 +65,7 @@ This project aims to support partial autonomous driving safety procedures to ens
 - Connect UART1 to the Pololu TReX Motor Controller.
 - Connect UART2 to the ESP32 CAM.
 - Connect the ultrasonic sensor trig and echo pins to PA3 and PA4 pins respectively on the STM32 Nucleo board.
+![Car Picture](https://i.postimg.cc/cCNcJRfc/Car.jpg)
 
 # Iterations
 
