@@ -64,7 +64,9 @@ https://drive.google.com/drive/u/0/folders/1jv1T3uHI30qkoAYL3z8aHjcQyWNJcZRz
 ![image](https://github.com/Linahrashed/Configs/blob/main/IMG_5075.png)
 ![image](https://github.com/Linahrashed/Configs/blob/main/IMG_5076.png)
 ![image](https://github.com/Linahrashed/Configs/blob/main/IMG_5077.png)
+
 ##Final Demo
+
 We added the relay module to our light system to control higher voltage, such as light bulbs, using the low-voltage signals from the MCU.We also added it so our project would be more realistic and practical. 
 
 
