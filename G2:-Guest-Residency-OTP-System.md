@@ -34,8 +34,11 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 ## System Component-Diagram
 
+![components](https://github.com/shalan/CSCE4301-WiKi/assets/64090007/48e32322-e256-485e-9a86-4bf9e7fa1f4c)
+
+
 ## Flowchart
-![System components](https://github.com/shalan/CSCE4301-WiKi/assets/64090007/f921efb5-a477-4997-9132-f8fddb9840f8)
+
 
 
 ![Flow Chart](https://user-images.githubusercontent.com/64150430/235511480-d060b65d-724c-4c4d-a9cc-63b7d1af7882.png)
