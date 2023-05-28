@@ -100,5 +100,5 @@ A fisheye camera lens was used to capture a wider view of the road. This added a
 
 ## Next Steps
 
-- Try downsizing the image to reduce the time needed to send the image.
+- Try downsizing the image more to reduce the time needed to send the image.
 - May want to use Radar instead of the ultrasonic sensor to detect objects infront of the car.
