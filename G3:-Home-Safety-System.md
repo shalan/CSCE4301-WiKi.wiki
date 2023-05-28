@@ -1,4 +1,5 @@
 
+
 # Home Safety System
 
 ## Group Members
@@ -8,13 +9,11 @@
 |Hashem Abdelfatah|[HashemKhaled](https://github.com/HashemKhaled)|
 |Omar Sheta|[omar-sheta](https://github.com/omar-sheta)|
 
-## Github Repo
-https://github.com/HashemKhaled/HomeSafetySystem
 
 ## The Proposal
 This project provides a home safety system that can detect and prevent water and gas leaks. Our system is designed to provide the user with peace of mind and protect their home from potential damage caused by water and gas leaks. This system prevents the hazards resulting from water or gas leakage at home by automatically detecting the leakage and closing the source immediately upon leakage detection. Our home safety system is easy to use and can be enabled or disabled based on the user's choice. It is designed to be highly reliable and provide the user with the relief that comes from knowing that their home is protected from potential water and gas leaks. 
 
-## Initial Design
+## Design
 
 <img src="https://user-images.githubusercontent.com/64085426/235797265-2dd67081-a4e0-43f4-bb36-a699c6374e5e.jpeg" width="50%">
 
@@ -51,7 +50,7 @@ This project provides a home safety system that can detect and prevent water and
 <img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/23ae8a1c-024a-4b6d-bfb6-c00ad34be29c" width="50%">
 
 
-## Progress I
+## Timeline
 
 ### Water Sensor in action
 
@@ -68,4 +67,17 @@ The second Image is of introducing water to the system but still the system did 
 The Third Image is when the sensor gets in contact with water and the led is turned on indicating that the sensor is active. Finally the Tower Pro micro starts turning indicating closing the valve. 
 
 <img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/de16c550-728b-42fe-838f-075b538509d8" width="50%">
+
+### Gas Sensor in action
+
+The Gas sensor for the sake of prototyping was replaced by an MQ-135 sensor to detect the CO2 level by converting the adc value measured from its analog output to CO2 concetration level in part per milion (ppm) using the calibration procedure provided in the sensor's datasheet.
+
+<img src="https://github.com/HashemKhaled/HomeSafetySystem/assets/64085426/46485f85-8e2a-4a9a-8614-40a348ce5a9e" width="50%">
+
+### Demo for the Final Version of the System
+
+The system now consists of a water sensor, MQ-135 sensor, alarm system (a LED and a buzzer), and two micro servo SG90 to control: one for controlling the water leakage and the other for controlling the gas leakage. 
+
+[Link to Demo Video](https://www.youtube.com/watch?v=5CNIbkUylho&ab_channel=HashemElmalih)
+
 
