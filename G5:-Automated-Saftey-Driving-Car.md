@@ -56,7 +56,7 @@ This project aims to support partial autonomous driving safety procedures to ens
 * Stopped working by the infrared sensors
 * Integrated the ESP32 Camera and started capturing the Frames triggered by input from the STM32 microcontroller  
 * Applied Image Compression to downsize the image to suit the computations of the STM32 capacity 
-* Applied Lane detection based on edge detection to make sure the car is navigating between the lanes based on instructions that depends on the coordinates of tires and what the road in front of the car
+* Applied Lane detection based on edge detection to make sure the car is navigating between the lanes based on instructions that depends on the coordinates of tires and the road in front of the car
 * Integrated Ultrasonic sensor to make sure the car stops if there is an object in front of it and then checks again to remain between lanes
 
 
