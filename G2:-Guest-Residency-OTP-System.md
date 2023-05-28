@@ -34,9 +34,6 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 ## System Component-Diagram
 
-![Untitled Diagram drawio-3]()
-
-
 ## Flowchart
 ![System components](https://github.com/shalan/CSCE4301-WiKi/assets/64090007/f921efb5-a477-4997-9132-f8fddb9840f8)
 
