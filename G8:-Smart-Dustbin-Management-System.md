@@ -17,13 +17,6 @@ Our proposed project is a smart dustbin management system that aims to improve w
 ## How the system works: 
 The system is designed to operate with any dustbin equipped with a mechanical opener and utilizes a sensor to determine the distance between the sensor and the depth of the bin, enabling the system to determine the bin's empty depth. If the distance is 0.2% or less for two consecutive readings, the system will change the flag to 1 and send an alert to the user notifying them that the bin is full and requires emptying. When the distance is greater that 0.2 if the bin’s height it turns the flag to 0, so the LED turns off. 
 
-## Next Milestone
-* Send a message to the user once the trash is emptied. 
-* Connect the sensor to a power source. 
-* Connect an external LED. 
-* Connect the GSM model. 
-
-
 
 ## The initial design
    ![diagram1](https://i.pinimg.com/564x/4e/67/4f/4e674ff97c1e38e1898657dce12691d4.jpg)
@@ -40,8 +33,7 @@ The system is designed to operate with any dustbin equipped with a mechanical op
 ## link for the code and demo on drive
 https://drive.google.com/drive/u/1/folders/1UjGRkwK7j5Lc7K5G9Njl28aMKsLREUUy
 
-# Second Milestone
-This milestone only implements the internal LED and terratirm simulation for the gsm module           
+         
 Link to repo: https://github.com/MidoMigo1/Smart-Dustbin-System
 
 
