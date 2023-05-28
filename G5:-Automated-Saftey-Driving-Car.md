@@ -99,7 +99,7 @@ A fisheye camera lens was used to capture a wider view of the road. This added a
 
 ![Simulated Lines](https://i.postimg.cc/cHW7cRZ5/car.png)
 
-## Next Steps
+## Next Steps & Future Work
 
 - Try downsizing the image more to reduce the time needed to send the image.
 - May want to use Radar instead of the ultrasonic sensor to detect objects infront of the car.
