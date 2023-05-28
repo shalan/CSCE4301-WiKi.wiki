@@ -84,6 +84,7 @@ This project aims to support partial autonomous driving safety procedures to ens
 ## Taking the picture
 
 The ESP32 CAM takes a picture when it receives a signal from the STM32 Nucleo board. The ESP32 CAM then downsizes the image and sends it to the STM32 Nucleo board using UART2. Below is an example of the image taken by the ESP32 CAM.
+
 ![Image Taken by ESP32 CAM](https://i.postimg.cc/Kzfw2v8Q/kiroimage18.png)
 
 ## Processing the image
