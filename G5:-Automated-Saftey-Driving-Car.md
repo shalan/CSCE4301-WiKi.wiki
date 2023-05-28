@@ -31,6 +31,8 @@ This project aims to support partial autonomous driving safety procedures to ens
 ## The initial design
 ![Initial Design](https://i.postimg.cc/3WMLtppd/bdiagram.png)
 ## The Updated design After using ESP32 camera
+![updateddiagram](https://github.com/shalan/CSCE4301-WiKi/assets/83660031/c6d6ee55-56e7-4f9e-b15e-8424157d4067)
+
 ## Identified components:
 | Hardware Components | Image |
 | :---: | :---: |
