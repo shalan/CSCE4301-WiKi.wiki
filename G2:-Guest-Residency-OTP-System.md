@@ -20,12 +20,14 @@ Our proposed project aims to solve the problem of security and convenience home 
 | System Components |
 | :---: |
 | STM32 Nucleo-32: STM32L432KC |
-| ESP 32 |
 | USB |
 | Wires |
 | Keypad |
 | Buzzer |
-| Camera |
+| LCD |
+| Servo Motor |
+| Zener Diode |
+
 
 
 ## Initial Design
