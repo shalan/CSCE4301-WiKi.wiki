@@ -26,7 +26,6 @@ The system is designed to operate with any dustbin equipped with a mechanical op
 | :---: | :---: | :---: |
 |Nucleo STM32 board for the MCU| ![STM32](https://uge-one.com/image/cache/catalog/catalog/nucleo-f401re-stm32-nucleo-64-development-board-with-stm32f401re-mcu-1100x1100w.webp) | [click here](https://store.fut-electronics.com/products/nucleo-l432kc-stm32-arm-cortex-processing-board?_pos=3&_sid=48ed8e505&_ss=r)|
 |ultrasonic sensors| ![ultrasonic sensors](https://www.ampere-electronics.com/wp-content/uploads/2021/02/HC-SR04-Ultrasonic-Sensor-Module.jpg.webp)| [click here](https://www.ampere-electronics.com/product/hc-sr04-ultrasonic-sensor-module-3/)|
-|LEDs| ![LEDs](https://cdn.shopify.com/s/files/1/0672/9409/products/LED-Green-5mm.jpg?v=1625532218) | [click here](https://store.fut-electronics.com/products/green-round-led-diode-5-mm?_pos=6&_sid=a07cdfe6a&_ss=r)|
 |GSM A6 mini Module| ![GSM](https://hub360.com.ng/wp-content/uploads/2018/01/1-1.jpg) | [click here](https://hub360.com.ng/product/a6-mini-gprs-gsm-module/)|
 
 
