@@ -138,4 +138,8 @@ https://github.com/shalan/CSCE4301-WiKi/assets/64040952/98f9b728-e713-4f2a-9943-
 ## Future work
 - deploy the server on the cloud.
 - create a 3D case for the whole system.
-- Add face detection using tiny machine learning.
+- Add face detection using tiny machine learning.  
+
+## References
+- [LCD tutorial](https://www.youtube.com/watch?v=EYrHRSeAUUc&t=363s)  
+- [ESP IDF repo]()
