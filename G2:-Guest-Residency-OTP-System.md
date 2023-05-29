@@ -47,6 +47,14 @@ Our proposed project aims to solve the problem of security and convenience in tr
 ![WhatsApp Image 2023-05-29 at 9 46 33 AM (2)](https://github.com/AbdelrahmanSaidd/SmartOTPDoorLock/assets/64090007/61909232-490f-4264-8fe5-a77b814f3791)
 ![WhatsApp Image 2023-05-29 at 9 46 33 AM (1)](https://github.com/AbdelrahmanSaidd/SmartOTPDoorLock/assets/64090007/f0b8dd0b-0409-442c-9f43-7030ac99c9c7)
 
+* LCD: Connected to I2C1
+* Bluetooth module: Connected to UART2
+* Alarm: Connected to PB0 GPIO output pin
+* Servo Motor: Connected to TIM1_CH1 PWM signal (PA8)
+* Keypad: Uses PA12,PA11,PA0,PA4 as inputs and PA5,PA6,PA7,PA1 as outputs
+
+
+
 ## Demo
 
 We simulated the project's features in the following demo.
@@ -71,12 +79,3 @@ Missing features: Implementing TTL to expire passwords after certain period.
 
 
 
-## Connections
-![image](https://github.com/shalan/CSCE4301-WiKi/assets/64151548/03afd632-cc64-4582-a3fa-8a4e4d2ecbde)
-
-
-* LCD: Connected to I2C1
-* Bluetooth module: Connected to UART2
-* Alarm: Connected to PB0 GPIO output pin
-* Servo Motor: Connected to TIM1_CH1 PWM signal (PA8)
-* Keypad: Uses PA12,PA11,PA0,PA4 as inputs and PA5,PA6,PA7,PA1 as outputs
