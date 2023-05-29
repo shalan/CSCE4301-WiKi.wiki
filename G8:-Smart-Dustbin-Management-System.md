@@ -18,7 +18,7 @@ Our proposed project is a smart dustbin management system that aims to improve w
 The system is designed to operate with any dustbin equipped with a mechanical opener and utilizes a sensor to determine the distance between the sensor and the depth of the bin, enabling the system to determine the bin's empty depth. If the distance is 0.2% or less for two consecutive readings, the system will change the flag to 1 and send an alert to the user notifying them that the bin is full and requires emptying. When the distance is greater that 0.2 if the bin’s height it turns the flag to 0, so the LED turns off. 
 
 
-## The initial design
+## The design
    ![diagram1](https://i.pinimg.com/564x/4e/67/4f/4e674ff97c1e38e1898657dce12691d4.jpg)
 
 ## Identified Components
