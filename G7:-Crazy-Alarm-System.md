@@ -84,7 +84,7 @@ https://github.com/shalan/CSCE4301-WiKi/assets/67857016/2ce321ea-a9a7-4a68-8621-
 
 # Third Milestone
 In this MS, we have done the following:
-# Adjusting the workflow of the LCD
+## Adjusting the workflow of the LCD
 As shown in the demo video below, the LCD starts by asking the user to enter the alarm. After that, it waits till the alarm time starts, and displays the riddle.
 
 ## Enabling the user to enter the alarm from the keypad
