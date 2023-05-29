@@ -115,3 +115,8 @@ In order to run the project, do the following:
 - Integration: this is the integration of keypad, LCD and car movement together.
 - Buzzer: this is simply related to enabling the buzzer
 - FreeRTOS: this is where we have used freeRTOS instead of polling
+
+## References: 
+- LCD library : https://www.micropeta.com/video61
+- Pmod KYPD Keypad: https://github.com/mariam606/crazy_alarm_system/blob/main/Datasheets/pmodkypd_rm.pdf
+- STM32 Manual: https://github.com/mariam606/crazy_alarm_system/blob/main/Datasheets/UM1884_Description%20of%20STM32L4%20HAL%20and%20LL%20drivers%20(dm00173145).pdf
