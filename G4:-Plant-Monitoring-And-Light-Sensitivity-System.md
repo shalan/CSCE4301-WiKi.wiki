@@ -50,7 +50,7 @@ We managed to fully integrate and develop the project. Our sensors are operating
 [First Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
 
 ## Final Demo
-
+[Final Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
 
 # Repository
 [Plant Monitoring And Light Sensitivity System](https://github.com/mshark17/Plant-Monitoring-and-Light-Sensitivity-System)
