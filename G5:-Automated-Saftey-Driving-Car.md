@@ -5,7 +5,7 @@
 |     Name     |                              Github                               |
 | :----------: | :---------------------------------------------------------------: |
 | Mazen Hassan |          [mhassan20328](https://github.com/mhassan20328)          |
-|  Kareem Amr  | [KareemAmr12](https://github.com/KareemAmr12)|
+|  Kareem Amr  |           [KareemAmr12](https://github.com/KareemAmr12)           |
 | Omar Mohamed | [OmarMoheyeldinMohamed](https://github.com/OmarMoheyeldinMohamed) |
 | Ahmed Dardir |            [ahesham900](https://github.com/ahesham900)            |
 
@@ -49,23 +49,30 @@ This project aims to support partial autonomous driving safety procedures to ens
 ### System Components
 
 |                                               Component                                                |                                                                                                      Description                                                                                                       |                                                             Image                                                              | Estimated Price |
-| :----------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------: |
-| [STM32L432KC Microcontroller](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html) | It is the main controller of the system. It receives the image from the ESP32 CAM and processes it to detect the lines. Also communicates with the ultrasonic sensor to detect objects infront of the car and stop it. |                                 ![STM Microcontroller](https://i.postimg.cc/MGbvH8t4/STM.jpg)                                  | $11
-|                                               [ESP32-Cam](https://ram-e-shop.com/product/esp32-cam-development-board-with-camera/)                                                |                                           It is the camera of the system. When prompted by the STM32 Nucleo board it takes a picture and sends it to the STM32 Nucleo board.                                           | ![2-4-removebg-preview](https://user-images.githubusercontent.com/66432580/235498482-5766401c-70d7-4645-93e0-ec59ab4ba62f.png) | $15 |
-|            [Ultrasonic Sensor HC-SR04](https://ram-e-shop.com/product/kit-ultrasonic-txrx/)            |                                                                              It is used to detect objects infront of the car and stop it.                                                                              |                               ![Ultrasonic Sensor](https://i.postimg.cc/wM3vwRH8/Ultrasonic.jpg)                               | $2 |
-|                 [The Pololu TReX Motor Controller](https://www.pololu.com/product/777)                 |                                                                                      It is used to control the motors of the car.                                                                                      |                                ![Polulu Controller](https://i.postimg.cc/Bvs2MpVr/polulu4.jpg)                                 | $200 |
-|                  [Dagu Wild Thumper 4WD Chassis](https://www.pololu.com/product/1567)                  |                                                                                                 It is the car chassis.                                                                                                 |                                        ![Dagu](https://i.postimg.cc/nrLsNw4W/Dagu.jpg)                                         | $350 |
-|                      [Jumper Wires](https://ram-e-shop.com/product/ph60-mf-20cm/)                      |                                                                                        Used to connect the components together.                                                                                        |                                    ![Wires](https://i.postimg.cc/59PQ8b1W/Jumper-Wires.jpg)                                    | $1 |
-|                    [Bread Board](https://ram-e-shop.com/product/bb01-bread-board/)                     |                                                                                        Used to connect the components together.                                                                                        |                                  ![Breadboard](https://i.postimg.cc/nr6D7Gmw/Breadboard2.jpg)                                  | $2 |
+| :----------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------: | :-------------: |
+| [STM32L432KC Microcontroller](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html) | It is the main controller of the system. It receives the image from the ESP32 CAM and processes it to detect the lines. Also communicates with the ultrasonic sensor to detect objects infront of the car and stop it. |                                 ![STM Microcontroller](https://i.postimg.cc/MGbvH8t4/STM.jpg)                                  |       $11       |
+|          [ESP32-Cam](https://ram-e-shop.com/product/esp32-cam-development-board-with-camera/)          |                                           It is the camera of the system. When prompted by the STM32 Nucleo board it takes a picture and sends it to the STM32 Nucleo board.                                           | ![2-4-removebg-preview](https://user-images.githubusercontent.com/66432580/235498482-5766401c-70d7-4645-93e0-ec59ab4ba62f.png) |       $15       |
+|            [Ultrasonic Sensor HC-SR04](https://ram-e-shop.com/product/kit-ultrasonic-txrx/)            |                                                                              It is used to detect objects infront of the car and stop it.                                                                              |                               ![Ultrasonic Sensor](https://i.postimg.cc/wM3vwRH8/Ultrasonic.jpg)                               |       $2        |
+|                 [The Pololu TReX Motor Controller](https://www.pololu.com/product/777)                 |                                                                                      It is used to control the motors of the car.                                                                                      |                                ![Polulu Controller](https://i.postimg.cc/Bvs2MpVr/polulu4.jpg)                                 |      $200       |
+|                  [Dagu Wild Thumper 4WD Chassis](https://www.pololu.com/product/1567)                  |                                                                                                 It is the car chassis.                                                                                                 |                                        ![Dagu](https://i.postimg.cc/nrLsNw4W/Dagu.jpg)                                         |      $350       |
+|                      [Jumper Wires](https://ram-e-shop.com/product/ph60-mf-20cm/)                      |                                                                                        Used to connect the components together.                                                                                        |                                    ![Wires](https://i.postimg.cc/59PQ8b1W/Jumper-Wires.jpg)                                    |       $1        |
+|                    [Bread Board](https://ram-e-shop.com/product/bb01-bread-board/)                     |                                                                                        Used to connect the components together.                                                                                        |                                  ![Breadboard](https://i.postimg.cc/nr6D7Gmw/Breadboard2.jpg)                                  |       $2        |
 
 ## Connections and Steps to Replicate the Project
+
+### Folder Structure
+
+- ESP32CameraSource folder contains all source files needed to program the ESP32 CAM.
+- STMSource folder contains all source files needed to program the STM32 Nucleo board.
+
+### Instructions
 
 - Use the source code in the STM32 Nucleo board folder to program the STM32 Nucleo board. Note: you might want to use STMCubeMX to setup UART1 (setup baud rate at 19200), UART2 (setup baud rate to 230,400), and TIM1 (use a prescalar of 31 to achieve a 1us clock tick).
 - Use the source code in the ESP32 CAM folder to program the ESP32 CAM.
 - Connect UART1 to the Pololu TReX Motor Controller.
 - Connect UART2 to the ESP32 CAM.
 - Connect the ultrasonic sensor trig and echo pins to PA3 and PA4 pins respectively on the STM32 Nucleo board.
-![Car Picture](https://i.postimg.cc/cCNcJRfc/Car.jpg)
+  ![Car Picture](https://i.postimg.cc/cCNcJRfc/Car.jpg)
 
 # Iterations
 
