@@ -34,7 +34,7 @@ The following diagrams show the architecture of the system from both hardware an
 ### Block Diagram
 
 ![System Block Diagram](https://github.com/shalan/CSCE4301-WiKi/assets/64040952/1a5153ef-5bb9-40a9-9095-6c7add8aeaee)\
-This diagram shows the main hardware components of our system and how they are integrated together. First and foremost, the STM32 Nucleo MCU is driven by a power supply to operate it remotely. It supplies the Vdd for the buzzer, LEDs, and the voltage divider circuit which will be discussed shortly. The buzzer and LEDs serve as our alarm system. This Alarm system can be controlled by the user via the keypad in order to authorize themselves. The voltage divider circuit is the one responsible for measuring changes that may happen to museum artifacts. The voltage is dropped across the resistor and force-sensitive resistor. As the weight of the artifact decreases, the resistance increases which decreases the voltage input at the Analog to Digital Converter pin at the STM.
+This diagram shows the main hardware components of our system and how they are integrated together. The buzzer and LEDs serve as our alarm system. This Alarm system can be controlled by the user via the keypad in order to authorize themselves. The voltage divider circuit is the one responsible for measuring changes that may happen to museum artifacts. The voltage is dropped across the resistor and force-sensitive resistor. As the weight of the artifact decreases, the resistance increases which decreases the voltage input at the Analog to Digital Converter pin at the STM.
 
 ### Flowchart
 ![Flowchart](https://user-images.githubusercontent.com/62829528/235503126-fd9825af-dace-4419-9d73-28d38619eaa8.jpg)\
@@ -68,7 +68,10 @@ https://github.com/shalan/CSCE4301-WiKi/assets/66432580/0193a06f-0b19-4477-b0f2-
 
 #### Demo for the keypad
 
-https://github.com/shalan/CSCE4301-WiKi/assets/64040952/f5dc4f0d-4087-4cec-902b-4667af6b2203
+
+https://github.com/shalan/CSCE4301-WiKi/assets/64040952/94f7ca0a-5610-455f-8510-aac046ad1917
+
+
 
 ### Challenges 
 The most challenging part was to get the ESP-32 camera functional as it was hard to interface the ESP-32 camera.
@@ -78,3 +81,15 @@ The most challenging part was to get the ESP-32 camera functional as it was hard
 2- The camera should capture a photo and send it to a drive when the artifact is moved.  
 3- The alarm should be turned off when the passcode is entered correctly.  
 4- Test the system.  
+
+## Second Update
+We were able to integrate all the components to have the following functionality:
+- When the weight of the artifact decrease, the buzzer and the LED are triggered and a picture is captured for who is moving the artifact.
+- The LCD asks for a password which can be entered, if the password is correct, the alarm and the LED will be turned off.
+
+### Our Final Connections
+<img width="1633" alt="Screenshot 2023-05-29 at 3 31 25 AM" src="https://github.com/shalan/CSCE4301-WiKi/assets/64040952/1701edfa-fd7b-41c4-95e5-1edccacd2011">
+
+### Recorded Demo 
+https://github.com/shalan/CSCE4301-WiKi/assets/64040952/3aab9bf6-20c8-4d5b-a568-ec24a14c484d
+
