@@ -10,7 +10,7 @@
 |Omar Sheta|[omar-sheta](https://github.com/omar-sheta)|
 
 ## Github Repo
-[Repo Link](https://github.com/HashemKhaled/HomeSafetySystem.git)
+https://github.com/HashemKhaled/HomeSafetySystem.git
 
 
 ## The Proposal
