@@ -44,6 +44,20 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 ## Demo
 
+We simulated the project's features in the following demo.
+
+The test cases are as follows:
+
+1. Enter the master password (#12345)
+2. Generate a password
+3. Enter password (unlock)
+4. Enter password again (buzzer - password expired)
+5. Generate two passwords
+6. Enter the first password (unlock)
+7. Enter the first password again (buzzer - password expired)
+8. Enter the second password (unlock)
+9. Enter the second password again (buzzer - password expired)
+10.Enter incorrect password.
 
 
 https://github.com/shalan/CSCE4301-WiKi/assets/64090007/8c91b349-8259-4ccd-81e5-50d0ed3ea058
