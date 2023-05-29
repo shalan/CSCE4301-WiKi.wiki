@@ -57,7 +57,7 @@ The test cases are as follows:
 7. Enter the first password again (buzzer - password expired)
 8. Enter the second password (unlock)
 9. Enter the second password again (buzzer - password expired)
-10.Enter incorrect password.
+10. Enter incorrect password.
 
 
 https://github.com/shalan/CSCE4301-WiKi/assets/64090007/8c91b349-8259-4ccd-81e5-50d0ed3ea058
