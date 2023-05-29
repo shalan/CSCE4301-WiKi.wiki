@@ -54,7 +54,8 @@ The implementation of the Intelligent Light Automation System consists of the fo
 4. Use the microcontroller to process the sensor data and control the LEDs accordingly.
 5. Continuously monitor the area for changes in light levels and people's presence.
 ## Block Diagram 
-<img src="https://drive.google.com/file/d/1nYYWzluSiDqytlC1bfm1dBCHMpaMMBgI/view?usp=share_link" alt="Block Diagram" width="200"
+<img src="https://drive.google.com/file/d/1nYYWzluSiDqytlC1bfm1dBCHMpaMMBgI/view?usp=share_link" alt="Block Diagram" width="200">
+
 ## Phase 1 Update
 
 Simple implementation of the real life light automation system in a manner that automates an LED toggle. The LED lights up as a result of a condition composed of two parts: one relevant to the PIR sensor, and the other relevant to the LDR, essentially turning on the light when there is movement and it is dark. 
