@@ -41,6 +41,11 @@ Our proposed project aims to solve the problem of security and convenience in tr
 
 ![flowchart](https://github.com/shalan/CSCE4301-WiKi/assets/64090007/5579c4c8-48e6-4d57-8b8f-53b602b66473)
 
+## Connections
+![image](https://github.com/shalan/CSCE4301-WiKi/assets/64151548/03afd632-cc64-4582-a3fa-8a4e4d2ecbde)
+![WhatsApp Image 2023-05-29 at 9 46 33 AM](https://github.com/AbdelrahmanSaidd/SmartOTPDoorLock/assets/64090007/f8bff5e1-75e6-4142-a9fd-df05f48f9c2d)
+![WhatsApp Image 2023-05-29 at 9 46 33 AM (2)](https://github.com/AbdelrahmanSaidd/SmartOTPDoorLock/assets/64090007/61909232-490f-4264-8fe5-a77b814f3791)
+![WhatsApp Image 2023-05-29 at 9 46 33 AM (1)](https://github.com/AbdelrahmanSaidd/SmartOTPDoorLock/assets/64090007/f0b8dd0b-0409-442c-9f43-7030ac99c9c7)
 
 ## Demo
 
