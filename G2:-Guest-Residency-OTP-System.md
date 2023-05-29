@@ -59,5 +59,5 @@ Missing features: Implementing TTL to expire passwords after certain period.
 * LCD: Connected to I2C1
 * Bluetooth module: Connected to UART2
 * Alarm: Connected to PB0 GPIO output pin
-* Servo Motor: Connected to TIM1_CH1 (PA8)
+* Servo Motor: Connected to TIM1_CH1 PWM signal (PA8)
 * Keypad: Uses PA12,PA11,PA0,PA4 as inputs and PA5,PA6,PA7,PA1 as outputs
