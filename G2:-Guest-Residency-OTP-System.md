@@ -43,6 +43,8 @@ Our proposed project aims to solve the problem of security and convenience home 
 
 
 ## Demo
-https://youtu.be/m3q_VI5CGzw
 
+
+
+https://github.com/shalan/CSCE4301-WiKi/assets/64090007/8c91b349-8259-4ccd-81e5-50d0ed3ea058
 
