@@ -32,4 +32,5 @@ The system is designed to operate with any dustbin equipped with a mechanical op
         
 Link to repo: https://github.com/MidoMigo1/Smart-Dustbin-System-Embedded
 
+Link to slides : https://docs.google.com/presentation/d/1q9myM8vmHmsIV2InC7HIYa74q9bastCtuCApmDsH0sw/edit#slide=id.g1e37396ba92_1_0
 
