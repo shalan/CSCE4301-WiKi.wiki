@@ -7,7 +7,7 @@
 * [Initial Design](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#initial-design)
 * [Identified Components](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#identified-components)
 * [Progress](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#progress)
-* [First Demo](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#first-demo)
+* [First Demo](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#Video-demo)
 * [Repository](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#repository)
 
 #  Authors
@@ -49,7 +49,7 @@ We managed to fully integrate and develop the project. Our sensors are operating
 ## First Demo
 [First Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
 
-## Final Video Demo
+## Final Demo
 
 
 # Repository
