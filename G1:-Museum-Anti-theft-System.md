@@ -94,10 +94,10 @@ We were able to integrate all the components to have the following functionality
 ### Recorded Demo 
 https://github.com/shalan/CSCE4301-WiKi/assets/64040952/3aab9bf6-20c8-4d5b-a568-ec24a14c484d
 
-### Steps
-To initially integrate the system:  
+## Steps
+###To initially integrate the system:  
 - we had to trigger the buzzer and LED by interrupts not polling.  
-To get the ESP-32 CAM work:  
+###To get the ESP-32 CAM work:  
 - We configured LILLYGO as a server that only works when it gets called to send a picture.
 - The host laptop works as a server that contains a GET Request that requests the picture from LILLYGO server. 
 - ESP-32 receives a trigger from STM (the same as the one received by the buzzer and LED) to call the host laptop API.
