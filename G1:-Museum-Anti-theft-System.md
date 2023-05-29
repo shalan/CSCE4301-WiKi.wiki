@@ -53,6 +53,7 @@ We were able to get each component functional on its own, but we did not integra
 1. The pressure sensor can detect when the artifact is removed and it turns on the alarm and the LED
 2. The ESP-32 camera is working and can take footage.
 3. The keypad is fully functional using polling.
+link to slides (https://docs.google.com/presentation/d/1FED3PBvUJz5H8sl1KDt2UV5lIEBa5qsxPbf5hftGeOo/edit?usp=sharing)
 
 #### Demo for the pressure sensor, buzzer and LED
 
@@ -88,6 +89,7 @@ The most challenging part was to get the ESP-32 camera functional as it was hard
 We were able to integrate all the components to have the following functionality:
 - When the weight of the artifact decrease, the buzzer and the LED are triggered and a picture is captured for who is moving the artifact.
 - The LCD asks for a password which can be entered, if the password is correct, the alarm and the LED will be turned off.
+link to slides (https://docs.google.com/presentation/d/1hdbSILZErys0YSR3RznDmeq13n0GqrmRGw1EH-Ny2oI/edit?usp=sharing)
 
 ### Our Final Connections
 <img width="1139" alt="Screenshot 2023-05-29 at 9 11 08 AM" src="https://github.com/mariamelsaqa/MuseumAntiTheftSystem/assets/64040952/c20c578c-f680-4935-a315-d79d046993aa">
