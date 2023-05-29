@@ -90,11 +90,11 @@ We were able to integrate all the components to have the following functionality
 
 ### Our Final Connections
 <img width="1633" alt="Screenshot 2023-05-29 at 3 31 25 AM" src="https://github.com/shalan/CSCE4301-WiKi/assets/64040952/1701edfa-fd7b-41c4-95e5-1edccacd2011">
-We connect the buzzer and LED with the same GPIO_Output pin.   
-We connect the upper pins of the keypads with 4 GPIO_Output pins, GND, 3v3 respectively.  
-We connect the lower pins of the keypads with 4 GPIO_Input pins, GND, 3v3 respectively.  
-We connect the LCD with I2C SCL and SDA.  
-We connect the FSR with ADC (add 100k resistance) and GND.
+- We connect the buzzer and LED with the same GPIO_Output pin.   
+- We connect the upper pins of the keypads with 4 GPIO_Output pins, GND, 3v3 respectively.  
+- We connect the lower pins of the keypads with 4 GPIO_Input pins, GND, 3v3 respectively.  
+- We connect the LCD with I2C SCL and SDA.  
+- We connect the FSR with ADC (add 100k resistance) and GND.
 
 ### Recorded Demo 
 https://github.com/shalan/CSCE4301-WiKi/assets/64040952/3aab9bf6-20c8-4d5b-a568-ec24a14c484d
