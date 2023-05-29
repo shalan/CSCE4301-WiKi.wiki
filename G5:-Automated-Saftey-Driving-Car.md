@@ -73,6 +73,7 @@ This project aims to support partial autonomous driving safety procedures to ens
 - Connect UART2 to the ESP32 CAM.
 - Connect the ultrasonic sensor trig and echo pins to PA3 and PA4 pins respectively on the STM32 Nucleo board.
 * Open STM32CubeIDE and run the project
+
   ![Car Picture](https://i.postimg.cc/cCNcJRfc/Car.jpg)
 
 # Iterations
