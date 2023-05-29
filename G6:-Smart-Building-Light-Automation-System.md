@@ -53,6 +53,7 @@ The implementation of the Intelligent Light Automation System consists of the fo
 3. Configure the PIR Sensor to detect the presence of people in the area.
 4. Use the microcontroller to process the sensor data and control the LEDs accordingly.
 5. Continuously monitor the area for changes in light levels and people's presence.
+
 ## Block Diagram 
 <img src="https://drive.google.com/file/d/1nYYWzluSiDqytlC1bfm1dBCHMpaMMBgI/view?usp=share_link" alt="Block Diagram" width="200">
 
