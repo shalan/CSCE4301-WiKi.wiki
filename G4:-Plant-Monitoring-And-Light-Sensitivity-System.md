@@ -7,6 +7,7 @@
 * [Initial Design](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#initial-design)
 * [Identified Components](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#identified-components)
 * [Progress](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#progress)
+* [Connections](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#Connections)
 * [Video Demo](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#Video-demo)
 * [Repository](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Plant-Monitoring-And-Light-Sensitivity-System#repository)
 
@@ -51,6 +52,9 @@ We managed to fully integrate and develop the project. Our sensors are operating
 
 ## Final Demo
 [Final Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
+
+# Connections
+![Untitled Workspace](https://mail.google.com/mail/u/0?ui=2&ik=ff33aa5700&attid=0.1&permmsgid=msg-f:1767209723401238851&th=188663e15ef27943&view=fimg&fur=ip&sz=s0-l75-ft&attbid=ANGjdJ-iKpZtNgFw9NaUp_28pCDXQPS7Bn4uqakxY4zOyFBwVVh9aMsGBj_OiD31MYAWr9WDMo4CcNnaWq6hWGYW-Iy8sBGZCL4za160JeioHzreXELjTXttcgW3cQA&disp=emb&realattid=188663d79e4871946e41)
 
 # Repository
 [Plant Monitoring And Light Sensitivity System](https://github.com/mshark17/Plant-Monitoring-and-Light-Sensitivity-System)
