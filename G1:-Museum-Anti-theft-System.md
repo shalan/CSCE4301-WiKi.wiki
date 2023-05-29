@@ -142,4 +142,6 @@ https://github.com/shalan/CSCE4301-WiKi/assets/64040952/98f9b728-e713-4f2a-9943-
 
 ## References
 - [LCD tutorial](https://www.youtube.com/watch?v=EYrHRSeAUUc&t=363s)  
-- [ESP IDF repo]()
+- [ESP IDF repo]() 
+- [Keypad Datasheet](https://digilent.com/reference/_media/pmod:pmod:pmodKYPD_rm.pdf)
+- [Keypad tutorial](https://controllerstech.com/use-4x4-keypad-with-stm32/) 
