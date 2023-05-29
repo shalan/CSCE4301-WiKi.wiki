@@ -36,8 +36,8 @@ We noticed that the alarms we use today are very traditional and as our brains p
 
 | Software Components 
 | -------------
-| Keil uVision 5
-| STM32CubeMX
+| [Keil uVision 5](https://www.keil.com/download/)
+| [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html)
 
 
 ## How components are used
