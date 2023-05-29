@@ -29,6 +29,7 @@ The proposal is to create a system that can be used in museums to prevent theft 
 |Keypad|![keypad-removebg-preview](https://user-images.githubusercontent.com/66432580/235498527-e2eb3870-e72a-4c74-b240-61768cda4a80.png) | [click here](https://store.fut-electronics.com/products/membrane-keypad-16-key-matrix-4x4?_pos=1&_sid=356c3914d&_ss=r)|
 |LCD Display with serial interface adapter module|<img width="266" alt="Screenshot_2023-05-29_at_2 34 41_AM-removebg-preview" src="https://github.com/shalan/CSCE4301-WiKi/assets/64040952/dd12448f-f3ff-47f7-9086-4b936da354bc"> | [click here](https://www.alibaba.com/product-detail/1602-16x2-LCD-I2C-HD44780-Character_60516438236.html)|
 |LEDs|![led-removebg-preview](https://user-images.githubusercontent.com/66432580/235498306-92520710-b18b-4a42-8361-eaa7795d7972.png) | [click here](https://store.fut-electronics.com/products/led-kit-5-colors-10-pieces?_pos=3&_sid=959c6e323&_ss=r)|
+|Resistors|![515c7a2bce395f653d000002-removebg-preview](https://github.com/shalan/CSCE4301-WiKi/assets/64040952/fde42f5a-9b73-4c20-b426-3fd91d534ebb)|[click here](https://www.amazon.eg/-/en/100k-Ohm-Carbon-Resistor-20-Pcs/dp/B0923H6W52/ref=asc_df_B0923H6W52/?tag=egoshpadde-21&linkCode=df0&hvadid=544967182980&hvpos=&hvnetw=g&hvrand=5929106565454563407&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-2093352928524&psc=1)|
 
 ## Architecture
 The following diagrams show the architecture of the system from both hardware and software perspectives.
