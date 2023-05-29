@@ -55,6 +55,8 @@ We managed to fully integrate and develop the project. Our sensors are operating
 
 # Connections
 ![conn](https://github.com/shalan/CSCE4301-WiKi/assets/86316213/75bd192f-5730-4406-be51-b9a27d3720d5)
+![WhatsApp Image 2023-05-29 at 9 47 43 AM (1)](https://github.com/shalan/CSCE4301-WiKi/assets/98087465/2efb87e9-be88-47e0-b53d-401e789cfdb0)
+
 
 
 # Repository
