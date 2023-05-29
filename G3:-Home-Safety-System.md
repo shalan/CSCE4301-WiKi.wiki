@@ -9,6 +9,9 @@
 |Hashem Abdelfatah|[HashemKhaled](https://github.com/HashemKhaled)|
 |Omar Sheta|[omar-sheta](https://github.com/omar-sheta)|
 
+## Github Repo
+[Repo Link](https://github.com/HashemKhaled/HomeSafetySystem.git)
+
 
 ## The Proposal
 This project provides a home safety system that can detect and prevent water and gas leaks. Our system is designed to provide the user with peace of mind and protect their home from potential damage caused by water and gas leaks. This system prevents the hazards resulting from water or gas leakage at home by automatically detecting the leakage and closing the source immediately upon leakage detection. Our home safety system is easy to use and can be enabled or disabled based on the user's choice. It is designed to be highly reliable and provide the user with the relief that comes from knowing that their home is protected from potential water and gas leaks. 
