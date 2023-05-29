@@ -34,7 +34,8 @@ The proposal is to create a system that can be used in museums to prevent theft 
 The following diagrams show the architecture of the system from both hardware and software perspectives.
 ### Block Diagram
 
-![System Block Diagram](https://github.com/shalan/CSCE4301-WiKi/assets/64040952/1a5153ef-5bb9-40a9-9095-6c7add8aeaee)\
+![WhatsApp Image 2023-05-29 at 8 11 51 AM](https://github.com/mariamelsaqa/MuseumAntiTheftSystem/assets/64040952/554a0dc9-71ea-41ee-b1d4-05fce0c62bc2)
+
 This diagram shows the main hardware components of our system and how they are integrated together. The buzzer and LEDs serve as our alarm system. This Alarm system can be controlled by the user via the keypad in order to authorize themselves. The voltage divider circuit is the one responsible for measuring changes that may happen to museum artifacts. The voltage is dropped across the resistor and force-sensitive resistor. As the weight of the artifact decreases, the resistance increases which decreases the voltage input at the Analog to Digital Converter pin at the STM.
 
 ### Flowchart
@@ -89,7 +90,8 @@ We were able to integrate all the components to have the following functionality
 - The LCD asks for a password which can be entered, if the password is correct, the alarm and the LED will be turned off.
 
 ### Our Final Connections
-<img width="1633" alt="Screenshot 2023-05-29 at 3 31 25 AM" src="https://github.com/shalan/CSCE4301-WiKi/assets/64040952/1701edfa-fd7b-41c4-95e5-1edccacd2011">
+<img width="1139" alt="Screenshot 2023-05-29 at 9 11 08 AM" src="https://github.com/mariamelsaqa/MuseumAntiTheftSystem/assets/64040952/c20c578c-f680-4935-a315-d79d046993aa">
+
 
 
 - We connect the buzzer and LED with the same GPIO_Output pin.   
@@ -97,14 +99,41 @@ We were able to integrate all the components to have the following functionality
 - We connect the lower pins of the keypads with 4 GPIO_Input pins, GND, 3v3 respectively.  
 - We connect the LCD with I2C SCL and SDA.  
 - We connect the FSR with ADC (add 100k resistance) and GND.
+- We connect the ESP with Ground and GPIO_Output.
 
 ### Recorded Demo 
-https://github.com/shalan/CSCE4301-WiKi/assets/64040952/3aab9bf6-20c8-4d5b-a568-ec24a14c484d
 
-## Steps
+https://github.com/shalan/CSCE4301-WiKi/assets/64040952/98f9b728-e713-4f2a-9943-c6fae19e6c61
+
+
+### Output Photo
+<img width="454" alt="Screenshot 2023-05-29 at 9 34 34 AM" src="https://github.com/mariamelsaqa/MuseumAntiTheftSystem/assets/64040952/3195be63-f375-4866-8025-fe3622e5f2aa">
+
+
+## How to Replicate
 ### To initially integrate the system:  
 - we had to trigger the buzzer and LED by interrupts not polling.  
 ### To get the ESP-32 CAM work:  
 - We configured LILLYGO as a server that only works when it gets called to send a picture.
 - The host laptop works as a server that contains a GET Request that requests the picture from LILLYGO server. 
 - ESP-32 receives a trigger from STM (the same as the one received by the buzzer and LED) to call the host laptop API.
+
+## How to Deploy
+### prerequisites
+- Keil V5
+- CubeMX
+- ESP-IDF
+- NPM
+- Node JS & Express JS
+
+### Steps 
+- Open CubeMX and configure PA0-PA1-PA4-PA5 as GPIO_Input, configure PA6 till PA8, PA11, PA12 as GPIO_Output.
+- Configure UART2, ADC1, I2C1.
+- In the LILLYGO directory run this command: ```idf.py build flash monitor```
+- In the ESP-32 directory run this command: ```idf.py build flash monitor```
+- In the backend server directory run this command: ```npm run dev```
+
+## Future work
+- deploy the server on the cloud.
+- create a 3D case for the whole system.
+- Add face detection using tiny machine learning.
