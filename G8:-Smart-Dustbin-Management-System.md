@@ -30,10 +30,7 @@ The system is designed to operate with any dustbin equipped with a mechanical op
 |GSM A6 mini Module| ![GSM](https://hub360.com.ng/wp-content/uploads/2018/01/1-1.jpg) | [click here](https://hub360.com.ng/product/a6-mini-gprs-gsm-module/)|
 
 
-## link for the code and demo on drive
-https://drive.google.com/drive/u/1/folders/1UjGRkwK7j5Lc7K5G9Njl28aMKsLREUUy
-
-         
-Link to repo: https://github.com/MidoMigo1/Smart-Dustbin-System
+        
+Link to repo: https://github.com/MidoMigo1/Smart-Dustbin-System-Embedded
 
 
