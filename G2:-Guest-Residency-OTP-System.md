@@ -40,13 +40,10 @@ Our proposed project aims to solve the problem of security and convenience home 
 ## Flowchart
 
 
-
-![Flow Chart](https://user-images.githubusercontent.com/64150430/235511480-d060b65d-724c-4c4d-a9cc-63b7d1af7882.png)
-
+![flowchart](https://github.com/shalan/CSCE4301-WiKi/assets/64090007/5579c4c8-48e6-4d57-8b8f-53b602b66473)
 
 
-## Sequence Diagram
 
 
-![Sequence Diagram](https://user-images.githubusercontent.com/64151548/235522190-edeb7b25-58f0-4609-bf65-8196640fea5d.png)
+
 
