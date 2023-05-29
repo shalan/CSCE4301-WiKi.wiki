@@ -53,7 +53,9 @@ This project provides a home safety system that can detect and prevent water and
 <img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/23ae8a1c-024a-4b6d-bfb6-c00ad34be29c" width="50%">
 
 
-## Timeline
+## PIN configurations: 
+
+<img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/e1b6b3a7-603c-4a67-ac8b-efb508369ec4" width="50%">
 
 ### Water Sensor in action
 
@@ -66,6 +68,8 @@ The First Image is of the system with no water and we see that the system is off
 The second Image is of introducing water to the system but still the system did not get into contact with it:
 
 <img src="https://github.com/shalan/CSCE4301-WiKi/assets/70941685/2133e967-d95d-4280-ab2d-eefd5eddbe55" width="50%">
+
+
 
 The Third Image is when the sensor gets in contact with water and the led is turned on indicating that the sensor is active. Finally the Tower Pro micro starts turning indicating closing the valve. 
 
