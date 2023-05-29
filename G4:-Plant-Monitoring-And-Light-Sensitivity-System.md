@@ -31,26 +31,26 @@ Plant home owners often do not know how to care for their plants, either overwat
 |Component | Link |
 ----- | ----
 STM32 Nucleo-32 Board| [link](https://www.st.com/en/evaluation-tools/nucleo-l432kc.html)
-Photoresistor | [link](https://store.fut-electronics.com/products/photo-resistor-sensor-ldr-large)
+Light Sensitivity Sensor| [link](https://www.ebay.com/itm/294324682385)
 Soil Moisture Sensor | [link](https://www.amazon.eg/-/en/Soil-Moisture-Sensor-Water-level/dp/B0BBSJ5T4V/ref=asc_df_B0BBSJ5T4V/?tag=egoshpadde-21&linkCode=df0&hvadid=545257868396&hvpos=&hvnetw=g&hvrand=2362171226009322883&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1885651757691&psc=1)
 DHT22 AM2302| [link](https://ram-e-shop.com/product/sen-dht22/)
 Light bulb | [link](https://www.amazon.eg/-/en/4pcs-Philips-Classic-Bulb-Yellow/dp/B09LSHCV3X/ref=asc_df_B09LSHCV3X/?tag=egoshpadde-21&linkCode=df0&hvadid=544932016266&hvpos=&hvnetw=g&hvrand=1049625250042749634&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1470772828741&psc=1)
-Water Sprayer | [link](https://www.amazon.eg/%D9%85%D8%B6%D8%AE%D8%A9-%D8%B1%D8%B4%D8%A7%D8%B4-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D9%82%D8%A9-%D8%A3%D9%85%D8%A8%D9%8A%D8%B1-%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D9%82%D8%A9/dp/B0B3VPX8YV/ref=asc_df_B0B3VPX8YV/?tag=egoshpaddear-21&linkCode=df0&hvadid=544960911262&hvpos=&hvnetw=g&hvrand=6843516680304955848&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1934509672695&psc=1)
-Electric Water Pump | [link](https://www.amazon.eg/-/en/Micro-Submersible-Motor-Water-Pumps/dp/B0B7B42GD5/ref=asc_df_B0B7B42GD5/?tag=egoshpadde-21&linkCode=df0&hvadid=544990869016&hvpos=&hvnetw=g&hvrand=13876597576089108457&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1792888376781&psc=1)
-Potentiometer | [link](https://www.amazon.eg/-/en/Other-Potentiometer-10K-Ohm/dp/B091DX3483)
+4 Channel Relay | [link](https://grobotronics.com/relay-module-4-channel.html?sl=en)
+Electric Water Pumps | [link](https://www.amazon.eg/-/en/Micro-Submersible-Motor-Water-Pumps/dp/B0B7B42GD5/ref=asc_df_B0B7B42GD5/?tag=egoshpadde-21&linkCode=df0&hvadid=544990869016&hvpos=&hvnetw=g&hvrand=13876597576089108457&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112362&hvtargid=pla-1792888376781&psc=1)
 
 # Progress
 ## First Demo
-For our first progress milestone, we integrated all 3 sensors needed; light, soil moisture, and temprature. All sensors appeared to be functioning correctly, apart from the light sensor that only indicated whether light was present or not but not the light intensity.
+For our first progress milestone, we integrated all 3 sensors needed; light, soil moisture, and temperature. All sensors appeared to be functioning correctly, apart from the light sensor that only indicated whether light was present or not but not the light intensity.
 
 ## Final Demo
-...
+We managed to fully integrate and develop the project. Our sensors are operating normally, we used an additional STM32 board as we had 2 sensors that required ADC(extra ADC chips were available, however issues were faced when trying to integrate it with the already existing system), then we used UART to transmit the readings to the main board to display the readings. We then set cases for when the motors and light bulb to operate. We used a 4 channel relay to deal with the power supply issues that we faced. We then engineered a makeshift water supply to water the plant and spray the leaves using straws, a tube, tape and mugs(check the final demo video to gain more understanding). Lastly, we hung a the light bulb to simulate the environment as best we could, given the circumstances. Overall, the system was functioning normally, with the slight issue that over time the main STM32 board stops receiving from the second STM32 and then needs to be reset to continue reading.  
 
 # Video Demo
 ## First Demo
 [First Demo](https://drive.google.com/file/d/1zvWaI1PCF2qrwXPCc2P7tzW1rws4Igpx/view?usp=sharing)
 
-## Final Demo
+## Final Video Demo
+
 
 # Repository
 [Plant Monitoring And Light Sensitivity System](https://github.com/mshark17/Plant-Monitoring-and-Light-Sensitivity-System)
