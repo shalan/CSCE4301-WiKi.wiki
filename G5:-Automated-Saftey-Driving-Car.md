@@ -14,6 +14,7 @@
 Dr Mohamed Shalan
 
 ## [Github Repo](https://github.com/OmarMoheyeldinMohamed/AutomatedSafteyDrivingCar)
+### [Presentation](https://docs.google.com/presentation/d/1F6Kdu6T-XKrif1XeYilf7M_t6oEQ8jV1Z2dCXr4P6b0/edit?usp=sharing)
 
 ## Problem Statement
 
