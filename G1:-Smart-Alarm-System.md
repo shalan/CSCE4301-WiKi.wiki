@@ -1,8 +1,10 @@
 # Submitted By
 
-MagdElDin AbdalRaaof: [MagdElDinAhmed](https://github.com/[MagdElDinAhmed](https://github.com/MagdElDinAhmed))
-Tarek Kassab: [TataKassab](https://github.com/tatakassab)
-Youssef Mansour: [youssef-mansor](https://github.com/youssef-mansor)
+| Name  | GitHub
+| ------------- | ------------- |
+| MagdElDin AbdalRaaof | [MagdElDinAhmed](https://github.com/MagdElDinAhmed)
+| Tarek Kassab | [TataKassab](https://github.com/tatakassab)
+| Youssef Mansour | [youssef-mansor](https://github.com/youssef-mansor) 
 
 # Github Repo
 
@@ -27,7 +29,7 @@ Additionally, a mobile app will be used to change settings of the alarm like the
 
 # Current HW Block Diagram
 
-<img width="781" height="341" alt="Untitled" src="https://github.com/user-attachments/assets/a5f881e9-ab41-4924-b371-a86eef05d194" />
+<img width="792" height="316" alt="Untitled" src="https://github.com/user-attachments/assets/72b2f501-0934-49a3-89cc-fc623a85afb6" />
 
 # Proposed Components
 
@@ -50,6 +52,12 @@ This PIR motion sensor proved effective at detecting motion in one of the senior
 ![2335471-3684496124](https://github.com/user-attachments/assets/1beb4414-a359-4276-96d9-bc8c1954c445)
 
 Its availability combined with ease of use makes it perfect for the portion of our application that requires solving the math problems.
+
+## Bluetooth Module (HM-10)
+
+![hm-10-ble-40-firmware-v540-bluetooth-low-energy-module-3039719580](https://github.com/user-attachments/assets/8d8e8f7d-23dc-4277-9050-106566686118)
+
+It will act as the connection between our phone app and the board.
 
 ## LCD Screen (LCD1602 I2C)
 
