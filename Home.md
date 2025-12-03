@@ -1,6 +1,9 @@
 Welcome to the CSCE4301-WiKi wiki!
 
 This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/)'s CSCE4301 students.
+**Fall 2025 Projects:**
+* [G1: Smart Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Smart-Alarm-System)
+
 
 **Spring 2023 Projects:**
 * [G1: Museum Anti-theft System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Museum-Anti-theft-System)
