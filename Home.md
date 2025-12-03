@@ -4,7 +4,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 
 **Fall 2025 Projects:**
 * [G1: Smart Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Smart-Alarm-System)
-* [G5: SmartDrive Assist - Adaptive Motion Control System for Dagu Thumper](https://github.com/KirolousFouty/SmartDrive_Assist)
+* [G5: SmartDrive Assist - Adaptive Motion Control System for Dagu Thumper](https://github.com/KirolousFouty/SmartDrive_Assist/edit/main/readme.md)
 
 **Spring 2023 Projects:**
 * [G1: Museum Anti-theft System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Museum-Anti-theft-System)
