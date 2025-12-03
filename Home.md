@@ -4,6 +4,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 
 **Fall 2025 Projects:**
 * [G1: Smart Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Smart-Alarm-System)
+* [G2: Smart Study Desk](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-ESP32-Smart-Study-Desk)
 * [G5: SmartDrive Assist](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-SmartDrive-Assist)
 
 **Spring 2023 Projects:**
