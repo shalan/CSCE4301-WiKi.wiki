@@ -16,6 +16,15 @@ and requires the user to solve a math challenge on a Qapass LCD using the
 Digilent Pmod KYPD keypad before the alarm will stop.
 Additionally, a mobile app will be used to change settings of the alarm like the duration before activation.
 
+## Proposed Features
+
+- **PIR-based inactivity detection**
+- **Buzzer alarm** triggered after inactivity timeout
+- **LCD math challenge** displayed on a Qapass character LCD
+- **User input via Digilent Pmod KYPD**
+- **Alarm deactivates only when the correct answer is entered**
+- **Mobile Application to modify the system settings**
+
 # Current HW Block Diagram
 
 <img width="781" height="341" alt="Untitled" src="https://github.com/user-attachments/assets/a5f881e9-ab41-4924-b371-a86eef05d194" />
