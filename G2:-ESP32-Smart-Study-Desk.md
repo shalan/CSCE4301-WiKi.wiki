@@ -1,0 +1,1 @@
+G2: ESP32 Smart Study Desk Wiki Page!
