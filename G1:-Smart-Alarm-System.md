@@ -31,6 +31,11 @@ Additionally, a mobile app will be used to change settings of the alarm like the
 
 <img width="792" height="316" alt="Untitled" src="https://github.com/user-attachments/assets/72b2f501-0934-49a3-89cc-fc623a85afb6" />
 
+# Current Flow Chart
+
+<img width="1362" height="1089" alt="Untitled" src="https://github.com/user-attachments/assets/47495cd2-eb06-4e94-8d30-7108f5875f61" />
+
+
 # Proposed Components
 
 All hardware was provided courtesy of the CSCE Workshop.
