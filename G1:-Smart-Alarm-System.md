@@ -122,4 +122,10 @@ To properly send the strings to the LCD, we utilize the `liquidcrystal_i2c` libr
 - D submits the answer for review
 - The user's answer is translated into an integer using the `atoi()` function
 - A different message appears depending on whether or not the answer is correct or not
+
+# To-Do
+
+1. Implement the alarm component
+2. Integrate all components from part 1
+3. Create the mobile application to control settings
  
