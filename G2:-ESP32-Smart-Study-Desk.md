@@ -1,3 +1,14 @@
-G2: ESP32 Smart Study Desk Wiki Page!
-<img width="3839" height="1944" alt="Screenshot 2025-12-03 155005" src="https://github.com/user-attachments/assets/5553c62a-d6fb-4ea0-abbe-13f3dd85d016" />
-![IMG_4960](https://github.com/user-attachments/assets/32c6931b-85b1-4145-9cad-8e0183df8ea0)
+# Submitted By:
+* Mahmoud Nour
+* Mohamed Elshemy
+* Mohanad Abouserie
+# Github Repository:
+[Link](https://github.com/mohamedwaleedelshemy/ESP-32-Smart-Study-Desk)
+# Proposed Components:
+* ESP32:
+* LDR Module:
+* Sound Impact Sensor:
+![alt](https://adiy.in/shop/sound-sensor-module/?srsltid=AfmBOoom51ud3B2g6Afxf4n9la9-yiYUNfZJyGBUjAhe0QAj4Hplqovs)
+* PIR:
+
+* DHT22:
