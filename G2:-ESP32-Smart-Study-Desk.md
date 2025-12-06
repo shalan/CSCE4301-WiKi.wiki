@@ -16,6 +16,7 @@ The Smart Study Desk is an embedded IoT system designed to optimize the physical
 
 ## Problem:
 Inadequate study environments hinder productivity.
+
 Common issues include:
 * Poor Lighting: Causes eye strain and fatigue.
 * Uncontrolled Noise: Breaks concentration and flow.
