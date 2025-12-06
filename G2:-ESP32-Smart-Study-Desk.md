@@ -30,3 +30,27 @@
 
 ## LCD:
 <img src="https://private-user-images.githubusercontent.com/78423697/522556894-f8cb4827-6a34-475f-a724-780c6b5a619b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4Njc0NDIsIm5iZiI6MTc2NDg2NzE0MiwicGF0aCI6Ii83ODQyMzY5Ny81MjI1NTY4OTQtZjhjYjQ4MjctNmEzNC00NzVmLWE3MjQtNzgwYzZiNWE2MTliLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTEyMDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUxMjA0VDE2NTIyMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA4YzE5MTRlMTI4MWI2OTZhNmY0ZTgxMWQzNDZkOTIxYmQ4ZWZlYTY0ZWQwOGY2NTJlODg5OWVkZjQxYTU4M2QmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.v3CBXT33slCgm28SY8BN1UmpDOlpSmNZiwLNx7aK9Is" width="300">
+
+# Hardware Connection Diagram:
+```mermaid
+graph LR;
+    ESP32[ESP32 Controller]
+    
+    %% Power Lines
+    VCC((3.3V / 5V)) --- ESP32
+    GND((GND)) --- ESP32
+    
+    %% Sensors
+    ESP32 -->|GPIO 4| DHT22[DHT22 Temp/Hum];
+    ESP32 -->|GPIO 13| PIR[PIR Motion];
+    ESP32 -->|GPIO 34| LDR[LDR Light Sensor];
+    ESP32 -->|GPIO 35| Sound[Sound Sensor];
+    
+    %% Actuators
+    ESP32 -->|GPIO 5| Relay[Relay Module];
+    ESP32 -->|GPIO 18| Buzzer[Active Buzzer];
+    
+    %% Display (I2C)
+    ESP32 -->|GPIO 21| LCD_SDA[LCD SDA];
+    ESP32 -->|GPIO 22| LCD_SCL[LCD SCL];
+    
