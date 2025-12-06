@@ -53,4 +53,12 @@ graph LR;
     %% Display (I2C)
     ESP32 -->|GPIO 21| LCD_SDA[LCD SDA];
     ESP32 -->|GPIO 22| LCD_SCL[LCD SCL];
-    
+
+
+
+## 📊 Analytics Dashboard
+The system sends telemetry data to an SQL server every 30 seconds. The web dashboard visualizes the following metrics:
+
+1.  **Focus Timer:** Total hours spent at the desk (calculated from PIR sensor data).
+2.  **Distraction Counter:** Number of times noise levels exceeded the limit.
+3.  **Comfort Score:** A calculated score (0-100) based on ideal temperature (22-25°C) and lighting conditions.
