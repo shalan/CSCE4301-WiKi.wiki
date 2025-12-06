@@ -2,22 +2,21 @@
 * Mahmoud Nour [GitHub Link](https://github.com/mahmoudnour2)
 * Mohamed Elshemy [GitHub Link](https://github.com/mohamedwaleedelshemy)
 * Mohanad Abouserie [Github Link](https://github.com/mohanadabouserie)
+
 # GitHub Repository:
 * [Link](https://github.com/mohamedwaleedelshemy/ESP-32-Smart-Study-Desk)
+
 # Report:
 * [Link](https://github.com/user-attachments/files/23940003/Embedded.pdf)
 
-## 🔌 Proposed Components
-
-We utilize the **ESP32** for its dual-core processing and Wi-Fi capabilities. Below are the core components selected for this project:
-
+# Proposed Components:
 | Controller (ESP32) | LDR Module | Sound Sensor |
 | :---: | :---: | :---: |
 | <img src="https://private-user-images.githubusercontent.com/78423697/522549672-b25df6b2-2b28-435f-9b15-07192ce7e166.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522549670-863e0f94-b1ef-426b-8793-79d9218dba69.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522549671-6c617e3d-d476-4b59-86fb-e5e34f0c7116.webp" width="200"> |
 | **PIR Motion Sensor** | **DHT22 (Climate)** | **Actuators (Relay)** |
 | <img src="https://private-user-images.githubusercontent.com/78423697/522556893-048c3871-658b-48f4-a580-cdb3c2745186.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556895-48db85dc-3f0b-4b61-a237-1a8d356af8dc.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556896-f423b3f2-ef5f-4aef-94c9-f3bf138160ee.webp" width="200"> |
-| **Active Buzzer** | **LCD Display (I2C)** | |
-| <img src="https://private-user-images.githubusercontent.com/78423697/522556897-553c960b-fbac-47b5-9747-7a3a05b3b6fc.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556894-f8cb4827-6a34-475f-a724-780c6b5a619b.png" width="200"> | |
+| **Active Buzzer** | **LCD Display (I2C)** | **Speaker Module** |
+| <img src="https://private-user-images.githubusercontent.com/78423697/522556897-553c960b-fbac-47b5-9747-7a3a05b3b6fc.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556894-f8cb4827-6a34-475f-a724-780c6b5a619b.png" width="200"> | <img src="https://github.com/user-attachments/assets/4c9b8c58-ee67-475c-80c4-7a9558230ff5" width="200"> |
 
 # Hardware Connection Diagram:
 ```mermaid
