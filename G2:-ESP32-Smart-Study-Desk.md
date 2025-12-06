@@ -1,8 +1,8 @@
 # Submitted By:
-* Mahmoud Nour
-* Mohamed Elshemy
-* Mohanad Abouserie
-# Github Repository:
+* Mahmoud Nour [GitHub Link](https://github.com/mahmoudnour2)
+* Mohamed Elshemy [GitHub Link](https://github.com/mohamedwaleedelshemy)
+* Mohanad Abouserie [Github Link](https://github.com/mohanadabouserie)
+# GitHub Repository:
 * [Link](https://github.com/mohamedwaleedelshemy/ESP-32-Smart-Study-Desk)
 # Report:
 * [Link](https://github.com/user-attachments/files/23940003/Embedded.pdf)
