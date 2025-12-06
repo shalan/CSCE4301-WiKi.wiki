@@ -9,6 +9,19 @@
 # Report:
 * [Link](https://github.com/user-attachments/files/23940003/Embedded.pdf)
 
+# Background:
+## Problem:
+Inadequate study environments hinder productivity.
+Common issues include:
+* Poor Lighting: Causes eye strain and fatigue.
+* Uncontrolled Noise: Breaks concentration and flow.
+* Lack of Accountability: Frequent and unmonitored breaks reduce total study time.
+## Solution:
+A low-cost, automated controller that acts as a productivity coach:
+* Automatic Lighting: LDR sensor triggers the lamp when it gets dark.
+* Noise Alert: Sound sensor detects distractions and alerts the user.
+* Focus Timer: PIR sensor tracks actual time at desk.
+
 # Proposed Components:
 | Controller (ESP32) | LDR Module | Sound Sensor |
 | :---: | :---: | :---: |
