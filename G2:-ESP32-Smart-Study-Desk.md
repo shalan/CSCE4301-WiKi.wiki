@@ -9,13 +9,18 @@
 # Report:
 * [Link](https://github.com/user-attachments/files/23940003/Embedded.pdf)
 
+# Abstract:
+The Smart Study Desk is an embedded IoT system designed to optimize the physical study environment. Built on the ESP32 Microcontroller, it actively monitors lighting, noise, room climate, and user presence. It automates desk lighting to reduce eye strain and provides real-time feedback on productivity and environmental distractions via an LCD display and buzzer.
+
 # Background:
+
 ## Problem:
 Inadequate study environments hinder productivity.
 Common issues include:
 * Poor Lighting: Causes eye strain and fatigue.
 * Uncontrolled Noise: Breaks concentration and flow.
 * Lack of Accountability: Frequent and unmonitored breaks reduce total study time.
+
 ## Solution:
 A low-cost, automated controller that acts as a productivity coach:
 * Automatic Lighting: LDR sensor triggers the lamp when it gets dark.
@@ -53,3 +58,25 @@ graph LR;
     %% Display (I2C)
     ESP32 -->|GPIO 21| LCD_SDA[LCD SDA];
     ESP32 -->|GPIO 22| LCD_SCL[LCD SCL];
+
+```
+
+# Software Logic (Flow Chart):
+```mermaid
+graph TD;
+    Start([Start System]) --> Init[Initialize Sensors & WiFi];
+    Init --> ReadSensors[Read DHT22, LDR, PIR, Mic];
+    
+    ReadSensors --> CheckLight{Light < Threshold?};
+    CheckLight -- Yes --> LampON[Relay ON];
+    CheckLight -- No --> LampOFF[Relay OFF];
+    
+    ReadSensors --> CheckNoise{Noise > Limit?};
+    CheckNoise -- Yes --> Alert[Trigger Buzzer];
+    
+    ReadSensors --> CheckPresence{Motion Detected?};
+    CheckPresence -- Yes --> LogTime[Increment Focus Timer];
+    CheckPresence -- No --> Idle[Check Idle Timeout];
+    
+    LogTime --> Display[Update LCD];
+    Display --> ReadSensors;
