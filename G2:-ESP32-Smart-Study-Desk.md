@@ -6,30 +6,18 @@
 * [Link](https://github.com/mohamedwaleedelshemy/ESP-32-Smart-Study-Desk)
 # Report:
 * [Link](https://github.com/user-attachments/files/23940003/Embedded.pdf)
-# Proposed Components:
-## ESP32:
-<img src="https://private-user-images.githubusercontent.com/78423697/522549672-b25df6b2-2b28-435f-9b15-07192ce7e166.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4NjY0NjcsIm5iZiI6MTc2NDg2NjE2NywicGF0aCI6Ii83ODQyMzY5Ny81MjI1NDk2NzItYjI1ZGY2YjItMmIyOC00MzVmLTliMTUtMDcxOTJjZTdlMTY2LmpwZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTEyMDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUxMjA0VDE2MzYwN1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWVhNmJiNmIxMDAzMDFiYzVjMGYzYTlkNDUxMzJjOGY4OWMxY2M2YTQwMGI5MTcxOTRmNjdiMTFhZGFjY2MxZjkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.i7Yalb8C78KBDNVjngc1DLV4XnupgRTpTNdN717pJxQ" width="300">
 
-## LDR Module:
-<img src="https://private-user-images.githubusercontent.com/78423697/522549670-863e0f94-b1ef-426b-8793-79d9218dba69.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4NjY0NjcsIm5iZiI6MTc2NDg2NjE2NywicGF0aCI6Ii83ODQyMzY5Ny81MjI1NDk2NzAtODYzZTBmOTQtYjFlZi00MjZiLTg3OTMtNzlkOTIxOGRiYTY5LmpwZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTEyMDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUxMjA0VDE2MzYwN1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg5YjRhMWZiN2M4ODk1OWVhMmIzMTlmZDE2MjBmNjkyNDY5YTBjNGZlMzE1NTVjMmViNDQ5YjZkYjdkMTBiOTgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.cWSKwl-wM3cIPpXLf5niSJ1rjDs2CA7ToJJqKVsuNlA" width="300">
+## 🔌 Proposed Components
 
-## Sound Impact Sensor:
-<img src="https://private-user-images.githubusercontent.com/78423697/522549671-6c617e3d-d476-4b59-86fb-e5e34f0c7116.webp?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4NjY0NjcsIm5iZiI6MTc2NDg2NjE2NywicGF0aCI6Ii83ODQyMzY5Ny81MjI1NDk2NzEtNmM2MTdlM2QtZDQ3Ni00YjU5LTg2ZmItZTVlMzRmMGM3MTE2LndlYnA_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIwNFQxNjM2MDdaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT03ODllZjQ1MGIzNGRlNGVhMTU4NjM1YjJmMGI2ZGMzOWI5NTg1ZThhNzQ0NDUxYTI2ZmY1NmVkMTgwMDk0YTM1JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.rXKTLbmMIV1ApcCopXUtPMLC0wPC77AyQcFVTaeUP2A" width="300">
+We utilize the **ESP32** for its dual-core processing and Wi-Fi capabilities. Below are the core components selected for this project:
 
-## PIR:
-<img src="https://private-user-images.githubusercontent.com/78423697/522556893-048c3871-658b-48f4-a580-cdb3c2745186.webp?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4Njc0NDIsIm5iZiI6MTc2NDg2NzE0MiwicGF0aCI6Ii83ODQyMzY5Ny81MjI1NTY4OTMtMDQ4YzM4NzEtNjU4Yi00OGY0LWE1ODAtY2RiM2MyNzQ1MTg2LndlYnA_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIwNFQxNjUyMjJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT03Yjc5NTM2NWFhNDUyNGQ4YmNjMTJhNTZhZTAyZGIxY2E2MTc2NDc1YTBiZmQ2ZmYzNTc5MzJkNGVjOGIwODVkJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.HNabANk3ynsgTgAG6AXSjoEW2Ljr27IB-zvr3bwzJIw" width="300">
-
-## Temperature & Humidity Sensor (DHT22):
-<img src="https://private-user-images.githubusercontent.com/78423697/522556895-48db85dc-3f0b-4b61-a237-1a8d356af8dc.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4Njc0NDIsIm5iZiI6MTc2NDg2NzE0MiwicGF0aCI6Ii83ODQyMzY5Ny81MjI1NTY4OTUtNDhkYjg1ZGMtM2YwYi00YjYxLWEyMzctMWE4ZDM1NmFmOGRjLmpwZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTEyMDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUxMjA0VDE2NTIyMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNkYzhhNjEzYzg2YTBmYjJiZWZlYzhlNjdhYTc0YzBmOTIwZTIzOTk5MGQwMzc4OGI5OThmNDRjOTMzNjNmZWYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.ajeodeNuH8H5GQcPX6nJl2KmWNkrz9Jf_b6VU5tCQqA" width="300">
-
-## Relay:
-<img src="https://private-user-images.githubusercontent.com/78423697/522556896-f423b3f2-ef5f-4aef-94c9-f3bf138160ee.webp?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4Njc0NDIsIm5iZiI6MTc2NDg2NzE0MiwicGF0aCI6Ii83ODQyMzY5Ny81MjI1NTY4OTYtZjQyM2IzZjItZWY1Zi00YWVmLTk0YzktZjNiZjEzODE2MGVlLndlYnA_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIwNFQxNjUyMjJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0xNGQ5MGRiYTFiNDIwODUxZjYzM2NhNDdhNjZmZTkyMGJiOWQ1MjEzYzBjNGNhMmI3NmM3ZDBmNjMzOTMxMTBhJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.6XQV0ViMgoLbukCvibX5WE1Z0Bha-VYEOVkb6ZPgpdo" width="300">
-
-## Buzzer:
-<img src="https://private-user-images.githubusercontent.com/78423697/522556897-553c960b-fbac-47b5-9747-7a3a05b3b6fc.webp?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4Njc0NDIsIm5iZiI6MTc2NDg2NzE0MiwicGF0aCI6Ii83ODQyMzY5Ny81MjI1NTY4OTctNTUzYzk2MGItZmJhYy00N2I1LTk3NDctN2EzYTA1YjNiNmZjLndlYnA_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIwNFQxNjUyMjJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1kN2RjOTk5OTJmZDdmMThlNDNhMWExMmYzNWFiOTIyZWMwMjk1N2Y0OTJiYjQ4NDI3MjJiZDIyOGRmOWFiOTllJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.UXzvnj2RR4Dz3vXPj-Ar1j7OHuT7FUuwKGXwTQwFvJs" width="300">
-
-## LCD:
-<img src="https://private-user-images.githubusercontent.com/78423697/522556894-f8cb4827-6a34-475f-a724-780c6b5a619b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjQ4Njc0NDIsIm5iZiI6MTc2NDg2NzE0MiwicGF0aCI6Ii83ODQyMzY5Ny81MjI1NTY4OTQtZjhjYjQ4MjctNmEzNC00NzVmLWE3MjQtNzgwYzZiNWE2MTliLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTEyMDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUxMjA0VDE2NTIyMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA4YzE5MTRlMTI4MWI2OTZhNmY0ZTgxMWQzNDZkOTIxYmQ4ZWZlYTY0ZWQwOGY2NTJlODg5OWVkZjQxYTU4M2QmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.v3CBXT33slCgm28SY8BN1UmpDOlpSmNZiwLNx7aK9Is" width="300">
+| Controller (ESP32) | LDR Module | Sound Sensor |
+| :---: | :---: | :---: |
+| <img src="https://private-user-images.githubusercontent.com/78423697/522549672-b25df6b2-2b28-435f-9b15-07192ce7e166.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522549670-863e0f94-b1ef-426b-8793-79d9218dba69.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522549671-6c617e3d-d476-4b59-86fb-e5e34f0c7116.webp" width="200"> |
+| **PIR Motion Sensor** | **DHT22 (Climate)** | **Actuators (Relay)** |
+| <img src="https://private-user-images.githubusercontent.com/78423697/522556893-048c3871-658b-48f4-a580-cdb3c2745186.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556895-48db85dc-3f0b-4b61-a237-1a8d356af8dc.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556896-f423b3f2-ef5f-4aef-94c9-f3bf138160ee.webp" width="200"> |
+| **Active Buzzer** | **LCD Display (I2C)** | |
+| <img src="https://private-user-images.githubusercontent.com/78423697/522556897-553c960b-fbac-47b5-9747-7a3a05b3b6fc.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556894-f8cb4827-6a34-475f-a724-780c6b5a619b.png" width="200"> | |
 
 # Hardware Connection Diagram:
 ```mermaid
@@ -53,12 +41,3 @@ graph LR;
     %% Display (I2C)
     ESP32 -->|GPIO 21| LCD_SDA[LCD SDA];
     ESP32 -->|GPIO 22| LCD_SCL[LCD SCL];
-
-
-
-## 📊 Analytics Dashboard
-The system sends telemetry data to an SQL server every 30 seconds. The web dashboard visualizes the following metrics:
-
-1.  **Focus Timer:** Total hours spent at the desk (calculated from PIR sensor data).
-2.  **Distraction Counter:** Number of times noise levels exceeded the limit.
-3.  **Comfort Score:** A calculated score (0-100) based on ideal temperature (22-25°C) and lighting conditions.
