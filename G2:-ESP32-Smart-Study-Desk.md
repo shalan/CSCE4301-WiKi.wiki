@@ -76,8 +76,7 @@ graph TD;
     ESP32 --> LCD
 
     %% Wireless
-    ESP32 -. Wi-Fi .-> SQL
-    SQL -.-> Web
+    ESP32 -. Wi-Fi
 
 ```
 ### Software Stack
