@@ -153,7 +153,6 @@ The web dashboard successfully visualizes:
 * The ESP32 had smaller number of pins compared to other micro-controllers we used like the STM32. This made it difficult to connect a number of peripherals and actuators as we have in our project. We initially set up an LCD but had to change to an I2C LCD so that we can use a smaller number of pins.
 * The ESP32 provided only 5V which made it difficult to power the Fan which needed 12V. We opted for an external battery to power our fan.
 * All the I2C LCDs were taken from the CSCE workshop so it took us time until we independently obtain one.
-* We mis-understood the professor and used high level Arduino libraries but then had to re-write the whole code.
 
 # Code Organization
 
