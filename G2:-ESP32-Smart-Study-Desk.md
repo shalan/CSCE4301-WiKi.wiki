@@ -26,7 +26,7 @@ Common issues include:
 ## Solution:
 A low-cost, automated controller that acts as a productivity coach:
 * Automatic Lighting: LDR sensor triggers the lamp when it gets dark.
-Focus Timer: A PIR motion sensor tracks the user’s presence at the desk, providing accurate measurements of productive study time versus breaks.
+* Focus Timer: A PIR motion sensor tracks the user’s presence at the desk, providing accurate measurements of productive study time versus breaks.
 * Thermal Regulation with Smart Fan Control: When the temperature exceeds a predefined threshold, the system activates a cooling fan. The fan speed (or power) increases proportionally to the difference between the current temperature and the threshold—providing efficient, adaptive cooling to maintain a comfortable study environment.
 
 # Proposed Components:
