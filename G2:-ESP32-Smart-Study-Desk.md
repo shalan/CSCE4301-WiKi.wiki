@@ -85,4 +85,6 @@ graph TD;
 ```
 # Challenges Faced:
 * The ESP32 provided only 3.3V which made it difficult to power all our peripherals especially the LCD which needed 5V and the Fan which needed 12V. The LCD worked but was dimmed so this is a limitation of our project that can be improved on in the future. We opted for an external battery to power our fan.
-
+* The ESP32 had smaller number of pins compared to other micro-controllers we used like the STM32. This made it difficult to connect a number of peripherals and actuators as we have in our project. We initially set up an LCD but had to change to an I2C LCD so that we can use a smaller number of pins.
+* All the I2C LCDs were taken from the CSCE workshop so it took us time until we independently obtain one.
+* We mis-understoond the professor and used high level Arduino libraries but then had to re-write the whole code.
