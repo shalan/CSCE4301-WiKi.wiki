@@ -54,7 +54,7 @@ graph TD;
 
     subgraph Actuators [Output Devices]
         direction LR
-        Relay[Relay / Lamp]
+        Relay[Lamp]
         Fan[DC Fan]
         Buzzer[Active Buzzer]
         LCD[LCD Display]
@@ -74,8 +74,8 @@ graph TD;
     ESP32 --> Buzzer
     ESP32 --> LCD
 
-    %% Wireless
-    ESP32 -. Wi-Fi
+    %% Wireless - Direct to Dashboard
+    ESP32 -. Wi-Fi .-> Web
 
 ```
 ### Software Stack
@@ -108,35 +108,33 @@ graph TD;
 
     %% Light Control Logic
     ReadSensors --> CheckLight{Light < Threshold?};
-    CheckLight -- Yes --> LampON[Relay ON];
-    CheckLight -- No --> LampOFF[Relay OFF];
-    LampON --> Display;
-    LampOFF --> Display;
+    CheckLight -- Yes --> LampON[Lamp ON];
+    CheckLight -- No --> LampOFF[Lamp OFF];
 
-    %% Temperature Control Logic
-    ReadSensors --> CheckTemperature{Temperature > Threshold?};
-    CheckTemperature -- Yes --> FanON[Fan On];
-    CheckTemperature -- No --> FanOFF[Fan Off];
-    FanON --> Display;
-    FanOFF --> Display;
+    %% Temperature Control Logic (Variable Speed)
+    ReadSensors --> CheckTemperature{Temp > Threshold?};
+    CheckTemperature -- Yes --> CalcPWM[Calc Speed based on Delta T];
+    CalcPWM --> FanPWM[Set Fan Speed PWM];
+    CheckTemperature -- No --> FanOFF[Fan OFF];
 
     %% Presence & Focus Logic
     ReadSensors --> CheckPresence{Motion Detected?};
     
     %% User Present
-    CheckPresence -- Yes --> LogTime[Increment Focus Timer];
-    LogTime --> Display;
+    CheckPresence -- Yes --> LogTime[Increment Session Timer];
 
     %% User Absent with Idle Check
     CheckPresence -- No --> CheckIdle{Idle Timeout Exceeded?};
-    CheckIdle -- No --> Display;
     CheckIdle -- Yes --> TimeoutAction[Trigger Buzzer & Log Violation];
-    TimeoutAction --> Display;
+    CheckIdle -- No --> Wait[Maintain Current State];
 
-    %% Loop System and Cloud
-    Display[Update LCD Display] --> LogSQL[Send Data to SQL Server];
-    LogSQL --> ReadSensors;
-
+    %% Synchronization & Display
+    LogTime & TimeoutAction & Wait --> UpdateDisplay[Update LCD: Show Session Time];
+    LampON & LampOFF --> UpdateWeb;
+    FanPWM & FanOFF --> UpdateWeb;
+    UpdateDisplay --> UpdateWeb[Send Data to Dashboard];
+    
+    UpdateWeb --> ReadSensors;
 ```
 
 # Data Analytics Dashboard
