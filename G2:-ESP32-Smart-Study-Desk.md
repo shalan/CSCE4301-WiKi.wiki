@@ -106,6 +106,9 @@ graph TD;
     Start([Start System]) --> Init[Initialize Sensors & WiFi];
     Init --> ReadSensors[Read DHT22, LDR, PIR];
 
+    %% Moved/Reversed Logic: Data sent immediately after reading
+    ReadSensors --> UpdateWeb[Send Data to Dashboard];
+
     %% Light Control Logic
     ReadSensors --> CheckLight{Light < Threshold?};
     CheckLight -- Yes --> LampON[Lamp ON];
@@ -130,11 +133,9 @@ graph TD;
 
     %% Synchronization & Display
     LogTime & TimeoutAction & Wait --> UpdateDisplay[Update LCD: Show Session Time];
-    LampON & LampOFF --> UpdateWeb;
-    FanPWM & FanOFF --> UpdateWeb;
-    UpdateDisplay --> UpdateWeb[Send Data to Dashboard];
     
-    UpdateWeb --> ReadSensors;
+    %% Remaining connection from Display to Web (if applicable based on original logic)
+    UpdateDisplay --> UpdateWeb;
 ```
 
 # Data Analytics Dashboard
@@ -303,10 +304,7 @@ idf.py -p COM9 monitor
 # Future Enhancements & Potential Improvements
 
 1. **Data Logging:** SD card storage for historical data
-2. **MQTT Integration:** Cloud connectivity for remote monitoring
-3. **Mobile App:** Dedicated smartphone interface
-4. **Advanced Automation:** Time-based schedules, custom rules
-5. **Multi-room Support:** Expand to multiple sensor nodes
-6. **Battery Backup:** UPS functionality for continuous operation
-7. **Email/SMS Alerts:** Critical threshold notifications
-8. **Voice Control:** Alexa/Google Home integration
+2. **Mobile App:** Dedicated smartphone interface
+2. **Advanced Automation:** Time-based schedules, custom rules
+4. **Email/SMS Alerts:** Critical threshold notifications
+5. **Voice Control:** Alexa/Google Home integration
