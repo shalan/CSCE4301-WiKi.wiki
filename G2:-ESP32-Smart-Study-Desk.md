@@ -139,6 +139,7 @@ graph TD;
 ```
 
 # Data Analytics Dashboard
+The web dashboard provides a comprehensive real-time monitoring interface accessible via WiFi through any web browser. The interface features eight responsive status cards displaying current readings for temperature, humidity, light level, motion detection, LED status, buzzer alerts, fan speed percentage, and session time in HH:MM:SS format. Below the status cards, four interactive Chart.js graphs visualize historical data over a 60-second rolling window: a temperature history line chart in red, humidity history line chart in blue, light level history line chart in yellow, and motion events bar chart in green. The dashboard automatically refreshes every 2 seconds to provide live updates without manual page reload, with all data served through a RESTful JSON API endpoint that transmits current sensor values alongside the complete historical data arrays stored in circular buffers, enabling trend analysis and pattern recognition for environmental monitoring and user activity tracking.
 ![7ba7a446-5a7a-4510-81b6-d878961693dc](https://github.com/user-attachments/assets/5b1b4e23-c9d7-4e63-9a61-0663dd42e932)
 ![bb4eb2a2-72e8-4c11-9012-d7f073345850](https://github.com/user-attachments/assets/2114daec-6913-4ffd-a981-647bd51f4f37)
 The web dashboard successfully visualizes:
@@ -310,9 +311,9 @@ idf.py -p COM9 monitor
 5. **Voice Control:** Alexa/Google Home integration
 
 # Division of Labor
-* Mahmoud Nour:
-* Mohanad Abouserie:
-* Mohamed Elshemy:
+* Mahmoud Nour: DHT 22 / I2C LCD / Wifi Connectivity
+* Mohanad Abouserie: PIR / PWM Fan / Buzzer / Dashboard
+* Mohamed Elshemy: LDR / LED / FreeRTOS
 
 # Video Demo
 
