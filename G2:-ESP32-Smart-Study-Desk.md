@@ -181,7 +181,7 @@ Embedded/
 8. **Main Entry Point** (Lines 561-648)
 ---
 
-#Implementation:
+# Implementation:
 
 **A. Automatic LED Control (Light-based)**
 ```c
