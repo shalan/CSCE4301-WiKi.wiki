@@ -37,7 +37,7 @@ In an era defined by remote work, environmental stressors significantly reduce c
 ## High-Level Design:
 The system utilizes a star topology where the ESP32-WROOM-32 serves as the central node, managing sensors, actuators, and Wi-Fi telemetry simultaneously.
 
-### System Block Diagram:
+## System Block Diagram:
 
 ```mermaid
 graph TD;
@@ -140,23 +140,6 @@ graph TD;
     LogSQL --> ReadSensors;
 
 ```
-## Absence Detection Code Snippet:
-The "Focus Enforcer" uses the following logic to track break times:
-unsigned long lastMotionTime = 0;
-const long breakThreshold = 300000; // 5 Minutes in millis
-
-void checkPresence() {
-  if (digitalRead(PIR_PIN) == HIGH) {
-    lastMotionTime = millis(); // User is present
-    digitalWrite(BUZZER_PIN, LOW);
-  } else {
-    // User is absent
-    if (millis() - lastMotionTime > breakThreshold) {
-      triggerAlarm(); // User exceeded break time
-      sendAlertToCloud("User Absent Violation");
-    }
-  }
-}
 
 # Data Analytics Dashboard
 
