@@ -311,5 +311,8 @@ idf.py -p COM9 monitor
 
 # Division of Labor
 
+# Video Demo
+
+[Video on Google Drive](https://drive.google.com/file/d/15durL8DNYDp-XXNkT_FbFu0xB7Akw_z8/view?usp=sharing)
 
 ---
