@@ -82,3 +82,7 @@ graph TD;
     
     LogTime --> Display[Update LCD];
     Display --> ReadSensors;
+```
+# Challenges Faced:
+* The ESP32 provided only 3.3V which made it difficult to power all our peripherals especially the LCD which needed 5V and the Fan which needed 12V. The LCD worked but was dimmed so this is a limitation of our project that can be improved on in the future. We opted for an external battery to power our fan.
+
