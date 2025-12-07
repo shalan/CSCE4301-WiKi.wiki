@@ -26,11 +26,11 @@ In an era defined by remote work, environmental stressors significantly reduce c
 # Proposed Components:
 | Controller (ESP32) | LDR Module | Sound Sensor |
 | :---: | :---: | :---: |
-| <img src="https://private-user-images.githubusercontent.com/78423697/522549672-b25df6b2-2b28-435f-9b15-07192ce7e166.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522549670-863e0f94-b1ef-426b-8793-79d9218dba69.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522549671-6c617e3d-d476-4b59-86fb-e5e34f0c7116.webp" width="200"> |
+| <img src="https://github.com/user-attachments/assets/32be0358-a2a7-4a62-83b6-fbf2141236af" width="200"> | <img src="https://github.com/user-attachments/assets/5c08a619-e3b0-4244-b3f3-5c71c7e943ed" width="200"> | <img src="https://github.com/user-attachments/assets/ff35eb70-c00d-4b89-b354-1b29bb39b912" width="200"> |
 | **PIR Motion Sensor** | **DHT22 (Climate)** | **Actuators (Relay)** |
-| <img src="https://private-user-images.githubusercontent.com/78423697/522556893-048c3871-658b-48f4-a580-cdb3c2745186.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556895-48db85dc-3f0b-4b61-a237-1a8d356af8dc.jpg" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556896-f423b3f2-ef5f-4aef-94c9-f3bf138160ee.webp" width="200"> |
+| <img src="https://github.com/user-attachments/assets/a194ff9d-b2a2-45f6-8aee-2f92ff3d172c" width="200"> | <img src="https://github.com/user-attachments/assets/c0f0aafc-5752-4f07-afc9-19b9e04c0e1d" width="200"> | <img src="https://github.com/user-attachments/assets/4a8ed447-cd64-47b9-a469-59f915116286" width="200"> |
 | **Active Buzzer** | **LCD Display (I2C)** | **Speaker Module** |
-| <img src="https://private-user-images.githubusercontent.com/78423697/522556897-553c960b-fbac-47b5-9747-7a3a05b3b6fc.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556894-f8cb4827-6a34-475f-a724-780c6b5a619b.png" width="200"> | <img src="https://github.com/user-attachments/assets/4c9b8c58-ee67-475c-80c4-7a9558230ff5" width="200"> |
+| <img src="https://github.com/user-attachments/assets/3c055631-bbbc-4e3e-bf90-51d03dedeb5b" width="200"> | <img src="https://github.com/user-attachments/assets/4ea713b6-6c29-40f7-9e0e-9282da50f82f" width="200"> | <img src="https://github.com/user-attachments/assets/4c9b8c58-ee67-475c-80c4-7a9558230ff5" width="200"> |
 
 # System Architecture:
 
