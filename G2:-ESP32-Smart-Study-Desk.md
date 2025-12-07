@@ -10,7 +10,7 @@
 * [Link](https://github.com/user-attachments/files/23940003/Embedded.pdf)
 
 # Abstract:
-The Smart Study Desk is an embedded IoT system designed to optimize the physical study environment. Built on the ESP32 Microcontroller, it actively monitors lighting, noise, room climate, and user presence. It automates desk lighting to reduce eye strain and provides real-time feedback on productivity and environmental distractions via an LCD display and buzzer.
+The Smart Study Desk is an embedded IoT system designed to optimize the physical study environment. Built on the ESP32 Microcontroller, it actively monitors lighting, room climate, and user presence. It automates desk lighting to reduce eye strain and provides real-time feedback on productivity and environmental distractions via an LCD display and buzzer.
 
 # Background:
 
@@ -19,14 +19,15 @@ Inadequate study environments hinder productivity.
 
 Common issues include:
 * Poor Lighting: Causes eye strain and fatigue.
-* Uncontrolled Noise: Breaks concentration and flow.
 * Lack of Accountability: Frequent and unmonitored breaks reduce total study time.
+* High Temperature: Elevated room temperature can reduce alertness and cognitive performance. It also makes studying physically uncomfortable, lowering productivity.
+
 
 ## Solution:
 A low-cost, automated controller that acts as a productivity coach:
 * Automatic Lighting: LDR sensor triggers the lamp when it gets dark.
-* Noise Alert: Sound sensor detects distractions and alerts the user.
-* Focus Timer: PIR sensor tracks actual time at desk.
+Focus Timer: A PIR motion sensor tracks the user’s presence at the desk, providing accurate measurements of productive study time versus breaks.
+* Thermal Regulation with Smart Fan Control: When the temperature exceeds a predefined threshold, the system activates a cooling fan. The fan speed (or power) increases proportionally to the difference between the current temperature and the threshold—providing efficient, adaptive cooling to maintain a comfortable study environment.
 
 # Proposed Components:
 | Controller (ESP32) | LDR Module | Sound Sensor |
