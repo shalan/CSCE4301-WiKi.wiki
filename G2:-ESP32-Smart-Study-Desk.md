@@ -139,7 +139,8 @@ graph TD;
 ```
 
 # Data Analytics Dashboard
-
+![7ba7a446-5a7a-4510-81b6-d878961693dc](https://github.com/user-attachments/assets/5b1b4e23-c9d7-4e63-9a61-0663dd42e932)
+![bb4eb2a2-72e8-4c11-9012-d7f073345850](https://github.com/user-attachments/assets/2114daec-6913-4ffd-a981-647bd51f4f37)
 The web dashboard successfully visualizes:
 
 * Session Duration: Study hours per day.
