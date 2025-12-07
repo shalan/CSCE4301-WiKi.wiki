@@ -73,8 +73,8 @@ graph TD;
     CheckLight -- Yes --> LampON[Relay ON];
     CheckLight -- No --> LampOFF[Relay OFF];
     
-    ReadSensors --> CheckNoise{Noise > Limit?};
-    CheckNoise -- Yes --> Alert[Trigger Buzzer];
+    ReadSensors --> CheckTemperature{Temperature > Threshold?};
+    CheckTemperature -- Yes --> Alert[Fan On];
     
     ReadSensors --> CheckPresence{Motion Detected?};
     CheckPresence -- Yes --> LogTime[Increment Focus Timer];
