@@ -61,7 +61,6 @@ graph TD;
     end
 
     subgraph Cloud [Telemetry]
-        SQL[(SQL Server)]
         Web[Web Dashboard]
     end
 
