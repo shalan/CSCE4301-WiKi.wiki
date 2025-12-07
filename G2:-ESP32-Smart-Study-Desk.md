@@ -99,7 +99,7 @@ graph TD;
 * Temperature Sensor (DHT22): Selected over DHT11 for its wider range (-40 to 80°C) and better accuracy (±0.5°C).
 * Motion Sensor (HC-SR501 PIR): Configured in "Repeat Trigger" mode to maintain a HIGH signal as long as the user is moving slightly.
 
-# Software Logic & Algorithms:
+# Software Logic:
 The system logic is divided into three concurrent state machines. The flowchart below illustrates the decision loop, including the data logging to the SQL server.
 ## Control Logic Flowchart:
 
