@@ -303,3 +303,14 @@ idf.py -p COM9 monitor
 # Open browser: http://<ESP32_IP_ADDRESS>
 ```
 ---
+
+# Future Enhancements & Potential Improvements
+
+1. **Data Logging:** SD card storage for historical data
+2. **MQTT Integration:** Cloud connectivity for remote monitoring
+3. **Mobile App:** Dedicated smartphone interface
+4. **Advanced Automation:** Time-based schedules, custom rules
+5. **Multi-room Support:** Expand to multiple sensor nodes
+6. **Battery Backup:** UPS functionality for continuous operation
+7. **Email/SMS Alerts:** Critical threshold notifications
+8. **Voice Control:** Alexa/Google Home integration
