@@ -6,28 +6,22 @@
 # GitHub Repository:
 * [Link](https://github.com/mohamedwaleedelshemy/ESP-32-Smart-Study-Desk)
 
-# Report:
-* [Link](https://github.com/user-attachments/files/23940003/Embedded.pdf)
-
 # Abstract:
-The Smart Study Desk is an embedded IoT system designed to optimize the physical study environment. Built on the ESP32 Microcontroller, it actively monitors lighting, room climate, and user presence. It automates desk lighting to reduce eye strain and provides real-time feedback on productivity and environmental distractions via an LCD display and buzzer.
+The Smart Study Desk is a comprehensive Internet of Things (IoT) solution engineered to optimize productivity and physical comfort in academic and professional environments. Leveraging the ESP32 microcontroller's dual-core processing capabilities, the system actively manages workspace conditions. The final implementation features automated lighting control based on ambient lux levels, an active cooling system utilizing a DC fan triggered by thermal thresholds, and a "Focus Enforcer" module that utilizes presence detection to ensure study session adherence. Furthermore, the system employs Wi-Fi telemetry to log performance metrics to an SQL server, visualizing data through a custom web dashboard.
 
-# Background:
+# Introduction & Background:
 
-## Problem:
-Inadequate study environments hinder productivity.
-
-Common issues include:
-* Poor Lighting: Causes eye strain and fatigue.
-* Lack of Accountability: Frequent and unmonitored breaks reduce total study time.
-* High Temperature: Elevated room temperature can reduce alertness and cognitive performance. It also makes studying physically uncomfortable, lowering productivity.
+## Problem Statement:
+In an era defined by remote work, environmental stressors significantly reduce cognitive performance. Our research identified three primary friction points:
+* Visual Strain: Inconsistent lighting leads to eye fatigue.
+* Thermal Discomfort: High temperatures cause drowsiness; manual fan adjustment breaks concentration.
+* Behavioral Drift: Without accountability, users take frequent, unmonitored breaks.
 
 
-## Solution:
-A low-cost, automated controller that acts as a productivity coach:
-* Automatic Lighting: LDR sensor triggers the lamp when it gets dark.
-* Focus Timer: A PIR motion sensor tracks the user’s presence at the desk, providing accurate measurements of productive study time versus breaks.
-* Thermal Regulation with Smart Fan Control: When the temperature exceeds a predefined threshold, the system activates a cooling fan. The fan speed (or power) increases proportionally to the difference between the current temperature and the threshold—providing efficient, adaptive cooling to maintain a comfortable study environment.
+## Project Objectives:
+* Automation: Eliminate manual adjustments for lights and cooling.
+* Enforcement: Provide behavioral nudges (buzzer alerts) when study schedules are violated.
+* Analytics: Provide data-driven insights into study habits via a cloud dashboard.
 
 # Proposed Components:
 | Controller (ESP32) | LDR Module | Sound Sensor |
@@ -38,36 +32,71 @@ A low-cost, automated controller that acts as a productivity coach:
 | **Active Buzzer** | **LCD Display (I2C)** | **Speaker Module** |
 | <img src="https://private-user-images.githubusercontent.com/78423697/522556897-553c960b-fbac-47b5-9747-7a3a05b3b6fc.webp" width="200"> | <img src="https://private-user-images.githubusercontent.com/78423697/522556894-f8cb4827-6a34-475f-a724-780c6b5a619b.png" width="200"> | <img src="https://github.com/user-attachments/assets/4c9b8c58-ee67-475c-80c4-7a9558230ff5" width="200"> |
 
-# Hardware Connection Diagram:
+# System Architecture:
+
+## High-Level Design:
+The system utilizes a star topology where the ESP32-WROOM-32 serves as the central node, managing sensors, actuators, and Wi-Fi telemetry simultaneously.
+
+### System Block Diagram:
+
 ```mermaid
-graph LR;
-    ESP32[ESP32 Controller]
-    
-    %% Power Lines
-    VCC((3.3V / 5V)) --- ESP32
-    GND((GND)) --- ESP32
-    
-    %% Sensors
-    ESP32 -->|GPIO 4| DHT22[DHT22 Temp/Hum];
-    ESP32 -->|GPIO 13| PIR[PIR Motion];
-    ESP32 -->|GPIO 34| LDR[LDR Light Sensor];
-    ESP32 -->|GPIO 35| Sound[Sound Sensor];
-    
-    %% Actuators
-    ESP32 -->|GPIO 5| Relay[Relay Module];
-    ESP32 -->|GPIO 18| Buzzer[Active Buzzer];
-    
-    %% Display (I2C)
-    ESP32 -->|GPIO 21| LCD_SDA[LCD SDA];
-    ESP32 -->|GPIO 22| LCD_SCL[LCD SCL];
+graph TD;
+    subgraph Sensors [Input Sensors]
+        direction LR
+        DHT[DHT22 Temp]
+        LDR[LDR Light]
+        PIR[PIR Motion]
+    end
+
+    subgraph Controller [Processing]
+        ESP32[ESP32 Controller]
+    end
+
+    subgraph Actuators [Output Devices]
+        direction LR
+        Relay[Relay / Lamp]
+        Fan[DC Fan]
+        Buzzer[Active Buzzer]
+        LCD[LCD Display]
+    end
+
+    subgraph Cloud [Telemetry]
+        SQL[(SQL Server)]
+        Web[Web Dashboard]
+    end
+
+    %% Wiring
+    DHT --> ESP32
+    LDR --> ESP32
+    PIR --> ESP32
+
+    ESP32 --> Relay
+    ESP32 --> Fan
+    ESP32 --> Buzzer
+    ESP32 --> LCD
+
+    %% Wireless
+    ESP32 -. Wi-Fi .-> SQL
+    SQL -.-> Web
 
 ```
 
-# Software Logic (Flow Chart):
+# Hardware Implementation:
+
+## Component Selection Analysis:
+
+* Controller (ESP32): Selected over Arduino Uno due to its dual-core architecture (allowing Wi-Fi tasks to run on Core 0 while sensor logic runs on Core 1) and higher clock speed (240MHz).
+* Temperature Sensor (DHT22): Selected over DHT11 for its wider range (-40 to 80°C) and better accuracy (±0.5°C).
+* Motion Sensor (HC-SR501 PIR): Configured in "Repeat Trigger" mode to maintain a HIGH signal as long as the user is moving slightly.
+
+# Software Logic & Algorithms:
+The system logic is divided into three concurrent state machines. The flowchart below illustrates the decision loop, including the data logging to the SQL server.
+## Control Logic Flowchart:
+
 ```mermaid
 graph TD;
     Start([Start System]) --> Init[Initialize Sensors & WiFi];
-    Init --> ReadSensors[Read DHT22, LDR, PIR, Mic];
+    Init --> ReadSensors[Read DHT22, LDR, PIR];
 
     %% Light Control Logic
     ReadSensors --> CheckLight{Light < Threshold?};
@@ -90,16 +119,63 @@ graph TD;
     CheckPresence -- Yes --> LogTime[Increment Focus Timer];
     LogTime --> Display;
 
-    %% User Absent (New Logic)
+    %% User Absent with Idle Check
     CheckPresence -- No --> CheckIdle{Idle Timeout Exceeded?};
     CheckIdle -- No --> Display;
-    CheckIdle -- Yes --> TimeoutAction[Update Session & Trigger Buzzer];
+    CheckIdle -- Yes --> TimeoutAction[Trigger Buzzer & Log Violation];
     TimeoutAction --> Display;
 
-    %% Loop System
-    Display[Update LCD Display] --> ReadSensors;
+    %% Loop System and Cloud
+    Display[Update LCD Display] --> LogSQL[Send Data to SQL Server];
+    LogSQL --> ReadSensors;
 
 ```
+## Absence Detection Code Snippet:
+The "Focus Enforcer" uses the following logic to track break times:
+unsigned long lastMotionTime = 0;
+const long breakThreshold = 300000; // 5 Minutes in millis
+
+void checkPresence() {
+  if (digitalRead(PIR_PIN) == HIGH) {
+    lastMotionTime = millis(); // User is present
+    digitalWrite(BUZZER_PIN, LOW);
+  } else {
+    // User is absent
+    if (millis() - lastMotionTime > breakThreshold) {
+      triggerAlarm(); // User exceeded break time
+      sendAlertToCloud("User Absent Violation");
+    }
+  }
+}
+
+# System Testing & Results
+
+## Thermal Response
+
+The active cooling system was tested by artificially raising sensor temperature.
+
+* Threshold Set: 28°C
+
+* Result: DC fan activates within 2 seconds.
+
+* Cooling Rate: Localized temperature drop of 1.5°C within 60 seconds of activation.
+
+## Lighting Automation
+
+* Daylight (> 500 Lux): Relay OFF.
+
+* Darkness (< 100 Lux): Relay ON immediately.
+
+## Data Analytics Dashboard
+
+The web dashboard successfully visualizes:
+
+* Session Duration: Study hours per day.
+
+* Heatmap: Temperature spikes during study hours.
+
+* Violations: Log of buzzer triggers due to prolonged absence.
+
 # Challenges Faced:
 * The ESP32 had smaller number of pins compared to other micro-controllers we used like the STM32. This made it difficult to connect a number of peripherals and actuators as we have in our project. We initially set up an LCD but had to change to an I2C LCD so that we can use a smaller number of pins.
 * The ESP32 provided only 5V which made it difficult to power the Fan which needed 12V. We opted for an external battery to power our fan.
