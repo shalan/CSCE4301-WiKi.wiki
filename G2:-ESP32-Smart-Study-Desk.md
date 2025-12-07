@@ -68,20 +68,37 @@ graph LR;
 graph TD;
     Start([Start System]) --> Init[Initialize Sensors & WiFi];
     Init --> ReadSensors[Read DHT22, LDR, PIR, Mic];
-    
+
+    %% Light Control Logic
     ReadSensors --> CheckLight{Light < Threshold?};
     CheckLight -- Yes --> LampON[Relay ON];
     CheckLight -- No --> LampOFF[Relay OFF];
-    
+    LampON --> Display;
+    LampOFF --> Display;
+
+    %% Temperature Control Logic
     ReadSensors --> CheckTemperature{Temperature > Threshold?};
-    CheckTemperature -- Yes --> Alert[Fan On];
-    
+    CheckTemperature -- Yes --> FanON[Fan On];
+    CheckTemperature -- No --> FanOFF[Fan Off];
+    FanON --> Display;
+    FanOFF --> Display;
+
+    %% Presence & Focus Logic
     ReadSensors --> CheckPresence{Motion Detected?};
-    CheckPresence -- Yes --> LogTime[Increment Focus Timer];
-    CheckPresence -- No --> Idle[Check Idle Timeout];
     
-    LogTime --> Display[Update LCD];
-    Display --> ReadSensors;
+    %% User Present
+    CheckPresence -- Yes --> LogTime[Increment Focus Timer];
+    LogTime --> Display;
+
+    %% User Absent (New Logic)
+    CheckPresence -- No --> CheckIdle{Idle Timeout Exceeded?};
+    CheckIdle -- No --> Display;
+    CheckIdle -- Yes --> TimeoutAction[Update Session & Trigger Buzzer];
+    TimeoutAction --> Display;
+
+    %% Loop System
+    Display[Update LCD Display] --> ReadSensors;
+
 ```
 # Challenges Faced:
 * The ESP32 had smaller number of pins compared to other micro-controllers we used like the STM32. This made it difficult to connect a number of peripherals and actuators as we have in our project. We initially set up an LCD but had to change to an I2C LCD so that we can use a smaller number of pins.
