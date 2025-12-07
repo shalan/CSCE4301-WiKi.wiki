@@ -132,5 +132,27 @@ idf.py -p COM9 monitor
 # Check serial output for IP address
 # Open browser: http://<ESP32_IP_ADDRESS>
 ```
+## Code Organization
+
+### File Structure
+```
+Embedded/
+├── main/
+│   ├── main.c              (648 lines - all functionality)
+│   └── CMakeLists.txt
+├── build/                  (Generated build artifacts)
+├── CMakeLists.txt          (Project configuration)
+├── sdkconfig               (ESP-IDF configuration)
+```
+
+### Function Organization in main.c
+1. **Includes & Defines** (Lines 1-65)
+2. **DHT22 Functions** (Lines 66-96)
+3. **I2C & LCD Functions** (Lines 97-174)
+4. **Fan PWM Functions** (Lines 176-239)
+5. **WiFi Functions** (Lines 242-272)
+6. **HTTP Server & HTML** (Lines 275-405)
+7. **Sensor Task** (Lines 448-558)
+8. **Main Entry Point** (Lines 561-648)
 
 ---
