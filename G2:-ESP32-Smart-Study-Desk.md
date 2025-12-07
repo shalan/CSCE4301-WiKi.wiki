@@ -310,6 +310,9 @@ idf.py -p COM9 monitor
 5. **Voice Control:** Alexa/Google Home integration
 
 # Division of Labor
+* Mahmoud Nour:
+* Mohanad Abouserie:
+* Mohamed Elshemy:
 
 # Video Demo
 
