@@ -308,3 +308,8 @@ idf.py -p COM9 monitor
 2. **Advanced Automation:** Time-based schedules, custom rules
 4. **Email/SMS Alerts:** Critical threshold notifications
 5. **Voice Control:** Alexa/Google Home integration
+
+# Division of Labor
+
+
+---
