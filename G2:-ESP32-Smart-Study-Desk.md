@@ -80,7 +80,17 @@ graph TD;
     SQL -.-> Web
 
 ```
+### Software Stack
+- **Framework:** ESP-IDF v5.5.1
+- **Language:** C (ESP32 FreeRTOS)
+- **Build System:** CMake + Ninja
+- **Communication Protocols:**
+  - WiFi (Station mode)
+  - HTTP Server (Web dashboard)
+  - I2C (LCD communication)
+  - PWM/LEDC (Fan control)
 
+---
 # Hardware Implementation:
 
 ## Component Selection Analysis:
@@ -230,5 +240,103 @@ Embedded/
 6. **HTTP Server & HTML** (Lines 275-405)
 7. **Sensor Task** (Lines 448-558)
 8. **Main Entry Point** (Lines 561-648)
+---
+
+**Implementation:**
+
+**A. Automatic LED Control (Light-based)**
+```c
+// LED turns on after 5 seconds of low light (<50%)
+if (lightPercentage < 50.0) {
+    lowLightSeconds += 1;
+    if (lowLightSeconds >= 5 && !ledOn) {
+        gpio_set_level(LED_PIN, 1);
+        ledOn = true;
+    }
+} else {
+    lowLightSeconds = 0;
+    if (ledOn) {
+        gpio_set_level(LED_PIN, 0);
+        ledOn = false;
+    }
+}
+```
+
+**B. Buzzer Alert System (Motion-based)**
+```c
+// Buzzer activates after 10 seconds of no motion
+if (motionDetected) {
+    noMotionSeconds = 0;
+    if (buzzerOn) {
+        gpio_set_level(BUZZER_PIN, 0);
+        buzzerOn = false;
+        sessionActive = true;
+        sessionSeconds = 0;  // Reset session
+    }
+} else {
+    noMotionSeconds += 1;
+    if (noMotionSeconds >= buzzerDuration && !buzzerOn) {
+        gpio_set_level(BUZZER_PIN, 1);
+        buzzerOn = true;
+        sessionActive = false;
+        sessionSeconds = 0;
+        // Display "User Away!" message
+    }
+}
+```
+
+**C. Session Time Tracking**
+```c
+// Timer runs continuously when session is active
+// Independent of motion detection
+if (sessionActive && !buzzerOn) {
+    sessionSeconds += 1;
+    lcd_update_session_time(sessionSeconds);
+}
+```
+
+---
+
+### 4. PWM Fan Control (Temperature-based)
+
+**Implementation:**
+```c
+static void fan_set_speed(float temp_celsius) {
+    uint32_t duty = 0;
+   
+    if (temp_celsius < 20.0) {
+        duty = 0;  // Fan off
+    } else if (temp_celsius < 25.0) {
+        // Linear interpolation: 20°C=30%, 25°C=60%
+        duty = (uint32_t)(76 + (temp_celsius - 20.0) * 15.3);
+    } else if (temp_celsius < 30.0) {
+        // 25°C=60%, 30°C=85%
+        duty = (uint32_t)(153 + (temp_celsius - 25.0) * 12.75);
+    } else if (temp_celsius < 35.0) {
+        // 30°C=85%, 35°C=100%
+        duty = (uint32_t)(217 + (temp_celsius - 30.0) * 7.6);
+    } else {
+        duty = 255;  // Fan max
+    }
+   
+    ESP_ERROR_CHECK(ledc_set_duty(FAN_PWM_MODE, FAN_PWM_CHANNEL, duty));
+    ESP_ERROR_CHECK(ledc_update_duty(FAN_PWM_MODE, FAN_PWM_CHANNEL));
+}
+```
+
+**PWM Configuration:**
+```c
+#define FAN_PWM_FREQUENCY      25000   // 25kHz for silent operation
+#define FAN_PWM_DUTY_RES       LEDC_TIMER_8_BIT  // 0-255 range
+```
+
+**Temperature Zones:**
+- < 20°C: OFF (0%)
+- 20-25°C: LOW (30-60%)
+- 25-30°C: MEDIUM (60-85%)
+- 30-35°C: HIGH (85-100%)
+- \> 35°C: MAX (100%)
+
+---
 
 ---
