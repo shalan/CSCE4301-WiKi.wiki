@@ -158,25 +158,7 @@ void checkPresence() {
   }
 }
 
-# System Testing & Results
-
-## Thermal Response
-
-The active cooling system was tested by artificially raising sensor temperature.
-
-* Threshold Set: 28°C
-
-* Result: DC fan activates within 2 seconds.
-
-* Cooling Rate: Localized temperature drop of 1.5°C within 60 seconds of activation.
-
-## Lighting Automation
-
-* Daylight (> 500 Lux): Relay OFF.
-
-* Darkness (< 100 Lux): Relay ON immediately.
-
-## Data Analytics Dashboard
+# Data Analytics Dashboard
 
 The web dashboard successfully visualizes:
 
