@@ -157,7 +157,7 @@ The web dashboard successfully visualizes:
 * All the I2C LCDs were taken from the CSCE workshop so it took us time until we independently obtain one.
 * We mis-understoond the professor and used high level Arduino libraries but then had to re-write the whole code.
 
-## Code Organization
+# Code Organization
 
 ### File Structure
 ```
@@ -181,7 +181,7 @@ Embedded/
 8. **Main Entry Point** (Lines 561-648)
 ---
 
-**Implementation:**
+#Implementation:
 
 **A. Automatic LED Control (Light-based)**
 ```c
