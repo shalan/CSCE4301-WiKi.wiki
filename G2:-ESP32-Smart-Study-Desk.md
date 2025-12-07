@@ -297,9 +297,8 @@ if (sessionActive && !buzzerOn) {
 
 ---
 
-### 4. PWM Fan Control (Temperature-based)
+**D. PWM Fan Control (Temperature-based)**
 
-**Implementation:**
 ```c
 static void fan_set_speed(float temp_celsius) {
     uint32_t duty = 0;
