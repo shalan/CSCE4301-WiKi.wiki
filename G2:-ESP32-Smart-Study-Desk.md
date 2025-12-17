@@ -1,6 +1,6 @@
 # Submitted By:
 * Mahmoud Nour [GitHub Link](https://github.com/mahmoudnour2)
-* Mohamed Elshemy [GitHub Link](https://github.com/mohamedwaleedelshemy)
+* Mohamed Elshemy [GitHub Link](https://github.com/mwelshemy)
 * Mohanad Abouserie [Github Link](https://github.com/mohanadabouserie)
 
 # GitHub Repository:
