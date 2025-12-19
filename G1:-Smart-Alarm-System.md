@@ -170,7 +170,7 @@ The states are as follows:
 
 The problem is now generated inside the `OperationMode` function and retains the logic from the previous milestone in addition to triggering a state change to `STATE_ALARM`.
 
-## Input Handling:
+## Input Handling (`handle_input()`):
 
 ### Case 1 (the A key is pressed and the alarm is not active):
 
@@ -189,3 +189,33 @@ The problem is now generated inside the `OperationMode` function and retains the
 - The C button clears the `time_buffer` and the characters related to it on the LCD
 - The B button confirms the input and sets it as the value for the timer used to trigger the alarm before changing the state to `STATE_MONITOR`
 - The A button just takes us back to the `STATE_MONITOR` state
+
+## Keeping Track of Motion `setMotionState()`
+
+- If the raw state of the PIR sensor changed, reset the timer for when the PIR last changed
+- Only solidify the change in state if the new state remains for a set period of time (1 second by default)
+
+## Handling States `haandle_State()`
+
+### `STATE_MONITOR`
+
+- Turn off the buzzer
+- If no motion detected, start the timer and enter the `STATE_COUNTDOWN` state
+
+### `STATE_COUNTDOWN`
+
+- If motion occurs, go back to `STATE_MONITOR`
+- If the timer runs out and no motion is detected, change the state to `STATE_ALARM`, turn on the alarm, and generate the question
+
+### `STATE_ALARM`
+
+- Keep the alarm on
+- If state changes back to `STATE_MONITOR`, turn off the alarm
+
+## Main Block
+
+- Set initial state to `STATE_MONITOR`
+- Scan for keypad input or Bluetooth input (priority goes to Bluetooth input)
+- Scan for input using `handle_input()`
+- Check the motion sensor using `setMotionState()`
+- Handle the current state using `handle_State()`
