@@ -150,4 +150,42 @@ To properly send the strings to the LCD, we utilize the `liquidcrystal_i2c` libr
 1. Implement the alarm component
 2. Integrate all components from part 1
 3. Create the mobile application to control settings
- 
+
+# Second Update
+
+The general idea is that we combined the math problem generator with the PIR sensor and the alarm. Additionally, we introduced alarm setting control via keypad and Bluetooth.
+
+## Motion States
+
+We keep track of both the current state and the previous state
+
+The states are as follows:
+
+- **`STATE_MONITOR`:**
+- **`STATE_COUNTDOWN`:** This state is responsible for the countdown process when no motion is detected (countdown is 5 seconds by default)
+- **`STATE_ALARM`:** This state is responsible for generating the math problem and sounding the alarm
+- **`STATE_SET_TIME`:** This state is responsible for allowing the time-to-alarm to be modified (cannot be used while alarm is currently active)
+
+## Math Problem Generator:
+
+The problem is now generated inside the `OperationMode` function and retains the logic from the previous milestone in addition to triggering a state change to `STATE_ALARM`.
+
+## Input Handling:
+
+### Case 1 (the A key is pressed and the alarm is not active):
+
+- Set the state to `STATE_SET_TIME` and clear the buffer responsible for storing the modified value of the timer
+
+### Case 2 (the alarm is active)
+
+- If the input is numeric and (between 0 and 9 inclusive) and no more than 2 numbers have already been input, place the key press in the input buffer, increment the input index and write the character to the LCD
+- If the input is the C key, clear the answer from the LCD and clear the input buffer
+- If the input is the B key, submit the answer for review and either mark it as correct and change the state to `STATE_MONITOR` and turn off the alarm, or generate a different question if the answer was incorrect
+
+
+### Case 3 (the mode is `STATE_SET_TIME`):
+
+- We handle the numeric inputs similar to the input when the alarm is active, we just instead have 5 digits instead of 2 (time is input in seconds)
+- The C button clears the `time_buffer` and the characters related to it on the LCD
+- The B button confirms the input and sets it as the value for the timer used to trigger the alarm before changing the state to `STATE_MONITOR`
+- The A button just takes us back to the `STATE_MONITOR` state
