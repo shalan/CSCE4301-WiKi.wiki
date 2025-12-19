@@ -190,12 +190,17 @@ The problem is now generated inside the `OperationMode` function and retains the
 - The B button confirms the input and sets it as the value for the timer used to trigger the alarm before changing the state to `STATE_MONITOR`
 - The A button just takes us back to the `STATE_MONITOR` state
 
+### Case 4 (Bluetooth):
+
+- Handled via UART interrupt and checks if the character is one of the accepted ones
+- Overrides the keypad entry if the Bluetooth entry is valid
+
 ## Keeping Track of Motion `setMotionState()`
 
 - If the raw state of the PIR sensor changed, reset the timer for when the PIR last changed
 - Only solidify the change in state if the new state remains for a set period of time (1 second by default)
 
-## Handling States `haandle_State()`
+## Handling States `handle_State()`
 
 ### `STATE_MONITOR`
 
@@ -219,3 +224,17 @@ The problem is now generated inside the `OperationMode` function and retains the
 - Scan for input using `handle_input()`
 - Check the motion sensor using `setMotionState()`
 - Handle the current state using `handle_State()`
+
+# Video Demo
+
+## Alarm Loop
+
+https://github.com/user-attachments/assets/5c386acd-b782-40af-8a22-63cd92b8719d
+
+## Timer Set
+
+https://github.com/user-attachments/assets/2dc2107a-6c36-44fe-9338-4ddf9776735d
+
+## Bluetooth Operation
+
+https://github.com/user-attachments/assets/0e0ce73e-3432-4993-9780-37d7636a38bf
