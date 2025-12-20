@@ -225,6 +225,61 @@ The problem is now generated inside the `OperationMode` function and retains the
 - Check the motion sensor using `setMotionState()`
 - Handle the current state using `handle_State()`
 
+## Desktop Web GUI
+
+- Check for Bluetooth availability
+- Allow user to connect to the HMSoft module
+- When setting the timer, send the chain of characters that corresponds to `A`, the timer value, and `B` to save the new setting
+- When answering the question, send the answer and `B` to submit the answer properly
+- Allow for user to disconnect from the HMSoft module
+
+### Usage Instructions
+
+#### Requirements
+
+- Chrome browser (not Firefox/Safari)
+- BlueZ 5.40+ on Linux
+- HM-10 BLE module powered on
+
+#### Linux Setup (One-time)
+
+1. **Enable experimental Bluetooth daemon:**
+   ```
+   sudo nano /lib/systemd/system/bluetooth.service
+   ```
+   Change `ExecStart=/usr/lib/bluetooth/bluetoothd` to:
+   ```
+   ExecStart=/usr/lib/bluetooth/bluetoothd -E
+   ```
+   Save and restart:
+   ```
+   sudo systemctl daemon-reload
+   sudo systemctl restart bluetooth
+   ```
+
+2. **Enable Chrome flags (both required):**
+   - Go to `chrome://flags/#enable-experimental-web-platform-features` → **Enabled**
+   - Go to `chrome://flags/#enable-web-bluetooth-new-permissions-backend` → **Enabled**
+   - Click **Relaunch**
+
+#### Run
+
+1. **Start local server:**
+   ```
+   python3 -m http.server 8000
+   ```
+
+2. **Open in Chrome:**
+   ```
+   http://localhost:8000/hm10-sender.html
+   ```
+
+3. **Use:**
+   - Click "Connect to HM-10" → select "HMSoft"
+   - **Set Timer:** Enter number → sends `A{number}B`
+   - **Submit Answer:** Enter number → sends `{number}B`
+
+
 # Video Demo
 
 ## Alarm Loop
@@ -238,3 +293,7 @@ https://github.com/user-attachments/assets/2dc2107a-6c36-44fe-9338-4ddf9776735d
 ## Bluetooth Operation
 
 https://github.com/user-attachments/assets/0e0ce73e-3432-4993-9780-37d7636a38bf
+
+## Desktop Web GUI
+
+https://github.com/user-attachments/assets/df5b9d8f-4c19-4a30-a547-ae1c051c38ac
