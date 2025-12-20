@@ -6,7 +6,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G1: Smart Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Smart-Alarm-System)
 * [G2: Smart Study Desk](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-ESP32-Smart-Study-Desk)
 * [G5: SmartDrive Assist](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-SmartDrive-Assist)
-* [G3: Automated-Shutter-System](https://github.com/shalan/CSCE4301-WiKi/wiki/Automated-Shutter-&-Environmenta)
+* [G3: Automated-Shutter-System](https://github.com/shalan/CSCE4301-WiKi/wiki/Automated-Shutter-&-Environmental-Monitor)
 
 **Spring 2023 Projects:**
 * [G1: Museum Anti-theft System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Museum-Anti-theft-System)
