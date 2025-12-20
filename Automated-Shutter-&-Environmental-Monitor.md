@@ -37,7 +37,7 @@ Unpredictable weather patterns and increasing urban pollution pose significant r
 The system adopts a centralized polling architecture where the ESP32 acts as the core controller, interfacing with both digital and analog sensors. Sensor data is processed locally to make actuation decisions while simultaneously being transmitted over Wi-Fi to a web-based dashboard using WebSocket communication.
 
 ## System Block Diagram:
-<img width="827" height="445" alt="image" src="https://github.com/user-attachments/assets/82e7edf9-a731-443e-be60-b27c7fd3bb8e" />
+<img width="672" height="363" alt="image" src="https://github.com/user-attachments/assets/f6c7f001-c9ce-411c-89d8-0a722a2ba93f" />
 
 ### Software Stack:
 - **Framework:** ESP-IDF (FreeRTOS)  
@@ -72,6 +72,15 @@ The system logic operates as a prioritized state machine:
 
 ## Control Logic Flowchart:
 *(Placeholder: Insert flowchart illustrating sensor read → safety checks → comfort logic → servo control)*
+
+## Prototype:
+
+The Acebot wooden house model serves as a physical prototype for integrating all project components. It allows realistic testing of automation behaviors and environmental responses.
+
+<img width="309" height="175" alt="image" src="https://github.com/user-attachments/assets/adb7fc0e-cc30-42f9-a824-9392ea8eef99" />
+
+
+
 
 ---
 
