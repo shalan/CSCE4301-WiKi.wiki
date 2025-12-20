@@ -1,15 +1,14 @@
 # Submitted By:
-* Mohamed Ayoub - 900212213 [GitHub Link]
-* Noureldeen Allama - 900202115 [GitHub Link]
-* Sabry Ahmed - 900214356 [GitHub Link]
+* Mohamed Ayoub - 900212213 
+* Noureldeen Allama - 900202115 
+* Sabry Ahmed - 900214356 
  
 
 # GitHub Repository:
-* [Link]()
+* [Link](https://github.com/mohamedayoub110/Automated-Shutter-System---Embedded-Systems-Project.git)
 
 # Abstract:
-The **Automated Shutter & Environmental Monitor** is a comprehensive Internet of Things (IoT) solution engineered to enhance indoor safety and comfort. Leveraging the ESP32 microcontroller’s dual-core processing capabilities, the system continuously monitors five critical environmental parameters: air quality, temperature, humidity, rain presence, and ambient light intensity.  
-The final implementation features a fully integrated servo motor actuation mechanism that automatically controls window shutters in real time—closing during rainfall or poor air quality conditions and opening based on ambient light levels. Additionally, the system employs Wi-Fi telemetry to stream live sensor data to a custom-built web dashboard, enabling remote monitoring, visualization, and manual override control.
+The **Automated Shutter & Environmental Monitor** is a comprehensive Internet of Things (IoT) solution engineered to enhance indoor safety and comfort. Leveraging the ESP32 microcontroller’s dual-core processing capabilities, the system continuously monitors five critical environmental parameters: air quality, temperature, humidity, rain presence, and ambient light intensity. The final implementation features a fully integrated servo motor actuation mechanism that automatically controls window shutters in real time—closing during rainfall or poor air quality conditions and opening based on ambient light levels. Additionally, the system employs Wi-Fi telemetry to stream live sensor data to a custom-built web dashboard, enabling remote monitoring, visualization, and manual override control.
 
 # Introduction & Background:
 
@@ -23,13 +22,13 @@ Unpredictable weather patterns and increasing urban pollution pose significant r
 * **Alert System:** Integrated buzzer alarms and LCD notifications for critical events.
 
 # Proposed Components:
-| Controller | DHT11 | Raindrop Sensor | 
+| Controller | DHT22 | Raindrop Sensor | 
 | :---: | :---: | :---: |
 | ESP32-WROOM-32 | Temperature & Humidity | Rain Detection |
 | **LDR Module** | **Air Quality Sensor** | **Servo Motor** |
 | Light Intensity | MQ-135 / Dust Sensor | Shutter Actuation |
-| **Active Buzzer** | **LCD Display (I2C)** | |
-| Audio Alerts | Local Status Output | |
+| **Active Buzzer** | **LCD Display (I2C)** | **Acebot Wooden House Kit** |
+| Audio Alerts | Local Status Output | Prototype |
 
 # System Architecture:
 
@@ -53,10 +52,22 @@ The system adopts a centralized polling architecture where the ESP32 acts as the
 # Hardware Implementation:
 
 ## Component Selection & Analysis:
-* **Controller (ESP32-WROOM-32):** Selected for its dual-core architecture, built-in Wi-Fi, and robust ADC and PWM capabilities.  
+* **Controller (ESP32-WROOM-32):** Selected for its dual-core architecture, built-in Wi-Fi, and robust ADC and PWM capabilities. 
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/02ce1505-a8b3-46f3-a876-48e16d00bba6" />
+ 
 * **Servo Motor (SG90 / MG995):** Chosen for precise angular control, enabling defined shutter positions (0° closed, 90°/180° open).  
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/cc6519ef-dc90-49bf-a219-43f46926f748" />
+
 * **Air Quality Sensor:** Configured to detect hazardous gas or particulate concentration spikes, triggering an immediate safety response.  
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/d6fe0224-3e8d-4c09-82c0-a9880251507d" />
+
 * **LDR Module:** Implemented using a voltage divider circuit connected to the ESP32 ADC to detect day/night conditions.
+<img width="224" height="225" alt="image" src="https://github.com/user-attachments/assets/31bf4213-cb29-4768-ada0-852637bd9e01" />
+
+* **DHT22:** Used to measure Temp & humidity.
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/c56cf9f9-9d6f-4aaa-a469-c88526cf5cf9" />
+
+
 
 # Software Logic:
 
@@ -100,3 +111,88 @@ A dedicated servo control section allows users to remotely open or close the shu
 # Code Organization:
 
 ## File Structure:
+
+```plaintext
+Automated-Shutter-System/
+├── .vscode/
+│   ├── launch.json              (VS Code debug configuration)
+│   └── settings.json            (VS Code workspace settings)
+│
+├── build/                       (ESP-IDF build artifacts)
+│
+├── dashboard/
+│   ├── mock_server/
+│   │   ├── node_modules/        (Node.js dependencies)
+│   │   ├── package.json         (Mock server dependencies & scripts)
+│   │   └── package-lock.json    (Dependency lock file)
+│   │
+│   ├── screenshot.js            (Dashboard screenshot / test script)
+│   ├── server.js                (Node.js backend / WebSocket server)
+│   ├── API.md                   (Dashboard API documentation)
+│   ├── app.js                   (Frontend dashboard logic)
+│   ├── index.html               (Dashboard UI layout)
+│   ├── styles.css               (Dashboard styling)
+│   └── README.md                (Dashboard documentation)
+│
+├── main/
+│   ├── CMakeLists.txt           (ESP-IDF component build configuration)
+│   └── hello_world_main.c       (ESP32 main application entry point)
+│
+├── .clangd                      (Clang language server configuration)
+├── CMakeLists.txt               (Top-level ESP-IDF project configuration)
+├── pytest_hello_world.py        (Python test script)
+├── README.md                    (Project-level documentation)
+├── sdkconfig                    (ESP-IDF configuration file)
+└── sdkconfig.ci                 (CI-specific ESP-IDF configuration)
+```
+
+
+# Implementation Highlights:
+
+## A. Servo Motor Control (PWM):
+```c
+static void set_servo_angle(int angle) {
+    uint32_t duty = convert_angle_to_duty(angle);
+    ledc_set_duty(LEDC_HIGH_SPEED_MODE, SERVO_CHANNEL, duty);
+    ledc_update_duty(LEDC_HIGH_SPEED_MODE, SERVO_CHANNEL);
+}
+
+```
+
+
+## B. Multi-Sensor Reading & Decision Logic
+
+The main application loop aggregates readings from all connected sensors before executing the automation logic. Safety conditions (rain or poor air quality) are given the highest priority, followed by comfort-based decisions using ambient light levels.
+
+```c
+void app_main() {
+    init_all_sensors();
+    init_servo();
+
+    while (1) {
+        read_dht11(&temp, &hum);
+        read_rain_adc(&wetness);
+        read_light_adc(&lux);
+        read_air_adc(&air_quality);
+
+        send_websocket_json(temp, hum, wetness, lux, air_quality);
+
+        if (wetness > 50 || air_quality > THRESHOLD) {
+            set_servo_angle(0);   // Close shutter
+        } else if (lux > DAY_THRESHOLD) {
+            set_servo_angle(90);  // Open shutter
+        }
+
+        vTaskDelay(2000 / portTICK_PERIOD_MS);
+    }
+}
+
+```
+## C. Threshold:
+
+
+
+
+
+
+
