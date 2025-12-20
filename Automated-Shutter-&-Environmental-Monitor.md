@@ -21,14 +21,19 @@ Unpredictable weather patterns and increasing urban pollution pose significant r
 * **Remote Visualization:** A fully functional web dashboard displaying real-time readings for all sensors.  
 * **Alert System:** Integrated buzzer alarms and LCD notifications for critical events.
 
-# Proposed Components:
-| Controller | DHT22 | Raindrop Sensor | 
-| :---: | :---: | :---: |
-| ESP32-WROOM-32 | Temperature & Humidity | Rain Detection |
-| **LDR Module** | **Air Quality Sensor** | **Servo Motor** |
-| Light Intensity | MQ-135 / Dust Sensor | Shutter Actuation |
-| **Active Buzzer** | **LCD Display (I2C)** | **Acebot Wooden House Kit** |
-| Audio Alerts | Local Status Output | Prototype |
+# Proposed Components
+
+| Component | Role|
+| :--- | :--- |
+| ESP32-WROOM-32 | Main controller for sensor data acquisition, decision logic, and Wi-Fi communication |
+| DHT22 | Temperature and humidity sensing |
+| Raindrop Sensor | Rain detection to trigger safety shutter closure |
+| LDR Module | Ambient light intensity measurement (day/night detection) |
+| Air Quality Sensor (MQ-135 / Dust Sensor) | Monitoring air pollution levels to ensure indoor safety |
+| Servo Motor | Physical actuation of the window shutter (open/close control) |
+| Active Buzzer | Audible alerts during rain or poor air quality events |
+| LCD Display (I2C) | Local display of system status and sensor readings |
+| Acebot Wooden House Kit | Physical prototype enclosure and mounting structure |
 
 # System Architecture:
 
@@ -38,9 +43,21 @@ The system adopts a centralized polling architecture where the ESP32 acts as the
 ## System Block Diagram:
 <img width="672" height="363" alt="image" src="https://github.com/user-attachments/assets/f6c7f001-c9ce-411c-89d8-0a722a2ba93f" />
 
+# Controller Selection Rationale: ESP32 vs STM32 Nucleo
+
+| ESP32 (Why We Chose It) | Shared Capabilities | STM32 Nucleo |
+| :--- | :---: | ---: |
+| Built-in Wi-Fi & Bluetooth | 32-bit microcontroller architecture | Requires external Wi-Fi module |
+| Dual-core processor (up to 240 MHz) | GPIO, ADC, PWM, I2C, SPI, UART | Single-core MCU |
+| Native HTTP / WebSocket support | RTOS support (FreeRTOS) | RTOS supported (CMSIS-RTOS) |
+| Lower cost for IoT applications | Sensor–actuator system compatibility | Higher cost when networking is added |
+| Strong IoT-focused community & libraries | Embedded C / HAL-based development | Strong industrial HAL ecosystem |
+
+
+
 ### Software Stack:
 - **Framework:** ESP-IDF (FreeRTOS)  
-- **Language:** C  
+- **Language:** C
 - **Communication Protocols:**  
   - Wi-Fi (Station Mode)  
   - WebSocket (Real-time dashboard updates)  
@@ -54,19 +71,64 @@ The system adopts a centralized polling architecture where the ESP32 acts as the
 ## Component Selection & Analysis:
 * **Controller (ESP32-WROOM-32):** Selected for its dual-core architecture, built-in Wi-Fi, and robust ADC and PWM capabilities. 
 <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/02ce1505-a8b3-46f3-a876-48e16d00bba6" />
+
+Dual-core 32-bit microcontroller with built-in Wi-Fi and Bluetooth. It serves as the main controller responsible for sensor data acquisition,
+decision-making logic, servo motor control, and real-time web communication.
+
+  **Interfaces used:** GPIO, ADC, PWM, I2C, UART  
  
 * **Servo Motor (SG90 / MG995):** Chosen for precise angular control, enabling defined shutter positions (0° closed, 90°/180° open).  
 <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/cc6519ef-dc90-49bf-a219-43f46926f748" />
 
+Precision-controlled actuator that rotates to a defined angular position to physically open or close the window shutter.  
+
+  **Interface used:** PWM (via GPIO)
+
+
 * **Air Quality Sensor:** Configured to detect hazardous gas or particulate concentration spikes, triggering an immediate safety response.  
 <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/d6fe0224-3e8d-4c09-82c0-a9880251507d" />
+
+Gas and air pollution sensor used to detect harmful concentrations of pollutants, triggering safety-based automation responses.
+
+  **Interface used:** ADC 
+
 
 * **LDR Module:** Implemented using a voltage divider circuit connected to the ESP32 ADC to detect day/night conditions.
 <img width="224" height="225" alt="image" src="https://github.com/user-attachments/assets/31bf4213-cb29-4768-ada0-852637bd9e01" />
 
+Light-sensitive resistor whose resistance varies with ambient light intensity, allowing the system to distinguish between day and night conditions. 
+ 
+  **Interface used:** ADC  
+
 * **DHT22:** Used to measure Temp & humidity.
 <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/c56cf9f9-9d6f-4aaa-a469-c88526cf5cf9" />
 
+Digital sensor used to measure ambient temperature and relative humidity, providing environmental comfort data to the system. 
+
+  **Interface used:** GPIO (single-wire digital protocol)  
+
+
+* **Raindrop-Sensor + Control Module:** Used to measure water weight.
+<img width="224" height="224" alt="image" src="https://github.com/user-attachments/assets/dc2bebbb-cf84-4fb1-9846-01a6ff244a5b" />
+
+Resistive rain detection sensor that outputs an analog signal proportional to surface wetness, enabling fast detection of rainfall events. 
+ 
+  **Interface used:** ADC  
+
+
+* **Active Buzzer:** Sound Notification
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/f400fc7b-f7ea-478f-879e-aa6838789060" />
+
+Sound-emitting device used to generate audible alerts during rain events or hazardous air quality conditions.  
+
+  **Interface used:** GPIO (digital output)
+
+* **LCD:** Used for Numerical Display.
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/cf8e489d-b926-42ad-b1a0-5f016650f8dd" />
+
+Character LCD equipped with an I2C backpack for efficient pin usage, displaying live system status and sensor readings.  
+
+  **Interface used:** I2C
 
 
 # Software Logic:
@@ -82,7 +144,7 @@ The system logic operates as a prioritized state machine:
    - Commands from the web dashboard override all automation logic and lock the servo position.
 
 ## Control Logic Flowchart:
-*(Placeholder: Insert flowchart illustrating sensor read → safety checks → comfort logic → servo control)*
+*h*
 
 ## Prototype:
 
