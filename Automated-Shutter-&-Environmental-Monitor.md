@@ -250,7 +250,9 @@ void app_main() {
 }
 
 ```
-## C. Threshold:
+## C. Video:
+
+https://drive.google.com/file/d/1aZY-URjOM_eQmHa7-sO8mBxfJoHnhBqo/view?usp=sharing
 
 
 
