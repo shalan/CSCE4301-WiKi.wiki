@@ -41,7 +41,7 @@ Unpredictable weather patterns and increasing urban pollution pose significant r
 The system adopts a centralized polling architecture where the ESP32 acts as the core controller, interfacing with both digital and analog sensors. Sensor data is processed locally to make actuation decisions while simultaneously being transmitted over Wi-Fi to a web-based dashboard using WebSocket communication.
 
 ## System Block Diagram:
-<img width="672" height="363" alt="image" src="https://github.com/user-attachments/assets/f6c7f001-c9ce-411c-89d8-0a722a2ba93f" />
+![WhatsApp Image 2025-12-22 at 8 48 37 AM](https://github.com/user-attachments/assets/bd6416f0-3993-4b5d-b0b6-870f909cf4a4)
 
 # Controller Selection Rationale: ESP32 vs STM32 Nucleo
 
