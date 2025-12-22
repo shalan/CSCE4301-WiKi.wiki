@@ -148,7 +148,83 @@ The system logic operates as a prioritized state machine:
 
 
 ## Control Logic Flowchart:
-*h*
+<img width="383" height="523" alt="image" src="https://github.com/user-attachments/assets/36278b67-3b3b-4336-9d6d-c4759a8a09c5" />
+
+# Automated Shutter Control System – Flow Description
+
+## 1. System Start & Initialization
+- The system powers on.
+- All sensors, communication modules, and actuators are initialized.
+- After successful setup, the system enters the **main control loop**, which runs continuously.
+
+---
+
+## 2. Sensor Data Collection (Main Loop)
+During each iteration of the loop, the controller gathers inputs from multiple sources:
+- **Rain sensor** – detects rainfall conditions.
+- **Light sensor (LDR)** – determines ambient light levels (day/night).
+- **Temperature and humidity sensor** – monitors environmental comfort.
+- **System status checks** – verifies connectivity, power availability, and actuator state.
+- **Manual user input** – listens for override or direct control commands.
+
+---
+
+## 3. Decision Logic
+The controller evaluates all inputs in parallel to determine the system state:
+
+### Rain Detection
+- If rain is detected, a high-priority safety condition is triggered.
+
+### Light Level Evaluation
+- Determines whether current conditions indicate day or night.
+
+### Manual Override Check
+- If manual mode is enabled, user commands can bypass automatic behavior.
+
+### Environmental Comfort Logic
+- Temperature and humidity values are assessed to support comfort-based decisions.
+
+---
+
+## 4. Action Determination
+Based on the evaluated conditions, the system decides the shutter position:
+- **Open**
+- **Close**
+- **Remain in the current position**
+
+Decision rules include:
+- Rain or unsafe conditions **force shutter closure**.
+- Normal daylight conditions may allow shutters to open.
+- Conflicting conditions are resolved using priority rules:  
+  **Safety > Automation > Comfort**.
+
+---
+
+## 5. Actuation
+- The selected command is sent to the shutter motor or actuator.
+- The system checks whether the action was executed successfully.
+
+---
+
+## 6. Feedback & Status Update
+- The current shutter state (open/closed) is updated.
+- Logs or notifications may be generated.
+- The system confirms whether the operation completed normally.
+
+---
+
+## 7. Loop Continuation
+- After completing one full cycle, the system returns to the main loop.
+- Monitoring, decision-making, and control continue indefinitely.
+
+---
+
+## Key Characteristics of the System
+- **Continuous monitoring** with no single-run execution.
+- **Safety-first design**, prioritizing rain detection.
+- **Manual override support** for user control.
+- **Clear separation of concerns** between sensing, decision-making, and actuation.
+
 
 ## Prototype:
 
