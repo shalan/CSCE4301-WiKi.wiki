@@ -241,6 +241,14 @@ The Acebot wooden house model serves as a physical prototype for integrating all
 The web dashboard functions as the central command interface for the system. It displays real-time sensor data using dynamic gauges and indicators, including temperature, humidity, rain status, light intensity, and air quality classification (Good / Moderate / Hazardous).  
 A dedicated servo control section allows users to remotely open or close the shutter, with the interface reflecting the current shutter state. Connection status indicators confirm active WebSocket communication with the ESP32.
 
+![WhatsApp Image 2025-12-22 at 9 03 29 AM](https://github.com/user-attachments/assets/efb67994-eb04-4286-8320-eac1aa3a1c7c)
+![WhatsApp Image 2025-12-22 at 9 03 29 AM](https://github.com/user-attachments/assets/afeeed0e-8817-44b7-bf7a-2d15d6b74ce2)
+![WhatsApp Image 2025-12-22 at 9 03 46 AM](https://github.com/user-attachments/assets/806588f8-176d-440d-bef4-a25ba977884d)
+![WhatsApp Image 2025-12-22 at 9 04 04 AM](https://github.com/user-attachments/assets/120c40f6-5f31-431c-9bec-31aab8479c25)
+![WhatsApp Image 2025-12-22 at 9 04 19 AM](https://github.com/user-attachments/assets/98f0aac4-a49c-47a6-a545-2961139b5afc)
+
+
+
 ---
 
 # Challenges Faced:
