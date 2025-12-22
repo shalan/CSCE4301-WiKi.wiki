@@ -143,6 +143,10 @@ The system logic operates as a prioritized state machine:
 3. **Manual Override:**  
    - Commands from the web dashboard override all automation logic and lock the servo position.
 
+## Connections:
+![WhatsApp Image 2025-12-22 at 8 50 14 AM](https://github.com/user-attachments/assets/f2e1d7d5-3497-4314-a309-49d6498f4952)
+
+
 ## Control Logic Flowchart:
 *h*
 
