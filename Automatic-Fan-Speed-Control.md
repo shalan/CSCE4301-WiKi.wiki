@@ -66,7 +66,6 @@ The system must satisfy the following functional requirements:
 7. **Safety Features**:
 
    - Sensor fault detection with automatic failsafe mode (50% fan speed)
-   - Hysteresis control (±0.1°C deadband) to prevent fan oscillation
    - Integral term clamping to prevent windup
    - Output saturation limiting (0-100%)
 
@@ -296,29 +295,14 @@ Output = clamp(P_term + I_term + D_term, 0, 100)
 - **Kd = 0.3**: Derivative gain for damping oscillations
 - **Setpoint = 28.0°C**: Default target temperature
 
-**3. Hysteresis Control**
-
-Prevents rapid fan on/off cycling near setpoint:
-
-```
-Fan turns ON when:  Temperature ≥ Setpoint + 0.10°C
-Fan turns OFF when: Temperature ≤ Setpoint - 0.10°C
-```
-
-This creates a 0.20°C deadband that:
-
-- Reduces acoustic noise from fan cycling
-- Extends fan lifespan by reducing start/stop cycles
-- Maintains acceptable temperature control (±0.10°C)
-
-**4. PWM Fan Control**
+**3. PWM Fan Control**
 
 - Hardware PWM via TIM1 Channel 2
 - Frequency: 25 kHz (standard for 4-pin PC fans)
 - Duty cycle: 0-100% (0 = off, 100 = full speed)
 - Minimum speed enforcement: Ensures fan starts reliably
 
-**5. Tachometer RPM Measurement**
+**4. Tachometer RPM Measurement**
 
 Interrupt-driven pulse counting with time-windowed calculation:
 
@@ -333,7 +317,7 @@ Features:
 - Timeout detection (returns 0 RPM if no pulse for 2 seconds)
 - Handles fan stopped and low-speed conditions
 
-**6. UART Command Interface**
+**5. UART Command Interface**
 
 Interrupt-based, non-blocking command processing:
 
@@ -345,7 +329,7 @@ Interrupt-based, non-blocking command processing:
 | `T<value>` | Set temperature setpoint     | `T26.5` |
 | `M<value>` | Manual fan speed (0-100%)    | `M75`   |
 
-**7. Data Logging**
+**6. Data Logging**
 
 Real-time JSON telemetry output every 2 seconds:
 
@@ -430,7 +414,7 @@ void delay_us(uint32_t us) {
 
 #### Challenge 2: PID Integral Windup
 
-**Problem**: When the fan is stopped (either manually or due to hysteresis deadband), the integral term continues to accumulate error, leading to:
+**Problem**: When the fan is stopped, the integral term continues to accumulate error, leading to:
 
 - Large overshoot when system restarts
 - Aggressive initial fan speed
@@ -470,7 +454,7 @@ if ((out_raw > PID_MIN_OUTPUT && out_raw < PID_MAX_OUTPUT) ||
 - **Saturated LOW** (output ≤ 0%): Only integrate if error is positive (helps increase output)
 - **Hard limit**: Clamp integral to ±300 to prevent excessive accumulation
 
-**Additional Technique**: During hysteresis-based fan stop:
+**Additional Technique**:
 
 - Preserve the integral term (don't reset it)
 - Only reset `pid_last_time` to prevent dt calculation errors
@@ -480,71 +464,7 @@ if ((out_raw > PID_MIN_OUTPUT && out_raw < PID_MAX_OUTPUT) ||
 
 ---
 
-#### Challenge 3: Fan Oscillation Near Setpoint
-
-**Problem**: Without hysteresis, the fan rapidly cycles on/off when temperature hovers near the setpoint, causing:
-
-- Audible clicking/buzzing noise
-- Increased component wear
-- User annoyance
-- Reduced fan lifespan
-
-**Example Behavior** (without hysteresis):
-
-```
-27.98°C → Fan OFF
-28.01°C → Fan ON  (crosses setpoint)
-27.99°C → Fan OFF (crosses setpoint again)
-28.02°C → Fan ON  (cycle repeats)
-```
-
-**Solution**: Implemented dual-threshold hysteresis (deadband control):
-
-```c
-#define FAN_ON_BAND   0.10f   // fan turns ON when temp >= setpoint + 0.10°C
-#define FAN_OFF_BAND  0.10f   // fan turns OFF when temp <= setpoint - 0.10°C
-
-static uint8_t fan_enabled = 0;
-
-if (!fan_enabled) {
-    // Fan is currently OFF - check if it should turn ON
-    if (err >= FAN_ON_BAND) {
-        fan_enabled = 1;
-        pid_last_time = 0U;  // Re-initialize PID timing
-    }
-} else {
-    // Fan is currently ON - check if it should turn OFF
-    if (err <= -FAN_OFF_BAND) {
-        fan_enabled = 0;
-        Fan_SetSpeed(0);
-        fan = 0.0f;
-        pid_last_time = 0U;  // Pause PID timing (preserve integral)
-    }
-}
-```
-
-**Behavior** (with hysteresis):
-
-```
-Setpoint: 28.0°C
-Fan turns ON at:  28.10°C or higher
-Fan turns OFF at: 27.90°C or lower
-Deadband: 0.20°C (27.90°C to 28.10°C)
-```
-
-**Benefits**:
-
-- Creates a 0.20°C deadband that prevents rapid cycling
-- Maintains temperature within acceptable tolerance (±0.10°C from setpoint)
-- Reduces fan start/stop cycles from ~30/min to ~1-2/min
-- Significantly quieter operation
-- Extended fan mechanical life
-
-**Tuning Process**: Started with ±1.0°C deadband (too wide, poor temperature control), reduced to ±0.1°C (good balance between stability and precision).
-
----
-
-#### Challenge 4: Accurate RPM Measurement
+#### Challenge 3: Accurate RPM Measurement
 
 **Problem**: Fan tachometer provides 2 pulses per revolution. Measuring RPM accurately requires:
 
@@ -619,7 +539,7 @@ RPM = (30 × 60,000) / (2 × 1000) = 900 RPM
 
 ---
 
-#### Challenge 5: Non-Blocking UART Command Input
+#### Challenge 4: Non-Blocking UART Command Input
 
 **Problem**: Reading commands from UART in the main loop using blocking calls would freeze temperature control:
 
@@ -709,9 +629,6 @@ Systematic tuning was performed to determine optimal PID parameters.
 #define PID_KP             20.0f   // Proportional gain
 #define PID_KI             0.3f    // Integral gain
 #define PID_KD             0.3f    // Derivative gain
-#define FAN_ON_BAND        0.10f   // Hysteresis upper threshold
-#define FAN_OFF_BAND       0.10f   // Hysteresis lower threshold
-#define PID_INTEGRAL_MAX   300.0f  // Anti-windup limit
 ```
 
 #### Performance Comparison
@@ -764,7 +681,7 @@ float DS18B20_ReadTemperature(void) {
 }
 ```
 
-#### PID Control with Hysteresis
+#### PID Control 
 
 ```c
 void Fan_ControlByTemp(float temperature) {
@@ -784,10 +701,9 @@ void Fan_ControlByTemp(float temperature) {
         Fan_SetSpeed((uint8_t)fan);
     }
     else {
-        // Automatic PID control with hysteresis
+        // Automatic PID control
         float err = temperature - user_setpoint;
 
-        // Hysteresis state machine
         if (!fan_enabled) {
             if (err >= FAN_ON_BAND) {
                 fan_enabled = 1;
@@ -911,12 +827,12 @@ The implementation includes multiple safety mechanisms:
 
 **Nadine**:
 
-- **PID Control**: Algorithm implementation, anti-windup logic, hysteresis control
+- **PID Control**: Algorithm implementation
 - **Visualization**: Python scripts, dashboard development, data plotting
 
 **Ziad**:
 
-- **PID Control**: Algorithm implementation, anti-windup logic, hysteresis control
+- **PID Control**: Algorithm implementation
 - **Tuning**: PID parameter optimization, data collection, performance analysis
 
 ---
