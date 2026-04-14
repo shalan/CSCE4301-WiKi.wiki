@@ -8,7 +8,7 @@
 
 **Github Repo:** https://github.com/KareemElnaghy/Autonomous-Greenhouse-Environment-Controller.git
 
-# 1. The Proposal
+# 1. The Proposal (ToDO)
 
 ## Abstract / Elevator Pitch: 
 A 2-3 paragraph summary of what the system does, why it was built, and the core problem it solves.
@@ -19,7 +19,7 @@ Bullet points detailing the minimum viable product (MVP) and any "stretch goals.
 
 # 2. System Architecture
 
-## 2.1 High-Level Block Diagram: 
+## 2.1 High-Level Block Diagram: (ToDo)
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
 
 ## Subsystem Breakdown: 
@@ -75,7 +75,7 @@ A link to a short video showing the system working in real-time under various co
 ## 6.3 Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
 
-# 7. Project Management
+# 7. Project Management (ToDo)
 
 ## 7.1 Division of Labor: 
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
