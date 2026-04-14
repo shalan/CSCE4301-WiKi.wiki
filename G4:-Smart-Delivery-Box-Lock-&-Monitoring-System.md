@@ -12,7 +12,12 @@
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
-A 2-3 paragraph summary of what the system does, why it was built, and the core problem it solves.
+
+The increasing reliance on online shopping has made package delivery a routine part of daily life. However, unattended deliveries are often vulnerable to theft and can be inconvenient for homeowners who are not present or who are busy to receive them. This creates a need for a real-time, convenient, and secure solution that allows homeowners to monitor and manage deliveries remotely.
+
+This project proposes a Smart Delivery Lock and Door Monitoring System that detects the presence of a person using a motion sensor and captures timestamped images of visitors. These images are transmitted over Wi-Fi to a mobile application, allowing the homeowner to view activity at their door in real time. When a delivery is made, the homeowner can remotely control access to a secure delivery box through the application.
+
+The system also includes a keypad-based PIN mechanism as a local access backup, ensuring functionality even without the mobile app. This system integrates motion sensing, WiFi communication, and servo actuation to achieve a solution that enhances both the security and convenience of home package deliveries.
 
 ## Project Objectives & Scope: 
 Bullet points detailing the minimum viable product (MVP) and any "stretch goals."
