@@ -5,7 +5,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 **Spring 2026 Projects:**
 * [G1: ]()
 * [G2: ]()
-* [G3: ](Smart Medication System)()
+* [G3: Smart Medication System](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Medication-System)
 * [G4: ]()
 * [G5: Smart Package Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Smart-Package-Tracker)
 * [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Guest-Comfort-Management-System)
