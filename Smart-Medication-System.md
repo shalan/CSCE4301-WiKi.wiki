@@ -42,17 +42,17 @@ To keep the system practical and self-contained, patients or caregivers can conf
 
 |      **Controller (STM32L432KC)**      |      **DS3231 RTC Module**       |     **SG90 Servo Motor**     |
 | :------------------------------------: | :------------------------------: | :--------------------------: |
-| ![STM32L432KC](photos/stm32l432kc.png) |   ![DS3231](photos/ds3231.png)   |   ![SG90](photos/sg90.png)   |
-|          **16×2 LCD (UART)**           |      **TCRT5000 IR Sensor**      |   **4×3 Membrane Keypad**    |
-|         ![LCD](photos/lcd.png)         | ![TCRT5000](photos/tcrt5000.png) | ![Keypad](photos/keypad.png) |
+| ![STM32L432KC](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/stm32l432kc.png) |   ![DS3231](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/ds3231.png)   |   ![SG90](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/sg90.png)   |
+|          **16×2 LCD**           |      **IR Sensor**      |   **4×3 Membrane Keypad**    |
+|         ![LCD](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/lcd.png)         | ![TCRT5000](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/tcrt5000.png) | ![Keypad](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/keypad.png) |
 |               **Buzzer**               |           **RGB LED**            |  **Acknowledgment Button**   |
-|      ![Buzzer](photos/buzzer.png)      |    ![RGB LED](photos/led.png)    | ![Button](photos/button.png) |
+|      ![Buzzer](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/buzzer.png)      |    ![RGB LED](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/led.png)    | ![Button](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/button.png) |
 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
 
-![Architecture](photos/Smart-Medication-Dispenser.png)
+![Architecture](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Smart-Medication-Dispenser.png)
 
 ## Subsystem Breakdown:
 
@@ -168,7 +168,7 @@ Demo video
 
 ## 7.2 Timeline:
 
-![Timeline](photos/Timeline.png)
+![Timeline](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Timeline.png)
 
 # 8. Appendices & References
 
