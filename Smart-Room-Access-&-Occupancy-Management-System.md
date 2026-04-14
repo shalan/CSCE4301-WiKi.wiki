@@ -39,14 +39,9 @@ The system supports five operating modes: **OPEN** (normal operation), **WARNING
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
+<img width="2823" height="1923" alt="Software_Architecture" src="https://github.com/user-attachments/assets/617ce243-841b-4ac6-926e-ce04d2f74d62" />
 
-```
-<img width="1280" height="872" alt="image" 
-<img width="2823" height="1923" alt="Software_Architecture" src="https://github.com/user-attachments/assets/43fc7656-dc5b-47de-889f-2bb183268d1a" />
-<img width="2823" height="1923" alt="Software_Architecture" src="https://github.com/user-attachments/assets/43fc7656-dc5b-47de-889f-2bb183268d1a" />
-src="https://github.com/user-attachments/assets/ed8ef821-938d-4dbb-abce-171e8d7de9cd" />
 
-```
 
 
 ## Subsystem Breakdown:
