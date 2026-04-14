@@ -1,4 +1,4 @@
-# Project Title: Guest Comfort Management System
+# Project Title: Smart Guest Comfort Management System
 
 | Name  | GitHub
 | ------------- | ------------- |
@@ -12,11 +12,29 @@
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
-A 2-3 paragraph summary of what the system does, why it was built, and the core problem it solves.
+Walking into a poorly lit, stuffy, cold, or hot home is a common experience, especially if we forgot to open the windows or adjust the thermometer. Adjusting lights, temperature, and air quality manually can be inconvenient and it takes time to come into effect. Despite the rise of smart homes, many solutions either require constant manual control or are overly complex and expensive for simple everyday needs.
+
+We propose a Presence-Aware Guest Comfort Management System, which aims to solve this problem by creating a smart, responsive environment that automatically adapts to human presence. As soon as someone enters the apartment, the system welcomes them, turns on the lights, improves air freshness, and adjusts the room temperature to create an inviting atmosphere. When the space is no longer occupied, the system intelligently powers down devices to conserve energy and maintain efficiency.
+
+In addition to automation, the system provides users with remote control capabilities through a mobile connection, allowing them to prepare their home environment before arrival. By combining comfort, convenience, and energy efficiency into one integrated solution, this project demonstrates a practical and user-friendly approach to smart living.
 
 ## Project Objectives & Scope: 
-Bullet points detailing the minimum viable product (MVP) and any "stretch goals."
+**Minimum Viable Product (MVP):**
+* Detect human presence using sensors
+* Automatically turn on lights when someone enters
+* Play a welcome message/music through a speaker
+* Activate an air freshener system upon entry
+* Start a fan (cooling system) when presence is detected
+* Count the number of people entering and leaving the room
+* Automatically turn off lights, fan, and air freshener when the room is empty
+* Remote control via Bluetooth or Wi-Fi to allow users to set the environment before arriving.
 
+
+**Stretch Goals:**
+* Optional mobile app interface for user-friendly control
+* Use humidity sensing to regulate mist output and prevent overuse
+* Temperature-based fan speed control, fan intensity scales with how hot the room is rather than simple on/off
+* Multi-room extension by replicating the sensor/actuator setup across more than one room simultaneously
 
 # 2. System Architecture
 
