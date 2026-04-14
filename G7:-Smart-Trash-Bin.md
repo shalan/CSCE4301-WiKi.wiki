@@ -16,15 +16,16 @@ This project introduces a smart waste bin that enables touchless operation and b
 
 ## Project Objectives & Scope: 
 MVP:
- Hands-Free Lid
- Ultrasonic sensing triggers automatic servo-based lid operation
- Fill-Level Monitoring
- Real-time depth measurement with percentage display (7-segment)
- Status Indication
- LED states for system status (ready / active / full)
+*  Hands-Free Lid
+*  Ultrasonic sensing triggers automatic servo-based lid operation
+*  Fill-Level Monitoring
+*  Real-time depth measurement with percentage display (7-segment)
+*  Status Indication
+*  LED states for system status (ready / active / full)
+
 Stretch Goals:
- Full Bin Alert
- Buzzer and LED alert when capacity threshold is reached
+*  Full Bin Alert
+*  Buzzer and LED alert when capacity threshold is reached
 
 # 2. System Architecture
 
@@ -96,11 +97,11 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 7.1 Division of Labor: 
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
-System Design
-Hardware Build
-System Implementation
-Integration
-Test & Debug
+* System Design
+* Hardware Build
+* System Implementation
+* Integration
+* Test & Debug
 
 ## 7.2 Timeline: 
 A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
