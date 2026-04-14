@@ -39,12 +39,22 @@ In addition to automation, the system provides users with remote control capabil
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-<img width="800" alt="High-level Block Diagram" src="https://github.com/user-attachments/assets/ae6f6a18-a40d-4786-9b6b-a45f60501665" />
+<img width="800" alt="High-level Block Diagram" src="https://github.com/user-attachments/assets/8eedcda9-0c4b-4f22-9e68-4fdbe90bc927" />
 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
 
 ## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+The system is built around five interconnected subsystems that work together to create an automated guest comfort experience.
+
+**The sensing subsystem** consists of a PIR/IR break-beam sensor at the entrance to monitor guest entry and exit, a temperature sensor, a humidity sensor, and a light sensor. These sensors continuously sample the environment and forward their readings to the MCU for processing.
+
+**The processing subsystem** is the MCU, which acts as the brain of the entire system. Upon receiving sensor data, it runs several layers of logic: an occupancy counter that tracks the number of guests entering and leaving the room, threshold-based control that compares sensor readings against predefined values to determine which actuators need to be triggered, event-based triggers that fire specific actions such as a welcome greeting when the first guest arrives or a goodbye message when the last guest leaves, and a continuous feedback loop that keeps re-reading sensors after actuators fire to ensure the environment stays within the desired comfort range.
+
+**The actuation subsystem** consists of four actuators: a fan or AC unit for temperature regulation, an air atomizer for humidity control, LED lights for ambient lighting, and a speaker for audio greetings. Each actuator is driven by the MCU and activated only when its corresponding condition is met.
+
+**The wireless communication subsystem** is a WiFi/Bluetooth module that connects bidirectionally to the MCU, allowing a remote application to send manual override commands such as pre-cooling the room before guests arrive, while simultaneously receiving live system status updates.
+
+Finally, **the power subsystem** provides a regulated 3.3V supply to the MCU, which in turn distributes power to all other components in the system.
 
 
 # 3. Hardware Design
