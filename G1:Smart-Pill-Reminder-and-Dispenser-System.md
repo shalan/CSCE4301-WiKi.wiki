@@ -33,7 +33,8 @@ Companion Mobile Interface: Develop a minimal Android or cross-platform BLE app 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-A visual representation of the entire system (inputs, processing, outputs, and power supply).
+![WhatsApp Image 2026-04-15 at 00 25 09](https://github.com/user-attachments/assets/b0e8c81a-0baa-4269-9746-5f2bda5441d6)
+
 
 ## Subsystem Breakdown: 
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
