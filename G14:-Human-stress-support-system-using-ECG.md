@@ -2,8 +2,8 @@
 
 | Name  | GitHub |
 | ------------- | ------------- |
-| Ismaiel Sabet| [GH_UID2](https://github.com/IsmaielSemo) |
-| Islam Abdeen| [GH_UID2](https://github.com/Islamauc) |
+| Ismaiel Sabet| [IsmaielSemo](https://github.com/IsmaielSemo) |
+| Islam Abdeen| [Islamauc](https://github.com/Islamauc) |
 | Shaza Ali | [ShazaAli](https://github.com/ShazaAli) |
 
 **Github Repo:** https://github.com/
