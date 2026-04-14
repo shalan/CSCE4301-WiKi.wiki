@@ -116,7 +116,7 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 - Habiba: Medication log with confirmed-taken status and missed dose escalation logic
 - Farida: End-to-end hardware testing and acknowledgement button (stretch goal)
 
-**Checkpoint B → M4 (May 6–13)**
+**M4 -> Checkpoint B (May 6–13)**
 - All: System-wide integration testing, bug fixes, final demo prep, wiki completion
 
 # 8. Appendices & References
