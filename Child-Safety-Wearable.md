@@ -3,7 +3,7 @@ Child Safety Wearable Device
 | Name  | GitHub
 | ------------- | ------------- |
 | Yussuf Abdelkarim | [Youssefibrahim03](https://github.com/youssefibrahim03) |
-| Ismail Dahshan | [[ismaileldahshan1](https://github.com/ismaileldahshan1) |
+| Ismail Dahshan | [ismaileldahshan1](https://github.com/ismaileldahshan1) |
 | Amr Eid | [GH_UID2](https://github.com/UID2) |
 
 **Github Repo:** https://github.com/.....
