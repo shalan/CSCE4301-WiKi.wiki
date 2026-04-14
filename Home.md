@@ -3,7 +3,7 @@ Welcome to the CSCE4301-WiKi wiki!
 This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/)'s CSCE4301 students.
 
 **Spring 2026 Projects:**
-* [G1: ](Smart Pill Reminder)
+* [G1: Smart Pill Reminder and Dispenser System](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:Smart-Pill-Reminder-and-Dispenser-System)
 * [G2: ]()
 * [G3: Smart Medication Dispenser](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Medication-System)
 * [G4: Smart Delivery Lock & Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Smart-Delivery-Lock-&-Monitoring-System)
