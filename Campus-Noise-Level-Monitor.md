@@ -39,9 +39,9 @@ fine-tune thresholds from a connected PC.
 
 ## Proposed components
 
-| Component | Role | Interface | Source |
-|---|---|---|---|
-| TM4C123 LaunchPad | Main MCU | — | CSCE workshop |
+| Component | Role | Interface | Source | Image |
+|---|---|---|---| --- |
+| TM4C123 LaunchPad | Main MCU | — | CSCE workshop | <img width="203" height="248" alt="image" src="https://github.com/user-attachments/assets/725b2bb9-d85e-4269-b9e3-c77dc6ca169a" />
 | KY-038 sound sensor | Analog mic + amplifier | ADC0 / PE3 | RAM Electronics |
 | LCD 16×2 with I2C backpack | Live noise display | I2C / PB2–PB3 | RAM / Makers Electronics |
 | Passive buzzer | Audio alert | GPIO / PB6 | CSCE workshop |
