@@ -88,40 +88,8 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 # 7. Project Management
 
-## 7.1 Division of Labor
-
-### Milestone 1 — Proposal & Planning
-
-#### Amal Fouda
-
-| Task                | Details                                         |
-| ------------------- | ----------------------------------------------- |
-| Problem statement   | Wrote the abstract and defined the core problem |
-| System architecture | Designed the overall system architecture        |
-
-**Wiki sections:**
-
-- Section 1 — Abstract and project objectives
-- Section 2.1 — High-level block diagram
-
-#### Omar Saleh
-
-| Task               | Details                                                     |
-| ------------------ | ----------------------------------------------------------- |
-| Parts availability | Verified all components are locally available               |
-| Novelty check      | Reviewed all past CSCE 4301 projects to confirm originality |
-| Project timeline   | Wrote the project timeline and milestone plan               |
-
-**Wiki sections:**
-
-- Section 7 — Division of labor and project timeline
-
-#### Both Together
-
-- Brainstormed and agreed on the project idea
-- Selected all hardware components and created the bill of materials
-- Checked local availability and prices at RAM Electronics
-- Prepared the proposal presentation slides
+## 7.1 Division of Labor: 
+A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
 
 ## 7.2 Timeline:
 
