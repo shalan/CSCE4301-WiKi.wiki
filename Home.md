@@ -16,7 +16,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G11: Secure TOTP](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:--Secure-TOTP)
 * [G12: Body Composition Analyzer](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Body-Composition-Analyzer)
 * [G13: Campus Noise Level Monitor](https://github.com/shalan/CSCE4301-WiKi/wiki/Campus-Noise-Level-Monitor)
-
+* [G14: Human Stress Support System using ECG (https://github.com/shalan/CSCE4301-WiKi/wiki/G14:-Human-stress-support-system-using-ECG)
 
 
 **Fall 2025 Projects:**
