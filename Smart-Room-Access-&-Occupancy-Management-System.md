@@ -44,8 +44,6 @@ The system supports five operating modes: **OPEN** (normal operation), **WARNING
 <img width="1280" height="815" alt="image" src="https://github.com/user-attachments/assets/11166052-ae9c-42fa-86c3-2e789314050d" />
 
 
-```
-
 ## Subsystem Breakdown:
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
 
