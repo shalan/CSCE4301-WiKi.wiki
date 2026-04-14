@@ -28,6 +28,7 @@ The core bet here is that TinyML has matured enough to make this feasible on a m
 * Known faces can be added to the database by capturing them on-device and re-flashing
 * [Stretch Goal] I2S microphone captures a short audio clip and makes it playable on the dashboard
 * [Stretch Goal] Demo on an actual electric door lock
+* [Stretch Goal] Send mobile notifications when a new entry is added to the webserver
 
 
 
