@@ -6,7 +6,7 @@
 | Ismail Dahshan | [ismaileldahshan1](https://github.com/ismaileldahshan1) |
 | Amr Eid | [GH_UID2](https://github.com/UID2) |
 
-**Github Repo:** https://github.com/.....
+**Github Repo:** https://github.com/YoussefIbrahim03/Child-Wearable-Safety-Device.git
 
 # 1. The Proposal
 
