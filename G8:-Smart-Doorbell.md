@@ -96,7 +96,35 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
 
 ## 7.2 Timeline: 
-A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
+### Now → Apr 15 (Proposal Presentation)
+* Finalize pipeline design and block diagram for presentation
+* Wiki page live with approved proposal and block diagram
+* Apr 15 → Apr 20 (Checkpoint A: Wiki Setup)
+* Board ordered and arriving this window
+* Set up ESP-IDF toolchain and verify it builds for ESP32-S3 target
+* Research ESP-WHO native ESP-IDF integration and OV2640 camera component
+* Begin MobileFaceNet TFLite model conversion offline
+* Write camera initialization and GPIO config code in ESP-IDF ready to flash on arrival
+### Apr 20 → Apr 29 (Milestone 3: Progress Demo)
+* Board arrives: immediately flash and verify OV2640 streams via ESP-IDF camera driver
+* Continue offline model quantization work
+* Integrate ESP-WHO natively on ESP-IDF
+* Configure FreeRTOS tasks: Core 0 for web server, Core 1 for camera/inference pipeline
+* Wire doorbell button with GPIO interrupt handler
+* Wire PIR sensor GPIO interrupt for passive detection
+Demo target: PIR or button triggers capture → ESP-WHO detects face → cropped JPEG served to dashboard with [Unknown] label
+### Apr 29 → May 6 (Checkpoint B: Integration)
+* TFLite Micro inference arena allocated explicitly in PSRAM
+* MobileFaceNet embedding generation running on Core 1
+* Cosine similarity matching against flash-stored embedding database
+* Name or [Unknown] label appearing on dashboard
+* FreeRTOS queues handling data passing between tasks cleanly
+* Wiki updated with memory map, task architecture, testing evidence
+### May 6 → May 13 (Final Demo)
+* Full pipeline stable across extended testing in demo environment
+* Stretch goals: relay door lock, I2S microphone audio capture and playback on dashboard
+* Final code cleaned, commented and submitted
+* Wiki completed with full system documentation
 
 # 8. Appendices & References
 
