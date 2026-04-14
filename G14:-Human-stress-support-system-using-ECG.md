@@ -1,10 +1,10 @@
-# Project Title: (A clear, descriptive name for your system.)
+# Project Title: (Human stress support system using ECG)
 
 | Name  | GitHub
 | ------------- | ------------- |
 | Islam Abdeen | [GH_UID1](https://github.com/UID1) |
 | Ismail Sabet | [GH_UID2](https://github.com/UID2) |
-| Shaza Ali | [GH_UID2](https://github.com/UID2) |
+| Shaza Ali    | [GH_UID2](https://github.com/UID2) |
 
 **Github Repo:** https://github.com/.....
 
