@@ -11,10 +11,24 @@
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
-A 2-3 paragraph summary of what the system does, why it was built, and the core problem it solves.
+Most commercial smart doorbells are expensive, cloud-dependent, and bloated with features most people never use. A typical Ring or Nest doorbell costs upwards of $100, requires a subscription for any meaningful functionality, and sends your footage to third-party servers. For a family that just wants to know who is at the door and maybe let them in, this is overkill. There is a clear gap for a cheap, self-contained, privacy-first alternative. 
+
+This project builds a low-cost smart doorbell around the ESP32-S3 (with a camera) that runs face recognition entirely on-device, no cloud required. When someone presses the button, the system captures an image, detects and crops the face, runs a quantized and lightweight face detection model to generate an embedding, and matches it against a local database of known individuals. The result, a labeled JPEG with a name or [Unknown] tag, is pushed to a local web dashboard along with an optional audio clip captured from the I2S microphone. 
+
+The core bet here is that TinyML has matured enough to make this feasible on a microcontroller. INT8 quantization, ESP-WHO's built-in detection pipeline, and careful memory management should let us squeeze a usable face recognition system into the ESP32-S3's constraints. The stretch goals push further: automatic triggering via a PIR sensor, and a relay-controlled door lock that opens automatically for recognized family members.
+
 
 ## Project Objectives & Scope: 
-Bullet points detailing the minimum viable product (MVP) and any "stretch goals."
+* Doorbell button press triggers image capture from an external OV2640 camera
+* ESP-WHO face detection crops and isolates the face region from the frame
+* Quantized face recognition generates a 128-d embedding on-device via TFLite
+* Cosine similarity matching against a flash-stored database returns a name or [Unknown]
+* Labeled JPEG result pushed to a local web dashboard
+* PIR motion sensor to enable detection even without ringing the bell
+* Known faces can be added to the database by capturing them on-device and re-flashing
+* [Stretch Goal] I2S microphone captures a short audio clip and makes it playable on the dashboard
+* [Stretch Goal] Demo on an actual electric door lock
+
 
 
 # 2. System Architecture
