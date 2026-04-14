@@ -56,7 +56,7 @@ To keep the system practical and self-contained, patients or caregivers can conf
 
 ## Subsystem Breakdown:
 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+The STM32L432KC MCU acts as the central controller, coordinating all subsystems based on timing from the DS3231 RTC module over I2C. When a scheduled dose arrives, the MCU sends a PWM signal to the SG90 servo motor to rotate the dispensing mechanism. The TCRT5000 IR sensor provides analog feedback via ADC to confirm that a dose was actually dispensed. The 16x2 LCD displays the current status and next dose time over I2C, while the buzzer emits a PWM-driven alert tone to notify the user. The user interacts with the system through a 4x3 membrane keypad (GPIO) to set schedules and an acknowledge push button to confirm dose intake. An RGB LED on a GPIO line gives quick visual status indication such as green for normal and red for alerts. All modules feed into or are driven by the MCU, creating a closed loop from scheduling through dispensing, verification, and user acknowledgment.
 
 # 3. Hardware Design
 
