@@ -30,7 +30,9 @@ Stretch Goals:
 
 * Multiple pre-stored geofence zones (home, school, park) switchable via button
 * Distance-graduated alert levels (warning zone before the hard boundary)
-* Event history logging with timestamps over UART# 2. System Architecture
+* Event history logging with timestamps over UART
+
+# 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
