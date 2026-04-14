@@ -31,7 +31,7 @@ The system is built around a microcontroller running a Real-Time Operating Syste
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-A visual representation of the entire system (inputs, processing, outputs, and power supply).
+
 
 ## Subsystem Breakdown: 
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
