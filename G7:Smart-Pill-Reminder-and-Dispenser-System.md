@@ -31,6 +31,7 @@ The system is built around a microcontroller running a Real-Time Operating Syste
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
+![WhatsApp Image 2026-04-14 at 8 26 02 PM](https://github.com/user-attachments/assets/19f9c140-915e-490e-bc9a-dbacf71d3304)
 
 
 ## Subsystem Breakdown: 
