@@ -106,6 +106,22 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## Milestones
 
+
+### April 14 (Milestone 1 — Team Formation)
+- Formed team of three: Mostafa Gaafar, Omar Saqr, and Farida
+- Decided on project idea: Presence-Aware Guest Comfort Management System
+- Submitted team formation through the wiki page
+
+### April 15 (Milestone 2 — Proposal Presentation)
+- Deliver in-class proposal presentation
+- Prepare hardware/software block diagram
+- Refine the proposal according to comments and feedback
+
+### April 20 (Checkpoint A)
+- Finalize problem statement and proposed solution
+- Prepare component list
+- Define functional and non-functional requirements
+
 ### April 20 (Checkpoint A)
 - Finalize problem statement and proposed solution
 - Prepare component list
