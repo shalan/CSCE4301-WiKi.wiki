@@ -2,8 +2,8 @@
 
 | Name  | GitHub |
 | ------------- | ------------- |
-| Ismaiel Sabet| [GH_UID2](https://github.com/UID2) |
-| Islam Abdeen| [GH_UID2](https://github.com/UID2) |
+| Ismaiel Sabet| [GH_UID2](https://github.com/IsmaielSemo) |
+| Islam Abdeen| [GH_UID2](https://github.com/Islamauc) |
 | Shaza Ali | [ShazaAli](https://github.com/ShazaAli) |
 
 **Github Repo:** https://github.com/
@@ -35,8 +35,7 @@ All signal processing runs onboard the **STM32L432KC** microcontroller. A Blueto
 
 ## 2.1 High-Level Block Diagram:
 
-<img width="1975" height="1029" alt="image" src="https://github.com/user-attachments/assets/e28c0f4c-aa23-4007-86f1-4519cbaecd09" />
-
+<img width="1454" height="729" alt="image" src="https://github.com/user-attachments/assets/b3865331-8918-4d20-a765-1424b4279145" />
 ## Subsystem Breakdown:
 
 **1. ECG Acquisition Subsystem (Ismaiel Sabet)**
