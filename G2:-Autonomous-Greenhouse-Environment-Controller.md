@@ -94,8 +94,6 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 ## 7.1 Division of Labor: 
 
 ## 7.2 Timeline: 
-## Project Timeline and Key Deadlines
-
 | Date | Milestone | Deliverable / Task | Status |
 |---|---|---|---|
 | Mon, Mar 30, 2026 | Project kick-off | Project handout issued. Team brainstorming begins. | Done |
