@@ -1,4 +1,4 @@
-# Body Composition Analyzer
+# Smart Body Composition Analyzer
 
 | Name  | GitHub
 | ------------- | ------------- |
