@@ -20,8 +20,25 @@ This project proposes a Smart Delivery Lock and Door Monitoring System that dete
 The system also includes a keypad-based PIN mechanism as a local access backup, ensuring functionality even without the mobile app. This system integrates motion sensing, WiFi communication, and servo actuation to achieve a solution that enhances both the security and convenience of home package deliveries.
 
 ## Project Objectives & Scope: 
-Bullet points detailing the minimum viable product (MVP) and any "stretch goals."
 
+### Minimum Viable Product (MVP)
+* Detect the presence of a person using a PIR motion sensor
+* Capture image(s) upon motion detection using an ESP32-CAM
+* Transmit captured image(s) to the user over Wi-Fi
+* Allow the user to view images through a mobile application
+* Enable the user to remotely open and close the delivery box
+* Provide local access via a keypad and secure PIN
+* Verify entered PIN before unlocking the box
+* Automatically relock the box after a predefined time
+* Indicate lock status using LED (red = locked, green = unlocked)
+* Provide audible feedback using a buzzer when the box is open
+### Stretch Goals
+* Capture multiple images or image bursts for improved visibility
+* Maintain a timestamped log of delivery events and access attempts
+* Implement cooldown logic to prevent repeated motion-triggered captures
+* Display lock status and system feedback within the mobile application
+* Add basic security features such as limiting incorrect PIN attempts
+* Improve enclosure design and physical robustness of the lock box and the locking mechanism
 
 # 2. System Architecture
 
