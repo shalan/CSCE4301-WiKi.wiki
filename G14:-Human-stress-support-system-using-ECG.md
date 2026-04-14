@@ -10,29 +10,45 @@
 
 ## 1. The Proposal
 
-### Abstract / Elevator Pitch
-Stress is one of the most pervasive yet invisible health challenges in academic and professional environments. Unlike physical injuries, psychological stress leaves no visible mark, it silently degrades cognitive performance, decision-making, and well-being, often going unrecognized until its effects have already taken hold.
+## Abstract / Elevator Pitch
 
-This project addresses that gap by developing a low-cost, real-time wearable stress detection system built around bioelectrical heart signals. The system continuously acquires a single-lead ECG signal through an **AD8232 analog front-end** connected to surface electrodes, and feeds it into an **STM32L432KC microcontroller** for onboard processing. R-peaks are detected from the raw signal using an adaptive threshold algorithm, from which RR-intervals are extracted and mapped to a continuous stress score personalized to each user through a 60 second baseline calibration performed at startup.
+This project presents a wearable, real-time stress detection system that monitors a user's
+electrocardiogram (ECG) signal to identify physiological stress and respond with guided
+biofeedback. The system captures cardiac electrical activity through the AD8232 ECG front-end,
+digitizes it via the STM32L432KC Nucleo microcontroller, and applies discrete cosine/signal
+processing algorithms to extract heart rate variability (HRV) features correlated with stress.
 
-When sustained elevated stress is detected, the device transitions into an active biofeedback mode, triggering a **PWM-driven "Breathing Guide" LED** that pulses in a calming rhythm to guide the user through a structured breathing exercise. Simultaneously, live stress metrics and heart data are streamed wirelessly via a **BLE module** to a companion Smartphone Application, enabling real-time visualization and long-term trend analytics. All signal processing runs entirely onboard the microcontroller, keeping the system self-contained, responsive, and power-efficient.
+The core problem this system addresses is the silent, often unnoticed buildup of physiological
+stress in daily life. Unlike subjective self-reporting, this system provides objective,
+continuous monitoring — automatically switching between a passive monitoring mode and an
+active breathing-guidance mode depending on the detected stress level. When stress is detected,
+a breathing guide LED activates a dimming pattern to coach the user through regulated breathing
+exercises, a clinically recognized method for autonomic nervous system regulation.
+
+The system was built to demonstrate a low-power, low-cost embedded health-monitoring pipeline
+that bridges biosignal acquisition, real-time DSP, behavioral feedback, and wireless
+communication — all running on a single ARM Cortex-M4 microcontroller with BLE event logging
+to a smartphone terminal.
 
 ---
 
 ### Project Objectives & Scope
 
-#### **Minimum Viable Product (MVP):**
-* **Acquisition:** Capture clean, continuous single-lead ECG signals from the AD8232 sensor at a sampling rate of **256 Hz** using the STM32's ADC peripheral with **DMA transfer**, ensuring uninterrupted data flow without CPU blocking.
-* **Processing:** Implement a robust R-peak detection algorithm operating on the raw ADC stream, computing precise RR-intervals with millisecond-level accuracy for reliable stress estimation.
-* **Calibration:** Execute an automated 60-second personal baseline calibration on device startup, establishing an individualized reference that makes stress scoring adaptive to each user's physiology.
-* **Biofeedback:** Activate a PWM-based "Breathing Guide" LED pattern whenever the stress score remains elevated beyond a defined threshold, providing a passive, non-intrusive relaxation prompt.
-* **Connectivity:** Stream real-time stress scores and heart rate data over Bluetooth Low Energy (BLE) to a dedicated smartphone dashboard for live monitoring.
+### Minimum Viable Product (MVP)
+- Acquire a clean ECG signal from the AD8232 electrodes attached to the user (Actor)
+- Sample the analog ECG signal through the ADC on pin PA0 of the STM32L432KC
+- Apply DCP/ECG signal processing to detect stress indicators from the raw waveform
+- Implement system control logic: if stressed → enable Breathing Mode; else → Monitor
+- Drive a breathing guide LED (PB3) with a dimming/pulsing pattern when stress is detected
+- Transmit event logs wirelessly via BLE Bluetooth Module over UART (PA2) to a smartphone terminal
 
-#### **Stretch Goals:**
-* **Cloud Integration:** Automatically forward session data from the smartphone application to a cloud database (**Firebase**), enabling persistent storage and access by third-party health applications.
-* **Advanced UI:** Implement a detailed "Stress History" view within the mobile app, presenting trend graphs and session summaries over time.
-* **Emergency Mode:** Issue push notification alerts to the user or a designated contact when critically elevated stress is detected and sustained beyond a configurable duration.
-
+### Stretch Goals
+- Implement adaptive thresholding for stress detection to personalize sensitivity per user
+- Add historical HRV trending and session summaries over BLE
+- Develop a dedicated mobile app (beyond a serial terminal) for data visualization
+- Integrate a buzzer or haptic feedback as an additional biofeedback modality
+- Implement low-power sleep modes between ADC samples to extend battery life
+- Add SD card or flash logging for offline session data storage
 ---
 
 # 2. System Architecture
@@ -40,10 +56,50 @@ When sustained elevated stress is detected, the device transitions into an activ
 ## 2.1 High-Level Block Diagram:
 
 <img width="1454" height="712" alt="image" src="https://github.com/user-attachments/assets/dad82d8b-0c7f-41ef-8630-50c61c35fde6" />## Subsystem ### 2.2 ## 2.2 Subsystem Breakdown
-1.  **ECG Acquisition Subsystem:** The AD8232 analog front-end interfaces with surface electrodes to capture cardiac biopotentials. The signal is routed to the STM32's ADC (PA0) and sampled at 256 Hz using DMA-based transfer to a circular buffer, ensuring zero sample loss while freeing the CPU for analysis.
-2.  **Signal Processing Subsystem:** Consumes the raw ADC buffer in real-time. An adaptive threshold algorithm scans the stream to identify R-peaks. The time between peaks (RR-intervals) is computed with millisecond precision to derive a normalized stress score relative to the startup baseline.
-3.  **Biofeedback and Output Subsystem:** Governs device behavior via a three-state state machine: **CALIBRATING, MONITORING, and ALERT**. In the ALERT state, a PWM timer drives the "Breathing Guide" LED in a slow, rhythmic fading pattern to pace the user's breathing.
-4.  **Wireless & Cloud Subsystem:** Processed data is serialized and transmitted via UART (PA2) to an HM-10 BLE module. A companion Smartphone Application renders a live dashboard and forwards data to a Firebase cloud database via the phone’s internet connection for persistent logging.
+
+### 1. AD8232 ECG Electrodes (Input — Analog Front End)
+The AD8232 is a single-lead ECG signal conditioning module. It filters, amplifies, and buffers
+the millivolt-level differential signal from electrodes placed on the user's body, outputting
+a clean analog voltage suitable for ADC conversion. This is the physical entry point for all
+biometric data in the system.
+
+### 2. Analog-to-Digital Converter — PA0 (Capture & Convert)
+The STM32L432KC's onboard 12-bit ADC, configured on pin PA0, samples the conditioned ECG
+analog voltage at a sufficient rate (typically 250–500 Hz) to capture cardiac waveform features.
+The digitized samples are fed directly into the signal processing pipeline.
+
+### 3. DCP: ECG Signal Processing (Detect Stress)
+This software module implements the core DSP logic — including filtering, R-peak detection,
+RR-interval extraction, and HRV-based stress classification. It operates on the ADC sample
+stream and outputs a binary or scaled stress indicator to the System Control Logic.
+
+### 4. System Control Logic (Decision & Coordination)
+Acting as the system's central state machine, this module interprets the stress classification
+output and routes behavior accordingly:
+- **If Stressed** → activates Breathing Guide mode (LED dimming pattern via PB3)
+- **Else** → remains in passive Monitor mode
+
+It also packages event data and dispatches them over UART (PA2) to the BLE module.
+
+### 5. Bluetooth Module — BLE (Wireless Output)
+A BLE peripheral module receives UART event logs from the STM32 on PA2 and broadcasts them
+wirelessly to a paired smartphone. This allows clinicians, researchers, or the user themselves
+to observe real-time stress events and mode transitions.
+
+### 6. Breathing Guide LED — PB3 (Biofeedback Output)
+A PWM-driven LED connected to PB3 produces a smooth dimming/brightening pattern that guides
+the user through a regulated breathing cycle (e.g., 4s inhale / 4s exhale). This serves as
+the primary real-time intervention when stress is detected.
+
+### 7. Smartphone Terminal (User-Facing Output)
+A generic BLE serial terminal app on the smartphone displays event logs streamed from the
+system — including stress detection events, mode transitions, and session metadata — providing
+human-readable visibility into system state.
+
+### Power Supply
+All active subsystems are powered by a regulated 3.3V / 5V supply, ensuring stable ADC
+reference voltage and consistent analog front-end performance.
+
 
 
 ## Component Selection:
@@ -93,25 +149,52 @@ A link to a short video showing the system working in real-time under various co
 ## 6.3 Performance Metrics:
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
 
-## 7. Project Management
+## 7. Project Management (ToDo)
 
 ### 7.1 Division of Labor
 
-| Team Member | Primary Responsibility |
-| :--- | :--- |
-| **Ismaiel Sabet** | ECG acquisition subsystem — Hardware wiring, ADC DMA configuration, Signal validation, and Power Regulation. |
-| **Islam Abdeen** | Signal processing subsystem — R-peak detection algorithm, RR-interval extraction, Baseline calibration logic, and Stress scoring. |
-| **Shaza Ali** | Communication & Feedback — Bluetooth integration, and PWM Breathing Guide logic. |
+| Team Member | Responsibilities |
+|-------------|-----------------|
+| **Member A** | Hardware setup: AD8232 wiring, electrode interfacing, ADC configuration on PA0, power supply regulation, PCB/breadboard layout |
+| **Member B** | Firmware & DSP: ECG signal processing algorithm (DCP, R-peak detection, HRV stress classification), System Control Logic state machine, PWM LED breathing pattern (PB3) |
+| **Member C** | Wireless & Integration: BLE UART communication (PA2), smartphone terminal setup, system integration testing, documentation and demo preparation |
+
+> Note: All members are jointly responsible for system-level debugging, final integration
+> testing, and project presentation.
+
+---
 
 ### 7.2 Timeline
 
-| Week | Planned Tasks | Owner |
-| :--- | :--- | :--- |
-| **1** | Configure ADC DMA, verify raw ECG signal, and set up project repository. | Ismaiel |
-| **2** | Implement R-peak detection and validate heartbeat interval extraction. | Islam |
-| **3** | **Milestone:** Working "Live Heart Rate" demo and baseline calibration logic. | Islam |
-| **4** | Integrate Bluetooth streaming and develop the PWM "Breathing" LED logic. | Shaza |
-| **5** | Final demo: Complete system from Electrodes to Cloud Database. | All |
+#### Milestone List
+
+| Milestone | Planned Date | Actual Date | Status |
+|-----------|-------------|-------------|--------|
+| M1 — Project kickoff & component procurement | Week 1 | Week 1 | ✅ Done |
+| M2 — Hardware assembly: AD8232 + STM32 wiring | Week 2 | — | 🔲 Pending |
+| M3 — ADC sampling verified (raw ECG on oscilloscope/serial) | Week 3 | — | 🔲 Pending |
+| M4 — DSP module: R-peak detection working | Week 4 | — | 🔲 Pending |
+| M5 — Stress classification logic tested | Week 5 | — | 🔲 Pending |
+| M6 — LED breathing pattern implemented (PB3 PWM) | Week 5 | — | 🔲 Pending |
+| M7 — BLE UART event logging to smartphone terminal | Week 6 | — | 🔲 Pending |
+| M8 — Full system integration & end-to-end test | Week 7 | — | 🔲 Pending |
+| M9 — Final demo & documentation submission | Week 8 | — | 🔲 Pending |
+
+#### Gantt Overview (8-Week Sprint)
+
+```
+Week:        1    2    3    4    5    6    7    8
+──────────────────────────────────────────────────
+Procurement  ████
+HW Assembly       ████
+ADC/Signal        ████████
+DSP (R-peak)           ████████
+Stress Logic                ████
+LED Feedback                ████
+BLE/Wireless                     ████
+Integration                           ████
+Demo/Docs                                  ████
+```
 
 # 8. Appendices & References
 
