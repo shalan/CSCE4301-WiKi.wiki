@@ -38,7 +38,19 @@ The core bet here is that TinyML has matured enough to make this feasible on a m
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
 
 ## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+## Subsystem Breakdown
+
+**Trigger subsystem** — push button and PIR sensor  both fire GPIO interrupts that wake the pipeline. Either source produces identical downstream behavior.
+
+**Camera & capture** — on trigger, the OV2640 captures a JPEG frame into a PSRAM framebuffer via the DVP interface and passes it to detection.
+
+**Face detection** — ESP-WHO scans the frame for a face. If none found, the pipeline halts. If found, the cropped face region is passed forward.
+
+**Face recognition** — MobileFaceNet generates a 128-dimensional embedding from the cropped face. Cosine similarity matching against the flash-stored database produces a name or [Unknown] label.
+
+**Audio** — push-to-talk records a voice clip via I2S microphone into PSRAM (stretch goal). A buzzer provides the audible doorbell tone on button press.
+
+**Web server & dashboard** — runs on Core 0 continuously, independent of the inference pipeline on Core 1. Serves the labeled visitor photo, timestamp, and audio clip to any browser on the local network. Also exposes a face enrollment endpoint for adding new known faces.
 
 
 # 3. Hardware Design
