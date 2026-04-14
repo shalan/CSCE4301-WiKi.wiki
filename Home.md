@@ -4,7 +4,9 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 
 **Spring 2026 Projects:**
 * [G1: ]()
-* [G1: ]()
+* [G2: ]()
+* [G3: ]()
+* [G4: ]()
 
 **Fall 2025 Projects:**
 * [G1: Smart Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Smart-Alarm-System)
