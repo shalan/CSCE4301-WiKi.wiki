@@ -12,6 +12,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G7: Smart Trash Bin](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Smart-Trash-Bin)
 * [[G8: Smart Doorbell]]
 * [G9: Smart Cane Obstacle Detection](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Cane-Obstacle-Detection)
+* [G10: RFID Inventory Loan System](https://github.com/shalan/CSCE4301-WiKi/wiki/RFID-Inventory-Loan-System)
 
 
 **Fall 2025 Projects:**
