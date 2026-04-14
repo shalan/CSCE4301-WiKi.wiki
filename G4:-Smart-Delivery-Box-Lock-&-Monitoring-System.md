@@ -105,20 +105,17 @@ A clear breakdown of who worked on what (professors usually require this to grad
 
 ## 7.2 Timeline: 
 
-| Milestone | Phase | Task | Start Date | End Date | Duration | Progress |
-|----------|------|------|------------|----------|----------|----------|
-| Milestone 1 | Planning | Team Formation & Project Selection | Apr 14, 2026 | Apr 14, 2026 | 1 day | Completed |
-| Milestone 2 | Planning | Problem Definition & Requirements | Apr 14, 2026 | Apr 16, 2026 | 3 days | In Progress |
-| Milestone 2 | Planning | Architecture & Component Selection | Apr 17, 2026 | Apr 18, 2026 | 2 days | Not Started |
-| Checkpoint A | Setup | Hardware Procurement & Setup | Apr 19, 2026 | Apr 21, 2026 | 3 days | Not Started |
-| Milestone 3 | Development | Motion Sensor & Camera Integration | Apr 22, 2026 | Apr 25, 2026 | 4 days | Not Started |
-| Milestone 3 | Development | Wi-Fi Communication & Image Transfer | Apr 26, 2026 | Apr 29, 2026 | 4 days | Not Started |
-| Milestone 3 | Development | Servo Control & Lock Mechanism | Apr 22, 2026 | Apr 28, 2026 | 7 days | Not Started |
-| Milestone 3 | Development | Keypad, LED, and Buzzer Integration | Apr 27, 2026 | Apr 30, 2026 | 4 days | Not Started |
-| Checkpoint B | Integration | System Integration (ESP32 ↔ STM32) | May 1, 2026 | May 5, 2026 | 5 days | Not Started |
-| Checkpoint B | Testing | System Testing & Debugging | May 6, 2026 | May 10, 2026 | 5 days | Not Started |
-| Milestone 4 | Finalization | Final Demo & Presentation Preparation | May 11, 2026 | May 13, 2026 | 3 days | Not Started |
+## Project Timeline
 
+| Date | Milestone | Deliverable / Task | Duration | Progress |
+|------|-----------|--------------------|----------|----------|
+| Mon, Mar 30, 2026 | Project Kick-off | Project handout issued. Start forming teams and brainstorming ideas. | 1 day | Completed |
+| Tue, Apr 14, 2026 | Milestone 1: Team Formation | Team formation deadline. | 1 day | Completed |
+| Wed, Apr 15, 2026 | Milestone 2: Proposal Presentation | In-class proposal presentation. | 1 day | In Progress |
+| Mon, Apr 20, 2026 | Checkpoint A: Wiki/Page Setup | Team project page on the course wiki must be created and populated with the approved proposal. | 5 days | In Progress |
+| Wed, Apr 29, 2026 | Milestone 3: Progress Presentation & Demo | In-class progress presentation and live demo of at least one major subsystem. | 9 days | Not Started |
+| Wed, May 6, 2026 | Checkpoint B: Integration Update | Wiki update showing integration status, testing evidence, and remaining issues. | 7 days | Not Started |
+| Wed, May 13, 2026 | Milestone 4: Final Demo & Presentation | Final in-class presentation, live demo, final code, and completed wiki page due. | 7 days | Not Started |
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
