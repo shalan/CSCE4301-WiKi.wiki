@@ -118,7 +118,6 @@ A clear breakdown of who worked on what (professors usually require this to grad
 | Checkpoint B | Integration | System Integration (ESP32 ↔ STM32) | May 1, 2026 | May 5, 2026 | 5 days | Not Started |
 | Checkpoint B | Testing | System Testing & Debugging | May 6, 2026 | May 10, 2026 | 5 days | Not Started |
 | Milestone 4 | Finalization | Final Demo & Presentation Preparation | May 11, 2026 | May 13, 2026 | 3 days | Not Started |
-```
 
 # 8. Appendices & References
 
