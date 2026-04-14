@@ -15,12 +15,11 @@ Every day, packages get lost, stolen, dropped, overheated, or tampered with, and
 
 **Smart Package Tracker** is a self-contained embedded device that attaches to any package and monitors it across two dimensions simultaneously: **location** and **physical condition**. It tracks GPS coordinates in real time, detects shock events from drops or rough handling, monitors temperature and humidity, and fires a tamper alert the moment the package is opened without authorization.
 
-All of this streams wirelessly over WiFi to **ThingSpeak**, a live IoT cloud dashboard, where it is visualized in real time with no physical connection required. The device runs on a battery and is fully untethered during operation.
-
+All of this streams wirelessly over WiFi using **HTTP POST** requests to a custom backend server, where it is visualized in real time with no physical connection required. The device runs on a battery and is fully untethered during operation.
 
 ## Project Objectives & Scope: 
 ### Minimum Viable Product (MVP)
-- [ ] GPS coordinates transmitted to ThingSpeak every 5 seconds
+- [ ] GPS coordinates transmitted to Backend Server every 5 seconds
 - [ ] Shock/drop detection with event logging and GPS location of incident
 - [ ] Tamper alert triggered when package is opened (IR sensor)
 - [ ] Temperature and humidity monitoring with threshold alerts
@@ -100,7 +99,7 @@ A clear breakdown of who worked on what (professors usually require this to grad
 | Apr 15, 2026 | Proposal presentation and requirements validation | 🔄 In progress | — |
 | Apr 20, 2026 | Wiki deployment with system architecture and proposal documentation | ⏳ Pending | — |
 | Apr 22–25 | Development and unit testing of sensor drivers (GPS, IMU, DHT, IR) | ⏳ Pending | — |
-| Apr 26–28 | Implementation of WiFi communication pipeline and ThingSpeak integration (ESP8266) | ⏳ Pending | — |
+| Apr 26–28 | Implementation of WiFi communication pipeline and POST request integration(ESP8266) | ⏳ Pending | — |
 | Apr 29, 2026 | Progress demo: GPS acquisition + data transmission over WiFi | ⏳ Pending | — |
 | May 1–5 | Full system integration (sensor fusion, event handling, data pipeline) and system-level testing | ⏳ Pending | — |
 | May 6, 2026 | Integration update and technical documentation on wiki | ⏳ Pending | — |
