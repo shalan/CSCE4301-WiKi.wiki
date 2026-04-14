@@ -6,7 +6,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G1: Smart Pill Reminder System](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:Smart-Pill-Reminder-and-Dispenser-System)
 * [G2: Autonomous Greenhouse Environment Controller](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Autonomous-Greenhouse-Environment-Controller)
 * [G3: Smart Medication Dispenser](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Medication-System)
-* [G4: Smart Delivery Lock & Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Smart-Delivery-Lock-&-Monitoring-System)
+* [G4: Smart Delivery Box Lock & Monitoring System](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System)
 * [G5: Smart Package Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Smart-Package-Tracker)
 * [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Guest-Comfort-Management-System)
 * [G7: Smart Trash Bin](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Smart-Trash-Bin)
