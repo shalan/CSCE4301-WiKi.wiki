@@ -95,7 +95,7 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 | M1: Team Formation | Team formation sheet submitted | Apr 14, 2026 | All |
 | M2: Proposal Presentation | 5–7 min in-class proposal presentation + wiki Sections 1, 2.1, 7 live | Apr 15, 2026 | All |
 | Checkpoint A: Wiki Setup | Full proposal material on wiki (problem, solution, block diagram, requirements, BOM draft) | Apr 20, 2026 | All |
-| M3: Progress Presentation & Demo | At least one major working subsystem demoed live — target: SysTick timekeeping + FreeRTOS task skeleton running | Apr 29, 2026 | Farida (lead), Freddy (hardware support) |
+| M3: Progress Presentation & Demo | At least one major working subsystem demoed live — target: SysTick timekeeping + FreeRTOS task skeleton running | Apr 29, 2026 | Farida and Freddy (hardware support) |
 | Checkpoint B: Integration Update | Wiki updated with integration status, testing evidence, remaining bugs | May 6, 2026 | All |
 | M4: Final Demo & Presentation | Full system demo, polished 10–12 min presentation, complete wiki, clean code repo | May 13, 2026 | All |
 
