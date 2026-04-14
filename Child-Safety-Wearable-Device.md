@@ -106,7 +106,20 @@ Amr — Button input handling, system integration, and testing. Responsible for 
 Shared responsibilities: All three members contribute to debugging, FreeRTOS tuning (task priorities, stack sizes), and the final demo.
 
 ## 7.2 Timeline: 
-A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
+ Date | Milestone | Deliverable |
+|------|-----------|-------------|
+| Mon, Mar 30 | Project kick-off | Brainstorming ideas, team formation begins |
+| Tue, Apr 14 | Milestone 1: Team formation | Team finalized (Ismail, Youssef, Amr) |
+| Wed, Apr 15 | Milestone 2: Proposal presentation | In-class proposal slides, wiki Sections 1, 2.1, and 7 |
+| Apr 16–19 | — | Order NEO-6M GPS module. Set up FreeRTOS project on STM32. Assign subsystems |
+| Mon, Apr 20 | Checkpoint A: Wiki/page setup | Full proposal on course wiki with block diagram, objectives, labor division, and timeline |
+| Apr 21–28 | Development sprint 1 | *Ismail:* GPS UART working, NMEA parsing on serial terminal. *Youssef:* HC-SR04 distance readings verified, buzzer and vibration motor responding. *Amr:* Button interrupts working, FreeRTOS tasks created and scheduled |
+| Wed, Apr 29 | Milestone 3: Progress demo | Live demo of at least one major subsystem (GPS reading coordinates or HC-SR04 triggering alerts). In-class progress presentation |
+| Apr 30–May 5 | Development sprint 2 | Geofence Haversine logic integrated with GPS task. Stranger proximity detection with sustained-presence timer. All tasks communicating via queues and mutexes. Full system integration begins |
+| Wed, May 6 | Checkpoint B: Integration update | Wiki update with integration status, testing evidence (screenshots, serial logs), and remaining issues |
+| May 7–12 | Final sprint | Outdoor GPS testing. Alert pattern tuning. Edge case handling. Demo rehearsal. Wiki page completed with all sections. Code cleaned up |
+| Wed, May 13 | Milestone 4: Final demo | Final in-class presentation, live demo, final code submission, completed wiki page |
+
 
 # 8. Appendices & References
 
