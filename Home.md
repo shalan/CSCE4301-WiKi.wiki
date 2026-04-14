@@ -11,7 +11,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Guest-Comfort-Management-System)
 * [G7: Smart Trash Bin](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Smart-Trash-Bin)
 * [[G8: Smart Doorbell]]
-* [G8: Smart Cane Obstacle Detection](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Cane-Obstacle-Detection)
+* [G9: Smart Cane Obstacle Detection](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Cane-Obstacle-Detection)
 
 
 **Fall 2025 Projects:**
