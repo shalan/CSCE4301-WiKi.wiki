@@ -2,8 +2,8 @@
 
 | Name  | GitHub
 | ------------- | ------------- |
-| First Last | [GH_UID1](https://github.com/UID1) |
-| First Last | [GH_UID2](https://github.com/UID2) |
+| Yussuf Abdelkarim | [GH_UID1](https://github.com/youssefibrahim03) |
+| Ismail Dahshan | [GH_UID2](https://github.com/UID2) |
 
 **Github Repo:** https://github.com/.....
 
