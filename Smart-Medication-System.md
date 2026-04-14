@@ -44,7 +44,7 @@ To keep the system practical and self-contained, patients or caregivers can conf
 | :------------------------------------: | :------------------------------: | :--------------------------: |
 | ![STM32L432KC](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/stm32l432kc.png)| ![ds3231](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/ds3231.png)   |   ![SG90](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/sg90.png)   |
 |          **16×2 LCD**           |      **IR Sensor**      |   **4×3 Membrane Keypad**    |
-|         ![LCD](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/lcd.png)         | ![TCRT5000](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/tcrt5000.png) | ![Keypad](photos/keypad.png) |
+|         ![LCD](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/lcd.png)         | ![TCRT5000](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/tcrt5000.png) | ![Keypad](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/keypad.png) |
 |               **Buzzer**               |           **RGB LED**            |  **Acknowledgment Button**   |
 |      ![Buzzer](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/buzzer.png)      |    ![RGB LED](photos/led.png)    | ![Button](photos/button.png) |
 
