@@ -37,8 +37,7 @@ The core bet here is that TinyML has matured enough to make this feasible on a m
 ## 2.1 High-Level Block Diagram: 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
 
-## Subsystem Breakdown: 
-## Subsystem Breakdown
+## Subsystem Breakdown:
 
 **Trigger subsystem** — push button and PIR sensor  both fire GPIO interrupts that wake the pipeline. Either source produces identical downstream behavior.
 
