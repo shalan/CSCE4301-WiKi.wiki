@@ -162,14 +162,14 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 | Milestone | Planned Date | 
 |-----------|-------------|
-| M1 — Project kickoff & component procurement | Week 1 |
+| M1 — component procurement | Week 1 |
 | M2 — Hardware assembly: AD8232 + STM32 wiring | Week 2 | 
-| M4 — DSP module: R-peak detection working | Week 2 |
-| M5 — Stress classification logic tested | Week 3 | 
-| M6 — LED breathing pattern implemented (PB3 PWM) | Week 3 | 
-| M7 — BLE UART event logging to smartphone terminal | Week 4 | 
-| M8 — Full system integration & end-to-end test | Week 4 | 
-| M9 — Final demo & documentation submission | Week 5 |
+| M3 — DSP module: R-peak detection working | Week 2 |
+| M4 — Stress classification logic tested | Week 3 | 
+| M5 — LED breathing pattern implemented (PB3 PWM) | Week 3 | 
+| M6 — BLE UART event logging to smartphone terminal | Week 4 | 
+| M7 — Full system integration & end-to-end test | Week 4 | 
+| M8 — Final demo & documentation submission | Week 5 |
 
 
 # 8. Appendices & References
