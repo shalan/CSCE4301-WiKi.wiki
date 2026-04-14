@@ -46,13 +46,13 @@ To keep the system practical and self-contained, patients or caregivers can conf
 |          **16×2 LCD**           |      **IR Sensor**      |   **4×3 Membrane Keypad**    |
 |         ![LCD](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/lcd.png)         | ![TCRT5000](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/tcrt5000.png) | ![Keypad](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/keypad.png) |
 |               **Buzzer**               |           **RGB LED**            |  **Acknowledgment Button**   |
-|      ![Buzzer](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/buzzer.png)      |    ![RGB LED](photos/led.png)    | ![Button](photos/button.png) |
+|      ![Buzzer](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/buzzer.png)      |    ![RGB LED](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/led.png)    | ![Button](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/button.png) |
 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
 
-![Architecture](photos/Smart-Medication-Dispenser.png)
+![Architecture](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Smart-Medication-Dispenser.png)
 
 ## Subsystem Breakdown:
 
@@ -168,7 +168,7 @@ Demo video
 
 ## 7.2 Timeline:
 
-![Timeline](photos/Timeline.png)
+![Timeline](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Timeline.png)
 
 # 8. Appendices & References
 
