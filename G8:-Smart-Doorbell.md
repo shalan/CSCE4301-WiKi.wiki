@@ -1,4 +1,4 @@
-# Smart Doorbell
+![alt](url)# Smart Doorbell
 
 | Name  | GitHub
 | ------------- | ------------- |
@@ -58,6 +58,8 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
+![alt](<https://github.com/user-attachments/assets/21c1cb9d-2cbe-437b-bf0f-912b61c89454 />)
+
 
 ## Bill of Materials (BOM): 
 A table listing component names, part numbers, quantities, costs, and links to datasheets.
