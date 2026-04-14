@@ -84,4 +84,4 @@ fine-tune thresholds from a connected PC.
 
 ## Status log
 
-> **Apr 15, 2026** — Proposal approved. Wiki page created. Components identified and sourced.
+> **Apr 15, 2026** — ???
