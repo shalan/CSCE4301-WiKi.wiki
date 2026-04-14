@@ -97,8 +97,11 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 # 7. Project Management
 
 ## 7.1 Division of Labor: 
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
-
+| Name  | Contribution
+| ------------- | ------------- |
+| Mostafa Gaafar | Everything |
+| Omar Saqr | Not Everything |
+| Farida Bey | Not EveryThing |
 ## 7.2 Timeline: 
 A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
 
