@@ -101,12 +101,12 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 
 **Milestone-by-Milestone Breakdown:**
 
-**M2 -> Checkpoint A (Apr 15–20)**
+**M2 -> Checkpoint A (Apr 15 – 20)**
 - Freddy: Define FreeRTOS task structure, begin SysTick timekeeping implementation
 - Habiba: Define Bluetooth command protocol, set up UART communication
 - Farida: Source components, wire up LED and buzzer circuits, create block diagram and schematic
 
-**M3 -> Checkpoint A (Apr 20–29)**
+**M3 -> Checkpoint A (Apr 20 – 29)**
 - Freddy: Complete SysTick clock backbone, implement reminder scheduling task
 - Habiba: Implement and test command parser, basic schedule set/query over Bluetooth
 - Farida: Validate all GPIO outputs, integrate hardware with Freddy’s scheduling task
@@ -116,7 +116,7 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 - Habiba: Medication log with confirmed-taken status and missed dose escalation logic
 - Farida: End-to-end hardware testing and acknowledgement button (stretch goal)
 
-**M4 -> Checkpoint B (May 6–13)**
+**M4 -> Checkpoint B (May 6 – 13)**
 - All: System-wide integration testing, bug fixes, final demo prep, wiki completion
 
 # 8. Appendices & References
