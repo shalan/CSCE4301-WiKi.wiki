@@ -64,16 +64,40 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 
 # 4. Software Implementation
 
-## 4.1 Software Architecture: 
+## 4.1 Functional Requirements: 
+1. The system shall be able to detect the presence of a person at the door using a PIR motion sensor peripheral connected to the ESP32-CAM.
+2. The ESP32-CAM shall capture one or more images when motion is detected.
+3. The ESP32-CAM shall transmit captured images to the user over Wi-Fi.
+4. The system shall be able to timestamp captured images using an RTC peripheral interfaced with the STM32.
+5. The user shall be able to view captured images through a mobile application.
+6. The user shall be able to send a control signal over Wi-Fi to the ESP32-CAM to open or close the delivery box.
+7. The ESP32-CAM shall communicate with the STM32 over UART to transmit lock and unlock commands.
+8. The STM32 shall control one or more servo motors to open and close the delivery box.
+9. The STM32 shall automatically relock the delivery box after a predefined time interval.
+10. The STM32 shall control a buzzer peripheral that activates while the delivery box is in the unlocked state.
+11. The STM32 shall control an LED peripheral that indicates system status, where:
+* green indicates the box is unlocked
+* red indicates the box is locked
+12. The user shall be able to set a PIN through the mobile application via the ESP32-CAM.
+13. The STM32 shall interface with a keypad peripheral to receive user PIN input.
+14. The STM32 shall verify the entered PIN and unlock the delivery box only if the PIN is correct.
+15. The system shall be able to maintain a timestamped record of captured images and delivery box access events on the mobile application.
+16. The system shall be able to indicate the current lock status (locked/unlocked) to the user via the mobile application through the ESP32-CAM.
+
+
+
+
+
+## 4.2 Software Architecture: 
 Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
 
-## 4.2 Flowcharts & State Machines: 
+## 4.3 Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
 
-## 4.3 Key Algorithms: 
+## 4.4 Key Algorithms: 
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
 
-## 4.4 Development Environment: 
+## 4.5 Development Environment: 
 Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
 
 # 5. Testing, Validation & Debugging
