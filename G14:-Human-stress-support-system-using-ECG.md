@@ -35,6 +35,8 @@ All signal processing runs onboard the **STM32L432KC** microcontroller. A Blueto
 
 ## 2.1 High-Level Block Diagram:
 
+<img width="553" height="369" alt="image" src="https://github.com/user-attachments/assets/fa4285b5-bf24-4fc0-94ad-a224901ed168" />
+
 
 ## Subsystem Breakdown:
 
