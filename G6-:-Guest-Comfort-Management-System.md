@@ -99,9 +99,9 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 ## 7.1 Division of Labor: 
 | Name  | Contribution
 | ------------- | ------------- |
-| Mostafa Gaafar | Everything |
-| Omar Saqr | Not Everything |
-| Farida Bey | Not EveryThing |
+| Mostafa Gaafar | Project Proposal, Sensors and Actuators needed, Timeline|
+| Omar Saqr | System Architecture, Timeline|
+| Farida Bey | System Architcture, Project Proposal|
 ## 7.2 Timeline: 
 A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
 
