@@ -18,8 +18,6 @@ Our project is an embedded system that automates this entire process. It monitor
 The system is also designed to be genuinely useful beyond a single plant type. By letting the user configure thresholds for any plant's specific needs. Our system effectively turns any greenhouse into a tailored growing environment, adapting to what that plant actually needs rather than applying a one-size-fits-all approach. Adjusting these settings is done wirelessly from a phone over Bluetooth, and day-to-day monitoring happens entirely through the OLED screen.
 
 ## Project Objectives & Scope: 
-Bullet points detailing the minimum viable product (MVP) and any "stretch goals."
-
 **Objectives:**
 * Sensors continuously monitor soil moisture, air temperature, humidity, and light levels, each triggering their corresponding actuator automatically when conditions fall outside the configured range
 * All sensor reads are interrupt-driven, running under RTOS on the MCU with separate prioritised tasks per subsystem
@@ -96,8 +94,6 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 ## 7.1 Division of Labor: 
 
 ## 7.2 Timeline: 
-## Project Timeline and Key Deadlines
-
 ## Project Timeline and Key Deadlines
 
 | Date | Milestone | Deliverable / Task | Status |
