@@ -41,8 +41,8 @@ The system supports five operating modes: **OPEN** (normal operation), **WARNING
 ## 2.1 High-Level Block Diagram:
 
 ```
-<img width="1280" height="872" alt="image" src="https://github.com/user-attachments/assets/ed8ef821-938d-4dbb-abce-171e8d7de9cd" />
-<img width="1280" height="872" alt="image" src="https://github.com/user-attachments/assets/ed8ef821-938d-4dbb-abce-171e8d7de9cd" />
+![WhatsApp Image 2026-04-15 at 12 44 40 AM](https://github.com/user-attachments/assets/6ffe3215-7739-4b81-b096-5b9f84c05eac)
+
 
 ```
 
