@@ -6,7 +6,7 @@
 | Farida Ragheb | [FaridaRagheb05](https://github.com/FaridaRagheb05) |
 | Habiba Seif | [GH_UID2](https://github.com/UID2) |
 
-**Github Repo:** https://github.com/.....
+**Github Repo:** https://github.com/FaridaRagheb05/Smart_Pill_Reminder
 
 # 1. The Proposal
 
