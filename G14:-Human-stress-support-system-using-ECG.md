@@ -8,48 +8,43 @@
 
 **Github Repo:** https://github.com/
 
-# 1. The Proposal
+## 1. The Proposal
 
-## Abstract / Elevator Pitch
-Stress is one of the most pervasive health challenges in academic and professional environments, yet it remains invisible to the surrounding system. Most people only recognize they are stressed after the fact — when performance has already degraded or physical symptoms appear. 
+### Abstract / Elevator Pitch
+Stress is one of the most pervasive yet invisible health challenges in academic and professional environments. Unlike physical injuries, psychological stress leaves no visible mark — it silently degrades cognitive performance, decision-making, and well-being, often going unrecognized until its effects have already taken hold.
 
-This project builds a low-cost wearable embedded system that continuously monitors the user's heart activity via an **AD8232 ECG sensor** and detects stress in real-time. The system acquires a raw ECG signal, extracts **RR-intervals** through R-peak detection, and derives a continuous stress score relative to the user's personal baseline. When sustained elevated stress is detected, a "Breathing Guide" is triggered on the device to assist the user in relaxation. 
+This project addresses that gap by developing a low-cost, real-time wearable stress detection system built around bioelectrical heart signals. The system continuously acquires a single-lead ECG signal through an **AD8232 analog front-end** connected to surface electrodes, and feeds it into an **STM32L432KC microcontroller** for onboard processing. R-peaks are detected from the raw signal using an adaptive threshold algorithm, from which RR-intervals are extracted and mapped to a continuous stress score — personalized to each user through a 60-second baseline calibration performed at startup.
 
-All signal processing runs onboard the **STM32L432KC** microcontroller. A Bluetooth module streams the live stress score and heart data to a **Smartphone Application** for real-time visualization and long-term storage in a **Cloud Database**.
+When sustained elevated stress is detected, the device transitions into an active biofeedback mode, triggering a **PWM-driven "Breathing Guide" LED** that pulses in a calming rhythm to guide the user through a structured breathing exercise. Simultaneously, live stress metrics and heart data are streamed wirelessly via a **BLE module** to a companion Smartphone Application, enabling real-time visualization and long-term trend analytics. All signal processing runs entirely onboard the microcontroller, keeping the system self-contained, responsive, and power-efficient.
 
-## Project Objectives & Scope
+---
 
-**Minimum Viable Product (MVP):**
-* **Acquisition:** Capture clean single-lead ECG signals from the AD8232 at 256Hz via STM32 ADC DMA.
-* **Processing:** Detect R-peaks reliably from the raw signal and compute RR-intervals with millisecond accuracy.
-* **Calibration:** Perform a 60-second baseline calibration on startup to personalize the stress threshold.
-* **Biofeedback:** Trigger a "Breathing Guide" LED pattern (PWM-based fading) when the stress score remains elevated.
-* **Connectivity:** Stream data over Bluetooth (BLE) to a dedicated Smartphone dashboard.
+### Project Objectives & Scope
 
-**Stretch Goals:**
-* **Cloud Integration:** Automatically log session data to a Cloud Database for external application use.
-* **Advanced UI:** Implement a detailed "Stress History" graph within the mobile app.
-* **Emergency Mode:** Send a push notification alert if critical stress is detected for a sustained duration.
+#### **Minimum Viable Product (MVP):**
+* **Acquisition:** Capture clean, continuous single-lead ECG signals from the AD8232 sensor at a sampling rate of **256 Hz** using the STM32's ADC peripheral with **DMA transfer**, ensuring uninterrupted data flow without CPU blocking.
+* **Processing:** Implement a robust R-peak detection algorithm operating on the raw ADC stream, computing precise RR-intervals with millisecond-level accuracy for reliable stress estimation.
+* **Calibration:** Execute an automated 60-second personal baseline calibration on device startup, establishing an individualized reference that makes stress scoring adaptive to each user's physiology.
+* **Biofeedback:** Activate a PWM-based "Breathing Guide" LED pattern whenever the stress score remains elevated beyond a defined threshold, providing a passive, non-intrusive relaxation prompt.
+* **Connectivity:** Stream real-time stress scores and heart rate data over Bluetooth Low Energy (BLE) to a dedicated smartphone dashboard for live monitoring.
+
+#### **Stretch Goals:**
+* **Cloud Integration:** Automatically forward session data from the smartphone application to a cloud database (**Firebase**), enabling persistent storage and access by third-party health applications.
+* **Advanced UI:** Implement a detailed "Stress History" view within the mobile app, presenting trend graphs and session summaries over time.
+* **Emergency Mode:** Issue push notification alerts to the user or a designated contact when critically elevated stress is detected and sustained beyond a configurable duration.
+
+---
 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
 
-<img width="1454" height="729" alt="image" src="https://github.com/user-attachments/assets/b3865331-8918-4d20-a765-1424b4279145" />
-## Subsystem Breakdown:
+<img width="1454" height="712" alt="image" src="https://github.com/user-attachments/assets/dad82d8b-0c7f-41ef-8630-50c61c35fde6" />## Subsystem ### 2.2 ## 2.2 Subsystem Breakdown
+1.  **ECG Acquisition Subsystem:** The AD8232 analog front-end interfaces with surface electrodes to capture cardiac biopotentials. The signal is routed to the STM32's ADC (PA0) and sampled at 256 Hz using DMA-based transfer to a circular buffer, ensuring zero sample loss while freeing the CPU for analysis.
+2.  **Signal Processing Subsystem:** Consumes the raw ADC buffer in real-time. An adaptive threshold algorithm scans the stream to identify R-peaks. The time between peaks (RR-intervals) is computed with millisecond precision to derive a normalized stress score relative to the startup baseline.
+3.  **Biofeedback and Output Subsystem:** Governs device behavior via a three-state state machine: **CALIBRATING, MONITORING, and ALERT**. In the ALERT state, a PWM timer drives the "Breathing Guide" LED in a slow, rhythmic fading pattern to pace the user's breathing.
+4.  **Wireless & Cloud Subsystem:** Processed data is serialized and transmitted via UART (PA2) to an HM-10 BLE module. A companion Smartphone Application renders a live dashboard and forwards data to a Firebase cloud database via the phone’s internet connection for persistent logging.
 
-**1. ECG Acquisition Subsystem (Ismaiel Sabet)**
-The AD8232 analog front-end connects to surface electrodes to capture biopotential signals. The STM32 samples this signal at 256Hz using ADC with DMA transfer, ensuring continuous sampling without blocking the main processing loop. This feeds raw values into a circular buffer for analysis.
-
-**2. Signal Processing Subsystem (Islam Abdeen)**
-Running entirely on the STM32, this subsystem consumes the raw ADC buffer and performs R-peak detection using an adaptive threshold algorithm. It computes the time between peaks (RR-intervals) and maps this variability to a 0–100 stress score relative to the personal baseline established during calibration.
-
-**3. Biofeedback and Output Subsystem (Shaza Ali)**
-This subsystem manages user interaction. It runs a state machine (CALIBRATING, MONITORING, ALERT). In the ALERT state, it drives a "Breathing Guide" LED using PWM to provide a visual rhythm for the user to follow.
-
-**4. Wireless & Cloud Subsystem (Team)**
-The STM32 transmits data to an HM-10 BLE module over UART. A Smartphone Application receives this data for live visualization. To ensure the data can be used later by other applications, it is forwarded to an external Cloud Database (Firebase) via the phone's internet connection.
-# 3. Hardware Design
 
 ## Component Selection:
 
@@ -98,26 +93,25 @@ A link to a short video showing the system working in real-time under various co
 ## 6.3 Performance Metrics:
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
 
-# 7. Project Management
+## 7. Project Management
 
 ### 7.1 Division of Labor
 
 | Team Member | Primary Responsibility |
-|---|---|
+| :--- | :--- |
 | **Ismaiel Sabet** | ECG acquisition subsystem — Hardware wiring, ADC DMA configuration, Signal validation, and Power Regulation. |
 | **Islam Abdeen** | Signal processing subsystem — R-peak detection algorithm, RR-interval extraction, Baseline calibration logic, and Stress scoring. |
-| **Shaza Ali** | Communication & Feedback — Bluetooth integration, Smartphone App development, and PWM Breathing Guide logic. |
+| **Shaza Ali** | Communication & Feedback — Bluetooth integration, and PWM Breathing Guide logic. |
 
 ### 7.2 Timeline
 
 | Week | Planned Tasks | Owner |
-|---|---|---|
-| 1 | Configure ADC DMA, verify raw ECG signal, and set up project repository. | Ismaiel |
-| 2 | Implement R-peak detection and validate heartbeat interval extraction. | Islam |
-| 3 | **Milestone:** Working "Live Heart Rate" demo and baseline calibration logic. | Islam |
-| 4 | Integrate Bluetooth streaming and develop the PWM "Breathing" LED logic. | Shaza |
-| 5 | Smartphone App UI development and full end-to-end system testing. | All |
-| 6 | Final demo: Complete system from Electrodes to Cloud Database. | All |
+| :--- | :--- | :--- |
+| **1** | Configure ADC DMA, verify raw ECG signal, and set up project repository. | Ismaiel |
+| **2** | Implement R-peak detection and validate heartbeat interval extraction. | Islam |
+| **3** | **Milestone:** Working "Live Heart Rate" demo and baseline calibration logic. | Islam |
+| **4** | Integrate Bluetooth streaming and develop the PWM "Breathing" LED logic. | Shaza |
+| **5** | Final demo: Complete system from Electrodes to Cloud Database. | All |
 
 # 8. Appendices & References
 
