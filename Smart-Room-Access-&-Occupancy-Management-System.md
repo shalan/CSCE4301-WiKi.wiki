@@ -40,58 +40,8 @@ The system supports five operating modes: **OPEN** (normal operation), **WARNING
 
 ## 2.1 High-Level Block Diagram:
 
-```
- ┌──────────────────────────────────────────────────────────────────────┐
- │                        POWER SUPPLY (USB / 5V)                      │
- └──────────────────────────┬───────────────────────────────────────────┘
-                            │
-         ┌──────────────────┼──────────────────┐
-         │                  │                  │
-         ▼                  ▼                  ▼
- ┌──────────────┐  ┌──────────────┐   ┌──────────────────────┐
- │  HC-SR04 #1  │  │  HC-SR04 #2  │   │    3 Push Buttons    │
- │   (Outer)    │  │   (Inner)    │   │ Mode / Config / Emrg │
- │  Trig + Echo │  │  Trig + Echo │   │      GPIO Input      │
- └──────┬───────┘  └──────┬───────┘   └──────────┬───────────┘
-        │                 │                       │
-        │   GPIO (Trig)   │   GPIO (Trig)         │   GPIO (IRQ)
-        │   GPIO (Echo)   │   GPIO (Echo)         │
-        │                 │                       │
- ┌──────▼─────────────────▼───────────────────────▼──────────────────┐
- │                                                                    │
- │                  NUCLEO STM32 / TIVA C                             │
- │                     (FreeRTOS)                                     │
- │                                                                    │
- │  ┌────────────────────┐    ┌─────────────────────────┐            │
- │  │  Sensor Scan Task  │───▶│ Direction Detection Task│            │
- │  │  (Priority: 5)     │    │ (State Machine)         │            │
- │  │  Reads both sensors│    │ (Priority: 4)           │            │
- │  └────────────────────┘    └──────┬──────────┬───────┘            │
- │         ▲                         │          │                     │
- │         │ Binary                  │          │                     │
- │         │ Semaphore               │          │ Task                │
- │         │ (firing                 │          │ Notification        │
- │         │  coordination)          │          │                     │
- │         │                         │          ▼                     │
- │  ┌──────┴──────────┐     ┌───────▼────┐  ┌──────────────┐        │
- │  │ Button/Config   │     │ Alert Task │  │ Display Task │        │
- │  │    Task         │     │(Priority:3)│  │ (Priority: 2)│        │
- │  │ (Priority: 1)   │     └────────────┘  └──────────────┘        │
- │  └─────────────────┘            │               │                  │
- │                                 │               │                  │
- │                    ┌────────────▼───┐           │                  │
- │                    │ UART Log Task  │           │                  │
- │                    │ (Priority: 1)  │           │                  │
- │                    └────────────────┘           │                  │
- │                                                                    │
- └───────────┬──────────────┬──────────────┬──────┼──────────────────┘
-             │              │              │      │
-             ▼              ▼              ▼      ▼
-      ┌────────────┐ ┌───────────┐ ┌────────┐ ┌──────────────┐
-      │  3 LEDs    │ │  Buzzer   │ │  UART  │ │  16×2 LCD    │
-      │  (R/Y/G)   │ │           │ │  to PC │ │  (I2C)       │
-      │  GPIO Out  │ │  GPIO Out │ │  TX/RX │ │  SDA/SCL     │
-      └────────────┘ └───────────┘ └────────┘ └──────────────┘
+<img width="1280" height="815" alt="image" src="https://github.com/user-attachments/assets/0c58ee99-c907-4290-91bf-3b58bb194f3d" />
+
 ```
 
 ## Subsystem Breakdown:
