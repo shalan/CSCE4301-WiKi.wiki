@@ -97,13 +97,13 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 7.1 Division of Labor: 
 
-Milestone 1 and 2 and checkpoint A were all done together in a group
+Ismail — GPS subsystem and UART communication. Responsible for interfacing the NEO-6M GPS module with the STM32, writing the NMEA parser, implementing the Haversine geofence calculation, and the UART serial logging task. Also handles FreeRTOS task architecture setup (task creation, queue and mutex configuration).
 
-Milestone 3:
+Youssef — Ultrasonic sensor subsystem and alert outputs. Responsible for the HC-SR04 driver (trigger/echo timing), the stranger proximity detection logic, buzzer PWM control, vibration motor PWM control, and RGB LED status indicator. Implements the Alert FreeRTOS task and its queue-based communication with the other tasks.
 
-Checkpoint B:
+Amr — Button input handling, system integration, and testing. Responsible for GPIO interrupt handlers for both buttons (mode switch and panic), the shared geofence configuration with mutex protection, power supply design, and overall system integration. Also leads documentation (wiki page, presentation slides) and demo preparation.
 
-Milestone 4:
+Shared responsibilities: All three members contribute to debugging, FreeRTOS tuning (task priorities, stack sizes), and the final demo.
 
 ## 7.2 Timeline: 
 A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
