@@ -3,8 +3,8 @@
 | Name  | GitHub
 | ------------- | ------------- |
 | Ahmed Abdelkader | [Ahmed-Fawzy14](https://github.com/Ahmed-Fawzy14) |
-| Ahmed Abdeen | [GH_UID2](https://github.com/UID2) |
-| Malek Ahmed | [GH_UID3](https://github.com/GH_UID3) |
+| Ahmed Abdeen | [AhmedAbdeen7](https://github.com/AhmedAbdeen7) |
+| Malek Ahmed | [malekrouk](https://github.com/malekrouk) |
 
 
 **Github Repo:** https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System
