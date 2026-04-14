@@ -35,11 +35,13 @@ Stretch Goals:
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-A visual representation of the entire system (inputs, processing, outputs, and power supply).
-
+<img width="1440" height="1102" alt="image" src="https://github.com/user-attachments/assets/06d1d388-19c3-4af1-a350-ab2b01223066" />
 ## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
-
+Subsystem breakdown:
+The system is organized around four input modules and four output modules, all managed by the MCU running FreeRTOS.
+Inputs: The GPS module (NEO-6M) communicates over UART, continuously feeding NMEA sentences that the MCU parses to extract latitude and longitude. The HC-SR04 ultrasonic sensor uses two GPIO pins (trigger and echo) to measure the distance of nearby objects. Two push buttons connect via GPIO interrupts — one for switching between geofence zones, and one as a dedicated panic alarm trigger.
+Processing: The MCU runs FreeRTOS with separate tasks for GPS parsing, distance measurement, geofence calculation, alert logic, and button handling. Tasks communicate through FreeRTOS queues (sensor data → alert logic) and semaphores (shared geofence configuration).
+Outputs: The buzzer uses PWM to produce different alarm patterns — a fast beep for stranger proximity and a continuous tone for geofence breach. The vibration motor uses PWM for variable-intensity haptic feedback. The RGB LED provides visual status via GPIO (green = safe, yellow = near boundary, red = breach). The UART log outputs GPS coordinates and event timestamps to a serial terminal for parental review.
 
 # 3. Hardware Design
 
