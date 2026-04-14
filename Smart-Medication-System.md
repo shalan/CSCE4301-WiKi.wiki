@@ -32,11 +32,10 @@ To keep the system practical and self-contained, patients or caregivers can conf
 - Dispense the correct pill compartment within ±5 seconds of the scheduled time using the DS3231 RTC and SG90 servo motor.
 - Alert the patient with a buzzer and RGB LED when a dose is dispensed.
 - Detect pill removal using the TCRT5000 IR sensor and confirm via an acknowledgment button.
-- Log each dose as "taken" or "missed" with a timestamp over UART.
 - Allow configuration of up to 4 daily dose times via the 4×3 membrane keypad.
 - Display status messages and menus on a 16×2 LCD (communicating over UART).
 - Persist the dose schedule across power cycles using EEPROM.
-- To be able to log doses taken and missed via bluetooth module on patient and/or caregiver phone. **(Stretch Goal)**
+- To be able to log each dose as "taken" or "missed" with a timestamp via bluetooth module on patient and/or caregiver phone. **(Stretch Goal)**
 
 **Proposed Components:**
 
