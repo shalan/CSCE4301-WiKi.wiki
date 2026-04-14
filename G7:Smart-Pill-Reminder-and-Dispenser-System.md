@@ -1,4 +1,4 @@
-# Project Title: (A clear, descriptive name for your system.)
+# Project Title: Smart Pill Reminder and Dispenser System
 
 | Name  | GitHub
 | ------------- | ------------- |
