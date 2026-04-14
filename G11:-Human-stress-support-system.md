@@ -2,8 +2,9 @@
 
 | Name  | GitHub
 | ------------- | ------------- |
-| First Last | [GH_UID1](https://github.com/UID1) |
-| First Last | [GH_UID2](https://github.com/UID2) |
+| Islam Abdeen | [GH_UID1](https://github.com/UID1) |
+| Ismail Sabet | [GH_UID2](https://github.com/UID2) |
+| Shaza Ali | [GH_UID2](https://github.com/UID2) |
 
 **Github Repo:** https://github.com/.....
 
