@@ -3,21 +3,34 @@
 | Name  | GitHub
 | ------------- | ------------- |
 | Yussuf Abdelkarim | [Youssefibrahim03](https://github.com/youssefibrahim03) |
-| Ismail Dahshan | [GH_UID2](https://github.com/UID2) |
-| Ismail Dahshan | [GH_UID2](https://github.com/UID2) |
+| Ismail Dahshan | [[ismaileldahshan1](https://github.com/ismaileldahshan1) |
+| Amr Eid | [GH_UID2](https://github.com/UID2) |
 
 **Github Repo:** https://github.com/.....
 
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
-A 2-3 paragraph summary of what the system does, why it was built, and the core problem it solves.
+Child safety in public spaces remains a major concern for parents, particularly in crowded environments such as parks, malls, and school campuses. Young children are prone to wandering off, and parents cannot maintain constant visual contact at all times. Current solutions rely on smartphone apps or expensive GPS trackers that require cellular subscriptions and lack immediate local alerts.
+This project proposes a wearable child safety device built around a Nucleo STM32 / Tiva C microcontroller running FreeRTOS. The device uses a GPS module (NEO-6M) to continuously monitor the child's location against a pre-configured safe zone (geofence). If the child exits the boundary, an audible buzzer and LED alert activate immediately on the device itself. Additionally, an ultrasonic sensor (HC-SR04) provides a stranger proximity alert — if an unknown person remains too close to the child for a sustained period, a separate alarm pattern is triggered. The system provides real-time location logging over UART for parental review.
 
 ## Project Objectives & Scope: 
-Bullet points detailing the minimum viable product (MVP) and any "stretch goals."
+MVP:
 
+* Continuous GPS position tracking with NMEA sentence parsing
+* Geofence boundary detection with configurable safe zone (center coordinate + radius)
+* Audible and visual alerts (buzzer + LEDs) when the child exits the safe zone
+* Ultrasonic-based proximity detection for stranger alerts
+* Vibration motor feedback for the child
+* Push button to acknowledge/silence alarms
+* UART serial logging of GPS coordinates and events
+* FreeRTOS task architecture with queues and semaphores for inter-task communication
 
-# 2. System Architecture
+Stretch Goals:
+
+* Multiple pre-stored geofence zones (home, school, park) switchable via button
+* Distance-graduated alert levels (warning zone before the hard boundary)
+* Event history logging with timestamps over UART# 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
