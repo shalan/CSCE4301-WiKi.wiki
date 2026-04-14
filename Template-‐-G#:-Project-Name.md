@@ -18,7 +18,7 @@ Bullet points detailing the minimum viable product (MVP) and any "stretch goals.
 
 # 2. System Architecture
 
-## High-Level Block Diagram: 
+## 2.1 High-Level Block Diagram: 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
 
 ## Subsystem Breakdown: 
@@ -76,16 +76,16 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 # 7. Project Management
 
-## Division of Labor: 
+## 7.1 Division of Labor: 
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
 
-## Timeline: 
+## 7.2 Timeline: 
 A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
 
 # 8. Appendices & References
 
-## Source Code Repository: 
+## 8.1 Source Code Repository: 
 Link to your GitHub/GitLab repo.
 
-## References: 
+## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
