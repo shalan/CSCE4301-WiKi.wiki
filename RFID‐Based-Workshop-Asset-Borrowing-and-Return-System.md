@@ -224,41 +224,4 @@ By the end of this week, the system should be able to perform a simple checkout 
 * complete the final wiki updates
 * finalize slides and rehearse the demo
 
-
-```mermaid
-gantt
-    title RFID Inventory Loan System
-    dateFormat YYYY-MM-DD
-    axisFormat %b %d
-
-    section Week 1: Setup & Subsystems
-    HW selection & wiring        :a1, 2026-04-19, 2026-04-21
-    ESP32 setup                  :a2, 2026-04-19, 2026-04-21
-    RFID reader testing          :a3, 2026-04-20, 2026-04-23
-    LCD & keypad testing         :a4, 2026-04-20, 2026-04-24
-    RTC integration              :a5, 2026-04-21, 2026-04-24
-    RTOS task planning           :a6, 2026-04-21, 2026-04-25
-    Wiki & proposal material     :a7, 2026-04-19, 2026-04-20
-
-    section Week 2: Working Prototype
-    RFID + UI integration        :b1, 2026-04-26, 2026-04-27
-    Borrow/return flow           :b2, 2026-04-26, 2026-04-28
-    LCD status messages          :b3, 2026-04-26, 2026-04-28
-    Buzzer & LED feedback        :b4, 2026-04-27, 2026-04-28
-    RTOS task implementation     :b5, 2026-04-26, 2026-04-29
-    Demo preparation             :b6, 2026-04-28, 2026-04-29
-
-    section Week 3: Core Features
-    Final borrow/return logic    :c1, 2026-04-30, 2026-05-02
-    Due-date & RTC timestamping  :c2, 2026-04-30, 2026-05-03
-    Overdue detection            :c3, 2026-05-01, 2026-05-04
-    Transaction logging          :c4, 2026-05-01, 2026-05-05
-    Error handling & UI polish   :c5, 2026-05-02, 2026-05-05
-    Wiki integration update      :c6, 2026-05-04, 2026-05-06
-
-    section Week 4: Integration & Polish
-    Full subsystem integration   :d1, 2026-05-07, 2026-05-09
-    End-to-end testing           :d2, 2026-05-08, 2026-05-11
-    Bug fixing & stability       :d3, 2026-05-09, 2026-05-12
-    Wiki & documentation         :d4, 2026-05-10, 2026-05-13
-    Slides & demo rehearsal      :d5, 2026-05-10, 2026-05-12
+<img width="1441" height="646" alt="image" src="https://github.com/user-attachments/assets/78450c8f-eaba-48f1-9fa7-2227cd453a35" />
