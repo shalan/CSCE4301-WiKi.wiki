@@ -94,21 +94,6 @@ The system supports five operating modes: **OPEN** (normal operation), **WARNING
       └────────────┘ └───────────┘ └────────┘ └──────────────┘
 ```
 
-### Inter-Task Communication Map:
-
-```
-Sensor Scan Task ──[xSensorQueue]──▶ Direction Detection Task
-                                          │
-                                          ├──[xCountMutex]──▶ Alert Task
-                                          │
-                                          ├──[Task Notification]──▶ Display Task
-                                          │
-                                          └──[xLogQueue]──▶ UART Logging Task
-
-Button/Config Task ──[Event Group: Mode Flags]──▶ Alert Task
-                   ──[xConfigMutex]──▶ Direction Detection Task
-```
-
 ## Subsystem Breakdown:
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
 
