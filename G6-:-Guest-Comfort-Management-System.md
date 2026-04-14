@@ -39,7 +39,7 @@ In addition to automation, the system provides users with remote control capabil
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-<img width="4600" height="2674" alt="High-level Block Diagram" src="https://github.com/user-attachments/assets/ae6f6a18-a40d-4786-9b6b-a45f60501665" />
+<img width="800" alt="High-level Block Diagram" src="https://github.com/user-attachments/assets/ae6f6a18-a40d-4786-9b6b-a45f60501665" />
 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
 
