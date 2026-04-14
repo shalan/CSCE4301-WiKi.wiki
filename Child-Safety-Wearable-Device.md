@@ -39,8 +39,6 @@ Stretch Goals:
 
 ## Subsystem Breakdown: 
 
-Subsystem breakdown:
-
 The system is organized around four input modules and four output modules, all managed by the MCU running FreeRTOS.
 Inputs: The GPS module (NEO-6M) communicates over UART, continuously feeding NMEA sentences that the MCU parses to extract latitude and longitude. The HC-SR04 ultrasonic sensor uses two GPIO pins (trigger and echo) to measure the distance of nearby objects. Two push buttons connect via GPIO interrupts — one for switching between geofence zones, and one as a dedicated panic alarm trigger.
 Processing: The MCU runs FreeRTOS with separate tasks for GPS parsing, distance measurement, geofence calculation, alert logic, and button handling. Tasks communicate through FreeRTOS queues (sensor data → alert logic) and semaphores (shared geofence configuration).
