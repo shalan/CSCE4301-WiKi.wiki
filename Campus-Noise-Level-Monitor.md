@@ -2,7 +2,13 @@
 
 **Course:** CSCE 4301 — Embedded Systems  
 **Semester:** Spring 2026  
-**Team members:** Mohab Bahnassy (900212050) · Kirollos Zikry (900213037) · Farida Said (900221087)
+**Team members:**
+| Name | ID |
+| --- | --- |
+| Mohab Bahnassy | 900212050 |
+| Kirollos Zikry | 900213037 |
+| Farida Said | 900221087 |
+
 **Primary contact:** [Mohab Bahnassy· mohabbahnassy@aucegypt.edu]  
 
 ---
@@ -42,13 +48,13 @@ fine-tune thresholds from a connected PC.
 | Component | Role | Interface | Source | Image |
 |---|---|---|---| --- |
 | TM4C123 LaunchPad | Main MCU | — | CSCE workshop | <img width="203" height="248" alt="image" src="https://github.com/user-attachments/assets/725b2bb9-d85e-4269-b9e3-c77dc6ca169a" />
-| KY-038 sound sensor | Analog mic + amplifier | ADC0 / PE3 | RAM Electronics |
-| LCD 16×2 with I2C backpack | Live noise display | I2C / PB2–PB3 | RAM / Makers Electronics |
-| Passive buzzer | Audio alert | GPIO / PB6 | CSCE workshop |
-| Push-button | Preset cycling | GPIO / PE0 | CSCE workshop |
-| Red LED (PF1, on-board) | WARN/ALARM indicator | GPIO | On-board |
-| Green LED (PF3, on-board) | QUIET indicator | GPIO | On-board |
-| USB cable | Power + UART | UART0 / PA0–PA1 | On hand |
+| KY-038 sound sensor | Analog mic + amplifier | ADC0 / PE3 | RAM Electronics | <img width="227" height="222" alt="image" src="https://github.com/user-attachments/assets/d04e558e-28d9-4ece-b204-a5a7a3435617" /> |
+| LCD 16×2 with I2C backpack | Live noise display | I2C / PB2–PB3 | RAM / Makers Electronics | <img width="230" height="219" alt="image" src="https://github.com/user-attachments/assets/44cd74f0-87ba-4862-8b82-af7ff2ab018b" /> |
+| Passive buzzer | Audio alert | GPIO / PB6 | CSCE workshop | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/fdd10dc0-75aa-4168-a10a-533b8725e8f1" /> |
+| Push-button | Preset cycling | GPIO / PE0 | CSCE workshop | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/155f4c35-af89-4960-86d9-7d3fb9f207a5" /> |
+| Red LED (PF1, on-board) | WARN/ALARM indicator | GPIO | On-board | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/05179c7c-2b28-4963-be72-f936785fd27f" /> |
+| Green LED (PF3, on-board) | QUIET indicator | GPIO | On-board | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/7c4f21a1-c797-4c69-a5ad-78b0e5e84912" /> |
+| USB cable | Power + UART | UART0 / PA0–PA1 | On hand | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/c27d01ec-80c8-44cc-97fc-39bb317089ff" /> |
 
 ---
 
