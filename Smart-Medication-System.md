@@ -42,7 +42,7 @@ To keep the system practical and self-contained, patients or caregivers can conf
 
 |      **Controller (STM32L432KC)**      |      **DS3231 RTC Module**       |     **SG90 Servo Motor**     |
 | :------------------------------------: | :------------------------------: | :--------------------------: |
-| ![STM32L432KC](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Smart-Medication-Dispenser.png) |   ![DS3231](photos/ds3231.png)   |   ![SG90](photos/sg90.png)   |
+| ![STM32L432KC](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/stm32l432kc.png)   |   ![SG90](photos/sg90.png)   |
 |          **16×2 LCD (UART)**           |      **TCRT5000 IR Sensor**      |   **4×3 Membrane Keypad**    |
 |         ![LCD](photos/lcd.png)         | ![TCRT5000](photos/tcrt5000.png) | ![Keypad](photos/keypad.png) |
 |               **Buzzer**               |           **RGB LED**            |  **Acknowledgment Button**   |
