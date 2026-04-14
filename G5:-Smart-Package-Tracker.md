@@ -32,6 +32,9 @@ All of this streams wirelessly over WiFi using **HTTP POST** requests to a custo
 
 ## 2.1 High-Level Block Diagram: 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
+![System Block Diagram](
+<img width="1243" height="590" alt="Screenshot 2026-04-14 232402" src="https://github.com/user-attachments/assets/98e2a989-0205-4e46-bd21-f257346c2074" />
+)
 
 ## Subsystem Breakdown: 
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
