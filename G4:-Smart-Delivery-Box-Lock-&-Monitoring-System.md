@@ -7,7 +7,7 @@
 | Malek Ahmed | [GH_UID3](https://github.com/GH_UID3) |
 
 
-**Github Repo:** https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Monitoring-System
+**Github Repo:** https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System
 
 # 1. The Proposal
 
