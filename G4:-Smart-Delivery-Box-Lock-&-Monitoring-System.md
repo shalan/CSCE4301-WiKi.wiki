@@ -104,7 +104,21 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
 
 ## 7.2 Timeline: 
-A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
+
+| Milestone | Phase | Task | Start Date | End Date | Duration | Progress |
+|----------|------|------|------------|----------|----------|----------|
+| Milestone 1 | Planning | Team Formation & Project Selection | Apr 14, 2026 | Apr 14, 2026 | 1 day | Completed |
+| Milestone 2 | Planning | Problem Definition & Requirements | Apr 14, 2026 | Apr 16, 2026 | 3 days | In Progress |
+| Milestone 2 | Planning | Architecture & Component Selection | Apr 17, 2026 | Apr 18, 2026 | 2 days | Not Started |
+| Checkpoint A | Setup | Hardware Procurement & Setup | Apr 19, 2026 | Apr 21, 2026 | 3 days | Not Started |
+| Milestone 3 | Development | Motion Sensor & Camera Integration | Apr 22, 2026 | Apr 25, 2026 | 4 days | Not Started |
+| Milestone 3 | Development | Wi-Fi Communication & Image Transfer | Apr 26, 2026 | Apr 29, 2026 | 4 days | Not Started |
+| Milestone 3 | Development | Servo Control & Lock Mechanism | Apr 22, 2026 | Apr 28, 2026 | 7 days | Not Started |
+| Milestone 3 | Development | Keypad, LED, and Buzzer Integration | Apr 27, 2026 | Apr 30, 2026 | 4 days | Not Started |
+| Checkpoint B | Integration | System Integration (ESP32 ↔ STM32) | May 1, 2026 | May 5, 2026 | 5 days | Not Started |
+| Checkpoint B | Testing | System Testing & Debugging | May 6, 2026 | May 10, 2026 | 5 days | Not Started |
+| Milestone 4 | Finalization | Final Demo & Presentation Preparation | May 11, 2026 | May 13, 2026 | 3 days | Not Started |
+```
 
 # 8. Appendices & References
 
