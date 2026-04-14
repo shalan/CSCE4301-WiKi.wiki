@@ -2,7 +2,7 @@
 
 **Course:** CSCE 4301 — Embedded Systems  
 **Semester:** Spring 2026  
-**Team members:** Mohab Bahnassy (900212050) · Kirollos Zikry (900213037) · Farida Said (900221087) \newline
+**Team members:** Mohab Bahnassy (900212050) · Kirollos Zikry (900213037) · Farida Said (900221087)
 **Primary contact:** [Mohab Bahnassy· mohabbahnassy@aucegypt.edu]  
 
 ---
