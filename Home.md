@@ -7,7 +7,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G2: ]()
 * [G3: ]()
 * [G4: ]()
-* [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6:-Guest-Comfort-Management)
+* [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Guest-Comfort-Management-System)
 
 
 **Fall 2025 Projects:**
