@@ -2,8 +2,8 @@
 
 | Name       | GitHub                                   |
 | ---------- | ---------------------------------------- |
-| Amal Fouda | [GH_UID1](https://github.com/amalfouda)  |
-| Omar Saleh | [GH_UID2](https://github.com/omaranwar1) |
+| Amal Fouda | [amalfouda](https://github.com/amalfouda)  |
+| Omar Saleh | [omaranwar1](https://github.com/omaranwar1) |
 
 **Github Repo:** https://github.com/amalfouda/Smart-Food-Freshness-Monitor.git
 
