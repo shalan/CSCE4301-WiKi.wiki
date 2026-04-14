@@ -1,4 +1,4 @@
-# Smart Medical Dispener
+# Smart Medical System
 
 | Name           | GitHub                                                |
 | -------------- | ----------------------------------------------------- |
