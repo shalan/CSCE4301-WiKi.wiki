@@ -18,6 +18,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G13: Campus Noise Level Monitor](https://github.com/shalan/CSCE4301-WiKi/wiki/Campus-Noise-Level-Monitor)
 * [G14: Smart Food Freshness Monitor](https://github.com/shalan/CSCE4301-WiKi/wiki/G14:-Smart-Food-Freshness-Monitor)
 * [G15: Human stress support system using ECG](https://github.com/shalan/CSCE4301-WiKi/wiki/G14:-Human-stress-support-system-using-ECG)
+* [G16: Child Safety Wearable](https://github.com/shalan/CSCE4301-WiKi/wiki/Child-Safety-Wearable)
 
 
 
