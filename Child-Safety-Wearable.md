@@ -2,7 +2,7 @@
 
 | Name  | GitHub
 | ------------- | ------------- |
-| Yussuf Abdelkarim | [GH_UID1](https://github.com/youssefibrahim03) |
+| Yussuf Abdelkarim | [Youssefibrahim03](https://github.com/youssefibrahim03) |
 | Ismail Dahshan | [GH_UID2](https://github.com/UID2) |
 
 **Github Repo:** https://github.com/.....
