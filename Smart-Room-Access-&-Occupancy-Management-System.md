@@ -102,9 +102,9 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 | Team Member | Primary Responsibilities |
 | ----------- | ----------------------- |
-| Member 1 | Hardware integration: sensor mounting, wiring, LCD and buzzer interfacing. Sensor Scan Task and Direction Detection Task firmware development. System testing and calibration. |
-| Member 2 | Alert Task and Display Task firmware development. Operating mode logic (OPEN/WARNING/FULL/LOCKED/EMERGENCY). LED and buzzer control patterns. Integration testing. |
-| Member 3 | UART Logging Task and Button/Config Task firmware development. PC-side log viewer. Wiki documentation, presentation slides, and demo preparation. |
+| Yousef | Hardware integration: sensor mounting, wiring, LCD and buzzer interfacing. Sensor Scan Task and Direction Detection Task firmware development. System testing and calibration. |
+| Marwan | Alert Task and Display Task firmware development. Operating mode logic (OPEN/WARNING/FULL/LOCKED/EMERGENCY). LED and buzzer control patterns. Integration testing. |
+| Hadi | UART Logging Task and Button/Config Task firmware development. PC-side log viewer. Wiki documentation, presentation slides, and demo preparation. |
 
 *Note: All team members share responsibility for system-level debugging, final integration, and the demo presentation.*
 
@@ -114,7 +114,6 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | ---- | --------- | ----------- |
 | Tue, Apr 14 | Team Formation | Team registration submitted |
 | Wed, Apr 15 | Proposal Presentation | In-class 7-minute presentation with 5–10 slides |
-| Thu, Apr 16 – Sun, Apr 19 | Hardware Setup | Both sensors mounted and tested individually. LCD and buzzer wired and verified. |
 | Mon, Apr 20 | Checkpoint A: Wiki Setup | Wiki page live with approved proposal, block diagram, and component list |
 | Mon, Apr 20 – Mon, Apr 28 | Core Firmware Development | FreeRTOS tasks implemented: Sensor Scan, Direction Detection (state machine), Display, Alert. Direction detection tested and edge cases resolved. |
 | Wed, Apr 29 | Progress Presentation & Demo | Live demo of direction detection working with count displayed on LCD |
