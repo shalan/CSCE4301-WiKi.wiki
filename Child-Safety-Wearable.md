@@ -1,4 +1,4 @@
-# Project Title: (A clear, descriptive name for your system.)
+Child Safety Wearable Device
 
 | Name  | GitHub
 | ------------- | ------------- |
