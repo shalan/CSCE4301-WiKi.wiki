@@ -7,7 +7,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G2: ]()
 * [G3: ]()
 * [G4: ]()
-* [G5: Smart Package Tracker] (https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Smart-Package-Tracker)
+* [G5: Smart Package Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Smart-Package-Tracker)
 * [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Guest-Comfort-Management-System)
 
 
