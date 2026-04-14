@@ -1,1 +1,1 @@
-[Home Spring 2023 Projects](https://github.com/shalan/CSCE4301-WiKi.wiki.git)
+[Template](https://github.com/shalan/CSCE4301-WiKi/wiki/Template-%E2%80%90-G%23:-Project-Name)
