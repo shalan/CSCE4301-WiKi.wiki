@@ -97,6 +97,10 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 7.1 Division of Labor: 
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
+Milestone 1 and 2 and checkpoint A were all done together in a group
+Milestone 3: push button 
+Checkpoint B:
+Milestone 4:
 
 ## 7.2 Timeline: 
 A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
