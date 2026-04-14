@@ -103,7 +103,29 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | Omar Saqr | System Architecture, Timeline|
 | Farida Bey | System Architcture, Project Proposal|
 ## 7.2 Timeline: 
-A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
+
+## Milestones
+
+### April 20 (Checkpoint A)
+- Finalize problem statement and proposed solution
+- Prepare component list
+- Define functional and non-functional requirements
+
+### April 29 (Milestone 3)
+- Implement guest presence detection
+- Implement ultrasonic mist maker for air freshening
+- Implement LED lighting control
+- Implement temperature regulation using sensors and fan
+
+### May 6 (Checkpoint B)
+- Add humidity sensing to regulate mist maker output
+- Implement speaker for guest greeting
+- Implement people counter with entry/exit logic
+
+### May 13 (Milestone 4)
+- Add Bluetooth remote control
+- Allow users to remotely adjust environment before arrival
+- Develop a simple mobile app interface for remote control
 
 # 8. Appendices & References
 
