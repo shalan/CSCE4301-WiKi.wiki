@@ -14,6 +14,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G9: Smart Cane Obstacle Detection](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Cane-Obstacle-Detection)
 * [G10: RFID Inventory Loan System](https://github.com/shalan/CSCE4301-WiKi/wiki/RFID-Inventory-Loan-System)
 * [G11: Secure TOTP](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:--Secure-TOTP)
+* [G12: Body Composition Analyzer](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Body-Composition-Analyzer)
 
 
 **Fall 2025 Projects:**
