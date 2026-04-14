@@ -36,7 +36,8 @@ The core bet here is that TinyML has matured enough to make this feasible on a m
 
 ## 2.1 High-Level Block Diagram: 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
-![alt](<https://github.com/user-attachments/assets/21c1cb9d-2cbe-437b-bf0f-912b61c89454 />)
+![alt](https://github.com/user-attachments/assets/e6722b5a-c030-457a-8dad-defa60a951e5)
+
 
 ## Subsystem Breakdown:
 
