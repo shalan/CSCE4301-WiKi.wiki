@@ -6,7 +6,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G1: ]()
 * [G2: ][Smart Delivery Lock & Monitoring System] ()
 * [G3: Smart Medication Dispenser](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Medication-System)
-* [G4: Smart Delivery Lock & Monitoring System] (https://github.com/shalan/CSCE4301-WiKi/wiki/Template-%E2%80%90-G%2523:-Smart-Delivery-Lock-&-Monitoring-System)
+* [G4: Smart Delivery Lock & Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/Template-%E2%80%90-G%2523:-Smart-Delivery-Lock-&-Monitoring-System)
 * [G5: Smart Package Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Smart-Package-Tracker)
 * [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Guest-Comfort-Management-System)
 
