@@ -2,9 +2,9 @@
 
 | Name  | GitHub
 | ------------- | ------------- |
-| Mostafa Gaafar | [GH_UID1](https://github.com/900214463) |
-| Omar Saqr | [GH_UID2](https://github.com/900) |
-| Omar Saqr | [GH_UID2](https://github.com/900) |
+| Mostafa Gaafar | [900214463](https://github.com/mostafa21314) |
+| Omar Saqr | [9000](https://github.com/7amo1) |
+| Farida Bey | [900](https://github.com/7amo2) |
 
 
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
