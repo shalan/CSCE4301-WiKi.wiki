@@ -77,11 +77,49 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 # 7. Project Management
 
+## 7.1 Division of Labor
+
+| Team Member | Primary Responsibilities |
+|-------------|--------------------------|
+| Freddy | RTOS architecture, FreeRTOS task design, SysTick-based timekeeping backbone, reminder scheduling logic |
+| Habiba | Bluetooth UART command interface, command parsing, schedule configuration, medication log and query functionality |
+| Farida | Hardware design and wiring, GPIO for LEDs and buzzer, breadboard layout, integration testing and debugging |
+
+---
+
+## 7.2 Timeline
+A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
+
+| Milestone | Deliverable | Planned Date | Owner(s) |
+|-----------|-------------|--------------|----------|
+| M1: Team Formation | Team formation sheet submitted | Apr 14, 2026 | All |
+| M2: Proposal Presentation | 5–7 min in-class proposal presentation + wiki Sections 1, 2.1, 7 live | Apr 15, 2026 | All |
+| Checkpoint A: Wiki Setup | Full proposal material on wiki (problem, solution, block diagram, requirements, BOM draft) | Apr 20, 2026 | All |
+| M3: Progress Presentation & Demo | At least one major working subsystem demoed live — target: SysTick timekeeping + FreeRTOS task skeleton running | Apr 29, 2026 | Farida (lead), Freddy (hardware support) |
+| Checkpoint B: Integration Update | Wiki updated with integration status, testing evidence, remaining bugs | May 6, 2026 | All |
+| M4: Final Demo & Presentation | Full system demo, polished 10–12 min presentation, complete wiki, clean code repo | May 13, 2026 | All |
+
+**Milestone-by-Milestone Breakdown:**
+
+**M2 → Checkpoint A (Apr 15–20)**
+- Freddy: Define FreeRTOS task structure, begin SysTick timekeeping implementation
+- Habiba: Define Bluetooth command protocol, set up UART communication
+- Farida: Source components, wire up LED and buzzer circuits, create block diagram and schematic
+
+**Checkpoint A → M3 (Apr 20–29)**
+- Freddy: Complete SysTick clock backbone, implement reminder scheduling task
+- Habiba: Implement and test command parser, basic schedule set/query over Bluetooth
+- Farida: Validate all GPIO outputs, integrate hardware with Freddy’s scheduling task
+
+**M3 → Checkpoint B (Apr 29 – May 6)**
+- Freddy: Full multi-task integration, inter-task communication (queues/semaphores)
+- Habiba: Medication log with confirmed-taken status, missed dose escalation logic
+- Farida: End-to-end hardware testing, acknowledgement button (stretch goal)
+
+**Checkpoint B → M4 (May 6–13)**
+- All: System-wide integration testing, bug fixes, final demo prep, wiki completion
 ## 7.1 Division of Labor: 
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
-
-## 7.2 Timeline: 
-A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
 
 # 8. Appendices & References
 
