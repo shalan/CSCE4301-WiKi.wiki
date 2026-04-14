@@ -112,14 +112,12 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 - Farida: Validate all GPIO outputs, integrate hardware with Freddy’s scheduling task
 
 **M3 → Checkpoint B (Apr 29 – May 6)**
-- Freddy: Full multi-task integration, inter-task communication (queues/semaphores)
-- Habiba: Medication log with confirmed-taken status, missed dose escalation logic
-- Farida: End-to-end hardware testing, acknowledgement button (stretch goal)
+- Freddy: Full multi-task integration
+- Habiba: Medication log with confirmed-taken status and missed dose escalation logic
+- Farida: End-to-end hardware testing and acknowledgement button (stretch goal)
 
 **Checkpoint B → M4 (May 6–13)**
 - All: System-wide integration testing, bug fixes, final demo prep, wiki completion
-## 7.1 Division of Labor: 
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
 
 # 8. Appendices & References
 
