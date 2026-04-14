@@ -2,9 +2,9 @@
 
 | Name  | GitHub |
 | ------------- | ------------- |
-| HadiHesham | [GH_UID1](https://github.com/UID1) |
-| MarwanAbudaif | [GH_UID2](https://github.com/UID2) |
-| Yousef Seba3i | [GH_UID3](https://github.com/UID3) |
+| Hadi Hesham | [GH_UID1](https://github.com/UID1) |
+| Marwan Abudaif | [GH_UID2](https://github.com/UID2) |
+| Yousef Sayed | [GH_UID3](https://github.com/UID3) |
 
 **Github Repo:** https://github.com/HadiHesham/mart-Room-Access-Occupancy-Management-System.git
 
