@@ -1,4 +1,4 @@
-# Project Title: Smart Pill Reminder and Dispenser System
+# Smart Pill Reminder and Dispenser System
 
 | Name  | GitHub
 | ------------- | ------------- |
