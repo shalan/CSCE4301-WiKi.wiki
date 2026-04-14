@@ -105,8 +105,6 @@ A clear breakdown of who worked on what (professors usually require this to grad
 
 ## 7.2 Timeline: 
 
-## Project Timeline
-
 | Date | Milestone | Deliverable / Task | Duration | Progress |
 |------|-----------|--------------------|----------|----------|
 | Mon, Mar 30, 2026 | Project Kick-off | Project handout issued. Start forming teams and brainstorming ideas. | 1 day | Completed |
