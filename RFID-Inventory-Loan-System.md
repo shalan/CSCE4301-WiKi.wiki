@@ -1,4 +1,4 @@
-# Project Title: RFID-Based Workshop Asset Borrowing and Return System
+# RFID Inventory Loan System
 
 | Name | GitHub |
 |-------------|-------------|
