@@ -40,38 +40,38 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 
 # 4. Software Implementation
 
-## Software Architecture: 
+## 4.1 Software Architecture: 
 Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
 
-## Flowcharts & State Machines: 
+## 4.2 Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
 
-## Key Algorithms: 
+## 4.3 Key Algorithms: 
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
 
-## Development Environment: 
+## 4.4 Development Environment: 
 Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
 
 # 5. Testing, Validation & Debugging
 
-## Unit Testing: 
+## 5.1 Unit Testing: 
 How individual hardware components and software functions were tested in isolation.
 
-## Integration Testing: 
+## 5.2 Integration Testing: 
 How the system was tested as a whole.
 
-## Challenges & Solutions: 
+## 5.3 Challenges & Solutions: 
 A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
 
 # 6. Results & Demonstration
 
-## Final Prototype: 
+## 6.1 Final Prototype: 
 High-quality photos of the completed build.
 
-## Video Demonstration: 
+## 6.2 Video Demonstration: 
 A link to a short video showing the system working in real-time under various conditions.
 
-## Performance Metrics: 
+## 6.3 Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
 
 # 7. Project Management
