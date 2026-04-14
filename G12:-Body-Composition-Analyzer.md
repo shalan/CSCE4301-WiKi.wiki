@@ -44,7 +44,7 @@ To initiate the process, the user will enter the required information into the l
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-A visual representation of the entire system (inputs, processing, outputs, and power supply).
+<img width="689" height="788" alt="Block Diagram" src="https://github.com/user-attachments/assets/65f2eb58-5df9-477a-ad89-27b891507899" />
 
 ## Subsystem Breakdown: 
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
