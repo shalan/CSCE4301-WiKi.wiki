@@ -2,7 +2,7 @@ el markdown: # Smart Pill Reminder
 
 | Name  | GitHub
 | ------------- | ------------- |
-| Freddy Amgad | [GH_UID1](https://github.com/UID1) |
+| Freddy Amgad | [FreddyAmgad](https://github.com/FreddyAmgad) |
 | Farida Ragheb | [FaridaRagheb05](https://github.com/FaridaRagheb05) |
 | Habiba Seif | [HabibaSeif](https://github.com/HabibaSeif) |
 
