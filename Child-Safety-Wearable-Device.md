@@ -35,6 +35,11 @@ Stretch Goals:
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
+
+<img width="1280" height="1202" alt="image" src="https://github.com/user-attachments/assets/96a195f3-2060-485f-b13e-94f58e904510" />
+
+
+Hardware Architecture connections:
 <img width="1440" height="1102" alt="image" src="https://github.com/user-attachments/assets/06d1d388-19c3-4af1-a350-ab2b01223066" />
 
 ## Subsystem Breakdown: 
