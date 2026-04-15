@@ -22,6 +22,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G17: Smart Room Access & Occupancy Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Room-Access-&-Occupancy-Management-System)
 * [G18: Emergency Vehicle Traffic Preemption System](https://github.com/shalan/CSCE4301-WiKi/wiki/G18:-Emergency-Vehicle-Traffic-Preemption-System)
 * [G19: TremorSync: Active Stabilization Handle](https://github.com/shalan/CSCE4301-WiKi/wiki/G19:-TremorSync:-Active-Stabilization-Handle)
+* [G20: Audio-to-Haptic Directional Alert Band](https://github.com/shalan/CSCE4301-WiKi/wiki/Audio%E2%80%90to%E2%80%90Haptic-Directional-Alert-Band)
 
 **Fall 2025 Projects:**
 * [G1: Smart Alarm System](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:-Smart-Alarm-System)
