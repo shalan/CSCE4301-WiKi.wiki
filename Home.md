@@ -20,6 +20,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G15: Human stress support system using ECG](https://github.com/shalan/CSCE4301-WiKi/wiki/G14:-Human-stress-support-system-using-ECG)
 * [G16: Child Safety Wearable Device](https://github.com/shalan/CSCE4301-WiKi/wiki/Child-Safety-Wearable-Device)
 * [G17: Smart Room Access & Occupancy Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Room-Access-&-Occupancy-Management-System)
+* [G18: Emergency Vehicle Traffic Preemption System](https://github.com/shalan/CSCE4301-WiKi/wiki/G18:-Emergency-Vehicle-Traffic-Preemption-System)
 
 
 **Fall 2025 Projects:**
