@@ -134,11 +134,6 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 - Prepare component list
 - Define functional and non-functional requirements
 
-### April 20 (Checkpoint A)
-- Finalize problem statement and proposed solution
-- Prepare component list
-- Define functional and non-functional requirements
-
 ### April 29 (Milestone 3)
 - Implement guest presence detection
 - Implement ultrasonic mist maker for air freshening
