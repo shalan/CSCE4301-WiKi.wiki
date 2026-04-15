@@ -5,7 +5,6 @@
 | :--- | :--- |
 | Andrew Antoine Ishak | 900211633 |
 
-**GitHub Repo:** `https://github.com/your-repo-link-here`
 
 ---
 
