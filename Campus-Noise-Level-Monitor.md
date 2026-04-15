@@ -25,7 +25,7 @@ fine-tune thresholds from a connected PC.
 ### Proposed features
 
 - **ADC-based continuous sound sampling** at 10 Hz via KY-038 microphone module
-- **Three-state system** (QUIET / WARN / ALARM) with hysteresis windows to prevent false triggers
+- **Three-state system** (QUIET / WARN / ALARM) 
 - **16×2 LCD display** showing live noise index and active preset name
 - **Red/green LED indicators** and **passive buzzer** with distinct patterns per state
 - **Push-button preset cycling** — Library (quietest) · Study Room · Lab (loudest)
