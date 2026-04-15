@@ -51,7 +51,7 @@ to a smartphone terminal.
 
 ## 2.1 High-Level Block Diagram:
 
-<img width="1454" height="712" alt="image" src="https://github.com/user-attachments/assets/dad82d8b-0c7f-41ef-8630-50c61c35fde6" />## Subsystem ### 2.2 ## 2.2 Subsystem Breakdown
+<img width="1454" height="712" alt="image" src="https://github.com/user-attachments/assets/dad82d8b-0c7f-41ef-8630-50c61c35fde6" />## Subsystem ### 2.2 # ## 2.2 Subsystem Breakdown
 
 ### 1. AD8232 ECG Electrodes (Input — Analog Front End)
 The AD8232 is a single-lead ECG signal conditioning module. It filters, amplifies, and buffers
