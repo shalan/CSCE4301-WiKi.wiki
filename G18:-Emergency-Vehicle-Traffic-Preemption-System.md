@@ -185,8 +185,8 @@ Two ESP32 nodes, FreeRTOS on both, LoRa as the V2I radio, GPS on the vehicle, a 
 | Member | Primary Role | Responsibilities |
 | ------ | ------------ | ---------------- |
 | Ziad Gaballah (Firmware & RTOS Lead) | Embedded software | FreeRTOS task architecture on both ESP32s, traffic light state machine with clearance intervals, preemption arbitration logic, unit testing of firmware modules, HMAC authentication implementation. |
-| Hamza Kamel (Hardware & Integration Lead) | Electronics and mechanical | Schematic and wiring, breadboard then perfboard builds, GPS and LoRa interfacing, power distribution, signal-head LED driver, enclosure, bring-up debugging, workshop component sourcing. |
-| Khadeejah Iraky (Connectivity & UX Lead) | Wireless and user interface | LoRa link bring-up, packet protocol design, OLED dashboards on both units, optional web dashboard, event logging, wiki documentation throughout the semester, demo video. |
+| Khadeejah Iraky (Hardware & Integration Lead) | Electronics and mechanical | Schematic and wiring, breadboard then perfboard builds, GPS and LoRa interfacing, power distribution, signal-head LED driver, enclosure, bring-up debugging, workshop component sourcing. |
+| Hamza Kamel (Connectivity & UX Lead) | Wireless and user interface | LoRa link bring-up, packet protocol design, OLED dashboards on both units, optional web dashboard, event logging, wiki documentation throughout the semester, demo video. |
 
 All three members share responsibility for integration testing, the proposal and progress presentations, and the final demo. Each member is expected to be able to explain the full system end to end.
 
