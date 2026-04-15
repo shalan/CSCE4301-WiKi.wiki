@@ -40,6 +40,22 @@ The system also includes a keypad-based PIN mechanism as a local access backup, 
 * Add basic security features such as limiting incorrect PIN attempts
 * Improve enclosure design and physical robustness of the lock box and the locking mechanism
 
+## Real Life Examples: 
+
+### Generic Amazon Example
+
+![Generic Amazon Example](https://m.media-amazon.com/images/I/51Hi1CcSplL._AC_.jpg)
+
+Link to Product: https://www.amazon.com/Package-Delivery-Prevention-Solution-Bluetooth/dp/B09SH5WM95
+
+###  i-ParcelBox
+
+![i-ParcelBox](https://www.iparcelbox.com/wp-content/uploads/2024/04/Main-scaled.jpg)
+
+Link to Product: https://www.iparcelbox.com/product/iparcelbox-large/
+
+
+
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
