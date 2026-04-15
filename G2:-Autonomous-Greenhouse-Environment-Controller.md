@@ -33,8 +33,9 @@ The system is also designed to be genuinely useful beyond a single plant type. B
 
 # 2. System Architecture
 
-## 2.1 High-Level Block Diagram: (ToDo)
-A visual representation of the entire system (inputs, processing, outputs, and power supply).
+## 2.1 High-Level Block Diagram:
+<img width="1239" height="704" alt="Untitled Diagram" src="https://github.com/user-attachments/assets/cd138bb6-a67a-4c2a-98fb-6c54d7cce552" />
+
 
 ## Subsystem Breakdown: 
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
