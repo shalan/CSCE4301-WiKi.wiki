@@ -45,8 +45,7 @@ To initiate the process, the user will enter the required information into the l
 
 ## 2.1 High-Level Block Diagram: 
 
-<img width="690" height="789" alt="blockdiagram drawio (1)" src="https://github.com/user-attachments/assets/b54d306f-1dcf-427d-acaf-7e798a199e7a" />
-
+<img width="690" height="789" alt="image" src="https://github.com/user-attachments/assets/5548ff7b-a657-4ca3-aaab-827a7c1f8e17" />
 
 ## Subsystem Breakdown: 
 A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
