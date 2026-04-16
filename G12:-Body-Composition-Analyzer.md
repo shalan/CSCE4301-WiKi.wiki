@@ -4,7 +4,7 @@
 | ------------- | ------------- |
 | Mostafa Elshamy | [MoShamy](https://github.com/MoShamy) |
 | Ahmed Elkhodary | [aae121](https://github.com/aae121) |
-| Kareem Sayed | [kareems394](https://github.com/kareems395)|
+| Kareem Sayed | [kareems394](https://github.com/kareems394)|
 
 **Github Repo:** https://github.com/MoShamy/Body-Composition
 
