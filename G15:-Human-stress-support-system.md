@@ -1,4 +1,4 @@
-# Project Title: Human stress support system using PPG
+# Project Title: Human stress support system
 
 | Name  | GitHub |
 | ------------- | ------------- |
