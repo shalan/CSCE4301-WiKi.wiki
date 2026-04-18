@@ -47,8 +47,7 @@ to a smartphone terminal.
 
 ## 2.1 High-Level Block Diagram:
 
-<img width="1454" height="712" alt="image" src="https://github.com/user-attachments/assets/dad82d8b-0c7f-41ef-8630-50c61c35fde6" />
-
+<img width="1265" height="705" alt="image" src="https://github.com/user-attachments/assets/e9e26360-0139-4bbb-bef8-de10c3729056" />
 ## 2.2 Subsystem Breakdown
 
 ### 1. MAX30102 PPG Sensor 
