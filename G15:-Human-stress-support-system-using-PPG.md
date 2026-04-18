@@ -145,7 +145,7 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 | Team Member | Responsibilities |
 |-------------|-----------------|
-| **Ismaiel Sabet** | Hardware setup: AD8232 wiring, electrode interfacing, ADC configuration on PA0, power supply regulation, PCB/breadboard layout |
+| **Ismaiel Sabet** | Hardware setup: MAX30102 wiring, electrode interfacing, ADC configuration on PA0, power supply regulation, PCB/breadboard layout |
 | **Shaza Ali** | Firmware & DSP: ECG signal processing algorithm (DCP, R-peak detection, HRV stress classification), System Control Logic state machine, PWM LED breathing pattern (PB3) |
 | **Islam Abdeen** | Wireless & Integration: BLE UART communication (PA2), smartphone terminal setup, system integration testing, documentation and demo preparation |
 
@@ -161,8 +161,8 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | Milestone | Planned Date | 
 |-----------|-------------|
 | M1 — component procurement | Week 1 |
-| M2 — Hardware assembly: AD8232 + STM32 wiring | Week 2 | 
-| M3 — DSP module: R-peak detection working | Week 2 |
+| M2 — Hardware assembly: MAX30102 + STM32 wiring | Week 2 | 
+| M3 — DSP module implmentation | Week 2 |
 | M4 — Stress classification logic tested | Week 3 | 
 | M5 — LED breathing pattern implemented (PB3 PWM) | Week 3 | 
 | M6 — BLE UART event logging to smartphone terminal | Week 4 | 
