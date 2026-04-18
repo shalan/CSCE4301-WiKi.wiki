@@ -37,7 +37,9 @@ In addition to automation, the system provides users with remote control capabil
 * Multi-room extension by replicating the sensor/actuator setup across more than one room simultaneously
 
 # 2. System Architecture
-<img width="800" alt="Blank diagram-4" src="https://github.com/user-attachments/assets/705e28c2-2c23-4da4-805b-472e390bc572" />
+<img width="800" alt="Blank diagram-5" src="https://github.com/user-attachments/assets/51a6acde-c089-4e5a-a044-4c45c680f7a9" />
+
+
 
 
 ## 2.1 High-Level Block Diagram: 
