@@ -17,7 +17,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G12: Body Composition Analyzer](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Body-Composition-Analyzer)
 * [G13: Campus Noise Level Monitor](https://github.com/shalan/CSCE4301-WiKi/wiki/Campus-Noise-Level-Monitor)
 * [G14: Smart Food Freshness Monitor](https://github.com/shalan/CSCE4301-WiKi/wiki/G14:-Smart-Food-Freshness-Monitor)
-* [G15: Human stress support system using PPG](https://github.com/shalan/CSCE4301-WiKi/wiki/G15:-Human-stress-support-system-using-PPG)
+* [G15: Human stress support system](https://github.com/shalan/CSCE4301-WiKi/wiki/G15:-Human-stress-support-system)
 * [G16: Smart Parking Meter System](https://github.com/shalan/CSCE4301-WiKi/wiki/Child-Safety-Wearable-Device)
 * [G17: Smart Room Access & Occupancy Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Room-Access-&-Occupancy-Management-System)
 * [G18: Emergency Vehicle Traffic Preemption System](https://github.com/shalan/CSCE4301-WiKi/wiki/G18:-Emergency-Vehicle-Traffic-Preemption-System)
