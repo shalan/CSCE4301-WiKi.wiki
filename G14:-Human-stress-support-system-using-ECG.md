@@ -82,6 +82,13 @@ A generic BLE serial terminal app on the smartphone displays event logs streamed
 system, including stress detection events, mode transitions, and session metadata — providing
 human-readable visibility into system state.
 
+### 8. Power Supply Subsystem
+
+• MCP73831: A charge controller IC that handles one cell Lithium Polymer batteries using a 5V input from USB connections. The battery is charged safely with temperature control and overcharge prevention features, thus enabling convenient charging from any available USB port.
+
+• 3.7V LiPo Cell: Provides the energy for the circuit. A small-sized 500-1000 mAh LiPo battery provides many hours of usage time, depending on the overall power consumption of the system.
+
+• MCP1700 Voltage Regulator: Converts the LiPo battery voltage (between 3.0V to 4.2V) to 3.3V DC power. This DC power rail supplies all devices in the system, from microcontrollers, sensors, Bluetooth module, and indicator LEDs. Voltage regulation is essential to ensure accurate measurements using ADC and I2C communication between devices.
 
 
 
