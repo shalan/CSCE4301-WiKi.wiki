@@ -16,12 +16,7 @@ Stress is one of the most pervasive health challenges in academic and profession
 invisible to the surrounding system. Most people only recognize they are stressed after the fact that performance has already 
 degraded or focus has slipped.
 
-This project presents a wearable, real-time stress detection system that monitors a user's
-electrocardiogram (ECG) signal to identify physiological stress and respond with guided
-biofeedback. The system captures cardiac electrical activity through the ECG sensor,
-digitizes it, and applies signal processing algorithms to extract heart rate variability 
-(HRV) features correlated with stress.
-
+The system uses the sensor MAX30102 (a photoplethysmography sensor) to capture pulse waveforms from the fingertip or wrist. These signals are then processed on the STM32L432KC (an embedded microcontroller) to extract Heart rate variablity features that are correlated with stress. 
 The system was built to demonstrate a low-power, low-cost embedded health-monitoring pipeline
 that bridges biosignal acquisition, real-time DSP, behavioral feedback, and wireless
 communication, all running on a single microcontroller with BLE event logging
@@ -32,12 +27,13 @@ to a smartphone terminal.
 ### Project Objectives & Scope
 
 ### Minimum Viable Product (MVP)
-- Acquire a clean ECG signal from the AD8232 electrodes attached to the user 
-- Sample the analog ECG signal through the ADC on pin PA0 of the STM32L432KC
-- Apply DCP signal processing to detect stress indicators from the raw waveform
+- Acquire a clean PPG signal using the MAX30102 sensor
+- Interface the sensor with STM32L432KC via I2C 
+- Apply DSP signal processing to detect pulse peaks and compute inter-beat intervals 
 - Implement system control logic: if stressed → enable Breathing Mode; else → Monitor
 - Drive a breathing guide LED (PB3) with a dimming/pulsing pattern when stress is detected
 - Transmit event logs wirelessly via BLE Bluetooth Module over UART (PA2) to a smartphone terminal
+- Power the full system from a regulated 3.7V LiPo battery with onboard LDO regulation to 3.3V
 
 ### Stretch Goals
 - Implement adaptive thresholding for stress detection to personalize sensitivity per user
@@ -55,21 +51,14 @@ to a smartphone terminal.
 
 ## 2.2 Subsystem Breakdown
 
-### 1. AD8232 ECG Electrodes (Input — Analog Front End)
-The AD8232 is a single-lead ECG signal conditioning module. It filters, amplifies, and buffers
-the millivolt-level differential signal from electrodes placed on the user's body, outputting
-a clean analog voltage suitable for ADC conversion. This is the physical entry point for all
-biometric data in the system.
+### 1. MAX30102 PPG Sensor 
+MAX30102 is a PPG sensor with high level of integration used for applications involving heart rate and blood oxygen measurements. The operation principle of MAX30102 sensor is based on illumination of biological tissue using red and infrared light sources and detecting light absorption or reflection from the blood vessels. The optical signal generated in such way changes periodically depending on the heart activity.
 
-### 2. Analog-to-Digital Converter — PA0 (Capture & Convert)
-The STM32L432KC's onboard 12-bit ADC, configured on pin PA0, samples the conditioned ECG
-analog voltage at a sufficient rate (typically 250–500 Hz) to capture cardiac waveform features.
-The digitized samples are fed directly into the signal processing pipeline.
+### 2. I²C Interface — PB6/PB7 (Capture & Convert)
+The I2C module of the STM32L432KC microcontroller fetches the PPG signal samples from the MAX30102 sensor at the appropriate frequency (usually 100 to 200 Hz, to reliably extract HRV).
 
-### 3. DCP: ECG Signal Processing (Detect Stress)
-This software module implements the core DSP logic — including filtering, R-peak detection,
-RR-interval extraction, and HRV-based stress classification. It operates on the ADC sample
-stream and outputs a binary or scaled stress indicator to the System Control Logic.
+### 3. DSP: PPG Signal Processing (Detect Stress)
+The processing flow of PPG data in this software component is done in a systematic manner; starting from bandpass filtering for extracting the pulse wave, followed by peak detection for identifying every heart beat, inter-beat interval calculation, and HRV feature analysis.
 
 ### 4. System Control Logic (Decision & Coordination)
 Acting as the system's central state machine, this module interprets the stress classification
