@@ -1,4 +1,4 @@
-# Project Title: Human stress support system using ECG
+# Project Title: Human stress support system using PPG
 
 | Name  | GitHub |
 | ------------- | ------------- |
