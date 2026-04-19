@@ -8,7 +8,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G3: Smart Medication Dispenser](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Medication-System)
 * [G4: Smart Delivery Box Lock & Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Smart-Delivery-Box-Lock-&-Monitoring-System)
 * [G5: Smart Package Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Smart-Package-Tracker)
-* [G6: Guest Comfort Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Smart-Home-Control-System)
+* [G6: Smart Home Control System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Smart-Home-Control-System)
 * [G7: Smart Trash Bin](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Smart-Trash-Bin)
 * [[G8: Smart Doorbell]]
 * [G9: Smart Cane Obstacle Detection](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Cane-Obstacle-Detection)
