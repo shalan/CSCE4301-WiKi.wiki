@@ -1,4 +1,4 @@
-# Project Title: Smart Trash Bin
+# Project Title: Smart Parking Lot Monitoring System
 
 | Name  | GitHub
 | ------------- | ------------- |
@@ -12,6 +12,7 @@
 
 ## Abstract / Elevator Pitch: 
 Finding a parking spot is a daily frustration — drivers waste time circling lots with no idea which slots are actually free. The Smart Parking Slot Monitoring System eliminates that problem by giving real-time, per-slot occupancy visibility to both on-site drivers and remote users.
+
 Each parking slot is equipped with an HC-SR04 ultrasonic sensor connected to an ESP32 microcontroller. When a vehicle pulls in or leaves, the system detects the change automatically and within one second updates three outputs: a red/green LED directly above the slot, an LED matrix display showing the total free-slot count for the lane, and a live web dashboard accessible from any browser. 
 
 The result is a fully automated, wireless, low-cost alternative to manual monitoring and expensive commercial systems — built from off-the-shelf embedded components.
