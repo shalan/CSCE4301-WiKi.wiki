@@ -44,7 +44,7 @@ Stretch Goals:
  
 ## 2.1 High-Level Block Diagram
  
-![noise_monitor_v2_block_diagram](https://github.com/user-attachments/assets/4ca6180a-31b4-4846-8a33-ee25ff556833)
+![<img width="2240" height="1910" alt="Gemini_Generated_Image_tizglmtizglmtizg" src="https://github.com/user-attachments/assets/4f23f040-d0dc-49f9-9d7c-cb4a5c43b266" />)
  
 ## Subsystem Breakdown
  
