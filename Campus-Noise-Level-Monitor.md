@@ -73,7 +73,7 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | Component | Role | Interface | Source | Image |
 |---|---|---|---|---|
 | TM4C123 LaunchPad | Main MCU | — | CSCE workshop | <img width="203" height="248" alt="image" src="https://github.com/user-attachments/assets/725b2bb9-d85e-4269-b9e3-c77dc6ca169a" /> |
-| I2C MEMS Microphone | Digital sound input | I2C / PB2-PB3 | RAM Electronics | |
+| I2C MEMS Microphone | Digital sound input | I2C / PB2-PB3 | RAM Electronics | <img width="248" height="203" alt="images" src="https://github.com/user-attachments/assets/9857cb4b-6650-4253-9b56-1dc081cd5454" />|
 | LCD 16x2 with I2C backpack | Live noise display | I2C / PB2-PB3 | RAM / Makers Electronics | <img width="230" height="219" alt="image" src="https://github.com/user-attachments/assets/44cd74f0-87ba-4862-8b82-af7ff2ab018b" /> |
 | Passive buzzer | Audio alert | GPIO / PB6 | CSCE workshop | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/fdd10dc0-75aa-4168-a10a-533b8725e8f1" /> |
 | Push-button | Preset cycling | GPIO / PE0 | CSCE workshop | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/155f4c35-af89-4910-86d9-7d3fb9f207a5" /> |
@@ -192,7 +192,7 @@ Link to your GitHub/GitLab repo.
  
 ## 8.4 Status Log
  
-> **Apr 15, 2026** — ???
+> **Apr 15, 2026** — Wiki updated with approved project.
  
 ## 8.5 References
  
