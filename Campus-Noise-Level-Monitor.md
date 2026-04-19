@@ -43,9 +43,9 @@ Stretch Goals:
 # 2. System Architecture
  
 ## 2.1 High-Level Block Diagram
- 
-<img width="2240" height="1910" alt="Gemini_Generated_Image_tizglmtizglmtizg(1)" src="https://github.com/user-attachments/assets/7a27e556-00dc-4b30-9652-43ac568a9fe7" />
+<img width="900" height="900" alt="diagram(1)" src="https://github.com/user-attachments/assets/01a5b348-1ca3-4dc1-9eec-c5f7e47998d6" />
 
+ 
  
 ## Subsystem Breakdown
  
