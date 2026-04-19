@@ -193,8 +193,8 @@ Link to your GitHub/GitLab repo.
  
 ## 8.4 Status Log
  
-> **Apr 15, 2026** — Wiki updated with approved project.
- 
+> **Apr 15, 2026** — Wiki updated with approved project. Presentation: https://docs.google.com/presentation/d/1Bp51xtSQBhGDpbUQz03P9EboGRE0YMuLird6C0a72dQ/edit?usp=sharing
+
 ## 8.5 References
  
 Links to datasheets, tutorials, academic papers, and course materials used during development.
