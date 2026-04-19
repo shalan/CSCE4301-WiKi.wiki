@@ -14,7 +14,7 @@
 ## Abstract / Elevator Pitch: 
 Walking into a poorly lit, stuffy, cold, or hot Room is a common experience, especially if we forgot to open the windows or adjust the thermometer. Adjusting lights, temperature, and air quality manually can be inconvenient and it takes time to come into effect. Despite the rise of smart homes, many solutions either require constant manual control or are overly complex and expensive for simple everyday needs.
 
-We propose a Presence-Aware Home Management System, which aims to solve this problem by creating a smart, responsive environment that automatically adapts to human presence. As soon as someone enters the apartment, the system welcomes them, turns on the lights, improves air freshness, and adjusts the room temperature to create an inviting atmosphere. When the space is no longer occupied, the system intelligently powers down devices to conserve energy and maintain efficiency.
+We propose a Presence-Aware Home Control System, which aims to solve this problem by creating a smart, responsive environment that automatically adapts to human presence. As soon as someone enters the apartment, the system welcomes them, turns on the lights, improves air freshness, and adjusts the room temperature to create an inviting atmosphere. When the space is no longer occupied, the system intelligently powers down devices to conserve energy and maintain efficiency.
 
 In addition to automation, the system provides users with remote control capabilities through a mobile connection, allowing them to prepare their home environment before arrival. By combining comfort, convenience, and energy efficiency into one integrated solution, this project demonstrates a practical and user-friendly approach to smart living.
 
