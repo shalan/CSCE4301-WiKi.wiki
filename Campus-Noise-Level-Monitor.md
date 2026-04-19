@@ -44,7 +44,8 @@ Stretch Goals:
  
 ## 2.1 High-Level Block Diagram
  
-![<img width="2240" height="1910" alt="Gemini_Generated_Image_tizglmtizglmtizg" src="https://github.com/user-attachments/assets/4f23f040-d0dc-49f9-9d7c-cb4a5c43b266" />)
+<img width="2240" height="1910" alt="Gemini_Generated_Image_tizglmtizglmtizg(1)" src="https://github.com/user-attachments/assets/7a27e556-00dc-4b30-9652-43ac568a9fe7" />
+
  
 ## Subsystem Breakdown
  
