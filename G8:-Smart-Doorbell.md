@@ -53,7 +53,13 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 
 **Web server & dashboard** — runs on Core 0 continuously, independent of the inference pipeline on Core 1. Serves the labeled visitor photo, timestamp, and audio clip to any browser on the local network. Also exposes a face enrollment endpoint for adding new known faces.
 
+<details>
+  <summary>Final presentation Section </summary>
+ 
+[Presenetation 1- Embedded systems.pdf](https://github.com/user-attachments/files/26911947/Presenetation.1-.Embedded.systems.pdf)
 
+</details>
+ 
 # 3. Hardware Design
 
 ## Component Selection:
