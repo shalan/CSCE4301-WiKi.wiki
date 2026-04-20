@@ -35,32 +35,71 @@ We propose a **Presence-Aware Home Control System** that automatically manages t
 * Multi-room extension by replicating the sensor/actuator setup across more than one room simultaneously
 
 # 2. System Architecture
-<img width="800" alt="Blank diagram-5" src="https://github.com/user-attachments/assets/51a6acde-c089-4e5a-a044-4c45c680f7a9" />
-
-
 
 
 ## 2.1 High-Level Block Diagram: 
 
 A visual representation of the entire system (inputs, processing, outputs, and power supply).
+<img width="800" alt="Blank diagram-5" src="https://github.com/user-attachments/assets/51a6acde-c089-4e5a-a044-4c45c680f7a9" />
 
-## Subsystem Breakdown: 
-The system is built around five interconnected subsystems that work together to create an automated guest comfort experience.
 
-**The sensing subsystem** consists of a PIR/IR break-beam sensor at the entrance to monitor guest entry and exit, a temperature sensor, a humidity sensor, and a light sensor. These sensors continuously sample the environment and forward their readings to the MCU for processing.
+## 2.2 Subsystem Breakdown: 
 
-**The processing subsystem** is the MCU, which acts as the brain of the entire system. Upon receiving sensor data, it runs several layers of logic: an occupancy counter that tracks the number of guests entering and leaving the room, threshold-based control that compares sensor readings against predefined values to determine which actuators need to be triggered, event-based triggers that fire specific actions such as a welcome greeting when the first guest arrives or a goodbye message when the last guest leaves, and a continuous feedback loop that keeps re-reading sensors after actuators fire to ensure the environment stays within the desired comfort range.
-
-**The actuation subsystem** consists of four actuators: a fan or AC unit for temperature regulation, an air atomizer for humidity control, LED lights for ambient lighting, and a speaker for audio greetings. Each actuator is driven by the MCU and activated only when its corresponding condition is met.
-
-**The wireless communication subsystem** is a WiFi/Bluetooth module that connects bidirectionally to the MCU, allowing a remote application to send manual override commands such as pre-cooling the room before guests arrive, while simultaneously receiving live system status updates.
-
-Finally, **the power subsystem** provides a regulated 3.3V supply to the MCU, which in turn distributes power to all other components in the system.
 
 
 # 3. Hardware Design
 
 ## Component Selection:
+IR Beam Break
+<img width="259" height="194" alt="image" src="https://github.com/user-attachments/assets/2b2a5824-3444-42d6-88d1-c218469ebc7e" />
+
+PIR Sensor
+<img width="186" height="208" alt="image" src="https://github.com/user-attachments/assets/2e6a8707-6fcb-48dc-8974-1e86c878083c" />
+
+
+
+DHT22
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/9ef561bd-da59-481d-ae6e-6015d9c02e74" />
+
+
+Photo Resistor LDR
+<img width="231" height="263" alt="image" src="https://github.com/user-attachments/assets/3a55637e-7291-406e-91d2-7161bf7b1de8" />
+
+ESP32 (Connectivity)
+<img width="186" height="211" alt="image" src="https://github.com/user-attachments/assets/7f771abe-5382-4a97-8ff3-de2df47c58dc" />
+
+
+STM32 (Might Use it)
+<img width="186" height="208" alt="image" src="https://github.com/user-attachments/assets/adab3b6d-8c9e-4b2f-92c8-2c3a6d031b62" />
+
+
+Power
+<img width="231" height="262" alt="image" src="https://github.com/user-attachments/assets/9b7e70c3-8e3b-43a1-b760-45845e0c7a54" />
+
+
+Relay Module
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/2877220f-5695-472b-afa2-0c5d2458f46f" />
+
+
+TSOP382 IR Emitter
+<img width="300" height="171" alt="image" src="https://github.com/user-attachments/assets/722a1c49-76c6-41ce-bca6-33b7e136c55c" />
+
+
+TSAL6200
+<img width="640" height="640" alt="image" src="https://github.com/user-attachments/assets/a51820d9-2526-4687-b704-e6c353ddf801" />
+
+
+Ultrasonic Atomizer
+<img width="600" height="462" alt="image" src="https://github.com/user-attachments/assets/609d8438-f879-4a92-b6e9-7fc163c32e6e" />
+
+
+DFPlayer Mini
+<img width="819" height="727" alt="image" src="https://github.com/user-attachments/assets/c78f11f1-f04d-4584-8bce-ffba032eec9c" />
+
+
+Power Strip for a the Lights
+<img width="322" height="156" alt="image" src="https://github.com/user-attachments/assets/11e60cd5-86fb-4eec-a6ef-3ae07364ce26" />
+
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
