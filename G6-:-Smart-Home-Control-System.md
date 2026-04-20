@@ -16,17 +16,28 @@ Walking into a poorly lit, stuffy, cold, or hot room is a common experience, esp
  
 We propose a **Presence-Aware Home Control System** that automatically manages the ambience of a space based on occupancy and environmental conditions, with remote control for effects that take time. As soon as someone enters, the system welcomes them, turns on the lights, and activates the air atomizer. When the space is vacated, the system automatically powers down all actuators to conserve energy. Users can also remotely pre-configure the environment(especially temperature) before arrival via a WiFi-connected mobile interface.
 
-## Project Objectives & Scope: 
-**Minimum Viable Product (MVP):**
-* Detect human presence using sensors
-* Automatically turn on lights when someone enters
-* Play a welcome message/music through a speaker
-* Activate an air freshener system upon entry
-* Count the number of people entering and leaving the room
-* Automatically turn off lights, speaker, and air freshener when the room is empty
-* Remote control via Wi-Fi to allow users to set the environment before arriving.
-* mobile app interface for user-friendly control
+## Project Objectives & Scope
 
+### Minimum Viable Product (MVP)
+- Detect human presence using sensors
+- Automatically turn on lights when someone enters
+- Play a welcome message/music through a speaker
+- Activate an air freshener system upon entry
+- Count the number of people entering and leaving the room
+- Automatically turn off lights, speaker, and air freshener when the room is empty
+- Remote control via Wi-Fi to allow users to set the environment before arriving
+- Mobile app interface for user-friendly control
+
+### Functional Requirements
+| # | Requirement | Description |
+|---|-------------|-------------|
+| FR-1 | Presence Detection | Detect guest entry/exit and maintain an accurate room occupancy count |
+| FR-2 | Automated Lighting | Turn on LED/Desk Lamp when occupied and dim; turn off when empty |
+| FR-3 | Climate Control(stretch goal) | Activate AC remotely and report temperature readings from DHT22 |
+| FR-4 | Air Quality Control | Activate air atomizer based on occupancy or user command; deactivate when room is empty |
+| FR-5 | Audio Feedback | Play welcome sound or music on first entry |
+| FR-6 | Remote Control | Allow user to send manual override commands and receive live status updates via WiFi/MQTT |
+| FR-7 | Auto Shutdown | Power down all actuators automatically when room is unoccupied |
 
 
 **Stretch Goals:**
@@ -66,6 +77,8 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 | Ultrasonic Atomizer | <img width="150" alt="Ultrasonic Atomizer" src="https://github.com/user-attachments/assets/609d8438-f879-4a92-b6e9-7fc163c32e6e" /> | Actuator | Scent and humidity control |
 | DFPlayer Mini | <img width="150" alt="DFPlayer Mini" src="https://github.com/user-attachments/assets/c78f11f1-f04d-4584-8bce-ffba032eec9c" /> | Actuator | Welcome/goodbye audio playback via MicroSD |
 | Power Strip | <img width="150" alt="Power Strip" src="https://github.com/user-attachments/assets/11e60cd5-86fb-4eec-a6ef-3ae07364ce26" /> | Actuator | Relay-switched lighting load |
+
+
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
 
@@ -120,45 +133,44 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | Omar Saqr | System Architecture, Timeline|
 | Farida Bey | System Architcture, Project Proposal|
 ## 7.2 Timeline: 
-
 ## Milestones
 
-
-### April 14 (Milestone 1 — Team Formation)
-- Formed team of three: Mostafa Gaafar, Omar Saqr, and Farida
+### April 14 — Milestone 1 (Team Formation)
+- Formed team of three: Mostafa Gaafar, Omar Mokhtar, and Farida Bey
 - Decided on project idea: Presence-Aware Guest Comfort Management System
 - Submitted team formation through the wiki page
 
-### April 15 (Milestone 2 — Proposal Presentation)
-- Deliver in-class proposal presentation
-- Prepare hardware/software block diagram
-- Refine the proposal according to comments and feedback
+### April 15 — Milestone 2 (Proposal Presentation)
+- Delivered in-class proposal presentation
+- Prepared hardware/software block diagram
+- Refined proposal according to comments and feedback
 
-### April 20 (Checkpoint A)
-- Finalize problem statement and proposed solution
-- Prepare component list
+### April 20 — Checkpoint A
+- Finalize problem statement & proposed solution
+- Prepare component list and confirm sourcing
 - Define functional and non-functional requirements
 
-### April 29 (Milestone 3)
-- Implement guest presence detection
-- Implement ultrasonic mist maker for air freshening
-- Implement LED lighting control
-- Implement temperature regulation using sensors and fan
+### April 29 — Milestone 3
+- Implement guest presence detection (IR beams)
+- Implement ultrasonic mist maker control
+- Implement LED lighting control via relay
+- Implement DFPlayer speaker for greeting
+- Implement temperature regulation using DHT22 and AC IR emitter
 
-### May 6 (Checkpoint B)
-- Add humidity sensing to regulate mist maker output
-- Implement speaker for guest greeting
+### May 6 — Checkpoint B
+- Add humidity sensing to regulate mist output
+- Implement temperature regulation using DHT22 and AC IR emitter
 - Implement people counter with entry/exit logic
+- Report integration status; run scenario tests & power check
 
-### May 13 (Milestone 4)
-- Add Bluetooth remote control
-- Allow users to remotely adjust environment before arrival
-- Develop a simple mobile app interface for remote control
+### May 13 — Milestone 4
+- Add WiFi remote control; allow pre-arrival environment adjustment
+- Finalize mobile app interface and complete wiki & final presentation
 
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
-Link to your GitHub/GitLab repo.
+**Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
 
 ## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
