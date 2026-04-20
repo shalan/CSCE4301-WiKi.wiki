@@ -1,4 +1,4 @@
-# Child Safety Wearable Device
+# Smart Vehicle Tracker
 
 | Name  | GitHub
 | ------------- | ------------- |
@@ -6,7 +6,7 @@
 | Ismail Dahshan | [ismaileldahshan1](https://github.com/ismaileldahshan1) |
 | Amr Eid | [GH_UID2](https://github.com/UID2) |
 
-**Github Repo:** https://github.com/YoussefIbrahim03/Child-Wearable-Safety-Device.git
+**Github Repo:** https://github.com/YoussefIbrahim03/Smart-Vehicle-Tracker
 
 # 1. The Proposal
 
