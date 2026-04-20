@@ -40,7 +40,7 @@ Stretch Goals:
 
 
 Hardware Architecture connections:
-<img width="1440" height="1102" alt="image" src="https://github.com/user-attachments/assets/06d1d388-19c3-4af1-a350-ab2b01223066" />
+<img width="941" height="471" alt="image" src="https://github.com/user-attachments/assets/6b787253-20fb-4e82-bced-f4becd6f5b87" />
 
 ## Subsystem Breakdown: 
 
