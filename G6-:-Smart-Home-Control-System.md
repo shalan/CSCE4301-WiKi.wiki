@@ -45,62 +45,27 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 
 ## 2.2 Subsystem Breakdown: 
 
-
-
 # 3. Hardware Design
 
-## Component Selection:
-IR Beam Break
-<img width="259" height="194" alt="image" src="https://github.com/user-attachments/assets/2b2a5824-3444-42d6-88d1-c218469ebc7e" />
+## Component Selection
 
-PIR Sensor
-<img width="186" height="208" alt="image" src="https://github.com/user-attachments/assets/2e6a8707-6fcb-48dc-8974-1e86c878083c" />
+> Sourcing will be through **RAM Electronics** and the **CSCE department** primarily.
 
-
-
-DHT22
-<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/9ef561bd-da59-481d-ae6e-6015d9c02e74" />
-
-
-Photo Resistor LDR
-<img width="231" height="263" alt="image" src="https://github.com/user-attachments/assets/3a55637e-7291-406e-91d2-7161bf7b1de8" />
-
-ESP32 (Connectivity)
-<img width="186" height="211" alt="image" src="https://github.com/user-attachments/assets/7f771abe-5382-4a97-8ff3-de2df47c58dc" />
-
-
-STM32 (Might Use it)
-<img width="186" height="208" alt="image" src="https://github.com/user-attachments/assets/adab3b6d-8c9e-4b2f-92c8-2c3a6d031b62" />
-
-
-Power
-<img width="231" height="262" alt="image" src="https://github.com/user-attachments/assets/9b7e70c3-8e3b-43a1-b760-45845e0c7a54" />
-
-
-Relay Module
-<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/2877220f-5695-472b-afa2-0c5d2458f46f" />
-
-
-TSOP382 IR Emitter
-<img width="300" height="171" alt="image" src="https://github.com/user-attachments/assets/722a1c49-76c6-41ce-bca6-33b7e136c55c" />
-
-
-TSAL6200
-<img width="640" height="640" alt="image" src="https://github.com/user-attachments/assets/a51820d9-2526-4687-b704-e6c353ddf801" />
-
-
-Ultrasonic Atomizer
-<img width="600" height="462" alt="image" src="https://github.com/user-attachments/assets/609d8438-f879-4a92-b6e9-7fc163c32e6e" />
-
-
-DFPlayer Mini
-<img width="819" height="727" alt="image" src="https://github.com/user-attachments/assets/c78f11f1-f04d-4584-8bce-ffba032eec9c" />
-
-
-Power Strip for a the Lights
-<img width="322" height="156" alt="image" src="https://github.com/user-attachments/assets/11e60cd5-86fb-4eec-a6ef-3ae07364ce26" />
-
-
+| Component | Image | Category | Purpose |
+|-----------|-------|----------|---------|
+| IR Beam Break | <img width="150" alt="IR Beam Break" src="https://github.com/user-attachments/assets/2b2a5824-3444-42d6-88d1-c218469ebc7e" /> | Sensor | Detect entry/exit direction, count occupants |
+| PIR Sensor | <img width="150" alt="PIR Sensor" src="https://github.com/user-attachments/assets/2e6a8707-6fcb-48dc-8974-1e86c878083c" /> | Sensor | Supplementary presence detection |
+| DHT22 | <img width="150" alt="DHT22" src="https://github.com/user-attachments/assets/9ef561bd-da59-481d-ae6e-6015d9c02e74" /> | Sensor | Monitor ambient temperature and humidity |
+| Photo Resistor LDR | <img width="150" alt="LDR" src="https://github.com/user-attachments/assets/3a55637e-7291-406e-91d2-7161bf7b1de8" /> | Sensor | Measure ambient brightness |
+| ESP32 | <img width="150" alt="ESP32" src="https://github.com/user-attachments/assets/7f771abe-5382-4a97-8ff3-de2df47c58dc" /> | Processing | Run all logic, FreeRTOS tasks, WiFi/MQTT |
+| STM32 *(if needed)* | <img width="150" alt="STM32" src="https://github.com/user-attachments/assets/adab3b6d-8c9e-4b2f-92c8-2c3a6d031b62" /> | Processing | Secondary MCU for distributed control |
+| PowerBank | <img width="150" alt="PowerBank" src="https://github.com/user-attachments/assets/9b7e70c3-8e3b-43a1-b760-45845e0c7a54" /> | Power | 5V supply for ESP32 and logic |
+| Relay Module | <img width="150" alt="Relay Module" src="https://github.com/user-attachments/assets/2877220f-5695-472b-afa2-0c5d2458f46f" /> | Actuator | Switch lights and mist maker |
+| TSOP382 IR Receiver | <img width="150" alt="TSOP382" src="https://github.com/user-attachments/assets/722a1c49-76c6-41ce-bca6-33b7e136c55c" /> | Actuator | Receive IR signals |
+| TSAL6200 IR Emitter | <img width="150" alt="TSAL6200" src="https://github.com/user-attachments/assets/a51820d9-2526-4687-b704-e6c353ddf801" /> | Actuator | Send IR commands to AC unit |
+| Ultrasonic Atomizer | <img width="150" alt="Ultrasonic Atomizer" src="https://github.com/user-attachments/assets/609d8438-f879-4a92-b6e9-7fc163c32e6e" /> | Actuator | Scent and humidity control |
+| DFPlayer Mini | <img width="150" alt="DFPlayer Mini" src="https://github.com/user-attachments/assets/c78f11f1-f04d-4584-8bce-ffba032eec9c" /> | Actuator | Welcome/goodbye audio playback via MicroSD |
+| Power Strip | <img width="150" alt="Power Strip" src="https://github.com/user-attachments/assets/11e60cd5-86fb-4eec-a6ef-3ae07364ce26" /> | Actuator | Relay-switched lighting load |
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
 
