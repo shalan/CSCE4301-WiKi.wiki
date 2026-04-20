@@ -56,7 +56,7 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 <details>
   <summary>Final presentation Section </summary>
  
-[Presenetation 1- Embedded systems.pdf](https://github.com/user-attachments/files/26911947/Presenetation.1-.Embedded.systems.pdf)
+[Presentation 1- Embedded systems.pdf](https://github.com/user-attachments/files/26911947/Presenetation.1-.Embedded.systems.pdf)
 
 </details>
  
