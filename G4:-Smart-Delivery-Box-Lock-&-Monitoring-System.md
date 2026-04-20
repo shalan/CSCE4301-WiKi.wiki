@@ -59,16 +59,21 @@ Link to Product: https://www.iparcelbox.com/product/iparcelbox-large/
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-
 ![High level block diagram](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/block_diagram_updated.png?raw=true)
 
-## 2.2 Flowchart: 
+<!-- ## 2.2 Flowchart: 
 
-![Flowchart](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/flowchart.png?raw=true)
+![Flowchart](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/flowchart.png?raw=true) -->
+
+
 
 ## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
 
+The system is organized around a single ESP32-CAM, which serves as the central embedded controller and integrates the sensing, communication, and access-control functions. On the input side, the ESP32-CAM interfaces with a push button, an RTC module over I2C, and a keypad through GPIO. The push button acts as the event trigger for visitor detection, causing the ESP32-CAM to capture an image using its onboard camera. The RTC provides the current date and time so that each captured image and access event can be associated with an accurate timestamp. The keypad provides a local user input path for PIN-based access when remote control is not used.
+
+The wireless communication subsystem supports both primary remote connectivity and local fallback control. Under normal operation, the ESP32-CAM communicates with a cloud server over Wi-Fi/HTTP. After a trigger event, the ESP32-CAM uploads the captured image and its timestamp to the cloud server, which then makes this information available to the mobile application. The mobile application also sends user commands, such as lock and unlock requests, to the cloud server, which forwards them to the ESP32-CAM. In addition to this cloud-based path, the system includes a Bluetooth fallback link between the mobile application and the ESP32-CAM. This allows direct local control if internet connectivity is unavailable while the user remains within Bluetooth range.
+
+The access-control and actuation subsystem is implemented directly on the ESP32-CAM. When a valid unlock request is received either from the cloud-connected mobile application, the Bluetooth link, or the keypad after successful PIN verification, the ESP32-CAM drives the electric latch through a GPIO-controlled output stage to unlock or lock the delivery box door. The ESP32-CAM also enforces local control logic such as relocking after a predefined timeout. The status indication subsystem consists of an LED and a buzzer, both controlled by the ESP32-CAM through GPIO. The LED provides continuous visual feedback on the current lock state, while the buzzer provides audible feedback during lock and unlock operations. Overall, the architecture consolidates event triggering, image acquisition, timestamping, cloud communication, local backup communication, and physical lock control into a single embedded platform.
 
 # 3. Hardware Design
 
