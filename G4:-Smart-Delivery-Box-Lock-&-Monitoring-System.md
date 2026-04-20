@@ -85,29 +85,29 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 
 # 4. Software Implementation
 
-## 4.1 Functional Requirements: 
-1. The system shall be able to detect the presence of a person at the door using a PIR motion sensor peripheral connected to the ESP32-CAM.
-2. The ESP32-CAM shall capture one or more images when motion is detected.
-3. The ESP32-CAM shall transmit captured images to the user over Wi-Fi.
-4. The system shall be able to timestamp captured images using an RTC peripheral interfaced with the STM32.
-5. The user shall be able to view captured images through a mobile application.
-6. The user shall be able to send a control signal over Wi-Fi to the ESP32-CAM to open or close the delivery box.
-7. The ESP32-CAM shall communicate with the STM32 over UART to transmit lock and unlock commands.
-8. The STM32 shall control one or more servo motors to open and close the delivery box.
-9. The STM32 shall automatically relock the delivery box after a predefined time interval.
-10. The STM32 shall control a buzzer peripheral that activates while the delivery box is in the unlocked state.
-11. The STM32 shall control an LED peripheral that indicates system status, where:
+## 4.1 Functional Requirements:
+
+1. The system shall be able to detect the presence of a delivery person at the door using a button peripheral connected to the ESP32-CAM.
+2. The ESP32-CAM shall capture one or more images when the button is pressed.
+3. The ESP32-CAM shall transmit captured images to a cloud server over Wi-Fi.
+4. The system shall be able to timestamp captured images using an RTC peripheral interfaced with the ESP32-CAM.
+5. The cloud server shall transmit captured images and event data to the mobile application.
+6. The user shall be able to view captured images through a mobile application.
+7. The user shall be able to send a control signal over Wi-Fi from the mobile application through the cloud server to the ESP32-CAM to open or close the delivery box.
+8. The user shall also be able to send a backup control signal directly to the ESP32-CAM using Bluetooth through the mobile application to open or close the delivery box.
+9. The ESP32-CAM shall control an electric latch to lock and unlock the delivery box.
+10. The ESP32-CAM shall automatically relock the delivery box after a predefined time interval.
+11. The ESP32-CAM shall control a buzzer peripheral that activates while the delivery box is in the unlocked state.
+12. The ESP32-CAM shall control an LED peripheral that indicates system status, where:
+
 * green indicates the box is unlocked
 * red indicates the box is locked
-12. The user shall be able to set a PIN through the mobile application via the ESP32-CAM.
-13. The STM32 shall interface with a keypad peripheral to receive user PIN input.
-14. The STM32 shall verify the entered PIN and unlock the delivery box only if the PIN is correct.
-15. The system shall be able to maintain a timestamped record of captured images and delivery box access events on the mobile application.
-16. The system shall be able to indicate the current lock status (locked/unlocked) to the user via the mobile application through the ESP32-CAM.
 
-
-
-
+13. The user shall be able to set a PIN through the mobile application via the cloud server and the ESP32-CAM.
+14. The ESP32-CAM shall interface with a keypad peripheral to receive user PIN input.
+15. The ESP32-CAM shall verify the entered PIN and unlock the delivery box only if the PIN is correct.
+16. The system shall be able to maintain a timestamped record of captured images and delivery box access events on the mobile application through the cloud server.
+17. The system shall be able to indicate the current lock status (locked/unlocked) to the user via the mobile application through the cloud server and the ESP32-CAM.
 
 ## 4.2 Software Architecture: 
 Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
