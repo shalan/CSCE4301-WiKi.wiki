@@ -42,7 +42,7 @@ The device complements the white cane rather than replacing it. The cane handles
  
 ## 2.1 High-Level Block Diagram
  
-<img width="960" height="640" alt="block-diagram" src="https://github.com/user-attachments/assets/454487a7-455e-46d2-ba76-811a1702a510" />
+<img width="1920" height="1080" alt="Image" src="https://github.com/user-attachments/assets/584831ab-7eda-4b44-a69e-7e36f3d8f3a5" />
  
 The system is organized into three stages:
 
