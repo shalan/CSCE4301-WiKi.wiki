@@ -9,6 +9,8 @@
 
 **Github Repo:** https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System
 
+**Propsal Slides**: https://docs.google.com/presentation/d/1eLvIkONmYr2NY5PZvl5hPXKz1PDDI2tfJN_-Vr4RIww/edit?usp=sharing
+
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
