@@ -8,6 +8,42 @@
 
 
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
+## Table of Contents
+
+1. [The Proposal](#1-the-proposal)
+   - [Abstract / Elevator Pitch](#abstract--elevator-pitch)
+   - [Project Objectives & Scope](#project-objectives--scope)
+   - [Minimum Viable Product (MVP)](#minimum-viable-product-mvp)
+   - [Functional Requirements](#functional-requirements)
+2. [System Architecture](#2-system-architecture)
+   - [High-Level Block Diagram](#21-high-level-block-diagram)
+   - [System Visualization:](#22-system-visualization)
+   - [Subsystem Breakdown](#23-subsystem-breakdown)
+3. [Hardware Design](#3-hardware-design)
+   - [Component Selection](#component-selection)
+   - [Schematics & Wiring](#schematics--wiring)
+   - [Bill of Materials (BOM)](#bill-of-materials-bom)
+   - [Power Budget](#power-budget)
+4. [Software Implementation](#4-software-implementation)
+   - [Software Architecture](#41-software-architecture)
+   - [Flowcharts & State Machines](#42-flowcharts--state-machines)
+   - [Key Algorithms](#43-key-algorithms)
+   - [Development Environment](#44-development-environment)
+5. [Testing, Validation & Debugging](#5-testing-validation--debugging)
+   - [Unit Testing](#51-unit-testing)
+   - [Integration Testing](#52-integration-testing)
+   - [Challenges & Solutions](#53-challenges--solutions)
+6. [Results & Demonstration](#6-results--demonstration)
+   - [Final Prototype](#61-final-prototype)
+   - [Video Demonstration](#62-video-demonstration)
+   - [Performance Metrics](#63-performance-metrics)
+7. [Project Management](#7-project-management)
+   - [Division of Labor](#71-division-of-labor)
+   - [Timeline](#72-timeline)
+8. [Appendices & References](#8-appendices--references)
+   - [Source Code Repository](#81-source-code-repository)
+   - [Proposal Presentation](#82-proposal-presentation)
+   - [References](#83-references)
 
 # 1. The Proposal
 
@@ -47,14 +83,14 @@ We propose a **Presence-Aware Home Control System** that automatically manages t
 
 # 2. System Architecture
 
-
 ## 2.1 High-Level Block Diagram: 
 
-A visual representation of the entire system (inputs, processing, outputs, and power supply).
-<img width="800" alt="Blank diagram-5" src="https://github.com/user-attachments/assets/51a6acde-c089-4e5a-a044-4c45c680f7a9" />
+<img width="800"  alt="Blank diagram-8" src="https://github.com/user-attachments/assets/3a983f1e-6073-4068-ba0a-381a266cab34" />
 
+## 2.2 System Visualization:
+<img width="800" alt="smart_home_room_clean" src="https://github.com/user-attachments/assets/bb6237e5-abb4-469e-b66d-1ac50206acc8" />
 
-## 2.2 Subsystem Breakdown: 
+## 2.3 Subsystem Breakdown: 
 
 # 3. Hardware Design
 
@@ -70,7 +106,7 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 | Photo Resistor LDR | <img width="150" alt="LDR" src="https://github.com/user-attachments/assets/3a55637e-7291-406e-91d2-7161bf7b1de8" /> | Sensor | Measure ambient brightness |
 | ESP32 | <img width="150" alt="ESP32" src="https://github.com/user-attachments/assets/7f771abe-5382-4a97-8ff3-de2df47c58dc" /> | Processing | Run all logic, FreeRTOS tasks, WiFi/MQTT |
 | STM32 *(if needed)* | <img width="150" alt="STM32" src="https://github.com/user-attachments/assets/adab3b6d-8c9e-4b2f-92c8-2c3a6d031b62" /> | Processing | Secondary MCU for distributed control |
-| PowerBank | <img width="150" alt="PowerBank" src="https://github.com/user-attachments/assets/9b7e70c3-8e3b-43a1-b760-45845e0c7a54" /> | Power | 5V supply for ESP32 and logic |
+| Power Adapter | <img width="150" alt="61k8+ns-LSL _AC_UF894,1000_QL80_" src="https://github.com/user-attachments/assets/b37541c7-2120-461e-b34e-2d489b847f63" />| Power | 12V supply for ESP32 and logic |
 | Relay Module | <img width="150" alt="Relay Module" src="https://github.com/user-attachments/assets/2877220f-5695-472b-afa2-0c5d2458f46f" /> | Actuator | Switch lights and mist maker |
 | TSOP382 IR Receiver | <img width="150" alt="TSOP382" src="https://github.com/user-attachments/assets/722a1c49-76c6-41ce-bca6-33b7e136c55c" /> | Actuator | Receive IR signals |
 | TSAL6200 IR Emitter | <img width="150" alt="TSAL6200" src="https://github.com/user-attachments/assets/a51820d9-2526-4687-b704-e6c353ddf801" /> | Actuator | Send IR commands to AC unit |
@@ -172,5 +208,8 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 ## 8.1 Source Code Repository: 
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
 
-## 8.2 References: 
+## 8.2 Proposal Presentation: 
+[Embedded Project Proposal SP26.pdf](https://github.com/user-attachments/files/26911953/Embedded.Project.Proposal.SP26.pdf)
+
+## 8.3 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
