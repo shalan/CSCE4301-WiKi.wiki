@@ -20,6 +20,9 @@ The Smart Cane Attachment is a compact, clip-on device for the upper grip of a s
  
 The device complements the white cane rather than replacing it. The cane handles ground-level detection, and the attachment handles everything above. A physical button lets the user switch between buzzer-only mode (outdoor), vibration-only mode (quiet indoor spaces), combined mode (buzzer and vibration) as well as silent/neither mode (silences on-cane feedback for TTS-only via companion app).
  
+## Proposal Presentation Slides
+[Presentation.pdf](https://github.com/user-attachments/files/26911570/Presentation.pdf)
+
 ## Project Objectives & Scope
  
 **Minimum Viable Product (MVP):**
