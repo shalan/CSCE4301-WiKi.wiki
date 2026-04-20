@@ -6,7 +6,7 @@
 | Ismail Dahshan | [ismaileldahshan1](https://github.com/ismaileldahshan1) |
 | Amr Eid | [GH_UID2](https://github.com/UID2) |
 
-**Github Repo:** https://github.com/YoussefIbrahim03/Smart-Vehicle-Tracker
+**Github Repo:** https://github.com/ismaileldahshan1/Smart_Vehicle_Tracker
 
 # 1. The Proposal
 
