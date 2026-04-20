@@ -11,26 +11,26 @@
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
-Child safety in public spaces remains a major concern for parents, particularly in crowded environments such as parks, malls, and school campuses. Young children are prone to wandering off, and parents cannot maintain constant visual contact at all times. Current solutions rely on smartphone apps or expensive GPS trackers that require cellular subscriptions and lack immediate local alerts.
-This project proposes a wearable child safety device built around a Nucleo STM32 / Tiva C microcontroller running FreeRTOS. The device uses a GPS module (NEO-6M) to continuously monitor the child's location against a pre-configured safe zone (geofence). If the child exits the boundary, an audible buzzer and LED alert activate immediately on the device itself. Additionally, an ultrasonic sensor (HC-SR04) provides a stranger proximity alert — if an unknown person remains too close to the child for a sustained period, a separate alarm pattern is triggered. The system provides real-time location logging over UART for parental review.
-
+Vehicle theft remains a serious and growing problem in Egypt, with limited affordable solutions available to everyday car owners. Existing GPS trackers on the market require expensive cellular subscriptions and lack integration with the vehicle's own diagnostic system, meaning they can only report location — not whether the engine is actually running or the car is being driven.
+ 
+This project proposes a smart vehicle tracker built around a Nucleo STM32L432KC microcontroller running FreeRTOS. The system plugs into the car's OBD-II diagnostic port via an ELM327 Bluetooth adapter (connected through an HC-05 Bluetooth module) to read real-time engine data such as vehicle speed and RPM. Simultaneously, a NEO-6M GPS module tracks the car's geographic location. If the vehicle moves without the owner's authorization, a SIM800L GSM module immediately sends an SMS alert to the owner's phone containing the car's live GPS coordinates as a Google Maps link. The system provides a complete anti-theft solution: it knows both *where* the car is and *what* it's doing — all without requiring WiFi or internet subscriptions.
 ## Project Objectives & Scope: 
 MVP:
 
-* Continuous GPS position tracking with NMEA sentence parsing
-* Geofence boundary detection with configurable safe zone (center coordinate + radius)
-* Audible and visual alerts (buzzer + LEDs) when the child exits the safe zone
-* Ultrasonic-based proximity detection for stranger alerts
-* Vibration motor feedback for the child
-* Push button to acknowledge/silence alarms
-* UART serial logging of GPS coordinates and events
+* OBD-II engine data reading (speed, RPM) via ELM327 Bluetooth → HC-05 → UART
+* Continuous GPS position tracking with NMEA sentence parsing (NEO-6M)
+* Anti-theft detection: alert triggered when vehicle speed > 0 while system is armed
+* SMS alert to owner via SIM800L GSM module with Google Maps location link
+* Arm/disarm system state via serial command or software flag
 * FreeRTOS task architecture with queues and semaphores for inter-task communication
+* UART serial logging of GPS coordinates, OBD-II data, and events
 
 Stretch Goals:
 
-* Multiple pre-stored geofence zones (home, school, park) switchable via button
-* Distance-graduated alert levels (warning zone before the hard boundary)
-* Event history logging with timestamps over UART
+* Periodic location updates via SMS at configurable intervals while car is moving
+* Speed threshold alerts (notify owner if car exceeds a set speed)
+* Trip logging with timestamps — start/end location and duration over UART
+* Geofence boundary detection with configurable safe zone
 
 # 2. System Architecture
 
@@ -44,10 +44,13 @@ Hardware Architecture connections:
 
 ## Subsystem Breakdown: 
 
-The system is organized around four input modules and four output modules, all managed by the MCU running FreeRTOS.
-Inputs: The GPS module (NEO-6M) communicates over UART, continuously feeding NMEA sentences that the MCU parses to extract latitude and longitude. The HC-SR04 ultrasonic sensor uses two GPIO pins (trigger and echo) to measure the distance of nearby objects. Two push buttons connect via GPIO interrupts — one for switching between geofence zones, and one as a dedicated panic alarm trigger.
-Processing: The MCU runs FreeRTOS with separate tasks for GPS parsing, distance measurement, geofence calculation, alert logic, and button handling. Tasks communicate through FreeRTOS queues (sensor data → alert logic) and semaphores (shared geofence configuration).
-Outputs: The buzzer uses PWM to produce different alarm patterns — a fast beep for stranger proximity and a continuous tone for geofence breach. The vibration motor uses PWM for variable-intensity haptic feedback. The RGB LED provides visual status via GPIO (green = safe, yellow = near boundary, red = breach). The UART log outputs GPS coordinates and event timestamps to a serial terminal for parental review.
+The system is organized around three input modules and two output modules, all managed by the MCU running FreeRTOS.
+ 
+**Inputs:** The ELM327 Bluetooth OBD-II adapter plugs into the car's diagnostic port and communicates wirelessly with an HC-05 Bluetooth module configured in master mode. The HC-05 outputs serial data over UART to the Nucleo, allowing the MCU to send OBD-II PID requests (as simple AT command strings like "010D\r" for speed) and receive parsed responses. The NEO-6M GPS module communicates over a second UART, continuously feeding NMEA sentences that the MCU parses to extract latitude and longitude. System arming is controlled via a software flag toggled through a serial command.
+ 
+**Processing:** The MCU runs FreeRTOS with separate tasks for OBD-II communication, GPS parsing, alert logic, SMS transmission, and UART logging. The OBD-II task periodically requests vehicle speed and RPM from the ELM327. The GPS task parses $GPRMC sentences to extract coordinates. The Alert task monitors whether the system is armed and the vehicle is moving (speed > 0) — if both conditions are true, it triggers the SMS task. Tasks communicate through FreeRTOS queues (sensor data → alert logic) and semaphores (shared arm/disarm state).
+ 
+**Outputs:** The SIM800L GSM module connects over a third UART and sends SMS alerts to the owner's phone number using standard AT commands. The SMS contains the vehicle's current GPS coordinates formatted as a Google Maps link (e.g., http://maps.google.com/?q=30.0194,31.4997). A UART debug log outputs all GPS coordinates, OBD-II readings, and system events to a serial terminal for development and diagnostics.
 
 # 3. Hardware Design
 
@@ -102,13 +105,13 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 7.1 Division of Labor: 
 
-Ismail — GPS subsystem and UART communication. Responsible for interfacing the NEO-6M GPS module with the STM32, writing the NMEA parser, implementing the Haversine geofence calculation, and the UART serial logging task. Also handles FreeRTOS task architecture setup (task creation, queue and mutex configuration).
-
-Youssef — Ultrasonic sensor subsystem and alert outputs. Responsible for the HC-SR04 driver (trigger/echo timing), the stranger proximity detection logic, buzzer PWM control, vibration motor PWM control, and RGB LED status indicator. Implements the Alert FreeRTOS task and its queue-based communication with the other tasks.
-
-Amr — Button input handling, system integration, and testing. Responsible for GPIO interrupt handlers for both buttons (mode switch and panic), the shared geofence configuration with mutex protection, power supply design, and overall system integration. Also leads documentation (wiki page, presentation slides) and demo preparation.
-
-Shared responsibilities: All three members contribute to debugging, FreeRTOS tuning (task priorities, stack sizes), and the final demo.
+**Ismail** — OBD-II subsystem and Bluetooth communication. Responsible for configuring the HC-05 in master mode and pairing it with the ELM327, writing the OBD-II PID request/response parser over UART, and implementing the OBD-II FreeRTOS task. Also handles FreeRTOS task architecture setup (task creation, queue and mutex configuration).
+ 
+**Youssef** — GPS subsystem and SMS alert system. Responsible for interfacing the NEO-6M GPS module, writing the NMEA parser to extract coordinates, interfacing the SIM800L GSM module, implementing the SMS sending logic with AT commands, and formatting the Google Maps link. Implements the GPS and SMS FreeRTOS tasks.
+ 
+**Amr** — Alert logic, system integration, and testing. Responsible for the Alert FreeRTOS task (monitoring armed state + vehicle speed to trigger SMS), the arm/disarm mechanism, UART debug logging, power supply design, and overall system integration. Also leads documentation (wiki page, presentation slides) and demo preparation.
+ 
+**Shared responsibilities:** All three members contribute to debugging, FreeRTOS tuning (task priorities, stack sizes), and the final demo.
 
 ## 7.2 Timeline: 
  Date | Milestone | Deliverable |
@@ -116,16 +119,15 @@ Shared responsibilities: All three members contribute to debugging, FreeRTOS tun
 | Mon, Mar 30 | Project kick-off | Brainstorming ideas, team formation begins |
 | Tue, Apr 14 | Milestone 1: Team formation | Team finalized (Ismail, Youssef, Amr) |
 | Wed, Apr 15 | Milestone 2: Proposal presentation | In-class proposal slides, wiki Sections 1, 2.1, and 7 |
-| Apr 16–19 | — | Order NEO-6M GPS module. Set up FreeRTOS project on STM32. Assign subsystems |
+| Apr 16–19 | — | Order HC-05, NEO-6M, SIM800L. Set up FreeRTOS project on STM32. Assign subsystems |
 | Mon, Apr 20 | Checkpoint A: Wiki/page setup | Full proposal on course wiki with block diagram, objectives, labor division, and timeline |
-| Apr 21–28 | Development sprint 1 | *Ismail:* GPS UART working, NMEA parsing on serial terminal. *Youssef:* HC-SR04 distance readings verified, buzzer and vibration motor responding. *Amr:* Button interrupts working, FreeRTOS tasks created and scheduled |
-| Wed, Apr 29 | Milestone 3: Progress demo | Live demo of at least one major subsystem (GPS reading coordinates or HC-SR04 triggering alerts). In-class progress presentation |
-| Apr 30–May 5 | Development sprint 2 | Geofence Haversine logic integrated with GPS task. Stranger proximity detection with sustained-presence timer. All tasks communicating via queues and mutexes. Full system integration begins |
+| Apr 21–28 | Development sprint 1 | *Ismail:* HC-05 paired with ELM327, OBD-II PID requests returning speed/RPM on serial terminal. *Youssef:* GPS NMEA parsing working, SIM800L sending test SMS. *Amr:* FreeRTOS tasks created and scheduled, UART debug log running |
+| Wed, Apr 29 | Milestone 3: Progress demo | Live demo of at least one major subsystem (OBD-II reading speed or GPS + SMS working). In-class progress presentation |
+| Apr 30–May 5 | Development sprint 2 | Alert logic integrated: armed + speed > 0 → SMS sent with GPS coordinates. All tasks communicating via queues and mutexes. Full system integration begins |
 | Wed, May 6 | Checkpoint B: Integration update | Wiki update with integration status, testing evidence (screenshots, serial logs), and remaining issues |
-| May 7–12 | Final sprint | Outdoor GPS testing. Alert pattern tuning. Edge case handling. Demo rehearsal. Wiki page completed with all sections. Code cleaned up |
+| May 7–12 | Final sprint | In-car GPS testing. SMS alert timing verification. Edge case handling. Demo rehearsal. Wiki page completed with all sections. Code cleaned up |
 | Wed, May 13 | Milestone 4: Final demo | Final in-class presentation, live demo, final code submission, completed wiki page |
-
-
+ 
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
