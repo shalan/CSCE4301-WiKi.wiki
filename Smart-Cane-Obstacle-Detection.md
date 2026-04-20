@@ -16,18 +16,20 @@
  
 Traditional white canes allow visually impaired individuals to detect ground-level obstacles through physical contact. However, they provide no warning for obstacles at chest or head height, such as tables, shelves, open cabinets, and more. A cane can also only detect the direction it is swept towards at any point in time, which means full spatial awareness requires constant manual scanning. This leaves the user's surroundings never fully covered. Such gaps make indoor navigation dangerous and stressful.
  
-The Smart Cane Attachment is a compact, clip-on device for the upper grip of a standard white cane. Three ultrasonic sensors continuously scan for obstacles at body height in three directions (forward, left, and right) and deliver real-time feedback to warn the user. A buzzer beeps faster as a forward obstacle gets closer, while two vibration motors pulse on the left or right side of the grip to warn of lateral obstacles. The closer the obstacle, the stronger and faster the feedback.
+The Smart Cane Attachment is a compact, clip-on device for the upper grip of a standard white cane. Three VL53L1X laser Time-of-Flight sensors continuously scan for obstacles at body height in three directions (forward, left, and right) and deliver real-time feedback to warn the user. A buzzer beeps faster as a forward obstacle gets closer, while two vibration motors pulse on the left or right side of the grip to warn of lateral obstacles. The closer the obstacle, the stronger and faster the feedback. In addition to a companion app which delivers spoken alerts via Text-to-Speech through the user's own audio device.
  
-The device complements the white cane rather than replacing it. The cane handles ground-level detection, and the attachment handles everything above. A physical button lets the user switch between buzzer-only mode (outdoor), vibration-only mode (quiet indoor spaces), and combined mode. A Bluetooth module streams live obstacle data to a caregiver's phone for supervised rehabilitation sessions.
+The device complements the white cane rather than replacing it. The cane handles ground-level detection, and the attachment handles everything above. A physical button lets the user switch between buzzer-only mode (outdoor), vibration-only mode (quiet indoor spaces), combined mode (buzzer and vibration) as well as silent/neither mode (silences on-cane feedback for TTS-only via companion app).
  
 ## Project Objectives & Scope
  
 **Minimum Viable Product (MVP):**
-- Three ultrasonic sensors measuring distance in three directions (forward, left, right)
+- Three VL53L1X laser Time-of-Flight sensors measuring distance in three directions (forward, left, right)
 - Buzzer providing audio feedback for forward obstacles, with beep rate proportional to proximity
 - Two vibration motors providing haptic feedback for left/right obstacles, with intensity proportional to proximity
-- A mode button cycling between buzzer-only, vibration-only, and combined feedback modes
-- Bluetooth module streaming live distance readings to an Android phone via a serial terminal app
+- A mode button cycling between buzzer-only, vibration-only, combined, and silent feedback modes
+- Bluetooth module streaming live distance codes to a paired Android phone
+- Companion Android app converting distance codes to spoken TTS alerts through the user's own audio device
+- Integrated 18650 Li-ion cell with TP4056 charger and MT3608 boost converter providing approximately 8–12 hours of runtime
  
 **Stretch Goals:**
 - Tunable distance thresholds via Bluetooth commands from the phone
@@ -43,11 +45,11 @@ The device complements the white cane rather than replacing it. The cane handles
 <img width="960" height="640" alt="block-diagram" src="https://github.com/user-attachments/assets/454487a7-455e-46d2-ba76-811a1702a510" />
  
 The system is organized into three stages:
- 
-- **Sensing:** Three HC-SR04 ultrasonic sensors measure the distance to the nearest obstacle in the forward, left, and right directions. A mode button provides user input to cycle between feedback modes.
+
+- **Sensing:** Three VL53L1X laser ToF sensors measure the distance to the nearest obstacle in the forward, left, and right directions. A mode button provides user input to cycle between feedback modes.
 - **Processing:** The STM32L432KC microcontroller reads the sensor data, calculates distances, maps each reading to a feedback intensity level, and manages the active feedback mode.
-- **Feedback:** A passive buzzer produces audio alerts for forward obstacles. Two coin vibration motors deliver haptic alerts for lateral obstacles. An HC-05 Bluetooth module streams distance data to a caregiver's Android phone.
-- **Power:** A USB power bank supplies 5 V for the ultrasonic sensors and 3.3 V (via the Nucleo board's onboard regulator) for the microcontroller, Bluetooth module, and actuator driver circuits.
+- **Feedback:** A passive buzzer produces audio alerts for forward obstacles. Two coin vibration motors deliver haptic alerts for lateral obstacles. An HC-05 Bluetooth module streams distance codes to the companion Android app for TTS alerts.
+- **Power:** An 18650 Li-ion cell supplies power via a TP4056 charging module and MT3608 boost converter, providing 5V for the HC-05 and 3.3V for everything else.
  
 ## 2.2 Subsystem Breakdown
  
@@ -133,9 +135,9 @@ The system is organized into three stages:
  
 | Member | Responsibility |
 |---|---|
-| Youssef Elhagg | **Sensor subsystem.** HC-SR04 driver development, timer input-capture configuration, staggered polling logic, distance calculation from echo pulse width. |
-| Mariam ElGhobary | **Actuator subsystem.** PWM configuration for buzzer and vibration motors, distance-to-feedback mapping logic, transistor driver circuits (hardware and software). |
-| Nour Tamer | **Communication and control.** Bluetooth communication (USART + HC-05), mode state machine (button interrupt + mode cycling logic), system integration and main loop. |
+| Youssef Elhagg | **Sensor subsystem.** VL53L1X driver development, I²C configuration, XSHUT address assignment at boot, distance reading. |
+| Nour Tamer | **Actuator subsystem.** PWM configuration for buzzer and vibration motors, distance-to-feedback mapping logic, transistor driver circuits (hardware and software). |
+| Mariam ElGhobary | **Communication and control.** Bluetooth communication (USART + HC-05), four-mode state machine (button interrupt + mode cycling logic), companion Android app development (TTS alerts), system integration, and main loop. |
   
 ## 7.2 Timeline
  
