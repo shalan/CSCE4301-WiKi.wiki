@@ -19,7 +19,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G14: Smart Food Freshness Monitor](https://github.com/shalan/CSCE4301-WiKi/wiki/G14:-Smart-Food-Freshness-Monitor)
 * [G15: Human stress support system](https://github.com/shalan/CSCE4301-WiKi/wiki/G15:-Human-stress-support-system)
 * [G16: Smart Vehicle Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Vehicle-Tracker)
-* [G17: Smart Room Access & Occupancy Management System](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Room-Access-&-Occupancy-Management-System)
+* [G17: Smart Red Light Violation Detection System](https://github.com/shalan/CSCE4301-WiKi/wiki/G17:-Smart-Red-Light-Violation-Detection-System)
 * [G18: Emergency Vehicle Traffic Preemption System](https://github.com/shalan/CSCE4301-WiKi/wiki/G18:-Emergency-Vehicle-Traffic-Preemption-System)
 * [G19: TremorSync: Active Stabilization Handle](https://github.com/shalan/CSCE4301-WiKi/wiki/G19:-TremorSync:-Active-Stabilization-Handle)
 * [G20: Audio-to-Haptic Directional Alert Band](https://github.com/shalan/CSCE4301-WiKi/wiki/Audio%E2%80%90to%E2%80%90Haptic-Directional-Alert-Band)
