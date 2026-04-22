@@ -195,8 +195,7 @@ The MAX9814 analog output is sampled at 8 kHz. Every 512 samples (~64ms), a Fast
 ## 8.2 References
 
 * ESP32-CAM AI-Thinker datasheet
-* MAX9814 datasheet — Maxim Integrated
+* MAX9814 datasheet - Maxim Integrated
 * DFRobotDFPlayerMini Arduino library
-* arduinoFFT library documentation
 * HC-SR501 PIR sensor datasheet
-* LM35 datasheet — Texas Instruments
+* LM35 datasheet - Texas Instruments
