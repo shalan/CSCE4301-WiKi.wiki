@@ -31,6 +31,7 @@ All of this runs on a single ESP32-CAM, streaming wirelessly over WiFi using HTT
 - [ ] Remote camera toggle - turn camera on/off from web app
 - [ ] Two-way audio - speak through web app, baby hears through speaker
 
+[View Proposal Slides](https://drive.google.com/file/d/1jv4_i0juFAe4Qz8MvoTJkQU2Ai9-cKaE/view?usp=sharing)
 ---
 
 # 2. System Architecture
