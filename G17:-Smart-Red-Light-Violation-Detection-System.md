@@ -42,7 +42,8 @@ The firmware runs on a **Nucleo STM32 / Tiva C microcontroller using FreeRTOS** 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
-<img width="2800" height="3492" alt="Full_System_Architecture" src="https://github.com/user-attachments/assets/24da515e-4330-49d6-9a53-909112ed36a3" />
+<img width="493" height="630" alt="Screenshot 2026-04-23 at 12 50 31 AM" src="https://github.com/user-attachments/assets/9e9662ce-035b-480a-b0a2-7143d183760b" />
+
 
 
 
