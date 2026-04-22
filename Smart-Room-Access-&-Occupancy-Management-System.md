@@ -1,131 +1,169 @@
-# Project Title: Smart Room Access & Occupancy Management System
+<html><head></head><body><h1>Smart Red Light Violation Detection System</h1>
+
+Name | GitHub
+-- | --
+Yousef Sayed | GH_UID1
+Marwan Abudaif | GH_UID2
+Hadi Hesham | GH_UID3
+
+
+<h1>8. Appendices &amp; References</h1>
+<h2>8.1 Source Code Repository:</h2>
+<p>https://github.com/..... <em>(to be added)</em></p>
+<h2>8.2 References:</h2>
+<p><em>To be completed — datasheets, tutorials, academic papers, and course materials used during development.</em></p></body></html># Smart Red Light Violation Detection System
 
 | Name  | GitHub |
 | ------------- | ------------- |
-| Hadi Hesham | [HadiHesham](https://github.com/HadiHesham) |
-| Marwan Abudaif | [GH_UID2](https://github.com/UID2) |
-| Yousef Sayed | [yousefsebaie](https://github.com/yousefsebaie) |
+| Yousef Sayed | [[GH_UID1](https://github.com/UID1)](https://github.com/UID1) |
+| Marwan Abudaif | [[GH_UID2](https://github.com/UID2)](https://github.com/UID2) |
+| Hadi Hesham | [[GH_UID3](https://github.com/UID3)](https://github.com/UID3) |
 
-**Github Repo:** https://github.com/HadiHesham/mart-Room-Access-Occupancy-Management-System.git
+**Github Repo:** https://github.com/.....
 
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch:
 
-Managing room occupancy is a critical challenge in public buildings, university labs, server rooms, and retail stores. Exceeding a room's safe capacity poses fire safety risks, while running HVAC and lighting in empty or under-occupied rooms wastes energy. Currently, most facilities either rely on manual head-counts — which are impractical and inaccurate — or use simple PIR motion detectors, which can only sense movement and cannot distinguish between a person entering and a person exiting. This makes accurate, real-time occupancy counting impossible with existing low-cost solutions.
+Running red lights is a leading cause of serious traffic accidents in Egypt and worldwide. Traffic officers cannot manually monitor every intersection around the clock, and without automated evidence capture, authorities have no reliable way to issue fines or deter repeat offenders. Simple motion-based detection systems cannot distinguish between a pedestrian crossing the street and a vehicle running a red light, producing false alarms that waste enforcement resources.
 
-We propose a **Smart Room Access & Occupancy Management System** built around a Nucleo STM32 (or Tiva C) running FreeRTOS. Two HC-SR04 ultrasonic sensors are mounted at a doorway, spaced 15–20 cm apart. By detecting which sensor is triggered first, the system determines the direction of movement — an entry increments the count, an exit decrements it. A direction-detection state machine handles edge cases such as a person stopping midway, turning around, or two people passing in quick succession.
+Our project is the **Smart Red Light Violation Detection System** — an embedded real-time system that automatically detects vehicles crossing a stop line during a red light phase, captures photographic evidence with a flash-synchronized camera, and logs every violation with a timestamp to a PC. The system uses **two Force-Sensitive Resistors (FSRs)** embedded at the stop line that respond to the physical pressure of a vehicle's tyre. Because a car tyre applies roughly 10–20 times more pressure per unit area than a pedestrian's foot, the system filters out pedestrians at the **hardware level** by setting an ADC threshold between the two pressure ranges. To confirm a full vehicle has crossed (not just a partial approach that reversed), both sensors must trigger in sequence within a calibrated time window.
 
-The system supports five operating modes: **OPEN** (normal operation), **WARNING** (approaching capacity), **FULL** (capacity reached — buzzer alarm), **LOCKED** (after-hours intrusion detection), and **EMERGENCY** (evacuation — count resets, alarms activate). Real-time occupancy data, mode status, and event history are displayed on a 16×2 LCD and logged over UART to a PC terminal, providing a timestamped access log suitable for security auditing and occupancy analytics.
+The firmware runs on a **Nucleo STM32 / Tiva C microcontroller using FreeRTOS** with six concurrent tasks (pressure detection, violation logic, camera and flash, traffic light cycle, display and alert, UART logging) across multiple priority levels. When a violation is confirmed during the red light phase, the system simultaneously fires a 1W flash LED and sends a capture command via UART to an ESP32-CAM module, which photographs the vehicle and saves the image to an SD card with a timestamped filename. The event is logged to a PC terminal, the LCD updates the violation count, and the buzzer alerts nearby enforcement. This system demonstrates a practical, real-world embedded application of multitasking, inter-task communication, and event-driven sensor fusion — all using hardware readily available in Egypt for under 300 EGP.
 
 ## Project Objectives & Scope:
 
-### Minimum Viable Product (MVP):
-- Accurate bidirectional counting using two ultrasonic sensors with direction-detection state machine
-- Real-time occupancy count displayed on a 16×2 LCD
-- Three-zone LED alerting: Green (OPEN), Yellow (WARNING at 70% capacity), Red (FULL at 100%)
-- Buzzer alarm when room reaches full capacity
-- Configurable maximum capacity via push button
-- FreeRTOS-based multitasking with at least 5 concurrent tasks
-- UART logging of entry/exit events with timestamps to a PC terminal
+**Minimum Viable Product (MVP):**
+- Automatic traffic light cycle (GREEN → YELLOW → RED) using software timers
+- Detection active only during the RED light phase
+- Dual FSR pressure sensors detecting front and rear axle passage in sequence
+- Hardware-level pedestrian filtering via ADC threshold tuning
+- Full FreeRTOS architecture with 6 concurrent tasks and proper inter-task communication (queues, mutexes, event groups, task notifications, software timers)
+- Flash LED synchronized with camera capture (20 ms burst)
+- ESP32-CAM integration via UART for photo capture and SD card storage
+- Real-time LCD display showing current light state, violation count, and last event time
+- UART event logging to PC terminal with timestamps
+- Audible buzzer alert on confirmed violation
+- Manual override buttons (force red light, reset counter)
 
-### Stretch Goals:
-- LOCKED mode for after-hours intrusion detection with dedicated alarm pattern
-- EMERGENCY evacuation mode with count reset and rapid alert
-- Mute/unmute option for buzzer during testing
-- Manual count correction via button combo for drift recovery
-- Summary statistics (total entries today, peak occupancy) displayed on LCD
+**Stretch Goals:**
+- Configurable detection thresholds via keypad (adjustable time window for slow vehicles or large trucks)
+- Persistent violation count stored in flash memory (survives power cuts)
+- Web dashboard served by ESP32-CAM via WiFi showing live violation feed
+- Emergency vehicle exemption mode (master button to temporarily disable detection)
+- Multi-lane support by replicating the hardware unit per lane
+- Historical statistics (violations per hour/day) shown on LCD
+- Night mode with increased flash brightness
 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
-<img width="1192" height="751" alt="Screenshot 2026-04-15 at 12 47 52 AM" src="https://github.com/user-attachments/assets/166a9324-1b13-4ae0-b535-3860842cab03" />
 
-
-
+*(To be added — architecture diagram will be uploaded separately)*
 
 ## Subsystem Breakdown:
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+
+*To be completed after the architecture diagram is finalized.*
 
 # 3. Hardware Design
 
 ## Component Selection:
 
+*To be completed.*
+
 ## Schematics & Wiring:
-Circuit diagrams, pinout tables, and breadboard layouts.
+
+*To be completed — circuit diagrams, pinout tables, and breadboard layouts.*
 
 ## Bill of Materials (BOM):
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+
+*To be completed — table listing component names, part numbers, quantities, costs, and datasheet links.*
 
 ## Power Budget:
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+
+*To be completed — calculations ensuring the power supply can handle peak current draw.*
 
 # 4. Software Implementation
 
 ## 4.1 Software Architecture:
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+
+*To be completed — firmware design description (FreeRTOS-based with preemptive scheduling).*
 
 ## 4.2 Flowcharts & State Machines:
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+
+*To be completed — visual diagrams of the violation detection state machine and traffic light cycle.*
 
 ## 4.3 Key Algorithms:
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+
+*To be completed — pressure threshold filtering, time gap pedestrian filter, flash/camera synchronization.*
 
 ## 4.4 Development Environment:
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+
+*To be completed — IDE and toolchain (STM32CubeIDE / Keil uVision, FreeRTOS kernel).*
 
 # 5. Testing, Validation & Debugging
 
 ## 5.1 Unit Testing:
-How individual hardware components and software functions were tested in isolation.
+
+*To be completed.*
 
 ## 5.2 Integration Testing:
-How the system was tested as a whole.
+
+*To be completed.*
 
 ## 5.3 Challenges & Solutions:
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+
+*To be completed — log of major bugs, hardware failures, and solutions.*
 
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype:
-High-quality photos of the completed build.
+
+*To be completed — photos of the completed build.*
 
 ## 6.2 Video Demonstration:
-A link to a short video showing the system working in real-time under various conditions.
+
+*To be completed — link to demo video.*
 
 ## 6.3 Performance Metrics:
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
+
+*To be completed — data showing how well the project met its objectives (detection accuracy, response time, false positive rate).*
 
 # 7. Project Management
 
 ## 7.1 Division of Labor:
 
 | Team Member | Primary Responsibilities |
-| ----------- | ----------------------- |
-| Yousef | Hardware integration: sensor mounting, wiring, LCD and buzzer interfacing. Sensor Scan Task and Direction Detection Task firmware development. System testing and calibration. |
-| Marwan | Alert Task and Display Task firmware development. Operating mode logic (OPEN/WARNING/FULL/LOCKED/EMERGENCY). LED and buzzer control patterns. Integration testing. |
-| Hadi | UART Logging Task and Button/Config Task firmware development. PC-side log viewer. Wiki documentation, presentation slides, and demo preparation. |
+| ------------- | ------------- |
+| **Yousef Sayed** | Hardware wiring, FSR pressure sensor interfacing, Pressure Detection Task firmware, Violation Logic state machine, ADC threshold calibration |
+| **Marwan Abudaif** | ESP32-CAM integration and UART communication, Flash LED circuit (transistor + driver), Traffic Light Task and timing cycle, Camera & Flash Task synchronization |
+| **Hadi Hesham** | UART logging task and PC terminal protocol, Display & Alert Task (LCD + buzzer), Wiki documentation, Proposal and final presentation, Integration testing |
 
-*Note: All team members share responsibility for system-level debugging, final integration, and the demo presentation.*
+All team members will collaborate on:
+- System integration and debugging
+- Edge case testing (pedestrian filter, partial crossings, timeout handling)
+- Demo preparation and rehearsal
+- Final presentation delivery
 
 ## 7.2 Timeline:
 
-| Date | Milestone | Deliverable |
-| ---- | --------- | ----------- |
-| Tue, Apr 14 | Team Formation | Team registration submitted |
-| Wed, Apr 15 | Proposal Presentation | In-class 7-minute presentation with 5–10 slides |
-| Mon, Apr 20 | Checkpoint A: Wiki Setup | Wiki page live with approved proposal, block diagram, and component list |
-| Mon, Apr 20 – Mon, Apr 28 | Core Firmware Development | FreeRTOS tasks implemented: Sensor Scan, Direction Detection (state machine), Display, Alert. Direction detection tested and edge cases resolved. |
-| Wed, Apr 29 | Progress Presentation & Demo | Live demo of direction detection working with count displayed on LCD |
-| Thu, Apr 30 – Tue, May 5 | System Integration | All 6 tasks integrated. UART logging operational. All 5 modes implemented and tested. Full system stress-testing. |
-| Wed, May 6 | Checkpoint B: Integration Update | Wiki updated with integration status, testing evidence, and remaining issues |
-| Thu, May 7 – Tue, May 12 | Final Polish | Bug fixes, edge case handling, demo rehearsal, final wiki documentation, code cleanup |
-| Wed, May 13 | Final Demo & Presentation | Final 10–12 minute presentation, live demo, completed wiki, final code submitted |
+| Date | Milestone | Status |
+| ------------- | ------------- | ------------- |
+| Apr 15 | Proposal presentation | ✓ Complete |
+| Apr 20 | Wiki page live (Checkpoint A) | In progress |
+| Apr 20 – Apr 28 | Core firmware: FSR sensor reading + traffic light cycle + basic state machine | Pending |
+| Apr 29 | Progress demo: live violation detection working | Pending |
+| Apr 30 – May 5 | Full integration: ESP32-CAM + flash + UART logging + LCD display | Pending |
+| May 6 | Integration update (Checkpoint B) | Pending |
+| May 7 – May 12 | Bug fixes, threshold tuning, edge case testing, demo rehearsal | Pending |
+| May 13 | Final demo & presentation | Pending |
 
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository:
-Link to your GitHub/GitLab repo.
+
+https://github.com/..... *(to be added)*
 
 ## 8.2 References:
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+
+*To be completed — datasheets, tutorials, academic papers, and course materials used during development.*
