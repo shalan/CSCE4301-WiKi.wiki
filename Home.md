@@ -7,7 +7,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G2: Autonomous Greenhouse Environment Controller](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Autonomous-Greenhouse-Environment-Controller)
 * [G3: Smart Medication Dispenser](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Medication-System)
 * [G4: Smart Delivery Box Lock & Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G4:-Smart-Delivery-Box-Lock-&-Monitoring-System)
-* [G5: Smart Package Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Baby-Monitoring-System)
+* [G5: Baby Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G5:-Baby-Monitoring-System)
 * [G6: Smart Home Control System](https://github.com/shalan/CSCE4301-WiKi/wiki/G6-:-Smart-Home-Control-System)
 * [G7: Smart Parking Lot Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Smart-Parking-Lot-Monitoring-System)
 * [[G8: Smart Doorbell]]
