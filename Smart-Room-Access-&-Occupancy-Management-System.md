@@ -7,20 +7,6 @@ Marwan Abudaif | GH_UID2
 Hadi Hesham | GH_UID3
 
 
-<h1>8. Appendices &amp; References</h1>
-<h2>8.1 Source Code Repository:</h2>
-<p>https://github.com/..... <em>(to be added)</em></p>
-<h2>8.2 References:</h2>
-<p><em>To be completed — datasheets, tutorials, academic papers, and course materials used during development.</em></p></body></html># Smart Red Light Violation Detection System
-
-| Name  | GitHub |
-| ------------- | ------------- |
-| Yousef Sayed | [[GH_UID1](https://github.com/UID1)](https://github.com/UID1) |
-| Marwan Abudaif | [[GH_UID2](https://github.com/UID2)](https://github.com/UID2) |
-| Hadi Hesham | [[GH_UID3](https://github.com/UID3)](https://github.com/UID3) |
-
-**Github Repo:** https://github.com/.....
-
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch:
