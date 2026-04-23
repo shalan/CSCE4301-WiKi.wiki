@@ -176,7 +176,7 @@ The MAX9814 analog output is sampled at 8 kHz. Every 512 samples (~64ms), a Fast
 |------|-----------|--------|--------------------|
 | Apr 14, 2026 | Team formation finalized and submitted | ✅ Completed | Apr 14, 2026 |
 | Apr 15, 2026 | Proposal presentation | ✅ Completed | Apr 15, 2026 |
-| Apr 20, 2026 | Wiki deployment with proposal and architecture | 🔄 In progress | — |
+| Apr 20, 2026 | Wiki deployment with proposal and architecture | ✅ Completed| Apr 20, 2026 |
 | Apr 22–25, 2026 | Phase 1: Sensor validation - MAX9814 ADC, LM35 ADC, PIR GPIO | ⏳ Pending | — |
 | Apr 26–29, 2026 | Phase 2: Core processing - FFT pipeline, DFPlayer playback, ESP32-CAM stream | ⏳ Pending | — |
 | Apr 29, 2026 | Milestone 3: Progress demo - at least one working subsystem | ⏳ Pending | — |
