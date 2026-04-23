@@ -12,7 +12,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 * [G7: Smart Parking Lot Monitoring System](https://github.com/shalan/CSCE4301-WiKi/wiki/G7:-Smart-Parking-Lot-Monitoring-System)
 * [[G8: Smart Doorbell]]
 * [G9: Smart Cane Obstacle Detection](https://github.com/shalan/CSCE4301-WiKi/wiki/Smart-Cane-Obstacle-Detection)
-* [G10: RFID Inventory Loan System](https://github.com/shalan/CSCE4301-WiKi/wiki/RFID-Inventory-Loan-System)
+* [G10: RTC-Based Dual Axis Solar Tracker](https://github.com/shalan/CSCE4301-WiKi/wiki/RFID-Inventory-Loan-System)
 * [G11: Secure TOTP](https://github.com/shalan/CSCE4301-WiKi/wiki/G11:--Secure-TOTP)
 * [G12: Body Composition Analyzer](https://github.com/shalan/CSCE4301-WiKi/wiki/G12:-Body-Composition-Analyzer)
 * [G13: Campus Noise Level Monitor](https://github.com/shalan/CSCE4301-WiKi/wiki/Campus-Noise-Level-Monitor)
