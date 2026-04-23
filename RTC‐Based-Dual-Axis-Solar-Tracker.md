@@ -1,4 +1,4 @@
-# RTC-Based Dual-Axis Solar Tracker
+
 
 | Name | GitHub |
 |-------------|-------------|
