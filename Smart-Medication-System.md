@@ -15,7 +15,7 @@ Medication non-adherence is a serious healthcare problem, particularly among eld
 
 The device is built around the STM32L432KC and uses a DS3231 RTC module to track time and trigger scheduled alarms. When a dose is due, an SG90 servo motor rotates a four-compartment pill wheel until the correct compartment aligns with a fixed dispensing slot, allowing the pill to drop into a collection tray. A buzzer and RGB LED then alert the patient. An IR sensor (TCRT5000) detects whether the pill was removed from the tray, and the patient presses an acknowledgment button to confirm. If no pill removal is detected within 30 seconds, the system logs the event as a missed dose with a timestamp on a 16x2 LCD over UART, giving caregivers clear visibility into adherence patterns.
 
-To keep the system practical and self-contained, patients or caregivers can configure up to four daily dose times directly on the device using a 4×3 membrane keypad and a 16×2 LCD menu. The schedule is stored in EEPROM so it persists through power cycles.
+To keep the system practical and self-contained, patients or caregivers can configure up to four daily dose times directly on the device using  their phone via a bluetooth module. The schedule is stored in EEPROM so it persists through power cycles.
 
 ## Project Objectives & Scope:
 
@@ -42,7 +42,7 @@ To keep the system practical and self-contained, patients or caregivers can conf
 |      **Controller (STM32L432KC)**      |      **DS3231 RTC Module**       |     **Mini SG90 Servo Motor**     |
 | :------------------------------------: | :------------------------------: | :--------------------------: |
 | ![STM32L432KC](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/stm32l432kc.png) |   ![DS3231](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/ds3231.png)   |   ![SG90](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/sg90.png)   |
-|          **16×2 LCD**           |      **IR Sensor**    | **Bluetooth Module**
+|          **16×2 LCD**           |      **IR Sensor**    | **Bluetooth Module** | ![BT](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Bluetooth%20module.jpeg)
 |         ![LCD](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/lcd.png)         | ![TCRT5000](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/tcrt5000.png)
 |               **Buzzer**               |           **RGB LED**            |  **Acknowledgment Button**   |
 |      ![Buzzer](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/buzzer.png)      |    ![RGB LED](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/led.png)    | ![Button](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/button.png) |
