@@ -9,6 +9,8 @@
 
 # 1. The Proposal
 
+Proposal Presentation: https://canva.link/9kqljnv628obovf
+
 ## Abstract:
 
 Medication non-adherence is a serious healthcare problem, particularly among elderly patients who often miss doses due to forgetfulness or lack of supervision. The Smart Medication Dispenser was proposed to fill that gap with an affordable, microcontroller-driven device that automatically dispenses pills, alerts the patient, and confirms the dose was actually taken.
