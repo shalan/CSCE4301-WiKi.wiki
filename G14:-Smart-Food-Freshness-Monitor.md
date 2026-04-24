@@ -102,3 +102,9 @@ Link to your GitHub/GitLab repo.
 
 ## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
+
+[1] Y. Xu, Z. Liu, J. Lin, J. Zhao, N. D. Hoa, N. V. Hieu, A. A. Ganeev, V. Chuchina, A. Jouyban, D. Cui, Y. Wang, and H. Jin, "Integrated Smart Gas Tracking Device with Artificially Tailored Selectivity for Real-Time Monitoring Food Freshness," *Sensors*, vol. 23, no. 19, p. 8109, Sep. 2023. [Online]. Available: https://doi.org/10.3390/s23198109
+
+[2] H. Jayan, R. Zhou, C. Sun, C. Wang, L. Yin, and X. Zou, "Intelligent Gas Sensors for Food Safety and Quality Monitoring: Advances, Applications, and Future Directions," *Foods*, vol. 14, no. 15, p. 2706, Aug. 2025. [Online]. Available: https://doi.org/10.3390/foods14152706
+
+[3] D. M. G. Preethichandra, M. D. Gholami, E. L. Izake, A. P. O'Mullane, and P. Sonar, "Conducting Polymer Based Ammonia and Hydrogen Sulfide Chemical Sensors and Their Suitability for Detecting Food Spoilage," *Advanced Materials Technologies*, vol. 8, p. 2200841, Nov. 2022. [Online]. Available: https://doi.org/10.1002/admt.202200841
