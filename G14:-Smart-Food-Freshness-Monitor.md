@@ -9,23 +9,23 @@
 
 # 1. The Proposal
 
-Food waste is a growing problem in Egyptian households, made worse by rising food prices and frequent power cuts that raise refrigerator temperatures without the owner noticing. The average family discards food simply because they had no way of knowing it was spoiling until it was already too late, by the time a human detects the smell, the food is gone.
-The Smart Food Freshness Monitor is an embedded system that detects food spoilage before it becomes visible or smellable. It continuously monitors the gases that spoiling food releases, ammonia, ethanol, and volatile organic compounds, alongside temperature and humidity, and computes a live freshness score from 0 to 100. When the score drops below a critical threshold, the system immediately alerts the user through a buzzer alarm, a colour-coded RGB LED, and an OLED display, while simultaneously updating a live web dashboard accessible on any phone.
-The system requires no internet connection, no subscription, and no dedicated app. It is entirely self-hosted on the ESP32 microcontroller and is designed to be placed inside or next to any food storage container.
+Food waste is a growing problem in Egyptian households, made worse by rising food prices and frequent power cuts that raise refrigerator temperatures without the owner noticing. The average family discards food simply because they had no way of knowing it was spoiling until it was already too late — by the time a human detects the smell, the food is gone.
+
+The Smart Food Freshness Monitor is an embedded system that detects food spoilage before it becomes visible or smellable. It continuously monitors the gases that spoiling food releases — ammonia, ethanol, and volatile organic compounds — alongside temperature and humidity, and computes a live freshness score from 0 to 100. When the score drops below a critical threshold, the system immediately alerts the user through an OLED display showing the live score and freshness label, while simultaneously updating a live web dashboard accessible on any phone. The system requires no internet connection, no subscription, and no dedicated app. It is entirely self-hosted on the ESP32 microcontroller, powered by an onboard 18650 lithium battery circuit, and is designed to be placed inside or next to any food storage container.
+
+**Proposal Slides:** [View on Canva](https://www.canva.com/design/DAHG3Of8Qoo/uljURaxH-Jk8hjjwKH2Ybg/edit)
 
 ## Project Objectives & Scope:
 
 - Read ammonia and VOC levels continuously using MQ-135 sensor
 - Read ethanol and fermentation gases using MQ-3 sensor
 - Read temperature and humidity using DHT22 sensor
+- Allow user to select food type (meat, bread, fruit, or dairy) using a push button, loading the correct gas weight profile for that food
 - Compute a weighted freshness score (0–100) updated every 30 seconds
-- Display live score, temperature, humidity, and freshness label on OLED
-- Drive RGB LED: green above 70, yellow between 40–70, red below 40
-- Sound buzzer alarm when score drops below 30
-  Serve a live Wi-Fi web dashboard showing score history on any phone browser
-- Log all readings to SD card with NTP timestamps every 60 seconds
+- Display live score, temperature, humidity, freshness label, and active food mode on OLED
+- Serve a live Wi-Fi web dashboard showing score history on any phone browser
 - Self-calibrate in clean air and store baseline to EEPROM
-
+- Power the system from an 18650 lithium cell via a TP4056 charge module and MT3608 boost converter, providing 5V to the ESP32 without requiring a power bank or external adapter
 
 # 2. System Architecture
 
