@@ -27,6 +27,30 @@ The Smart Food Freshness Monitor is an embedded system that detects food spoilag
 - Self calibrate in clean air and store baseline to EEPROM
 - Power the system from an 18650 lithium cell via a TP4056 charge module and MT3608 boost converter, providing 5V to the ESP32 without requiring a power bank or external adapter
 
+## Food Type Threshold Reference Table
+
+The freshness score algorithm loads a different gas weight profile depending on the selected food type. The thresholds below are grounded in published food science literature and sensor characterization studies, and define what the MQ-135 (ammonia/VOCs), MQ-3 (ethanol), and DHT22 (temperature/humidity) are expected to read at each freshness stage inside a small sealed enclosure (~500 mL–1 L headspace) after at least 20 minutes of equilibration.
+
+| Food | Primary Spoilage Gases | MQ-135 Fresh (ppm) | MQ-135 Borderline (ppm) | MQ-135 Spoiled (ppm) | MQ-3 Fresh (ppm) | MQ-3 Borderline (ppm) | MQ-3 Spoiled (ppm) | Safe Temp | Danger Temp | Safe RH | Danger RH |
+|------|----------------------|-------------------|------------------------|---------------------|-----------------|----------------------|-------------------|-----------|-------------|---------|-----------|
+| **Meat** | NH₃, TMA, H₂S, amines | < 25 | 25–100 | > 100 | < 10 | 10–50 | > 50 | ≤ 4 °C | > 4 °C | 75–85% | > 85% |
+| **Bread** | Ethanol (yeast), mold VOCs | < 50 | 50–150 | > 150 | < 20 | 20–100 | > 100 | 15–20 °C | > 25 °C | < 75% | > 85% |
+| **Fruit** | Ethanol, acetaldehyde, esters | < 50 | 50–150 | > 150 | < 30 | 30–150 | > 150 | 0–13 °C | > 20 °C | 80–95% | < 70% or > 95% |
+| **Dairy** | Ethanol, acetaldehyde, DMS, NH₃ | < 30 | 30–100 | > 100 | < 15 | 15–80 | > 80 | ≤ 4 °C | > 7 °C | 85–90% | > 90% |
+
+### Sensor Weight Profile per Food Type
+
+The weighted freshness score is computed as: `score = w_MQ135 × s_MQ135 + w_MQ3 × s_MQ3 + w_Temp × s_Temp + w_RH × s_RH`
+
+| Food | w_MQ135 (NH₃/VOC) | w_MQ3 (Ethanol) | w_Temp | w_RH | Primary Reasoning |
+|------|-------------------|-----------------|--------|------|-------------------|
+| **Meat** | 0.50 | 0.15 | 0.25 | 0.10 | NH₃/amines are the canonical spoilage marker (TVB-N ≤ 15 mg/100 g, GB 2707); temperature governs bacterial doubling rate (USDA 4 °C Danger Zone) |
+| **Bread** | 0.15 | 0.25 | 0.20 | 0.40 | Mold dominates spoilage; RH > 85% is the strongest predictor; yeast-ethanol is secondary |
+| **Fruit** | 0.20 | 0.45 | 0.25 | 0.10 | Climacteric fruits emit ethanol as they overripen; MQ-3 is the most accessible overripeness marker; temperature sets respiration rate (Q₁₀ ≈ 2–3) |
+| **Dairy** | 0.30 | 0.35 | 0.30 | 0.05 | Ethanol and acetaldehyde rise ~81% at consumer rejection threshold (7.3 log CFU/mL); NH₃ appears late; temperature is the dominant kinetic driver (≤ 4 °C rule) |
+
+> **Sources:** TVB-N thresholds from Chinese National Standard GB 2707 and Bekhit et al. (Meat Science, 2021); meat headspace NH₃ from Nastiti et al. (Food Research, 2023) — 42 ppm NH₃ at chicken spoilage; TVOC fuzzy boundaries from E-Sniffer (IIETA, 2025); milk VOC rejection data from MDPI Beverages (2023); bread mold thresholds from Puratos Group and PMC7824337; fruit ethanol from Postharvest Biology and Technology (ethanol vapor 250–500 ppm range); USDA FSIS Danger Zone (40–140 °F); MQ-135 and MQ-3 sensitivity ranges from Hanwei datasheets.
+
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
