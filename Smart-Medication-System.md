@@ -38,14 +38,13 @@ To keep the system practical and self-contained, patients or caregivers can conf
 - To be able to log each dose as "taken" or "missed" with a timestamp via bluetooth module on patient and/or caregiver phone. **(Stretch Goal)**
 
 **Proposed Components:**
-
-|      **Controller (STM32L432KC)**      |      **DS3231 RTC Module**       |     **Mini SG90 Servo Motor**     |
+|      **Controller (STM32L432KC)**      |      **DS3231 RTC Module**       |     **Bluetooth Module**     |
 | :------------------------------------: | :------------------------------: | :--------------------------: |
-| ![STM32L432KC](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/stm32l432kc.png) |   ![DS3231](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/ds3231.png)   |   ![SG90](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/sg90.png)   |
-|          **16×2 LCD**           |      **IR Sensor**    | **Bluetooth Module** | ![BT](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Bluetooth%20module.jpeg)
-|         ![LCD](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/lcd.png)         | ![TCRT5000](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/tcrt5000.png)
+| ![STM32L432KC](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/stm32l432kc.png) | ![DS3231](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/ds3231.png) | ![BT](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Bluetooth%20module.jpeg) |
+|          **16×2 LCD**          |      **IR Sensor**       |     **Mini SG90 Servo Motor**     |
+| ![LCD](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/lcd.png) | ![TCRT5000](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/tcrt5000.png) | ![SG90](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/sg90.png) |
 |               **Buzzer**               |           **RGB LED**            |  **Acknowledgment Button**   |
-|      ![Buzzer](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/buzzer.png)      |    ![RGB LED](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/led.png)    | ![Button](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/button.png) |
+| ![Buzzer](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/buzzer.png) | ![RGB LED](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/led.png) | ![Button](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/button.png) |
 
 # 2. System Architecture
 
