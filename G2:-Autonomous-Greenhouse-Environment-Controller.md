@@ -10,6 +10,8 @@
 
 # 1. The Proposal
 
+[Proposal Presentation Slides](https://drive.google.com/file/d/10ffqEGk-6m1MriJuWOAnOguceKxacW2J/view?usp=sharing)
+
 ## Abstract / Elevator Pitch: 
 Growing plants in a greenhouse means constantly juggling temperature, humidity, light, and watering. And getting any one of them wrong can damage or kill your plants. Most small greenhouses are managed manually, which means someone has to physically check on conditions regularly and intervene when something is off. This is tedious, error-prone, and simply not possible around the clock, requiring continuous monitoring which is difficult.
 
