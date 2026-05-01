@@ -28,7 +28,7 @@ The system is built around an STM32 Nucleo microcontroller running a Real-Time O
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-![Insert Your Block Diagram Here](link-to-your-new-image)
+<img width="2816" height="1536" alt="Arch" src="https://github.com/user-attachments/assets/36d765a8-c69d-471a-a83e-c3c99ace08e2" />
 
 ## Subsystem Breakdown: 
 * **Input Subsystem:** The push button triggers a hardware interrupt to start the sequence. Distance sensors continuously feed proximity data to the microcontroller.
@@ -44,15 +44,6 @@ The system is built around an STM32 Nucleo microcontroller running a Real-Time O
 * Push Button
 * LEDs and Active Buzzer
 * Chassis and Power Supply (Batteries)
-
-## Schematics & Wiring: 
-*(Circuit diagrams, pinout tables, and breadboard layouts to be added here)*
-
-## Bill of Materials (BOM): 
-*(A table listing component names, part numbers, quantities, costs, and links to datasheets to be added here)*
-
-## Power Budget: 
-*(Calculations ensuring your power supply can handle the peak current draw of the motors, sensors, and Nucleo board combined to be added here)*
 
 # 4. Software Implementation
 
