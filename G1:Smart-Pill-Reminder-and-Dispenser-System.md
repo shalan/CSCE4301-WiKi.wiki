@@ -1,93 +1,94 @@
-el markdown: # Smart Pill Reminder
+# Autonomous Parking Car
 
-| Name  | GitHub
+| Name  | GitHub |
 | ------------- | ------------- |
 | Freddy Amgad | [FreddyAmgad](https://github.com/FreddyAmgad) |
 | Farida Ragheb | [FaridaRagheb05](https://github.com/FaridaRagheb05) |
 | Habiba Seif | [HabibaSeif](https://github.com/HabibaSeif) |
 
-**Github Repo:** https://github.com/FaridaRagheb05/Smart_Pill_Reminder
+**Github Repo:** https://github.com/FaridaRagheb05/Autonomous_Parking_Car
 
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
-The system is built around a microcontroller running a Real-Time Operating System (RTOS), ensuring that timing-critical tasks such as scheduled reminders and Bluetooth command processing are handled with deterministic precision. Users or caregivers configure medication schedules wirelessly via a Bluetooth-connected interface, specifying pill times and associating each medication with a color-coded LED indicator. When a scheduled dose is due, the system triggers a buzzer alert and lights the corresponding LED to guide the patient to the correct pill — eliminating confusion in multi-medication scenarios. A SysTick-driven clock backbone guarantees that reminders fire accurately regardless of other system activity.
-
+The system is built around an STM32 Nucleo microcontroller running a Real-Time Operating System (FreeRTOS), ensuring that timing-critical tasks such as sensor polling and motor control are handled with deterministic precision. The car enters "Autonomous Parking Mode" via a physical push-button interrupt. Once activated, the system utilizes distance sensors to navigate and detect parking boundaries and obstacles. If the car gets too close to an obstacle, it triggers a warning LED and a buzzer. Upon successfully parking, the system automatically disables the parking mode and halts the vehicle. 
 
 ## Project Objectives & Scope: 
 
-RTOS Integration: Deploy FreeRTOS with clearly separated tasks for: reminder scheduling, Bluetooth command handling, alert output (LED and buzzer) and logging.
-SysTick-Based Scheduling: Implement a SysTick interrupt-driven timekeeping backbone that accurately tracks time and triggers medication reminder events at user-defined intervals.
-Bluetooth Command Interface (UART): Accept and parse wireless commands over Bluetooth to allow users to: set or update pill reminder times, associate a reminder with a specific pill color, query the current schedule, retrieve the medication log
-Color-Coded LED Alerts (GPIO): Upon a scheduled reminder firing, illuminate the LED color corresponding to the commanded pill color (e.g., Red LED → red pill compartment), guiding the patient to the correct medication.
-Buzzer Notification (GPIO): Sound a buzzer alert alongside the LED when a reminder triggers, with the alert persisting until acknowledged or timing out after a configurable window.
-Multi-Medication Support: Support scheduling for at least 3 independent medications with distinct times and color mappings concurrently
+* **RTOS Integration:** Deploy FreeRTOS with clearly separated tasks for sensor reading, motor control, obstacle alerting (LED/buzzer), and state management.
+* **Mode Switching (GPIO/Interrupts):** Implement an external interrupt via a push button to safely toggle the car in and out of autonomous parking mode.
+* **Distance Sensing:** Continuously poll distance sensors (e.g., ultrasonic) to measure proximity to obstacles and parking spot boundaries in real time.
+* **Proximity Alerts (GPIO):** Illuminate a warning LED and trigger a buzzer if the vehicle breaches a predefined minimum safe distance from an obstacle, preventing collisions.
+* **Autonomous Motor Control:** Control DC motors via a motor driver to execute the parking maneuver, automatically stopping all movement once the parking sequence is successfully completed.
 
 ### Stretch Goals:
-
-Acknowledgement Button: Add a physical GPIO button the patient presses to confirm pill intake, updating the log with a confirmed-taken status and silencing the active alert.
-Missed Dose Escalation: Implement a secondary alert tier — if the patient does not acknowledge a reminder within a defined window (e.g., 5 minutes), the buzzer escalates (louder/faster pattern) and optionally re-alerts at a set interval.
-Companion Mobile Interface: Develop a minimal Android or cross-platform BLE app (or a serial terminal UI) to provide a friendlier interface for schedule configuration and log viewing beyond raw UART commands.
-
+* **Parallel & Perpendicular Modes:** Add a secondary button or switch to let the user choose between parallel and perpendicular parking algorithms.
+* **Companion Mobile Interface:** Develop a minimal Bluetooth-enabled app (or serial terminal UI) to monitor the car's telemetry (current distance readings, mode status) and allow for a wireless emergency stop.
 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-![WhatsApp Image 2026-04-15 at 00 25 09](https://github.com/user-attachments/assets/b0e8c81a-0baa-4269-9746-5f2bda5441d6)
-
+![Insert Your Block Diagram Here](link-to-your-new-image)
 
 ## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
-
+* **Input Subsystem:** The push button triggers a hardware interrupt to start the sequence. Distance sensors continuously feed proximity data to the microcontroller.
+* **Processing Subsystem:** The STM32 Nucleo board runs FreeRTOS. A centralized control task evaluates sensor data, determines the vehicle's position relative to obstacles, and calculates the necessary steering and drive commands.
+* **Output Subsystem:** The Nucleo outputs PWM signals to a motor driver to physically move the car. Simultaneously, GPIO pins drive the warning LED and buzzer based on the proximity threshold logic.
 
 # 3. Hardware Design
 
 ## Component Selection:
+* STM32 Nucleo Board
+* Distance Sensors (e.g., HC-SR04 Ultrasonic)
+* Motor Driver (e.g., L298N) and DC Motors
+* Push Button
+* LEDs and Active Buzzer
+* Chassis and Power Supply (Batteries)
 
 ## Schematics & Wiring: 
-Circuit diagrams, pinout tables, and breadboard layouts.
+*(Circuit diagrams, pinout tables, and breadboard layouts to be added here)*
 
 ## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+*(A table listing component names, part numbers, quantities, costs, and links to datasheets to be added here)*
 
 ## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+*(Calculations ensuring your power supply can handle the peak current draw of the motors, sensors, and Nucleo board combined to be added here)*
 
 # 4. Software Implementation
 
 ## 4.1 Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+The firmware is built on FreeRTOS to manage concurrent operations. Dedicated tasks handle reading sensor data, updating motor PWM outputs, and managing the state machine (Idle vs. Parking Mode). 
 
 ## 4.2 Flowcharts & State Machines: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+*(Visual diagrams mapping out the parking algorithm, state transitions (Idle -> Parking -> Parked), and the button ISR to be added here)*
 
 ## 4.3 Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+The core logic relies on a parking state machine that calculates trajectories based on sensor feedback. A threshold-checking algorithm continuously compares the distance sensor arrays against a safety margin to trigger the LED/buzzer interrupts.
 
 ## 4.4 Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+Keil MDK / STM32CubeMX for hardware configuration, HAL library integration, and FreeRTOS deployment.
 
 # 5. Testing, Validation & Debugging
 
 ## 5.1 Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
+Validating that the distance sensors return accurate measurements at known distances, and ensuring the motor driver correctly interprets PWM signals for forward/reverse and turning.
 
 ## 5.2 Integration Testing: 
-How the system was tested as a whole.
+Testing the transition into parking mode via the button, and verifying that the LED/buzzer trigger accurately when an obstacle is introduced during motion.
 
 ## 5.3 Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+*(A log of major bugs, hardware failures, or design flaws encountered, and the engineering steps taken to solve them to be added here)*
 
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
-High-quality photos of the completed build.
+*(High-quality photos of the completed build to be added here)*
 
 ## 6.2 Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
+*(A link to a short video showing the car successfully navigating into a parking spot and stopping)*
 
 ## 6.3 Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
+*(Data showing how well the project met its initial objectives, e.g., "Car successfully parked within 5cm of the target boundary in 9/10 trials")*
 
 # 7. Project Management
 
@@ -95,9 +96,9 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 | Team Member | Primary Responsibilities |
 |-------------|--------------------------|
-| Freddy | RTOS architecture, FreeRTOS task design, SysTick-based timekeeping backbone, reminder scheduling logic |
-| Habiba | Bluetooth UART command interface, command parsing, schedule configuration, medication log and query functionality |
-| Farida | Hardware design and wiring, GPIO for LEDs and buzzer, breadboard layout, integration testing and debugging |
+| Freddy | RTOS architecture, FreeRTOS task design, motor control logic, and parking state machine |
+| Habiba | Distance sensor integration, threshold algorithm for the LED/buzzer proximity alerts, telemetry over UART |
+| Farida | Hardware design, chassis assembly, motor driver wiring, integration testing and debugging |
 
 ---
 
@@ -109,29 +110,29 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 | M1: Team Formation | Team formation sheet submitted | Apr 14, 2026 | All |
 | M2: Proposal Presentation | 5–7 min in-class proposal presentation + wiki Sections 1, 2.1, 7 live | Apr 15, 2026 | All |
 | Checkpoint A: Wiki Setup | Full proposal material on wiki (problem, solution, block diagram, requirements, BOM draft) | Apr 20, 2026 | All |
-| M3: Progress Presentation & Demo | At least one major working subsystem demoed live — target: SysTick timekeeping + FreeRTOS task skeleton running | Apr 29, 2026 | Farida and Freddy (hardware support) |
+| M3: Progress Presentation & Demo | At least one major working subsystem demoed live — target: Sensor polling + LED/Buzzer alerts running | Apr 29, 2026 | Farida and Habiba |
 | Checkpoint B: Integration Update | Wiki updated with integration status, testing evidence, remaining bugs | May 6, 2026 | All |
 | M4: Final Demo & Presentation | Full system demo, polished 10–12 min presentation, complete wiki, clean code repo | May 13, 2026 | All |
 
 **Milestone-by-Milestone Breakdown:**
 
 **M2 -> Checkpoint A (Apr 15 – 20)**
-- Freddy: Define FreeRTOS task structure, begin SysTick timekeeping implementation
-- Habiba: Define Bluetooth command protocol, set up UART communication
-- Farida: Source components, wire up LED and buzzer circuits, create block diagram and schematic
+- Freddy: Define FreeRTOS task structure, set up Keil environment for Nucleo.
+- Habiba: Write driver code for distance sensors and test basic proximity thresholds.
+- Farida: Assemble car chassis, source power supply, create block diagram and schematic.
 
 **M3 -> Checkpoint A (Apr 20 – 29)**
-- Freddy: Complete SysTick clock backbone, implement reminder scheduling task
-- Habiba: Implement and test command parser, basic schedule set/query over Bluetooth
-- Farida: Validate all GPIO outputs, integrate hardware with Freddy’s scheduling task
+- Freddy: Implement motor control tasks and PWM generation.
+- Habiba: Integrate LED and buzzer triggers based on sensor readings.
+- Farida: Wire up motor driver and sensors to the Nucleo board.
 
 **M3 -> Checkpoint B (Apr 29 – May 6)**
-- Freddy: Full multi-task integration
-- Habiba: Medication log with confirmed-taken status and missed dose escalation logic
-- Farida: End-to-end hardware testing and acknowledgement button (stretch goal)
+- Freddy: Develop the main parking algorithm/state machine.
+- Habiba: Integrate the push button interrupt to toggle parking mode.
+- Farida: Conduct physical track testing and calibrate sensor angles.
 
 **M4 -> Checkpoint B (May 6 – 13)**
-- All: System-wide integration testing, bug fixes, final demo prep, wiki completion
+- All: System-wide integration testing, tuning the parking accuracy, bug fixes, final demo prep, wiki completion.
 
 # 8. Appendices & References
 
@@ -139,4 +140,4 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 Link to your GitHub/GitLab repo.
 
 ## 8.2 References: 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+Links to datasheets (e.g., L298N, HC-SR04), Nucleo pinouts, tutorials, and course materials used during development.
