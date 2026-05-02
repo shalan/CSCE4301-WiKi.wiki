@@ -6,6 +6,7 @@
 | Nour Selim     | [nourselim](https://github.com/nourselim)             |
 
 **Github Repo:** [Smart-Medical-Dispenser-Github-Link](https://github.com/nadiadessouky24/Smart-Medication-Dispenser)
+
 Proposal Presentation: https://canva.link/9kqljnv628obovf
 
 # 1. The Proposal
