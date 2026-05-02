@@ -102,7 +102,7 @@ Explanations of any complex logic used (e.g., PID control loops, digital filteri
 
 ## 4.4 Development Environment:
 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+We are using Keil µVision 5 and STM32CubeIDE as our development environments. STM32CubeIDE is used for peripheral configuration and HAL code generation through CubeMX, while Keil µVision 5 is used for writing, compiling, and debugging the firmware on the STM32L432KC.
 
 # 5. Testing, Validation & Debugging
 
