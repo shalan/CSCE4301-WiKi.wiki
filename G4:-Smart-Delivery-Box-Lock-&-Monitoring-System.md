@@ -246,6 +246,14 @@ The remaining work focuses on completing the Lock Control and Access Submodule. 
 
 The overall project scope remains unchanged and still targets the full Smart Delivery Box Lock and Monitoring System. By Checkpoint B, the goal is to complete all remaining submodules, begin full integration, and update the wiki with integration progress and testing evidence. By Milestone 4, the goal is to have the entire system fully completed, integrated, tested, and ready for the final demo and presentation.
 
+
+#### Module Image and Demo
+
+![camera_module_image](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/camera_module_image.jpeg?raw=truee)
+
+![rtc_demo](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/rtc_demo.jpeg?raw=true)
+
+
 ## 7.3 Timeline: 
 
 | Date | Milestone | Deliverable / Task | Duration | Progress |
