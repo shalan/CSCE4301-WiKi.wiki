@@ -9,6 +9,8 @@
 
 **Proposal Presentation:** https://canva.link/9kqljnv628obovf
 
+**Milestone 3 Presentation:** https://canva.link/gsxf2pqk3uec3s4
+
 # 1. The Proposal
 
 ## Abstract:
