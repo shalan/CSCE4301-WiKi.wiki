@@ -6,7 +6,7 @@
 | Farida Ragheb | [FaridaRagheb05](https://github.com/FaridaRagheb05) |
 | Habiba Seif | [HabibaSeif](https://github.com/HabibaSeif) |
 
-**Github Repo:** https://github.com/FaridaRagheb05/Autonomous_Parking_Car
+**Github Repo:** https://github.com/FaridaRagheb05/Autonomous-Parking
 
 # 1. The Proposal
 
