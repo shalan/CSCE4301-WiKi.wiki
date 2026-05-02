@@ -136,9 +136,11 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 7.1 Division of Labor:
 
-For the first milestone, it was a collaborative effort. We brain stormed ideas together to find the one we will use. In addition to that, we worked on editing the wiki and creating the presentation together.
+**Milestone 1 and Checkpoint A:**
 
-**For milestone 2:**
+It was a collaborative effort. We brain stormed ideas together to find the one we will use. In addition to that, we worked on editing the wiki and creating the presentation together.
+
+**Milestone 3:**
 
 Nour:
 RTC integration — Set up the DS3231 over I2C to track real time and trigger dose events at the scheduled time
