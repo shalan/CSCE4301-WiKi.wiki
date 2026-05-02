@@ -6,7 +6,7 @@
 | Laila Sayed | [LAILA102](https://github.com/LAILA102) |
 | Yasmina Mahdy | [Yasmina-Mahdy](https://github.com/Yasmina-Mahdy) |
 
-**Github Repo:** https://github.com/.....
+**Github Repo:** https://github.com/Yasmina-Mahdy/ESP32-Smart-Doorbell.git
 
 # 1. The Proposal
 
