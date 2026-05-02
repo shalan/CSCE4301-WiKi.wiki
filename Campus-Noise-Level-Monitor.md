@@ -73,10 +73,9 @@ Circuit diagrams, pinout tables, and breadboard layouts.
  
 | Component | Role | Interface | Source | Image |
 |---|---|---|---|---|
-| TM4C123 LaunchPad | Main MCU | — | CSCE workshop | <img width="203" height="248" alt="image" src="https://github.com/user-attachments/assets/725b2bb9-d85e-4269-b9e3-c77dc6ca169a" /> |
+| Nucleo-L432KC | Main MCU | — | CSCE workshop<img width="211" height="180" alt="image" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" />" /> |
 | I2C MEMS Microphone | Digital sound input | I2C / PB2-PB3 | RAM Electronics | <img width="248" height="203" alt="images" src="https://github.com/user-attachments/assets/9857cb4b-6650-4253-9b56-1dc081cd5454" />|
 | LCD 16x2 with I2C backpack | Live noise display | I2C / PB2-PB3 | RAM / Makers Electronics | <img width="230" height="219" alt="image" src="https://github.com/user-attachments/assets/44cd74f0-87ba-4862-8b82-af7ff2ab018b" /> |
-| Passive buzzer | Audio alert | GPIO / PB6 | CSCE workshop | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/fdd10dc0-75aa-4168-a10a-533b8725e8f1" /> |
 | Push-button | Preset cycling | GPIO / PE0 | CSCE workshop |<img width="225" height="225" alt="tactile-push-button-switch-6x6x5-pack-of-10-800x800-1" src="https://github.com/user-attachments/assets/90b313a9-ed3d-4b5c-acf0-a66a32af09bc" />|
 | Red LED (PF1, on-board) | WARN/ALARM indicator | GPIO | On-board | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/05179c7c-2b28-4963-be72-f936785fd27f" /> |
 | Green LED (PF3, on-board) | QUIET indicator | GPIO | On-board | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/7c4f21a1-c797-4c69-a5ad-78b0e5e84912" /> |
