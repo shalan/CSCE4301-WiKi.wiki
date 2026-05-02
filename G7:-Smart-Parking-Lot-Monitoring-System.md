@@ -66,10 +66,9 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | Component | Part Number | Quantity | Unit Cost (EGP) | Total Cost (EGP) | Datasheet |
 |---|---|---|---|---|---|
 | ESP32 Microcontroller Board | ESP32-WROOM-32 | 7 | — | — | [Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf) |
-| Red LED (5mm) | L-7113ID | 4 | — | — | — |
-| Green LED (5mm) | L-7113GD | 4 | — | — | — |
+| RGB LED (5mm) | L-7113ID | 4 | — | — | — |
 | HC-SR04 Ultrasonic Sensor | HC-SR04 | 4 | — | — | [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) |
-| MAX7219 32x16 LED Matrix Module | HX-2088 | 3 | — | — | [Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX7219-MAX7221.pdf) |
+| MAX7219 32x16 LED Matrix Module | HX-2088 | 1 | — | — | [Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX7219-MAX7221.pdf) |
 | 5VDC 2A Wall Adapter | SS-MW5V2A | 1 | — | — | — |
 
 ## Power Budget: 
@@ -77,17 +76,71 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 
 # 4. Software Implementation
 
-## Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+## Software Architecture
+The current firmware follows a **bare-metal superloop** design running on the ESP32 via ESP-IDF. The main loop executes the following steps sequentially every 1 second:
+ 
+1. Fire HC-SR04 trigger pulse and time the echo response
+2. Compute distance in cm (`duration_µs / 58`)
+3. Classify slot state: distance < 20 cm → `OCCUPIED`, otherwise → `FREE`
+4. Set red LED GPIO high/low to reflect state
+5. Update the MAX7219 LED matrix (digit `0` = occupied, digit `1` = free) via bit-banged SPI
+6. HTTP POST a JSON payload `{"occupied": true/false}` to the Node.js backend over WiFi.
+
+The backend is a **Node.js/Express** server that accepts POST requests from the ESP32 and serves the current state via a GET endpoint. The frontend is a vanilla **HTML/CSS/JS** dashboard that polls `GET /sensor` every second and updates the DOM.
 
 ## Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
 
-## Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+## Key Algorithms
+ 
+### Distance Sensing
+```cpp
+gpio_set_level(TRIG_PIN, 1);
+esp_rom_delay_us(10);
+gpio_set_level(TRIG_PIN, 0);
+// Time the ECHO pulse; timeout at 50 ms
+float distance_cm = echo_duration_us / 58.0f;
+```
+ 
+### Occupancy Classification
+```cpp
+bool occupied = (distance != -1 && distance < 20);
+```
 
-## Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+## Development Environment
+ 
+| Layer | Toolchain |
+|---|---|
+| Firmware | ESP-IDF via PlatformIO (VS Code) |
+| Backend | Node.js + Express |
+| Frontend | HTML / CSS / JS |
+ 
+### Setup — Firmware
+1. Install [VS Code](https://code.visualstudio.com/) and the [PlatformIO extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide)
+2. Clone the repo and open it in VS Code
+3. PlatformIO will auto-download the ESP-IDF framework and dependencies
+```bash
+# Build only
+pio run
+ 
+# Upload to board
+pio run --target upload
+ 
+# Upload and open Serial Monitor
+pio run --target upload && pio device monitor
+```
+ 
+### Setup — Backend
+```bash
+cd backend
+npm install
+npm start
+# Server runs on http://localhost:3000
+```
+ 
+### Setup — Frontend
+Open `frontend/index.html` with the VS Code **Live Server** extension (right-click → *Open with Live Server*).
+ 
 
 # 5. Testing, Validation & Debugging
 
@@ -123,64 +176,46 @@ A clear breakdown of who worked on what (professors usually require this to grad
 
 ## 7.2 Timeline: 
 
-### Week 1 — Hardware Setup & Sensor Integration
-
-> **Goal:** Get all physical components wired up and individually verified before writing any application logic.
-
-- [ ] Breadboard ESP32 + HC-SR04 ultrasonic sensors
-- [ ] Validate ultrasonic distance thresholds for occupancy detection
-- [ ] Wire red/green LED indicators per slot
-- [ ] Wire LCD/LED matrix display
-- [ ] Basic GPIO blink test
-- [ ] Sensor read test (raw distance values logging correctly)
-
+### Week 1 — Hardware Setup & Single-Slot Prototype
+ 
+> **Goal:** Full single-slot system working end-to-end, from sensor to browser.
+ 
+- [x] Breadboard and wire all components for a single parking slot
+- [x] Validate ultrasonic sensor readings and tune the occupancy detection threshold
+- [x] Wire red LED indicator and LED matrix display
+- [x] Implement occupancy detection — slot correctly classified as free or occupied
+- [x] LED and matrix display update in real time when slot state changes
 ---
-
-### Week 2 — Core Logic & Local Feedback
-
-> **Goal:** The system can detect occupancy on each slot independently and reflect it locally in real time.
-
-- [ ] Implement debounce state machine (threshold + hold timer)
-- [ ] Per-slot occupancy classification (FREE / OCCUPIED)
-- [ ] Real-time LED updates (< 1 second from state change)
-- [ ] Real-time LED matrix display updates (free slot count)
-- [ ] Unit test each slot controller independently
-
+ 
+### Week 2 — Wireless Communication & Web Dashboard
+ 
+> **Goal:** Data flows reliably from the microcontroller to a server and is visible in a live browser dashboard.
+ 
+- [x] Connect microcontroller to WiFi and transmit occupancy data to the backend
+- [x] Build a backend server to receive and store slot state
+- [x] Build a web dashboard showing live occupied and free slot counts
+- [x] Verify full data flow from sensor to browser
 ---
-
-### Week 3 — WiFi & Backend Integration
-
-> **Goal:** Data leaves the microcontroller and reaches a server reliably.
-
-- [ ] ESP32 WiFi connection + JSON payload transmission
-- [ ] Build Flask / Node.js backend server
-- [ ] Define and implement API endpoint for receiving occupancy data
-- [ ] API endpoint testing with mock payloads
-- [ ] Implement retry logic + reconnect watchdog for WiFi dropouts
-
+ 
+### Week 3 — Multi-Slot Scaling
+ 
+> **Goal:** Scale the single-slot prototype to multiple slots per lane and bring up the full three-tier hardware hierarchy.
+ 
+- [ ] Extend firmware to support multiple slots simultaneously
+- [ ] Implement Lane Controller — collects slot states wirelessly and updates the lane display
+- [ ] Implement Central Controller — aggregates all lane data and drives the central display
 ---
-
-### Week 4 — Dashboard & System Integration
-
-> **Goal:** Full end-to-end system working from sensor to browser.
-
-- [ ] Build web dashboard UI (per-slot live status map)
-- [ ] Display total occupancy percentage on dashboard
-- [ ] Implement WebSocket / SSE for push-based live updates
-- [ ] End-to-end integration testing (sensor → controller → backend → browser)
-- [ ] Edge case handling (sensor dropout, WiFi loss, rapid state changes)
-- [ ] Final hardware assembly
-
----
-
-### Week 5 — Demo Prep & Documentation
-
-> **Goal:** System is polished, documented, and ready to present.
-
+ 
+### Week 4 — Testing & Demo Prep
+ 
+> **Goal:** Full system working end-to-end; dashboard complete; documented and ready to present.
+ 
+- [ ] Expand dashboard to show a per-slot status map and total occupancy percentage
+- [ ] Switch dashboard to real-time push updates instead of polling (using web sockets)
+- [ ] End-to-end integration testing across all hardware tiers
+- [ ] Handle edge cases 
 - [ ] Full system demo dry run
-- [ ] Write technical report
-- [ ] Record demo video
-- [ ] Finalize project Wiki
+
 
 # 8. Appendices & References
 
