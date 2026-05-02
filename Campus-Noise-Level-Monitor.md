@@ -73,7 +73,7 @@ Circuit diagrams, pinout tables, and breadboard layouts.
  
 | Component | Role | Interface | Source | Image |
 |---|---|---|---|---|
-| Nucleo-L432KC | Main MCU | — | CSCE workshop<img width="211" height="180" alt="image" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" />" /> |
+| Nucleo-L432KC | Main MCU | — | CSCE workshop | <img width="211" height="180" alt="image" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" />" /> |
 | I2C MEMS Microphone | Digital sound input | I2C / PB2-PB3 | RAM Electronics | <img width="248" height="203" alt="images" src="https://github.com/user-attachments/assets/9857cb4b-6650-4253-9b56-1dc081cd5454" />|
 | LCD 16x2 with I2C backpack | Live noise display | I2C / PB2-PB3 | RAM / Makers Electronics | <img width="230" height="219" alt="image" src="https://github.com/user-attachments/assets/44cd74f0-87ba-4862-8b82-af7ff2ab018b" /> |
 | Push-button | Preset cycling | GPIO / PE0 | CSCE workshop |<img width="225" height="225" alt="tactile-push-button-switch-6x6x5-pack-of-10-800x800-1" src="https://github.com/user-attachments/assets/90b313a9-ed3d-4b5c-acf0-a66a32af09bc" />|
