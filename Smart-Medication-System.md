@@ -78,7 +78,7 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
 | IR Sensor | TCRT5000 | 1 | 65 | [Datasheet](https://www.vishay.com/docs/83760/tcrt5000.pdf) |
 | Servo Motor | SG90 | 1 | 150 | [Datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf) |
-| Buzzer | Active Piezo Buzzer | 1 | 5 | [Datasheet](https://www.farnell.com/datasheets/2171929.pdf) |
+| Buzzer | Active Buzzer | 1 | 5 | [Datasheet](https://www.farnell.com/datasheets/2171929.pdf) |
 | Switch | Tactile Switch | 1 | 5 | [Datasheet](https://www.sparkfun.com/datasheets/Components/Buttons/TACTILE_SWITCHES.pdf) |
 | **Total** |  |  | **1,395 EGP** |  |
 
