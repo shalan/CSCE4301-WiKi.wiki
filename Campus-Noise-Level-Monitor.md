@@ -59,8 +59,8 @@ The UART2 peripheral (PA2/PA15) serves as the primary interface for facility sta
 | Component | Role | Interface | Source | Image |
 | :--- | :--- | :--- | :--- | :--- |
 | **Nucleo-L432KC** | Main MCU | — | CSCE workshop | <img width="150" alt="Nucleo-L432KC" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" /> |
-| **Analog Microphone (MAX9812)** | Sound input | ADC / PB0 | CSCE workshop | <img width="150" alt="MAX9812" src="https://m.media-amazon.com/images/I/51-mY4Y4Y9L._AC_SL1000_.jpg" /> |
-| **Pmod CLP 16x2 LCD** | Live noise display | Parallel / PA0-PA9, PC14-15 | CSCE workshop | <img width="150" alt="Pmod CLP" src="https://digilent.com/shop/media/catalog/product/cache/70997193f0b2f90919318a8f11019688/p/m/pmodclp-0.png" /> |
+| **Analog Microphone (MAX9812)** | Sound input | ADC / PB0 | CSCE workshop | <img width="150" alt="MAX9812" src="https://th.bing.com/th/id/OIP.1W7y0FH_KiRAcDBjKs9GdgHaHa?w=195&h=195&c=7&r=0&o=5&pid=1.7" /> |
+| **Pmod CLP 16x2 LCD** | Live noise display | Parallel / PA0-PA9, PC14-15 | CSCE workshop | <img width="150" alt="Pmod CLP" src="https://th.bing.com/th/id/OIP.b2UcvM3-8_KfOnZJrrksRQHaHa?w=172&h=180&c=7&r=0&o=5&pid=1.7" /> |
 | **Push-button** | Preset cycling | GPIO / PA10 | CSCE workshop | <img width="100" alt="Push-button" src="https://github.com/user-attachments/assets/90b313a9-ed3d-4b5c-acf0-a66a32af09bc" /> |
 | **Red LED** | WARN/ALARM indicator | GPIO / PB5 | On-hand | <img width="100" alt="Red LED" src="https://github.com/user-attachments/assets/05179c7c-2b28-4963-be72-f936785fd27f" /> |
 | **Green LED** | QUIET indicator | GPIO / PB4 | On-hand | <img width="100" alt="Green LED" src="https://github.com/user-attachments/assets/7c4f21a1-c797-4c69-a5ad-78b0e5e84912" /> |
@@ -106,6 +106,24 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. The TIM
 1.  **Calibration:** Finalize default thresholds for "Library" and "Lab" environments through empirical testing.
 2.  **Persistence:** Implement Flash memory writing for thresholds to ensure user settings survive a reboot.
 3.  **Final Assembly:** Secure all wiring and mount the Nucleo and LCD into a prototype enclosure.
+
+---
+
+---
+ 
+# 6. Results & Demonstration
+ 
+## 6.1 Video Demonstration
+ 
+
+ 
+> **Click the image above to watch the demonstration.** The video covers:
+> *   The startup sequence and UART banner.
+> *   State transitions from QUIET to WARN and ALARM (including the 5s hysteresis).
+ 
+## 6.2 Performance Metrics
+ 
+*   **Sampling Rate:** 10 Hz (Confirmed via SysTick/TIM2).
 
 ---
  
