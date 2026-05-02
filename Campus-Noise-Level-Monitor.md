@@ -55,21 +55,16 @@ The UART2 peripheral (PA2/PA15) serves as the primary interface for facility sta
 # 3. Hardware Design
  
 ## Bill of Materials (BOM)
- 
+
 | Component | Role | Interface | Source | Image |
-
-|---|---|---|---|---|
-
-| Nucleo-L432KC | Main MCU | — | CSCE workshop | <img width="211" height="180" alt="image" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" />|
-| Analog Microphone (Max9812) | Sound input | ADC / PB0 | CSCE workshop | <img width="211" height="180" alt="image" src="https://th.bing.com/th/id/OIP.1W7y0FH_KiRAcDBjKs9GdgHaHa?w=195&h=195&c=7&r=0&o=5&pid=1.7" />|
-| Pmod CLP 16x2 LCD | Live noise display | GPIO (Parallel) | CSCE workshop | <img width="211" height="180" alt="image" src="https://th.bing.com/th/id/OIP.1W7y0FH_KiRAcDBjKs9GdgHaHa?w=195&h=195&c=7&r=0&o=5&pid=1.7" />|
-| Push-button | Preset cycling | GPIO / PE0 | CSCE workshop |<img width="225" height="225" alt="tactile-push-button-switch-6x6x5-pack-of-10-800x800-1" src="https://github.com/user-attachments/assets/90b313a9-ed3d-4b5c-acf0-a66a32af09bc" />|
-
-| Red LED (PF1, on-board) | WARN/ALARM indicator | GPIO | On-board | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/05179c7c-2b28-4963-be72-f936785fd27f" /> |
-
-| Green LED (PF3, on-board) | QUIET indicator | GPIO | On-board | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/7c4f21a1-c797-4c69-a5ad-78b0e5e84912" /> |
-
-| USB cable | Power + UART | UART0 / PA0-PA1 | On hand | <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/c27d01ec-80c8-44cc-97fc-39bb317089ff" /> |
+| :--- | :--- | :--- | :--- | :--- |
+| **Nucleo-L432KC** | Main MCU | — | CSCE workshop | <img width="150" alt="Nucleo-L432KC" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" /> |
+| **Analog Microphone (MAX9812)** | Sound input | ADC / PB0 | CSCE workshop | <img width="150" alt="MAX9812" src="https://m.media-amazon.com/images/I/51-mY4Y4Y9L._AC_SL1000_.jpg" /> |
+| **Pmod CLP 16x2 LCD** | Live noise display | Parallel / PA0-PA9, PC14-15 | CSCE workshop | <img width="150" alt="Pmod CLP" src="https://digilent.com/shop/media/catalog/product/cache/70997193f0b2f90919318a8f11019688/p/m/pmodclp-0.png" /> |
+| **Push-button** | Preset cycling | GPIO / PA10 | CSCE workshop | <img width="100" alt="Push-button" src="https://github.com/user-attachments/assets/90b313a9-ed3d-4b5c-acf0-a66a32af09bc" /> |
+| **Red LED** | WARN/ALARM indicator | GPIO / PB5 | On-hand | <img width="100" alt="Red LED" src="https://github.com/user-attachments/assets/05179c7c-2b28-4963-be72-f936785fd27f" /> |
+| **Green LED** | QUIET indicator | GPIO / PB4 | On-hand | <img width="100" alt="Green LED" src="https://github.com/user-attachments/assets/7c4f21a1-c797-4c69-a5ad-78b0e5e84912" /> |
+| **USB Cable** | Power + UART | UART2 / PA2, PA15 | On-hand | <img width="100" alt="USB Cable" src="https://github.com/user-attachments/assets/c27d01ec-80c8-44cc-97fc-39bb317089ff" /> |
  
 ---
  
