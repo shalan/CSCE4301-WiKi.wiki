@@ -1,117 +1,255 @@
-# Smart Body Composition Analyzer
+# BioScale – Smart Body Composition Analyzer
 
-| Name  | GitHub
-| ------------- | ------------- |
-| Mostafa Elshamy | [MoShamy](https://github.com/MoShamy) |
-| Ahmed Elkhodary | [aae121](https://github.com/aae121) |
-| Kareem Sayed | [kareems394](https://github.com/kareems395)|
+| Name  | GitHub |
+|-------|--------|
+| Mostafa Elshamy | https://github.com/MoShamy |
+| Ahmed Elkhodary | https://github.com/aae121 |
+| Kareem Sayed | https://github.com/kareems395 |
 
-**Github Repo:** https://github.com/MoShamy/Body-Composition
+**GitHub Repo:** https://github.com/MoShamy/Body-Composition
+
+---
 
 # 1. The Proposal
 
-## Abstract / Elevator Pitch: 
+## Abstract / Elevator Pitch
 
-Knowing the composition of your body is essential to understanding your health, and achieving your fitness goals. Most people's home scales do nothing more than telling you your weight, were trying to take this to the next level. Our Body Composition Analyzer seeks to give users a more complete understanding of their body, by determining their Body Fat percentage, Total Body Water, Skeletal Muscle Mass, and other vital metrics for physical health.
+Understanding body composition is essential for assessing overall health and achieving fitness goals. Traditional home scales provide only weight, which is insufficient for meaningful health insights.
 
-Based on the ESP32 Microcontroller, our system will utilise an AC current modulator and sensor (combined with an instrumentation amplifier) to measure bodily impedence, a load cell (and subsequent ADC) to measure weight, and an ultrasonic sensor to measure height. Via a laptop, the user will be able to input their age and sex, and will be displayed the derived metrics, obtained from the measured sensory data points. The program will be running on the ESP32's built in RTOS: FreeRTOS. 
+BioScale is a smart body composition analyzer designed to estimate key physiological metrics including Body Fat Percentage, Total Body Water, Skeletal Muscle Mass, and BMI.
 
-To initiate the process, the user will enter the required information into the laptop, then stand on the scale. Metal electrodes will then be attached to their hands, and the ultrasonic sensor at a distance above. Once measurments are taken, and metrics generated, the GUI will present the values to the user. 
+The system is built around an ESP32 microcontroller. It uses a load cell (via HX711) to measure weight, and a host-based interface to process and display results. A web-based GUI provides real-time visualization, historical tracking, and trend analysis.
 
-## Project Objectives & Scope: 
+The architecture is modular, allowing integration of additional sensing subsystems such as impedance measurement and automated height detection in later stages.
 
+---
+
+## Project Objectives & Scope
 
 ### Minimum Viable Product
 
-* Calibrated weight acquisition subsystem utilizing a load cell interfaced through an ADC, ensuring stable and repeatable mass measurements
+- Calibrated weight acquisition subsystem using a load cell + HX711  
+- Host-based user interface for entering age and sex  
+- Embedded data transmission from ESP32 to GUI  
+- Implementation of body composition calculations:
+  - Body Fat %
+  - Fat Mass
+  - Lean Body Mass
+  - Skeletal Muscle Mass
+  - Total Body Water
+  - BMI  
+- Real-time visualization of results on a laptop interface  
 
-* Bioelectrical impedance measurement module based on controlled AC excitation and differential voltage sensing via an instrumentation amplifier, enabling extraction of raw impedance values
-
-* Host-assisted user input interface (via laptop) for acquisition of static parameters (age, sex, and manually entered height), reducing on-device sensing complexity
-
-* Embedded computation of Body Fat Percentage using established empirical models, integrating sensor data with user-provided parameters
-
-* Real-time data handling and communication implemented on the ESP32 using FreeRTOS, with task-level separation for sensing, processing, and UART-based data transmission to a host display interface
+---
 
 ### Stretch Goals
 
-* Automated height estimation subsystem using an ultrasonic sensor, enabling full on-device anthropometric data acquisition
+- Automated height measurement using ultrasonic sensor  
+- Integration of impedance-based body composition sensing  
+- Historical tracking and trend visualization  
+- Fully integrated real-time system  
 
-* Extended body composition analysis including metrics such as Total Body Water, Skeletal Muscle Mass, and BMI through enhanced modeling
-
-* Advanced user interface and data management, including a graphical dashboard and potential logging of historical measurements for trend analysis
+---
 
 # 2. System Architecture
 
-## 2.1 High-Level Block Diagram: 
+## 2.1 High-Level Block Diagram
 
-<img width="690" height="789" alt="image" src="https://github.com/user-attachments/assets/5548ff7b-a657-4ca3-aaab-827a7c1f8e17" />
+*(Insert updated diagram here with impedance subsystem removed)*
 
-## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+---
 
+## 2.2 Subsystem Breakdown (Updated)
+
+The system consists of three primary subsystems:
+
+### Weight Measurement Subsystem
+A load cell interfaced with the HX711 ADC module is used to measure weight. The ESP32 reads digital values and processes them into stable measurements.
+
+### User Interface & Data Processing Subsystem
+A web-based GUI running on a laptop processes incoming data and computes:
+- Body Fat %
+- Total Body Water
+- Skeletal Muscle Mass
+- BMI  
+
+The interface displays results and tracks historical data.
+
+### Communication & Control Subsystem
+The ESP32 handles sensor acquisition and transmits structured JSON data to the GUI. The system is designed using FreeRTOS for task separation.
+
+**Note:**  
+The impedance measurement subsystem is currently under redesign due to component availability constraints and will be integrated later.
+
+---
 
 # 3. Hardware Design
 
-## Component Selection:
+## Component Selection
 
-## Schematics & Wiring: 
-Circuit diagrams, pinout tables, and breadboard layouts.
+- ESP32 Development Board  
+- Load Cell (50–100kg)  
+- HX711 ADC Module  
+- (Planned) Ultrasonic Sensor  
 
-## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+---
 
-## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+## Schematics & Wiring
+
+- Load Cell → HX711 → ESP32  
+- HX711 DT → GPIO  
+- HX711 SCK → GPIO  
+
+*(Add wiring diagram or breadboard image here)*
+
+---
+
+## Bill of Materials (BOM)
+
+| Component | Quantity |
+|----------|---------|
+| ESP32 | 1 |
+| Load Cell | 1 |
+| HX711 | 1 |
+| Wires / Breadboard | Several |
+
+---
+
+## Power Budget
+
+System powered via USB (5V). Current consumption remains within ESP32 limits.
+
+---
 
 # 4. Software Implementation
 
-## Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+## Software Architecture
 
-## Flowcharts & State Machines: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+The system uses:
+- ESP32 firmware (Arduino framework on PlatformIO)  
+- Web-based GUI (HTML, CSS, JavaScript)  
 
-## Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+---
 
-## Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+## Implementation Progress
+
+- Developed full GUI with modern mobile-friendly design  
+- Implemented body composition calculations  
+- Implemented JSON data parsing pipeline  
+- Added real-time UI updates  
+- Implemented local storage for historical tracking  
+- Added trend charts for:
+  - Weight  
+  - Body Fat %  
+  - Muscle Mass  
+
+---
+
+## Key Algorithms
+
+The system computes:
+
+- Total Body Water (TBW)  
+- Fat-Free Mass (FFM)  
+- Fat Mass (FM)  
+- Body Fat %  
+- Skeletal Muscle Mass  
+- BMI  
+
+---
+
+## Development Environment
+
+- VS Code + PlatformIO  
+- Arduino framework (ESP32)  
+- Google Chrome (Web Bluetooth testing)  
+
+---
 
 # 5. Testing, Validation & Debugging
 
-## Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
+## Unit Testing
 
-## Integration Testing: 
-How the system was tested as a whole.
+- Load cell and HX711 tested independently  
+- Serial output verified  
 
-## Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+---
+
+## Integration Testing
+
+- Verified data processing pipeline using simulated inputs  
+- Confirmed correct calculation outputs  
+- Verified UI updates and chart rendering  
+
+---
+
+## Challenges & Solutions
+
+### AD5933 Unavailability
+Redesigned impedance subsystem for future implementation.
+
+### iPhone BLE Limitations
+Switched testing to laptop Chrome.
+
+### System Complexity
+Adopted staged development:
+Software → Communication → Sensors → Integration
+
+---
 
 # 6. Results & Demonstration
 
-## Final Prototype: 
-High-quality photos of the completed build.
+## Current Prototype
 
-## Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
+- Weight measurement subsystem implemented and tested  
+- GUI fully functional  
+- Data processing pipeline operational  
 
-## Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
+---
+
+## Video Demonstration
+Google Drive link: https://drive.google.com/file/d/1HqF47_nHq5qe8YSdN3K1U7s6HwfEBi2O/view?usp=sharing
+---
+
+## Demonstrated Functionality
+
+- Real-time weight measurement  
+- Data visualization  
+- Historical tracking and trend analysis  
+
+---
 
 # 7. Project Management
 
-## 7.1 Division of Labor: 
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
+## 7.1 Division of Labor
 
-## 7.2 Timeline: 
-A Gantt chart or milestone list showing the planned schedule versus the actual completion dates.
+- Hardware (ESP32 + Sensors): Team Member 1  
+- Software (GUI + Processing): Team Member 2  
+- Integration & Testing: Team Member 3  
+
+---
+
+## 7.2 Timeline
+
+| Milestone | Status |
+|----------|-------|
+| Proposal | Completed |
+| GUI Development | Completed |
+| Weight System | Completed |
+| Full Integration | In Progress |
+
+---
 
 # 8. Appendices & References
 
-## 8.1 Source Code Repository: 
-Link to your GitHub/GitLab repo.
+## Source Code Repository
 
-## 8.2 References: 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+https://github.com/MoShamy/Body-Composition
+
+---
+
+## References
+
+- ESP32 Documentation  
+- HX711 Datasheet  
+- Body Composition Research Papers  
