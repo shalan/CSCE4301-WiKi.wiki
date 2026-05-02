@@ -7,9 +7,11 @@
 | Malek Ahmed | [malekrouk](https://github.com/malekrouk) |
 
 
-**Github Repo:** https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System
+**![Github Repo]** (https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System)
 
-**Propsal Slides**: https://docs.google.com/presentation/d/1eLvIkONmYr2NY5PZvl5hPXKz1PDDI2tfJN_-Vr4RIww/edit?usp=sharing
+**![Propsal Slides]**: (https://docs.google.com/presentation/d/1FARqt27kLO_rJsZlLVxEm5O-xbDqOFr_h3bAmsbAGaI/edit?slide=id.g25a5b448001_0_0#slide=id.g25a5b448001_0_0)
+
+
 
 # 1. The Proposal
 
