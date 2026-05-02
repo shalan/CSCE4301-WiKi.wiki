@@ -115,9 +115,9 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. The TIM
  
 ## 6.1 Video Demonstration
  
-
+Video Link: https://drive.google.com/file/d/15Q9QZDULCEa5W6xXgrDfJHFNiTUalKZ8/view?usp=sharing
  
-> **Click the image above to watch the demonstration.** The video covers:
+> *   The video covers:
 > *   The startup sequence and UART banner.
 > *   State transitions from QUIET to WARN and ALARM (including the 5s hysteresis).
  
