@@ -177,6 +177,49 @@ How the system was tested as a whole.
 ## 5.3 Challenges & Solutions: 
 A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
 
+## 5.3 Challenges and Solutions
+
+### 1. Wi-Fi Reliability and Failure Recovery
+
+**Challenge:**
+The ESP32-CAM did not always connect reliably to Wi-Fi during startup. In early versions, if Wi-Fi initialization failed, the board could remain stuck and require a manual reset.
+
+**Solution:**
+To improve reliability, dedicated Wi-Fi connection and reconnection routines were added, Wi-Fi sleep was disabled, and automatic restart was introduced after repeated failures. Major startup failures related to Wi-Fi, the RTC, or the camera were also handled using auto-restart instead of leaving the system stuck in an infinite error state.
+
+### 2. RTC Time Synchronization
+
+**Challenge:**
+The RTC time was initially inaccurate because the DS3231 was being set using compile-time values rather than the actual current time when the system started.
+
+**Solution:**
+This was fixed by synchronizing time from an NTP server over Wi-Fi and then updating the DS3231 RTC with the correct value. After that, timestamps were read directly from the RTC.
+
+### 3. Low-Light Image Capture
+
+**Challenge:**
+Images captured in dark scenes were not clear enough because of insufficient illumination.
+
+**Solution:**
+The onboard flash LED of the ESP32-CAM was enabled during image capture. The flash is turned on just before capture and turned off immediately afterward to improve image visibility.
+
+### 4. Trigger Simulation Before Button Integration
+
+**Challenge:**
+The real pushbutton hardware was not yet available, but the image capture trigger logic still needed to be tested.
+
+**Solution:**
+A 3.3V digital trigger input was used to simulate the button press. A Nucleo board drove the trigger pin HIGH, allowing the same logic to be tested before replacing it later with the real button.
+
+### 5. Single-Capture Trigger Behavior
+
+**Challenge:**
+The system originally captured only one image per trigger event, which limited repeated testing and continuous operation.
+
+**Solution:**
+The trigger logic was updated so that the system continuously monitors the trigger input and supports repeated image captures instead of stopping after the first one.
+
+
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
