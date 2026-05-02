@@ -52,7 +52,7 @@ To keep the system practical and self-contained, patients or caregivers can conf
 
 ## 2.1 High-Level Block Diagram:
 
-![Architecture](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Smart-Medication-Dispenser.png)
+![Architecture](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Smart-Medication-Dispenser%20(1).png)
 
 ## Subsystem Breakdown:
 
