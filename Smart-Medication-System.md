@@ -74,13 +74,13 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | :-- | :-- | :--: | :--: | :-- |
 | Microcontroller | STM32L432KC (Nucleo-32) | 1 | 750 | [Datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
 | RTC Module | DS3231 | 1 | 150 | [Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf) |
-| Bluetooth Module | HC-05 | 1 | 250 | [Datasheet](https://components101.com/wireless/hc-05-bluetooth-module) |
-| LCD Display | 16×2 (HD44780) | 1 | 180 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
-| IR Sensor | TCRT5000 | 1 | 75 | [Datasheet](https://www.vishay.com/docs/83760/tcrt5000.pdf) |
+| Bluetooth Module | HC-05 | 1 | 200 | [Datasheet](https://components101.com/wireless/hc-05-bluetooth-module) |
+| LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
+| IR Sensor | TCRT5000 | 1 | 65 | [Datasheet](https://www.vishay.com/docs/83760/tcrt5000.pdf) |
 | Servo Motor | SG90 | 1 | 150 | [Datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf) |
-| Buzzer | Active Piezo Buzzer | 1 | 35 | [Datasheet](https://www.farnell.com/datasheets/2171929.pdf) |
-| Push Button Switch | Tactile Switch | 1 | 15 | [Datasheet](https://www.sparkfun.com/datasheets/Components/Buttons/TACTILE_SWITCHES.pdf) |
-| **Total** |  |  | **1,605 EGP** |  |
+| Buzzer | Active Piezo Buzzer | 1 | 5 | [Datasheet](https://www.farnell.com/datasheets/2171929.pdf) |
+| Switch | Tactile Switch | 1 | 5 | [Datasheet](https://www.sparkfun.com/datasheets/Components/Buttons/TACTILE_SWITCHES.pdf) |
+| **Total** |  |  | **1,395 EGP** |  |
 
 ## Power Budget:
 
