@@ -134,47 +134,24 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 7.1 Division of Labor:
 
-For the first milestone, it was a collaberative effort. We brain stormed ideas together to find the one we will use. In addition to that, we worked on editing the wiki and creating the presentation together.
+For the first milestone, it was a collaborative effort. We brain stormed ideas together to find the one we will use. In addition to that, we worked on editing the wiki and creating the presentation together.
 
-In future milestones we image the work division might look something like this:
-
-**For milestone 3:**
+**For milestone 2:**
 
 Nour:
-Servo PWM driver,
-LCD UART driver,
-Buzzer + LED driver, and
-UART event logging
+RTC integration — Set up the DS3231 over I2C to track real time and trigger dose events at the scheduled time
+Buzzer alert system — Implemented the buzzer alert that sounds when a dose is due
+Missed dose detection — Built the 30-second notice period logic that displays "Dose Missed" and keeps the buzzer sounding if the user doesn't acknowledge
 
 Nadia:
-RTC I2C driver,
-IR sensor ADC driver,
-Keypad scan + UI, and
-EEPROM persistence
+Bluetooth dose scheduling — Set up the Bluetooth module (UART) so the user can wirelessly send dose times to the system
+LCD time & status display — Programmed the 16×2 LCD to show the current time and dose status messages
+Switch acknowledgment logic — Wired the push-button and implemented the "Dose Taken" confirmation flow
 
-**Checkpoint B:**
+Both of us: 
+System integration — Connecting all the modules (Bluetooth, RTC, LCD, buzzer, switch) into one working flow took both of us debugging side by side
+End-to-end testing — Verified the full sequence (send dose time → display → alert → acknowledge / miss) by testing together
 
-Nadia:
-Build pill wheel,
-Main loop integration, and
-End-to-end integration testing
-
-Nour:
-Dose scheduler,
-Alert state machine, and
-End-to-end integration testing
-
-**Milestone 4:**
-
-Both of us:
-Physical enclosure,
-Edge-case testing,
-10–12 min presentation,
-Full live demo,
-Clean codebase,
-Final report,
-GitHub wiki page, and
-Demo video
 
 ## 7.2 Timeline:
 
