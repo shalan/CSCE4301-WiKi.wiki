@@ -6,7 +6,7 @@
 | Seif Elansary | [MrSykoPath](https://github.com/MrSykoPath) |
 | Mohamed Mansour | [Hamdy1337](https://github.com/Hamdy1337) |
 
-*Github Repo:* https://github.com/Hamdy1337/RTC-Dual-Axis-Solar-Tracker
+*Github Repo:* https://github.com/GM-Sniper/RTC-Based-Solar-Tracking
 
 # 1. The Proposal
 
