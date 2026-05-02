@@ -6,7 +6,7 @@
 | Islam Abdeen| [Islamauc](https://github.com/Islamauc) |
 | Shaza Ali | [ShazaAli](https://github.com/ShazaAli) |
 
-**Github Repo:** https://github.com/
+**Github Repo:** https://github.com/Islamauc/Human_stress_control#
 
 ## 1. The Proposal
 
