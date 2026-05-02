@@ -128,7 +128,14 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 *High-quality photos of the completed build.*
 
 ## 6.2 Video Demonstration
-Video Link: https://drive.google.com/file/d/15Q9QZDULCEa5W6xXgrDfJHFNiTUalKZ8/view?usp=sharing
+** Connections
+<img width="497" height="655" alt="image" src="https://github.com/user-attachments/assets/f4a93ec7-1f45-47e6-929d-4060880881d8" />
+
+**Terraterm Output for all 3 states (Study Room)
+<img width="485" height="646" alt="image" src="https://github.com/user-attachments/assets/89b88639-a044-4225-bbe9-89b677f5b008" />
+
+** Video Link
+https://drive.google.com/file/d/15Q9QZDULCEa5W6xXgrDfJHFNiTUalKZ8/view?usp=sharing
 
 ## 6.3 Performance Metrics
 * **Sampling Rate:** 10 Hz (Confirmed via TIM2).
