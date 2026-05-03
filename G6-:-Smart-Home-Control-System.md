@@ -78,7 +78,6 @@ We propose a **Presence-Aware Home Control System** that automatically manages t
 
 **Stretch Goals:**
 * Start an AC using the remote control feature
-* Use humidity sensing to regulate mist output and prevent overuse
 * Multi-room extension by replicating the sensor/actuator setup across more than one room simultaneously
 
 # 2. System Architecture
@@ -90,7 +89,16 @@ We propose a **Presence-Aware Home Control System** that automatically manages t
 ## 2.2 System Visualization:
 <img width="800" alt="smart_home_room_clean" src="https://github.com/user-attachments/assets/bb6237e5-abb4-469e-b66d-1ac50206acc8" />
 
-## 2.3 Subsystem Breakdown: 
+## 2.3 Subsystem Breakdown
+
+### Entrance/Exit Detection and Occupancy Counting
+
+This subsystem detects people entering or leaving the room and maintains an accurate count of occupants. It consists of:
+
+- **Two IR transmitter–receiver pairs** configured as beam-break sensors, mounted on the door frame, one on the exterior side and one on the interior side. The order in which the beams are broken determines the direction of movement (entry vs. exit).
+- **A PIR (passive infrared) motion sensor** used to validate detections and filter out false triggers, such as pets passing through or accidental beam interruptions.
+- **An occupancy counter** that increments on confirmed entries and decrements on confirmed exits, maintaining a real-time count of people inside the room.
+
 
 # 3. Hardware Design
 
