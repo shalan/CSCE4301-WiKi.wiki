@@ -72,7 +72,7 @@ The score is computed as `score = 100 − Σ(sensor_spoilage × weight)`. Each s
 
 Temperature and RH weights are currently set to zero pending DHT22 integration. The weight budget is redistributed proportionally between the two gas sensors to keep scores on the correct scale — for example MEAT runs at 77% MQ-135 / 23% MQ-3 (preserving the 50:15 literature ratio) until temperature (25%) and RH (10%) are restored.
 
-MQ-135 calibration was adjusted after bench testing: the sensor's observed ADC ceiling is ~200 counts (not the hardware maximum of 4095), so a separate `MQ135_ADC_MAX = 400` is used to map the sensor's actual dynamic range onto the PPM scale.
+MQ-135 calibration was adjusted after bench testing: the sensor's observed ADC ceiling is ~200 counts is used to map the sensor's actual dynamic range onto the PPM scale.
 
 **Pending:**
 
