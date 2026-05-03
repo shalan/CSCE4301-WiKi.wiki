@@ -10,40 +10,55 @@
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
 ## Table of Contents
 
-1. [The Proposal](#1-the-proposal)
-   - [Abstract / Elevator Pitch](#abstract--elevator-pitch)
-   - [Project Objectives & Scope](#project-objectives--scope)
-   - [Minimum Viable Product (MVP)](#minimum-viable-product-mvp)
-   - [Functional Requirements](#functional-requirements)
-2. [System Architecture](#2-system-architecture)
-   - [High-Level Block Diagram](#21-high-level-block-diagram)
-   - [System Visualization:](#22-system-visualization)
-   - [Subsystem Breakdown](#23-subsystem-breakdown)
-3. [Hardware Design](#3-hardware-design)
-   - [Component Selection](#component-selection)
-   - [Schematics & Wiring](#schematics--wiring)
-   - [Bill of Materials (BOM)](#bill-of-materials-bom)
-   - [Power Budget](#power-budget)
-4. [Software Implementation](#4-software-implementation)
-   - [Software Architecture](#41-software-architecture)
-   - [Flowcharts & State Machines](#42-flowcharts--state-machines)
-   - [Key Algorithms](#43-key-algorithms)
-   - [Development Environment](#44-development-environment)
-5. [Testing, Validation & Debugging](#5-testing-validation--debugging)
-   - [Unit Testing](#51-unit-testing)
-   - [Integration Testing](#52-integration-testing)
-   - [Challenges & Solutions](#53-challenges--solutions)
-6. [Results & Demonstration](#6-results--demonstration)
-   - [Final Prototype](#61-final-prototype)
-   - [Video Demonstration](#62-video-demonstration)
-   - [Performance Metrics](#63-performance-metrics)
-7. [Project Management](#7-project-management)
-   - [Division of Labor](#71-division-of-labor)
-   - [Timeline](#72-timeline)
-8. [Appendices & References](#8-appendices--references)
-   - [Source Code Repository](#81-source-code-repository)
-   - [Proposal Presentation](#82-proposal-presentation)
-   - [References](#83-references)
+## Table of Contents
+
+1. [The Proposal](#1-the-proposal)  
+   - [Abstract / Elevator Pitch](#abstract--elevator-pitch)  
+   - [Project Objectives & Scope](#project-objectives--scope)  
+   - [Minimum Viable Product (MVP)](#minimum-viable-product-mvp)  
+   - [Functional Requirements](#functional-requirements)  
+
+2. [System Architecture](#2-system-architecture)  
+   - [High-Level Block Diagram](#21-high-level-block-diagram)  
+   - [System Visualization](#22-system-visualization)  
+   - [Subsystem Breakdown](#23-subsystem-breakdown)  
+
+3. [Hardware Design](#3-hardware-design)  
+   - [Component Selection](#component-selection)  
+   - [Schematics & Wiring](#schematics--wiring)  
+   - [Bill of Materials (BOM)](#bill-of-materials-bom)  
+   - [Power Budget](#power-budget)  
+
+4. [Software Implementation](#4-software-implementation)  
+   - [Software Architecture](#41-software-architecture)  
+   - [Flowcharts & State Machines](#42-flowcharts--state-machines)  
+   - [Key Algorithms](#43-key-algorithms)  
+   - [Development Environment](#44-development-environment)  
+
+5. [Testing, Validation & Debugging](#5-testing-validation--debugging)  
+   - [Unit Testing](#51-unit-testing)  
+   - [Integration Testing](#52-integration-testing)  
+   - [Challenges & Solutions](#53-challenges--solutions)  
+
+6. [Results & Demonstration](#6-results--demonstration)  
+   - [Final Prototype](#61-final-prototype)  
+   - [Video Demonstration](#62-video-demonstration)  
+   - [Performance Metrics](#63-performance-metrics)  
+
+7. [Project Management](#7-project-management)  
+   - [Division of Labor](#71-division-of-labor)  
+   - [Timeline](#72-timeline)  
+
+8. [Progress Status](#8-progress-status)  
+   - [Current Diagram Status](#current-diagram-status)  
+   - [Implementation Progress](#implementation-progress)  
+   - [Photos and Video of Current Status](#photos-and-video-of-current-status)  
+
+9. [Appendices & References](#9-appendices--references)  
+   - [Source Code Repository](#91-source-code-repository)  
+   - [Proposal Presentation](#92-proposal-presentation)  
+   - [Milestone Presentation](#93-milestone-presentation)  
+   - [References](#94-references)  
 
 # 1. The Proposal
 
@@ -262,5 +277,8 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 ## 9.2 Proposal Presentation: 
 [Embedded Project Proposal SP26.pdf](https://github.com/user-attachments/files/26911953/Embedded.Project.Proposal.SP26.pdf)
 
-## 9.3 References: 
+## 9.3 Milestone Presentation: 
+[Progress presentation .pdf](https://github.com/user-attachments/files/27316103/Progress.presentation.pdf)
+
+## 9.4 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
