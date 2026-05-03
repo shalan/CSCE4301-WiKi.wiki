@@ -4,7 +4,7 @@
 | ------------- | ------------- |
 | Mohab Bahnassy | 900212050 |
 | Kirollos Zikry | 900213037 |
-| Farida Said | 900221087 |
+| Farida Said | [faridaasaidd](https://github.com/faridaasaidd)|
 
 **Course:** CSCE 4301 - Embedded Systems
 **Semester:** Spring 2026
