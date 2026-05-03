@@ -81,11 +81,18 @@ MQ-135 calibration was adjusted after bench testing: the sensor's observed ADC c
 
 ## Diagrams
 
-*To be updated with revised wiring diagram showing NUCLEO-L432KC pinout.*
+![Board and Sensor Connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/Image%20of%20the%20connections%20of%20board%20and%20sensors.jpeg)
 
 ## Photos & Demo Media
 
-*To be added — photos of assembled hardware and demo video clip.*
+**Hardware connections:**
+
+![Board and Sensor Connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/Image%20of%20the%20connections%20of%20board%20and%20sensors.jpeg)
+
+**Demo videos:**
+
+- [Changing Food Modes Demo](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/Changing%20Food%20Modes%20Demo.mp4)
+- [Spoiled Dill](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/Spoiled%20Dill.mp4)
 
 ---
 
