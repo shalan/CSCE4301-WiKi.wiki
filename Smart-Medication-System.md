@@ -126,7 +126,7 @@ High-quality photos of the completed build.
 
 ## 6.2 Video Demonstration:
 
-A link to a short video showing the system working in real-time under various conditions.
+Milestone 3 Demo: https://drive.google.com/file/d/1z7dHnxBu5OYP-HgLB1DswZt31e5LYsPW/view?usp=sharing
 
 ## 6.3 Performance Metrics:
 
