@@ -239,15 +239,15 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 [Demo video (Google Drive)](https://drive.google.com/file/d/1XtwsTU6gqStstqRr7I1ZO6zfc_lLLOCN/view?usp=drive_link)
 
 <img
-  width="1104"
-  height="1280"
+  width="600"
+  height="620"
   alt="Current build — overhead view (May 3, 2026)"
   src="https://github.com/user-attachments/assets/4f5ac5fd-aaa0-4683-88cb-caf03594a5f1"
 />
 
 <img
-  width="1280"
-  height="960"
+  width="800"
+  height="600"
   alt="Current build — wiring detail (May 3, 2026)"
   src="https://github.com/user-attachments/assets/11d74c08-fa64-49a8-aaf3-14af3e549326"
 />
