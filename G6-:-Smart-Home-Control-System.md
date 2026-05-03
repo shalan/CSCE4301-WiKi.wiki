@@ -217,13 +217,50 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 - Add WiFi remote control; allow pre-arrival environment adjustment
 - Finalize mobile app interface and complete wiki & final presentation
 
-# 8. Appendices & References
 
-## 8.1 Source Code Repository: 
+# 8. Progress Status
+
+## Current Diagram Status
+*To be added.*
+
+## Implementation Progress
+
+| Subsystem | Status |
+|---|---|
+| Entrance/exit detection and occupancy counting | Done |
+| Mist maker control | Partially done |
+| Speaker control | To be done |
+| Lights control | To be done |
+| Wi-Fi connectivity | Partially done |
+| Temperature control | To be done |
+
+## Photos and Video of Current Status
+
+[Demo video (Google Drive)](https://drive.google.com/file/d/1XtwsTU6gqStstqRr7I1ZO6zfc_lLLOCN/view?usp=drive_link)
+
+<img
+  width="1104"
+  height="1280"
+  alt="Current build — overhead view (May 3, 2026)"
+  src="https://github.com/user-attachments/assets/4f5ac5fd-aaa0-4683-88cb-caf03594a5f1"
+/>
+
+<img
+  width="1280"
+  height="960"
+  alt="Current build — wiring detail (May 3, 2026)"
+  src="https://github.com/user-attachments/assets/11d74c08-fa64-49a8-aaf3-14af3e549326"
+/>
+
+> Refer to **Schematics and Wiring** for the breadboard layout.
+
+# 9. Appendices & References
+
+## 9.1 Source Code Repository: 
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
 
-## 8.2 Proposal Presentation: 
+## 9.2 Proposal Presentation: 
 [Embedded Project Proposal SP26.pdf](https://github.com/user-attachments/files/26911953/Embedded.Project.Proposal.SP26.pdf)
 
-## 8.3 References: 
+## 9.3 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
