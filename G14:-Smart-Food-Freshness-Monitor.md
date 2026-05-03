@@ -87,13 +87,8 @@ MQ-135 calibration was adjusted after bench testing: the sensor's observed ADC c
 
 **Demo videos:**
 
-**Changing Food Modes Demo**
-
-<video src="https://github.com/user-attachments/assets/2d888a54-9fe3-4e32-b70f-12c1d8b9b7e7" controls width="100%"></video>
-
-**Spoiled Dill**
-
-<video src="https://github.com/user-attachments/assets/ac265d47-4b94-411a-9478-dec1e55d7a4c" controls width="100%"></video>
+- [Changing Food Modes Demo](https://github.com/user-attachments/assets/2d888a54-9fe3-4e32-b70f-12c1d8b9b7e7)
+- [Spoiled Dill](https://github.com/user-attachments/assets/ac265d47-4b94-411a-9478-dec1e55d7a4c)
 
 ---
 
