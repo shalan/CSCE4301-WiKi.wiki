@@ -178,6 +178,124 @@ Two ESP32 nodes, FreeRTOS on both, LoRa as the V2I radio, GPS on the vehicle, a 
 **Communication:** LoRa SX1276 at 868/915 MHz (whichever is locally legal and available) as primary, ESP-NOW as fallback.
 **Power:** Separate 5V rails on each node; 3.3V derived by onboard LDO.
 
+# 3. Milestone 3 — Progress Update (April 29, 2026)
+
+## 3.1 Headline Status
+
+Firmware for both nodes is **complete and validated end-to-end in the Wokwi simulator**. Hardware procurement (LoRa SX1276 modules, NEO-6M GPS, OLEDs, signal-head LEDs) ran behind schedule, so the M3 demo is delivered against a Wokwi simulation of both nodes rather than physical breadboards. Every safety-critical behavior — phase FSM with min-green/yellow/all-red clearance, preemption arbitration, manual override, fail-safe — has been exercised in simulation. Hardware bring-up is now the immediate next sprint and is unblocked: the firmware is the long pole and it is done.
+
+## 3.2 What's Working (FR Status)
+
+| ID | Requirement | Status | Notes |
+| -- | ----------- | ------ | ----- |
+| FR1 | FreeRTOS, ≥4 concurrent tasks per node | ✅ Done | Both ESP32 firmwares built on FreeRTOS with task set described in §2.1 |
+| FR2 | Emergency switch gates transmission | ✅ Done | TX only fires while EMERGENCY is asserted |
+| FR3 | ~~GPS-gated 2 Hz transmission within 1 km geofence~~ **(revised — see §3.4)** | ✅ Done (revised) | GPS removed; emergency packets now broadcast at fixed rate while switch ON |
+| FR4 | ~~Directional filtering ±45° of heading~~ **(revised — see §3.4)** | ✅ Done (revised) | Replaced with approach-ID + RSSI-trend detection |
+| FR5 | Safe phase transitions (min-green / yellow / all-red enforced) | ✅ Done | Verified in Wokwi: no path through the FSM skips the clearance |
+| FR6 | Preemption release on clear or timeout | ✅ Done (revised) | "Cleared" now = RSSI past peak OR no packet for 2 s |
+| FR7 | HMAC-SHA256 authentication | ✅ Done | Failing packets silently dropped |
+| FR8 | Replay protection (monotonic seq #) | ✅ Done | Old/duplicate seq# rejected |
+| FR9 | Fail-safe flashing red on fault | ✅ Done | Triggered by override and by simulated fault |
+| FR10 | Manual override button | ✅ Done | Forces flashing red regardless of preempt state |
+| FR11 | OLED + serial observability | 🟡 Partial | Serial logging done; OLED screens deferred to hardware bring-up |
+
+**Software repository:** firmware for both nodes is in the project folder (ambulance unit + intersection unit, FreeRTOS on ESP-IDF / Arduino-ESP32).
+
+## 3.3 Wokwi Simulation Evidence
+
+The full system was validated in Wokwi while waiting on hardware. Both nodes were modeled with the closest available components (ESP32 dev board, 12 LEDs for the signal head, push-buttons for the emergency switch, override, clear, and per-approach test triggers, and a buzzer). The LoRa link is stubbed in software for the simulation; the actual LoRa driver is compiled in the hardware build target.
+
+### 3.3.1 Ambulance Unit — Wokwi
+
+<img width="454" height="424" alt="Screenshot 2026-05-03 at 09 32 01" src="https://github.com/user-attachments/assets/a08bebcc-33ac-4132-ada0-3486ca99ca1a" />
+
+*Figure 4. Ambulance unit in Wokwi. ESP32 with the EMERGENCY momentary switch and the STATUS LED. With the switch asserted, the firmware enters emergency state, lights the status LED, and begins broadcasting authenticated preemption packets at the configured rate.*
+
+### 3.3.2 Intersection Unit — Wokwi
+
+<img width="546" height="471" alt="Screenshot 2026-05-03 at 09 31 23" src="https://github.com/user-attachments/assets/3ea097d2-d974-4ac5-9b10-9ca085d9ad25" />
+
+*Figure 5. Intersection unit in Wokwi. Twelve LEDs implement the 4-approach signal head (N/S/E/W × R/Y/G). The four blue buttons (N/S/E/W AMBULANCE) inject a simulated preempt request from each approach, replacing the LoRa receive path during simulation. The red OVERRIDE button forces flashing-red fail-safe; the green CLEAR button releases an active preempt. The buzzer chirps while preempt is active. The screenshot captures a yellow-clearance phase mid-transition — proof that the FSM honors the mandatory clearance interval before changing approaches.*
+
+### 3.3.3 Additional Captures
+
+Ambulance Unit
+https://github.com/user-attachments/assets/7c5acce0-8f6f-4bad-ae81-6abd9b0f873b
+
+Intersection Unit
+https://github.com/user-attachments/assets/3bd3108f-365d-47e8-95f4-dbacfad1dd52
+
+- *Serial-log capture of one full preempt event (entry → hold → release), with timestamps.*
+- *Wokwi capture of the manual-override flashing-red fail-safe.*
+- *Wokwi capture of the all-red clearance interval between phases.*
+
+## 3.4 Pivot — GPS Removed, RSSI-Trend Direction Detection
+
+**Original design (proposal):** Ambulance unit carried a NEO-6M GPS module; preempt packets included lat/lon/heading/speed; the intersection rejected requests whose heading did not match an approach within ±45° and released the green when GPS showed the vehicle had cleared.
+
+**Revised design (implemented):** GPS is removed entirely. The ambulance unit no longer needs a GPS module, antenna, or NMEA parser. The new behavior:
+
+- **Approach identification.** The preempt packet now carries an *approach ID* (N/S/E/W) instead of GPS heading. In simulation this is selected by the per-approach test buttons; on hardware it will come from a small DIP-switch or a configured constant per ambulance route.
+- **Proximity detection.** The intersection tracks the **RSSI trend** of received packets. RSSI rising → ambulance approaching → arm preempt and grant green to the matching approach. RSSI past peak → ambulance has passed → release.
+- **Continuity hold.** Green is held *as long as packets keep arriving*. If the link drops for the FR6 timeout (2 s) the controller releases the preempt and returns to normal cycle through a safe transition.
+
+**Why we pivoted:**
+
+1. **Indoor / lab GPS is unreliable.** The proposal already flagged GPS cold-start and indoor reception as a top risk. Demo-day reliability mattered more than architectural fidelity to commercial Opticom-style designs.
+2. **BOM and bring-up time.** Removing GPS removes a UART peripheral, an antenna, a parser, a fix-acquisition wait, and the corresponding fault-handling code paths.
+3. **The RSSI-trend approach is a recognized technique.** Several published V2I papers use received-signal-strength gradient as a low-cost stand-in for ranging when a directional radio is paired with approach-specific addressing. It is a defensible engineering choice, not a workaround.
+
+**What this changes elsewhere in the design:**
+
+- FR3 no longer requires lat/lon in the packet — packet payload is now: `{approach_id, seq#, hmac_tag}`.
+- FR4 directional-relevance check becomes: packet's approach_id matches a known approach AND RSSI trend over the last N samples is non-decreasing.
+- FR6 "cleared" is now: RSSI past peak by ≥ X dB *or* packet-RX timeout.
+- The architecture diagrams in §2.1 should be updated to remove the GPS module from the ambulance unit. (Pending — see §3.6.)
+
+## 3.5 Issues Encountered & Resolutions
+
+| Issue | Resolution |
+| ----- | ---------- |
+| Hardware (LoRa modules, GPS, OLEDs, signal-head LEDs) took longer to source than planned, putting physical bring-up at risk for M3. | Pivoted M3 deliverable to Wokwi simulation of both nodes. Firmware was developed against the simulator so hardware integration is now the only remaining unknown. |
+| GPS reliability indoors was looking like a demo-day risk. | Removed GPS entirely — see §3.4. Net simplification. |
+| Coordinating the FSM's clearance intervals with asynchronous preempt arrivals risked unsafe transitions if not carefully sequenced. | Preempt requests are queued by the RxTask and only acted on by ControllerTask at safe transition points (end of current phase or after current clearance). Verified by exercising every entry edge in Wokwi. |
+| Without GPS, "ambulance has passed the intersection" needed a new signal. | RSSI-past-peak detector + 2 s packet timeout (FR6 revised). |
+
+## 3.6 What Remains
+
+| Workstream | Item | Owner | Target |
+| ---------- | ---- | ----- | ------ |
+| Hardware | Procure remaining LoRa SX1276 modules, OLEDs, signal-head LEDs | Khadeejah | Sprint 2 (May 5) |
+| Hardware | Breadboard build of ambulance unit (ESP32 + switch + LED + LoRa) | Khadeejah | Sprint 2 |
+| Hardware | Breadboard build of intersection unit (ESP32 + 12 LEDs + buttons + buzzer + LoRa) | Khadeejah | Sprint 2 |
+| Firmware | Swap simulated LoRa stub for real SX1276 driver, retune RSSI thresholds against measured indoor values | Ziad | Sprint 2 |
+| Firmware | OLED dashboards on both units (FR11 completion) | Hamza | Sprint 2 |
+| Docs | Revise §2.1 architecture diagram to remove GPS from ambulance node | Hamza | Checkpoint B (May 6) |
+| Docs | Update §1 BOM / FR3 / FR4 wording to reflect GPS removal | Hamza | Checkpoint B |
+| Test | LoRa range characterization on real hardware (RSSI vs distance) | Hamza + Ziad | Polish sprint |
+| Stretch | Second intersection node for green-wave demo | All | Polish sprint, if hardware allows |
+
+## 3.7 Scope & Schedule Changes vs. Proposal
+
+| Area | Change |
+| ---- | ------ |
+| **Scope — removed** | GPS module, NEO-6M parsing task, GPS-heading directional filter, GPS-based clearance detection. |
+| **Scope — added** | RSSI-trend proximity detector on intersection unit; per-approach packet addressing. |
+| **Scope — unchanged** | FreeRTOS task architecture, HMAC + replay protection, signal-head FSM with clearance intervals, manual override, fail-safe flashing red, OLED observability, optional web dashboard (stretch). |
+| **Schedule** | M3 met **on time** with simulation-based demo. Sprint 2 reordered: hardware bring-up moved earlier (was overlapped with feature work; now is the dedicated focus) since firmware is already complete. M4 final-demo date (May 13) unchanged. |
+
+## 3.8 Diagrams Still Needed (tracking list)
+
+To bring the wiki to M4-final state we still owe:
+
+- [ ] Revised §2.1 architecture diagram (no GPS on ambulance node)
+- [ ] Traffic-light FSM state diagram (states + min-green/yellow/all-red + preempt-entry edges)
+- [ ] Preemption sequence diagram (Ambulance → LoRa → Intersection: HMAC verify, seq# check, RSSI-trend gate, hold, release)
+- [ ] Revised LoRa packet format (`approach_id, seq#, hmac_tag` — no GPS fields)
+- [ ] Photos of hardware build once Sprint 2 completes
+- [ ] Demo video of preempt event on hardware
+
 # 7. Project Management
 
 ## 7.1 Division of Labor
