@@ -123,9 +123,16 @@ This subsystem detects people entering or leaving the room and maintains an accu
 | Power Strip | <img width="150" alt="Power Strip" src="https://github.com/user-attachments/assets/11e60cd5-86fb-4eec-a6ef-3ae07364ce26" /> | Actuator | Relay-switched lighting load |
 
 
-## Schematics & Wiring: 
-Circuit diagrams, pinout tables, and breadboard layouts.
+## Schematics & Wiring
 
+**Board layout - entrance/exit and occupancy counting subsystem:**
+
+<img
+  width="1163"
+  height="777"
+  alt="Board layout for entrance/exit and occupancy counting subsystem"
+  src="https://github.com/user-attachments/assets/7ceedfff-b76f-4e4f-b4a0-824f740ec9a9"
+/>
 ## Bill of Materials (BOM): 
 A table listing component names, part numbers, quantities, costs, and links to datasheets.
 
@@ -144,8 +151,7 @@ Visual diagrams mapping out the core logic, state transitions, and interrupt ser
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
 
 ## 4.4 Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
-
+ESP-IDF, Kiel, and STM-CubeMX
 # 5. Testing, Validation & Debugging
 
 ## 5.1 Unit Testing: 
