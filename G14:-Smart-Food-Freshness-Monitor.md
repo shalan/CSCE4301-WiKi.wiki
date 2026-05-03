@@ -76,12 +76,8 @@ MQ-135 calibration was adjusted after bench testing: the sensor's observed ADC c
 
 **Pending:**
 
-- DHT22 temperature and humidity: sensor is wired (PA5, 2kΩ pull-up, 3.3V), driver is implemented, but sensor reading are wrong could be related to a faulty sensor or a code change. This edit is pending for the next milestone.
+- DHT22 temperature and humidity: sensor is wired (PA5, 2kΩ pull-up, 3.3V), driver is implemented, but sensor readings are wrong could be related to a faulty sensor or a code change. This edit is pending for the next milestone.
 - Once DHT22 is working: restore full weight table including temperature and RH contributions
-
-## Diagrams
-
-![Board and Sensor Connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/Image%20of%20the%20connections%20of%20board%20and%20sensors.jpeg)
 
 ## Photos & Demo Media
 
