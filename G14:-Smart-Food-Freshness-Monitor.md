@@ -28,7 +28,7 @@ The Smart Food Freshness Monitor is an embedded system that detects food spoilag
 
 ## Food Type Threshold Reference Table
 
-The freshness score algorithm loads a different gas weight profile depending on the selected food type. The thresholds below are grounded in published food science literature and sensor characterization studies, and define what the MQ-135 (ammonia/VOCs), MQ-3 (ethanol), and DHT22 (temperature/humidity) are expected to read at each freshness stage inside a small sealed enclosure (~500 mL–1 L headspace) after at least 20 minutes of equilibration.
+The freshness score algorithm loads a different gas weight profile depending on the selected food type. The thresholds below are grounded in published food science literature and sensor characterization studies, and define what the MQ-135 (ammonia/VOCs), MQ-3 (ethanol), and DHT22 (temperature/humidity) are expected to read at each freshness stage inside a small sealed enclosure for a time suggested as 20 min.
 
 | Food | Primary Spoilage Gases | MQ-135 Fresh (ppm) | MQ-135 Borderline (ppm) | MQ-135 Spoiled (ppm) | MQ-3 Fresh (ppm) | MQ-3 Borderline (ppm) | MQ-3 Spoiled (ppm) | Safe Temp | Danger Temp | Safe RH | Danger RH |  
 |------|----------------------|-------------------|------------------------|---------------------|-----------------|----------------------|-------------------|-----------|-------------|---------|-----------|  
