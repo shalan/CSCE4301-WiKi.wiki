@@ -76,7 +76,7 @@ MQ-135 calibration was adjusted after bench testing: the sensor's observed ADC c
 
 **Pending:**
 
-- DHT22 temperature and humidity: sensor is wired (PA5, 2kΩ pull-up, 3.3V), driver is implemented, but FreeRTOS task preemption disrupts the µs-level bit-bang timing — fix in progress  
+- DHT22 temperature and humidity: sensor is wired (PA5, 2kΩ pull-up, 3.3V), driver is implemented, but sensor reading are wrong could be related to a faulty sensor or a code change. This edit is pending for the next milestone.
 - Once DHT22 is working: restore full weight table including temperature and RH contributions
 
 ## Diagrams
