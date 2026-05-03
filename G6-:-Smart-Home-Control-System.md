@@ -98,7 +98,6 @@ We propose a **Presence-Aware Home Control System** that automatically manages t
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-
 <img width="800"  alt="Blank diagram-8" src="https://github.com/user-attachments/assets/3a983f1e-6073-4068-ba0a-381a266cab34" />
 
 ## 2.2 System Visualization:
