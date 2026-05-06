@@ -48,8 +48,12 @@ to a smartphone terminal.
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
-
+Original Version:
 <img width="1265" height="705" alt="image" src="https://github.com/user-attachments/assets/e9e26360-0139-4bbb-bef8-de10c3729056" />
+
+Updated Version:
+<img width="534" height="279" alt="image" src="https://github.com/user-attachments/assets/bf962160-889b-4677-87d7-e1ad51b4ecc6" />
+
 
 ## 2.2 Subsystem Breakdown
 
@@ -77,7 +81,7 @@ to observe real-time stress events and mode transitions.
 ### 6. Breathing Guide LED — PB3 (Biofeedback Output)
 A PWM-driven LED connected to PB3 produces a smooth dimming/brightening pattern that guides
 the user through a regulated breathing cycle (e.g., 4s inhale / 4s exhale). This serves as
-the primary real-time intervention when stress is detected.
+the primary real-time intervention when stress is detected. Right now, this LED is the 1.3" OLED
 
 ### 7. Smartphone Terminal (User-Facing Output)
 A generic BLE serial terminal app on the smartphone displays event logs streamed from the
@@ -122,21 +126,29 @@ Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
 # 5. Testing, Validation & Debugging
 
 ## 5.1 Unit Testing:
-How individual hardware components and software functions were tested in isolation.
+For the MAX30102, we tried to just read heart rate data from it and pass it to TeraTerm to be displayed.
+For the OLED, we first tried to just display any graph on it before then trying to pass the MAX30102 data to it.
 
 ## 5.2 Integration Testing:
-How the system was tested as a whole.
+The MAX30102 and OLED were both tested individually and in cooperation, with the heart data being read by the sensor and displayed on the OLED as a graph. This is highlighted in the demo video above.
 
 ## 5.3 Challenges & Solutions:
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+* The physical connection between the sensor and the circuit board.For now, we had to press on the sensor to ensure this connection is stable, but sometimes this works other times not. A sustainable solution is needed. We are considering soldering the pins to ensure this connection. This will be done in consultation with the CSCE workshop.
+
+* Validating the heart rate with real, official measurement of the heart rate to ensure proper functionality.
+
+* Overcoming the unavailability of the CC1101 RF modules by transitioning from a wireless watch-based display to an integrated OLED interface
+
 
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype:
-High-quality photos of the completed build.
+Current version of project 
+<img width="371" height="281" alt="image" src="https://github.com/user-attachments/assets/447bb451-01e4-4175-985e-567346d6e587" />
+
 
 ## 6.2 Video Demonstration:
-A link to a short video showing the system working in real-time under various conditions.
+Our progress presentation: https://drive.google.com/file/d/1ApTdS9diCfHVNc1OeKTF8sYErBYlYOBw/view?usp=drive_link
 
 ## 6.3 Performance Metrics:
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
