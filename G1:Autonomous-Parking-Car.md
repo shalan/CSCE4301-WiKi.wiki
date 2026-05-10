@@ -18,7 +18,7 @@ The system is built around an STM32 Nucleo microcontroller running a Real-Time O
 * **RTOS Integration:** Deploy FreeRTOS with clearly separated tasks for sensor reading, motor control, obstacle alerting (LED/buzzer), and state management.
 * **Mode Switching (GPIO/Interrupts):** Implement an external interrupt via a push button to safely toggle the car in and out of autonomous parking mode.
 * **Distance Sensing:** Continuously poll distance sensors (e.g., ultrasonic) to measure proximity to obstacles and parking spot boundaries in real time.
-* **Proximity Alerts (GPIO):** Illuminate a warning LED and trigger a buzzer if the vehicle breaches a predefined minimum safe distance from an obstacle, preventing collisions.
+* **Proximity Alerts (GPIO):** trigger a buzzer if the vehicle breaches a predefined minimum safe distance from an obstacle, preventing collisions.
 * **Autonomous Motor Control:** Control DC motors via a motor driver to execute the parking maneuver, automatically stopping all movement once the parking sequence is successfully completed.
 
 ### Stretch Goals:
@@ -31,7 +31,7 @@ The system is built around an STM32 Nucleo microcontroller running a Real-Time O
 <img width="2816" height="1536" alt="Arch" src="https://github.com/user-attachments/assets/36d765a8-c69d-471a-a83e-c3c99ace08e2" />
 
 ## Subsystem Breakdown: 
-* **Input Subsystem:** The push button triggers a hardware interrupt to start the sequence. Distance sensors continuously feed proximity data to the microcontroller.
+* **Input Subsystem:** The bluetooth module triggers a hardware interrupt to start the sequence. Distance sensors continuously feed proximity data to the microcontroller.
 * **Processing Subsystem:** The STM32 Nucleo board runs FreeRTOS. A centralized control task evaluates sensor data, determines the vehicle's position relative to obstacles, and calculates the necessary steering and drive commands.
 * **Output Subsystem:** The Nucleo outputs PWM signals to a motor driver to physically move the car. Simultaneously, GPIO pins drive the warning LED and buzzer based on the proximity threshold logic.
 
@@ -41,8 +41,8 @@ The system is built around an STM32 Nucleo microcontroller running a Real-Time O
 * STM32 Nucleo Board
 * Distance Sensors (e.g., HC-SR04 Ultrasonic)
 * Motor Driver (e.g., L298N) and DC Motors
-* Push Button
-* LEDs and Active Buzzer
+* Bluetooth module
+* Active Buzzer
 * Chassis and Power Supply (Batteries)
 
 # 4. Software Implementation
@@ -54,7 +54,7 @@ The firmware is built on FreeRTOS to manage concurrent operations. Dedicated tas
 *(Visual diagrams mapping out the parking algorithm, state transitions (Idle -> Parking -> Parked), and the button ISR to be added here)*
 
 ## 4.3 Key Algorithms: 
-The core logic relies on a parking state machine that calculates trajectories based on sensor feedback. A threshold-checking algorithm continuously compares the distance sensor arrays against a safety margin to trigger the LED/buzzer interrupts.
+The core logic relies on a parking state machine that calculates trajectories based on sensor feedback. A threshold-checking algorithm continuously compares the distance sensor arrays against a safety margin to trigger the buzzer and stopping interrupts.
 
 ## 4.4 Development Environment: 
 Keil MDK / STM32CubeMX for hardware configuration, HAL library integration, and FreeRTOS deployment.
@@ -65,7 +65,7 @@ Keil MDK / STM32CubeMX for hardware configuration, HAL library integration, and 
 Validating that the distance sensors return accurate measurements at known distances, and ensuring the motor driver correctly interprets PWM signals for forward/reverse and turning.
 
 ## 5.2 Integration Testing: 
-Testing the transition into parking mode via the button, and verifying that the LED/buzzer trigger accurately when an obstacle is introduced during motion.
+Testing the transition into parking mode via the bluetooth module over UART, and verifying that the buzzer trigger accurately when an obstacle is introduced during motion.
 
 ## 5.3 Challenges & Solutions: 
 *(A log of major bugs, hardware failures, or design flaws encountered, and the engineering steps taken to solve them to be added here)*
@@ -88,7 +88,7 @@ Testing the transition into parking mode via the button, and verifying that the 
 | Team Member | Primary Responsibilities |
 |-------------|--------------------------|
 | Freddy | RTOS architecture, FreeRTOS task design, motor control logic, and parking state machine |
-| Habiba | Distance sensor integration, threshold algorithm for the LED/buzzer proximity alerts, telemetry over UART |
+| Habiba | Distance sensor integration, threshold algorithm for the buzzer proximity alerts, telemetry over UART |
 | Farida | Hardware design, chassis assembly, motor driver wiring, integration testing and debugging |
 
 ---
@@ -114,12 +114,12 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 
 **M3 -> Checkpoint A (Apr 20 – 29)**
 - Freddy: Implement motor control tasks and PWM generation.
-- Habiba: Integrate LED and buzzer triggers based on sensor readings.
+- Habiba: Integrate buzzer triggers based on sensor readings.
 - Farida: Wire up motor driver and sensors to the Nucleo board.
 
 **M3 -> Checkpoint B (Apr 29 – May 6)**
 - Freddy: Develop the main parking algorithm/state machine.
-- Habiba: Integrate the push button interrupt to toggle parking mode.
+- Habiba: Integrate the bluetooth module UART interrupt to toggle parking mode.
 - Farida: Conduct physical track testing and calibrate sensor angles.
 
 **M4 -> Checkpoint B (May 6 – 13)**
