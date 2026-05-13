@@ -253,10 +253,16 @@ All members worked on the wiki.
 | GPIO output | PF0, PF1 | LCD RS (register select) and R/W control |
 | UART2 | PA2 (TX), PA15 (RX) | 115200 baud logging + `SET THR` command input |
  
+## 8.5 Presentation links:
+[Proposal Presentation](https://drive.google.com/file/d/1Y_zCYGZ766ePryCkFcxy0oyCNlkMQV0q/view?usp=drive_link)
+
+[Milestone 3](https://drive.google.com/file/d/1PpgEziXRe_8yH_tl9NoduOMbHtdRb74x/view?usp=drive_link)
+
+[Final Presentation](https://drive.google.com/file/d/1d3gZKYa4srEvFJKUjeghQ35000lhIadT/view?usp=drive_link) (to be updated)
 
 ## 8.4 Status Log
 
-> **May 3, 2026** — Wiki updated with current STM32 implementation status. Audio feedback removed. Integration verified. Presentation: https://docs.google.com/presentation/d/1Bp51xtSQBhGDpbUQz03P9EboGRE0YMuLird6C0a72dQ/edit?usp=sharing
+> **May 3, 2026** — Wiki updated with current STM32 implementation status. Audio feedback removed. Integration verified.
 
 > **May 13, 2026** — Wiki updated with final STM32 implementation status, pin table, performance metrics, and Division of Labor / Timeline sections. 
 
