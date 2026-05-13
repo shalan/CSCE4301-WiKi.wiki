@@ -129,6 +129,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 * IDE: STM32CubeIDE / Keil uVision 5
 * Toolchain: STM32 HAL / ARM MDK
 * Terminal: PuTTY at 115200 baud
+* Target MCU: STM32F303K8 on Nucleo-F303K8 board
 
 ---
 
@@ -155,7 +156,6 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ## 5.4 Plan for Final Completion
 1. **Calibration:** Finalize default thresholds for target environments through empirical testing.
 2. **Persistence:** Implement Flash memory writing for thresholds to survive reboot.
-3. **Final Assembly:** Secure all wiring and mount the system into a prototype enclosure.
 
 ---
 
@@ -181,18 +181,34 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 > * State transitions from QUIET to WARN and ALARM (including hysteresis verification).
 
 ## 6.3 Performance Metrics
-* **Sampling Rate:** 10 Hz (Confirmed via TIM2).
-* **Response Latency:** Calculated at ~105ms.
+* **Sampling Rate:** 10 Hz (confirmed via TIM2 prescaler = 47999, period = 99 at 48 MHz).
+* **Burst Size:** 64 ADC conversions per tick for peak-to-peak measurement.
+* **Response Latency:** ~105 ms (one tick period + burst conversion time).
+* **UART Baud Rate:** 115200 bps (TX = PA2, RX = PA15).
 
 ---
 
 # 7. Project Management
 
 ## 7.1 Division of Labor
-*A clear breakdown of individual contributions.*
+| Team Member | Responsibilities |
+|---|---|
+| **Mohab Bahnassy** |  |
+| **Kirollos Zikry** |  |
+| **Farida Said** |  |
 
 ## 7.2 Timeline
-*Gantt chart or milestone list showing planned vs. actual completion dates.*
+*| Week | Milestone | Status |
+|---|---|---|
+| Week 1–2 | Proposal finalized; component list confirmed | Done |
+| Week 3 | ADC + microphone sampling verified on breadboard | Done |
+| Week 4 | FSM, hysteresis, and LED logic integrated| Done |
+| Week 5 | LCD driver wiring and debugging | Done |
+| Week 6 | UART logging and `SET THR` command parsing function| Done |
+| Week 7 | Integrating UART logging and UART commands | Done |
+| Week 8 | End-to-end integration testing; | Done |
+| Week 9 | GUI creation| Done |
+| Week 10 | Final presentation | In progress |*
 
 ---
 
@@ -217,18 +233,24 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 
 ## 8.3 Peripherals Used
 
-| Peripheral | Purpose |
-|---|---|
-| ADC1 (PB0) | Analog sound input (Peak-to-Peak sampling) |
-| TIM2 | 100 ms periodic sampling interrupt |
-| GPIO in (PA10) | Push-button with software debounce |
-| GPIO out (PB4, PB5) | Red/green LEDs |
-| GPIO Out (PA0-9, PC14-15)| LCD 8-bit Parallel Data + Control Bus |
-| UART2 (PA2/PA15) | 115200 baud logging + command input |
+| Peripheral | Pin(s) | Purpose |
+|---|---|---|
+| ADC1 (IN11) | PB0 | Analog sound input — peak-to-peak burst sampling (64 samples/tick) |
+| TIM2 | — | 100 ms periodic sampling interrupt (prescaler=47999, period=99 @ 48 MHz) |
+| GPIO input | PA10 | Push-button with 3-tick software debounce |
+| GPIO output | PB4, PB5 | Green LED (QUIET) / Red LED (WARN, ALARM) |
+| GPIO output | PA0, PA1, PB1, PA4–PA9 | LCD 8-bit parallel data bus (DB0–DB7); E strobe on PA9 |
+| GPIO output | PF0, PF1 | LCD RS (register select) and R/W control |
+| UART2 | PA2 (TX), PA15 (RX) | 115200 baud logging + `SET THR` command input |
+ 
 
 ## 8.4 Status Log
 
 > **May 3, 2026** — Wiki updated with current STM32 implementation status. Audio feedback removed. Integration verified. Presentation: https://docs.google.com/presentation/d/1Bp51xtSQBhGDpbUQz03P9EboGRE0YMuLird6C0a72dQ/edit?usp=sharing
+> **May 33, 2026** — Wiki updated with final STM32 implementation status, pin table, performance metrics, and Division of Labor / Timeline sections. 
 
 ## 8.5 References
-*Links to datasheets, STM32 HAL documentation, and course materials.*
+* STM32F303K8 Datasheet — [ST Microelectronics](https://www.st.com/resource/en/datasheet/stm32f303k8.pdf)
+* Pmod CLP Reference Manual — [Digilent] (https://www.mouser.com/datasheet/2/690/pmodclp_rm-845694.pdf?srsltid=AfmBOoqP-H3N5er3hpPahbqfaj3_D3i1AJyzEmW7JNBdb4DIFmWafelp)
+* MAX9812 Datasheet — [Maxim Integrated](https://www.analog.com/media/en/technical-documentation/data-sheets/max9812-max9813l.pdf)
+* Course materials: CSCE 4301 Embedded Systems, AUC Spring 2026
