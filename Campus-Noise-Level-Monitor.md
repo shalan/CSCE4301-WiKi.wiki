@@ -219,7 +219,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 # 8. Appendices
 
 ## 8.1 Source Code Repository
-*Link to your GitHub/GitLab repo.*
+[Repository](https://github.com/faridaasaidd/Campus-Noise-Level-Monitor)
 
 ## 8.2 Functional Requirements
 
