@@ -252,7 +252,8 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ## 8.4 Status Log
 
 > **May 3, 2026** — Wiki updated with current STM32 implementation status. Audio feedback removed. Integration verified. Presentation: https://docs.google.com/presentation/d/1Bp51xtSQBhGDpbUQz03P9EboGRE0YMuLird6C0a72dQ/edit?usp=sharing
-> **May 33, 2026** — Wiki updated with final STM32 implementation status, pin table, performance metrics, and Division of Labor / Timeline sections. 
+
+> **May 13, 2026** — Wiki updated with final STM32 implementation status, pin table, performance metrics, and Division of Labor / Timeline sections. 
 
 ## 8.5 References
 * STM32F303K8 Datasheet — [ST Microelectronics](https://www.st.com/resource/en/datasheet/stm32f303k8.pdf)
