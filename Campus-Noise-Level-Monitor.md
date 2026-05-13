@@ -257,6 +257,6 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 
 ## 8.5 References
 * STM32F303K8 Datasheet — [ST Microelectronics](https://www.st.com/resource/en/datasheet/stm32f303k8.pdf)
-* Pmod CLP Reference Manual — [Digilent] (https://www.mouser.com/datasheet/2/690/pmodclp_rm-845694.pdf?srsltid=AfmBOoqP-H3N5er3hpPahbqfaj3_D3i1AJyzEmW7JNBdb4DIFmWafelp)
+* Pmod CLP Reference Manual — [Digilent](https://www.mouser.com/datasheet/2/690/pmodclp_rm-845694.pdf?srsltid=AfmBOoqP-H3N5er3hpPahbqfaj3_D3i1AJyzEmW7JNBdb4DIFmWafelp)
 * MAX9812 Datasheet — [Maxim Integrated](https://www.analog.com/media/en/technical-documentation/data-sheets/max9812-max9813l.pdf)
 * Course materials: CSCE 4301 Embedded Systems, AUC Spring 2026
