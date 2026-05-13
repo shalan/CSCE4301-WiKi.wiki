@@ -42,7 +42,7 @@ The system is designed to encourage awareness of noise levels in shared academic
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram
-<img width="900" height="900" alt="diagram(1)" src="https://github.com/user-attachments/assets/01a5b348-1ca3-4dc1-9eec-c5f7e47998d6" />
+<img width="900" height="900" alt="campus_noise_monitor_block_diagram" src="https://github.com/user-attachments/assets/6f90fb57-70fd-46c4-b422-ca1175ac66b1" />
 
 ## Subsystem Breakdown
 
@@ -175,6 +175,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ### Terminal Output
 *Example of the UART log across all three states (Study Room preset).*
 <img width="485" height="646" alt="Terminal Output" src="https://github.com/user-attachments/assets/89b88639-a044-4225-bbe9-89b677f5b008" />
+
 
 ### Video Link
 **Watch the Demonstration:** [Google Drive Video Link](https://drive.google.com/file/d/15Q9QZDULCEa5W6xXgrDfJHFNiTUalKZ8/view?usp=sharing)
