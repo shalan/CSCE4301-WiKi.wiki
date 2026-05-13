@@ -45,9 +45,9 @@ The system is designed to encourage awareness of noise levels in shared academic
 
 ## Subsystem Breakdown
 
-The system is organized around the **Nucleo-L432KC** as the central processing unit. The analog microphone connects to PB0, where a burst of 64 samples is taken every 100ms via the internal ADC to calculate a peak-to-peak amplitude. A SysTick/Timer interrupt fires every 100ms to trigger this sampling, apply an 8-sample moving-average filter, and evaluate the noise state.
+The system is organized around the **Nucleo-F303K8** as the central processing unit. The analog microphone connects to PB0, where a burst of 64 samples is taken every 100ms via the internal ADC to calculate a peak-to-peak amplitude. A Tim2 interrupt fires every 100ms to trigger this sampling, apply an 8-sample moving-average filter, and evaluate the noise state.
 
-The classification result drives two output subsystems: the GPIO-controlled red and green LEDs (PB4, PB5) and the Pmod CLP 16x2 LCD connected via an 8-bit parallel data bus. A push-button on PA10 is polled with software debounce to allow the user to cycle through the three built-in presets.
+The classification result drives two output subsystems: the GPIO-controlled red and green LEDs (PB5, PB4) and the Pmod CLP 16x2 LCD connected via an 8-bit parallel data bus. A push-button on PA10 is polled with software debounce to allow the user to cycle through the three built-in presets.
 
 The UART2 peripheral (PA2/PA15) serves as the primary interface for facility staff. It transmits a log entry for every sample to a PC terminal and receives text commands that are parsed to allow runtime threshold adjustment without reflashing the device.
 
@@ -59,13 +59,33 @@ The UART2 peripheral (PA2/PA15) serves as the primary interface for facility sta
 The MAX9812 analog microphone was selected for its simplicity and ease of integration with the STM32's 12-bit ADC. While the original proposal considered I2C MEMS, the analog approach allows for high-speed burst sampling to capture peak-to-peak transients effectively. The Pmod CLP LCD was chosen for its clear 16x2 character display and standard parallel interface.
 
 ## Schematics & Wiring
-*Circuit diagrams, pinout tables, and breadboard layouts.*
+All connections are made on a breadboard. The table below captures the exact pin assignments as implemented in firmware.
+ 
+| Signal | MCU Pin | Direction | Notes |
+|---|---|---|---|
+| Mic ADC input | PB0 (ADC1_IN11) | IN (Analog) | MAX9812 OUT |
+| LCD DB0 | PA0 | OUT | Pmod CLP data bit 0 |
+| LCD DB1 | PA1 | OUT | Pmod CLP data bit 1 |
+| LCD DB2 | **PB1** | OUT | Moved from PA3 to free UART2 RX |
+| LCD DB3 | PA4 | OUT | Pmod CLP data bit 3 |
+| LCD DB4 | PA5 | OUT | Pmod CLP data bit 4 |
+| LCD DB5 | PA6 | OUT | Pmod CLP data bit 5 |
+| LCD DB6 | PA7 | OUT | Pmod CLP data bit 6 |
+| LCD DB7 | PA8 | OUT | Pmod CLP data bit 7 |
+| LCD RS | **PF0** | OUT | Register select |
+| LCD R/W | **PF1** | OUT | Read/Write (held LOW = write) |
+| LCD E | PA9 | OUT | Enable strobe |
+| Green LED | PB4 | OUT | QUIET indicator |
+| Red LED | PB5 | OUT | WARN / ALARM indicator |
+| Push-button | PA10 | IN (pull-up) | Preset cycling, active LOW |
+| UART2 TX | PA2 | OUT | 115200 8N1 to PC, Internal wiring|
+| UART2 RX | PA15 | IN | Internal wiring|
 
 ## Bill of Materials (BOM)
 
 | Component | Role | Interface | Source | Image |
 | :--- | :--- | :--- | :--- | :--- |
-| **Nucleo-L432KC** | Main MCU | — | CSCE workshop | <img width="150" alt="Nucleo-L432KC" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" /> |
+| **Nucleo-F303K8** | Main MCU | — | CSCE workshop | <img width="150" alt="Nucleo-L432KC" src="https://th.bing.com/th/id/OIP.wsFNZ_owvn7I0waJjG-xkwHaFj?w=211&h=180&c=7&r=0&o=5&pid=1.7" /> |
 | **Analog Microphone** | Sound input | ADC / PB0 | CSCE workshop | <img width="150" alt="MAX9812" src="https://th.bing.com/th/id/OIP.1W7y0FH_KiRAcDBjKs9GdgHaHa?w=195&h=195&c=7&r=0&o=5&pid=1.7" /> |
 | **Pmod CLP 16x2 LCD** | Live noise display | Parallel / PA0-PA9, PC14-15 | CSCE workshop | <img width="150" alt="Pmod CLP" src="https://th.bing.com/th/id/OIP.b2UcvM3-8_KfOnZJrrksRQHaHa?w=172&h=180&c=7&r=0&o=5&pid=1.7" /> |
 | **Push-button** | Preset cycling | GPIO / PA10 | CSCE workshop | <img width="100" alt="Push-button" src="https://github.com/user-attachments/assets/90b313a9-ed3d-4b5c-acf0-a66a32af09bc" /> |
@@ -74,19 +94,36 @@ The MAX9812 analog microphone was selected for its simplicity and ease of integr
 | **USB Cable** | Power + UART | UART2 / PA2, PA15 | On-hand | <img width="100" alt="USB Cable" src="https://github.com/user-attachments/assets/c27d01ec-80c8-44cc-97fc-39bb317089ff" /> |
 
 ## Power Budget
-*Calculations ensuring the USB power supply can handle the peak current draw of the LCD backlight and Nucleo board combined.*
+The system is powered entirely from the USB port through the Nucleo onboard regulator (3.3 V, up to ~500 mA from USB).
+ 
+| Component | Typical current | Notes |
+|---|---|---|
+| STM32F303K8 MCU | ~25 mA | Running at 48 MHz, all peripherals active |
+| Pmod CLP LCD | ~40 mA | Backlight is the dominant consumer on the LCD which is not the case here|
+| MAX9812 microphone | ~0.5 mA | — |
+| Red LED (PB5) | ~10 mA | With appropriate current-limiting resistor |
+| Green LED (PB4) | ~10 mA | With appropriate current-limiting resistor |
+| **Total estimated** | **~86 mA** | Well within USB 500 mA limit |
 
 ---
 
 # 4. Software Implementation
 
 ## 4.1 Software Architecture
-The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 interrupt fires every 100ms and sets a flag. The main loop polls this flag, performs a peak-to-peak ADC conversion, updates a circular buffer for the 8-sample moving average, and evaluates state transitions. UART reception is handled via interrupts to populate a command buffer.
+The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 interrupt fires every 100ms and sets a flag. The main loop polls this flag, performs a peak-to-peak ADC conversion, updates a circular buffer for the 8-sample moving average, and evaluates state transitions. UART reception is handled via interrupts to populate a circular command buffer without blocking the main loop.
 
 ## 4.2 Key Algorithms
 * **Peak-to-Peak Sampling:** Samples the ADC 64 times in a tight loop to find max/min values, providing an amplitude index independent of DC offset.
-* **Hysteresis Logic:** To prevent rapid state oscillation, the system must stay above thresholds for a defined number of ticks (0.5s for ALARM) and remain below thresholds for 30 ticks (3s) to return to QUIET.
-* **LCD Visual Bar:** A custom character mapping translates the current noise index into a 6-segment bar on the top row of the LCD.
+* **Hysteresis Logic:** To prevent rapid state oscillation:
+- **QUIET → WARN:** Instantaneous, as soon as `avg >= warn_thr`.
+- **WARN → ALARM:** Requires the averaged reading to exceed `alarm_thr` for **5 consecutive ticks (0.5 s)**.
+- **ALARM → QUIET:** Requires the averaged reading to stay below `warn_thr` for **30 consecutive ticks (3 s)**.
+* **LCD Visual Bar:** The top row of the LCD shows the current averaged noise index as a 4-digit value plus a 6-segment bar (`[██████]`) scaled proportionally to the ALARM threshold using full-block characters (0xFF). The bottom row shows the active preset name and current state label (QUIET / WARN / ALARM).
+ 
+* **UART Log Format (per sample):**
+```
+[QUIET] pp= 123 avg=  87 WARN=100 ALARM=200 preset=Study Room
+```
 
 ## 4.3 Development Environment
 * IDE: STM32CubeIDE / Keil uVision 5
