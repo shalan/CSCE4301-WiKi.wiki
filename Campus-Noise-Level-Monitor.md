@@ -18,7 +18,7 @@
 
 The Campus Noise Level Monitor is an STM32L4-based embedded system that continuously samples ambient sound in a room, classifies it into one of three states (QUIET, WARN, ALARM), and responds with coordinated visual and display feedback. Sound is captured via an analog microphone module processed through the STM32 internal ADC. A push-button allows occupants to cycle through threshold presets suited to different room types (Library, Study Room, Lab), while a UART interface lets facility staff log data and fine-tune thresholds from a connected PC terminal.
 
-The system is designed to encourage awareness of noise levels in shared academic spaces. By providing real-time feedback through LEDs and a Pmod CLP 16x2 LCD display, it gives occupants immediate, unambiguous signals without requiring any interaction with a remote system. Facility staff can monitor and adjust the system through a wired serial connection, making the workflow reliable without depending on wireless infrastructure.
+The system is designed to encourage awareness of noise levels in shared academic spaces. By providing real-time feedback through LEDs and a Pmod CLP 16x2 LCD display, it gives occupants immediate, unambiguous signals without requiring any interaction with a remote system. Facility staff can monitor and adjust the system through a wired serial connection, making the workflow reliable without depending on wireless infrastructure. A companion PC GUI (noise_monitor_gui.py) provides a live real-time chart of averaged and peak-to-peak noise readings, a colour-coded state badge, slider-based threshold controls, and a colour-tagged log view, all communicating with the firmware over the same UART2 link.
 
 ## Project Objectives & Scope
 
@@ -30,6 +30,7 @@ The system is designed to encourage awareness of noise levels in shared academic
 * Push-button preset cycling: Library (quietest), Study Room, Lab (loudest).
 * UART logging of every sample to a PC terminal at 115200 baud.
 * UART runtime threshold override commands (`SET THR WARN <n>` / `SET THR ALARM <n>`).
+* PC GUI (noise_monitor_gui.py) real-time live chart, state badge, slider threshold controls, and colour-tagged log, communicating over UART2.
 
 **Stretch Goals:**
 * Persistent threshold storage in Flash/EEPROM so settings survive power cycles.
@@ -49,7 +50,7 @@ The system is organized around the **Nucleo-F303K8** as the central processing u
 
 The classification result drives two output subsystems: the GPIO-controlled red and green LEDs (PB5, PB4) and the Pmod CLP 16x2 LCD connected via an 8-bit parallel data bus. A push-button on PA10 is polled with software debounce to allow the user to cycle through the three built-in presets.
 
-The UART2 peripheral (PA2/PA15) serves as the primary interface for facility staff. It transmits a log entry for every sample to a PC terminal and receives text commands that are parsed to allow runtime threshold adjustment without reflashing the device.
+The UART2 peripheral (PA2/PA15) serves as the primary interface for facility staff. It transmits a log entry for every sample to a PC terminal/GUI and receives text commands that are parsed to allow runtime threshold adjustment without reflashing the device.
 
 ---
 
@@ -130,6 +131,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 * Toolchain: STM32 HAL / ARM MDK
 * Terminal: PuTTY at 115200 baud
 * Target MCU: STM32F303K8 on Nucleo-F303K8 board
+* GUI language: Python 3 (Tkinter + Matplotlib + pyserial)
 
 ---
 
@@ -143,6 +145,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 | **UART (Log/Cmd)** | **Integrated** | Logging active; `SET THR` commands successfully update thresholds in RAM. |
 | **FSM / Logic** | **Integrated** | Hysteresis and state transitions working as intended. |
 | **Buzzer** | **DEPRECATED** | Removed from design to comply with quiet-space requirements. |
+| **PC GUI** | **Integrated** | `noise_monitor_gui.py` connects, parses log lines, updates chart and badge, sends `SET THR` commands. |
 
 ## 5.2 Testing Evidence
 * **Command Parsing:** Sending `SET THR WARN 500` via PuTTY results in an `OK` response and immediate threshold update.
@@ -198,7 +201,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 | **Farida Said** |  |
 
 ## 7.2 Timeline
-*| Week | Milestone | Status |
+| Week | Milestone | Status |
 |---|---|---|
 | Week 1–2 | Proposal finalized; component list confirmed | Done |
 | Week 3 | ADC + microphone sampling verified on breadboard | Done |
@@ -229,7 +232,8 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 | FR-6 | Cycle through three presets via button press |
 | FR-7 | Accept SET THR UART commands to override thresholds at runtime |
 | FR-8 | Transmit UART log entry for every sample |
-| **FR-9** | **REMOVED: Audio feedback/Buzzer removed to prevent further noise.** |
+| **FR-9** | **REMOVED: Audio feedback/Buzzer removed to prevent further noise.** || FR-10 | PC GUI shall parse firmware UART log lines and display a live rolling chart of `avg` and `pp` values |
+| FR-11 | PC GUI shall provide WARN and ALARM threshold sliders that auto-sync to firmware values on first connection, and send validated `SET THR` commands on user request |
 
 ## 8.3 Peripherals Used
 
