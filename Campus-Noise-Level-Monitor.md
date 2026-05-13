@@ -67,7 +67,7 @@ All connections are made on a breadboard. The table below captures the exact pin
 | Mic ADC input | PB0 (ADC1_IN11) | IN (Analog) | MAX9812 OUT |
 | LCD DB0 | PA0 | OUT | Pmod CLP data bit 0 |
 | LCD DB1 | PA1 | OUT | Pmod CLP data bit 1 |
-| LCD DB2 | **PB1** | OUT | Pmod CLP data bit 1 |
+| LCD DB2 | **PB1** | OUT | Pmod CLP data bit 2 |
 | LCD DB3 | PA4 | OUT | Pmod CLP data bit 3 |
 | LCD DB4 | PA5 | OUT | Pmod CLP data bit 4 |
 | LCD DB5 | PA6 | OUT | Pmod CLP data bit 5 |
