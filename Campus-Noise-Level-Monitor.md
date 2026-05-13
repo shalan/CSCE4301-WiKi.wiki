@@ -240,7 +240,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 
 | Peripheral | Pin(s) | Purpose |
 |---|---|---|
-| ADC1 (IN11) | PB0 | Analog sound input — peak-to-peak burst sampling (64 samples/tick) |
+| ADC1 (IN11) | PB0 | Analog sound input; peak-to-peak burst sampling (64 samples/tick) |
 | TIM2 | — | 100 ms periodic sampling interrupt (prescaler=47999, period=99 @ 48 MHz) |
 | GPIO input | PA10 | Push-button with 3-tick software debounce |
 | GPIO output | PB4, PB5 | Green LED (QUIET) / Red LED (WARN, ALARM) |
