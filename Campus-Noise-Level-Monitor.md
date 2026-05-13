@@ -193,9 +193,11 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ## 7.1 Division of Labor
 | Team Member | Responsibilities |
 |---|---|
-| **Mohab Bahnassy** |  |
-| **Kirollos Zikry** |  |
-| **Farida Said** |  |
+| **Mohab Bahnassy** | System architecture; ADC/microphone driver; FSM and hysteresis logic; UART command parser; integration testing. |
+| **Kirollos Zikry** | TIM2 interrupt setup; moving-average filter; GPIO (LED + button) driver; software debounce; UART log formatting, and threshold controls. |
+| **Farida Said** | PC GUI (`noise_monitor_gui.py`), Pmod CLP LCD driver (parallel bus, custom characters, bar graph); debugging UART command parser|
+
+All members worked on the wiki.
 
 ## 7.2 Timeline
 | Week | Milestone | Status |
