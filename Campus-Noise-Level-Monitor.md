@@ -119,7 +119,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 - **QUIET → WARN:** Instantaneous, as soon as `avg >= warn_thr`.
 - **WARN → ALARM:** Requires the averaged reading to exceed `alarm_thr` for **5 consecutive ticks (0.5 s)**.
 - **ALARM → QUIET:** Requires the averaged reading to stay below `warn_thr` for **30 consecutive ticks (3 s)**.
-* **LCD Visual Bar:** The top row of the LCD shows the current averaged noise index as a 4-digit value plus a 6-segment bar (`[██████]`) scaled proportionally to the ALARM threshold using full-block characters (0xFF). The bottom row shows the active preset name and current state label (QUIET / WARN / ALARM).
+* **LCD Visual Bar:** The top row of the LCD shows the current averaged noise index as a 4-digit value plus a 6-segment bar (`[██████]`) scaled proportionally to the ALARM threshold using full-block characters (0xFF). 
  
 * **UART Log Format (per sample):**
 ```
@@ -229,7 +229,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 | FR-2 | Apply 8-sample moving-average filter before threshold comparison |
 | FR-3 | Maintain QUIET / WARN / ALARM states with defined hysteresis |
 | FR-4 | Drive green LED in QUIET; red LED in WARN; blinking red LED in ALARM |
-| FR-5 | Display noise index, intensity bar, and preset name on LCD |
+| FR-5 | Display noise index and intensity bar LCD |
 | FR-6 | Cycle through three presets via button press |
 | FR-7 | Accept SET THR UART commands to override thresholds at runtime |
 | FR-8 | Transmit UART log entry for every sample |
