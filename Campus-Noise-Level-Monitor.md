@@ -2,8 +2,8 @@
 
 | Name | GitHub |
 | ------------- | ------------- |
-| Mohab Bahnassy | 900212050 |
-| Kirollos Zikry | 900213037 |
+| Mohab Bahnassy | [mohab-bahnassy](https://github.com/mohab-bahnassy) |
+| Kirollos Zikry | [kirollos21](https://github.com/kirollos21) |
 | Farida Said | [faridaasaidd](https://github.com/faridaasaidd)|
 
 **Course:** CSCE 4301 - Embedded Systems
