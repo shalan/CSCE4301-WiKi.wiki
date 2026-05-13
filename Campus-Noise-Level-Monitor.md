@@ -94,6 +94,7 @@ All connections are made on a breadboard. The table below captures the exact pin
 | **Green LED** | QUIET indicator | GPIO / PB4 | On-hand | <img width="100" alt="Green LED" src="https://github.com/user-attachments/assets/7c4f21a1-c797-4c69-a5ad-78b0e5e84912" /> |
 | **USB Cable** | Power + UART | UART2 / PA2, PA15 | On-hand | <img width="100" alt="USB Cable" src="https://github.com/user-attachments/assets/c27d01ec-80c8-44cc-97fc-39bb317089ff" /> |
 
+
 ## Power Budget
 The system is powered entirely from the USB port through the Nucleo onboard regulator (3.3 V, up to ~500 mA from USB).
  
@@ -171,6 +172,12 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ### Terminal Output
 *Example of the UART log across all three states (Study Room preset).*
 <img width="485" height="646" alt="Terminal Output" src="https://github.com/user-attachments/assets/89b88639-a044-4225-bbe9-89b677f5b008" />
+### GUI Output
+<img width="1600" height="900" alt="WhatsApp Image 2026-05-13 at 10 05 02 AM" src="https://github.com/user-attachments/assets/307f9fc7-6912-40ae-b7a9-d8656301e8b2" />
+<img width="1600" height="900" alt="2" src="https://github.com/user-attachments/assets/3a43c2ff-a323-4d25-b8db-887862c1474b" />
+<img width="1600" height="900" alt="3" src="https://github.com/user-attachments/assets/cb47fd8d-a2a3-49f2-b223-f4ad432a9135" />
+
+
 ## 6.2 Video Demonstration
 
 ### Video Link
