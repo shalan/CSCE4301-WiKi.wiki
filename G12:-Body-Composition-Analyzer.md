@@ -72,8 +72,9 @@ Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven
 ## Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
 
-<img width="364" height="2869" alt="User_Flowchart" src="https://github.com/user-attachments/assets/2e133b5a-dfaf-41e8-a51a-2b1b93983a82" />
-
+<div align="center">
+  <img width="200" height="1000" alt="User_Flowchart" src="https://github.com/user-attachments/assets/2e133b5a-dfaf-41e8-a51a-2b1b93983a82" />
+</div>
 
 ## Key Algorithms: 
 
