@@ -122,8 +122,40 @@ Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven
 
 ## 4.2 Flowcharts & State Machines:
 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+```mermaid
+graph TD;
+    %% ISRs
+    subgraph ISRs
+      SysTick[SysTick IRQ<br/>Drives Scheduler]
+      HALTick[HAL Tick]
+    end
+    SysTick --> Kernel;
+    HALTick --> Kernel;
 
+    %% Boot
+    Start([Power On]) --> Init[Init Peripherals];
+    Init --> Load[Load Schedule from Flash];
+    Load --> Kernel[FreeRTOS Scheduler];
+    Kernel --> Loop[Default Task Loop];
+
+    %% Main logic
+    Loop --> BT[Poll Bluetooth UART];
+    BT --> RTC[Read RTC Time];
+    RTC --> Check{Dose Time?};
+    Check -- No --> Loop;
+    Check -- Yes --> Idle;
+
+    %% State machine
+    Idle[State: Idle] --> Alerting[State: Alerting<br/>Servo + Buzzer + LCD];
+    Alerting -- Pill Removed --> Taken[State: Taken];
+    Alerting -- Switch Pressed --> Ack[State: Acknowledged];
+    Alerting -- 30s Timeout --> Missed[State: Missed];
+    Ack -- Pill Removed --> Taken;
+    Ack -- 30s Timeout --> Missed;
+    Taken --> Advance[Advance Dose + Save Flash];
+    Missed --> Advance;
+    Advance --> Loop;
+```
 ## 4.3 Key Algorithms:
 
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
