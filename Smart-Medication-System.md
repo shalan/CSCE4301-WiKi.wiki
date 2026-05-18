@@ -158,7 +158,10 @@ graph TD;
 ```
 ## 4.3 Key Algorithms:
 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+ **Two-phase dose acknowledgement:** Phase 1 waits 30s for pill removal or a switch press; pressing the switch silences the buzzer and grants a second 30s window in Phase 2.
+- **IR threshold detection:** raw ADC value compared against a calibrated threshold (2000) instead of treating the sensor as binary.
+- **Flash persistence with header validation:** the schedule is validated by a `0xDEADBEEF` signature on boot before being trusted, with each dose packed into a 64-bit word.
+- **Servo calibration:** PWM pulse range narrowed to 500-1050 us (instead of the standard 500-2500 us) to map four compartments onto this specific SG90 unit.
 
 ## 4.4 Development Environment:
 
