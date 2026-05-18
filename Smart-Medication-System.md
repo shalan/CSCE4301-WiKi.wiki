@@ -94,7 +94,25 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 
 ## Power Budget:
 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+| Component | Voltage | Peak Current | Supply |
+|-----------|---------|--------------|--------|
+| SG90 Servo | 5V | 650 mA | External 5V |
+| STM32L432KC | 3.3V | 10 mA | Main 5V → LDO |
+| DS3231 RTC | 3.3V | 0.2 mA | Main 5V → LDO |
+| TCRT5000 IR Sensor | 5V | 60 mA | Main 5V |
+| 16×2 LCD (UART) | 5V | 30 mA | Main 5V |
+| Passive Buzzer | 3.3V | 30 mA | Main 5V → LDO |
+| RGB LED | 3.3V | 60 mA | Main 5V → LDO |
+| Acknowledgment Button | 3.3V | 1 mA | Main 5V → LDO |
+
+- **External 5V supply (motor only):** 650 mA
+- **Main 5V supply (logic + sensors):** ~191 mA
+- **3.3V rail (via STM32 LDO):** ~101 mA
+
+
+- **Motor:** Dedicated 5V / 1A supply isolates servo stall currents and inrush spikes from the logic rail, preventing brownouts on the STM32 during dispensing.
+- **Logic:** 5V / 500 mA USB source comfortably powers all sensors and the LCD.
+- **Common ground:** Both supplies share a common GND to ensure PWM signal integrity between the STM32 and servo.
 
 # 4. Software Implementation
 
