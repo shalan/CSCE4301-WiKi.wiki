@@ -171,7 +171,13 @@ We are using Keil µVision 5 and STM32CubeIDE as our development environments. S
 
 ## 5.1 Unit Testing:
 
-How individual hardware components and software functions were tested in isolation.
+- **I2C bus:** an `I2C_Scan()` routine sweeps addresses 0x01-0x7F at boot and prints every responding device, confirming the LCD (0x27) and DS3231 RTC (0x68) are reachable before any driver is used.
+- **LCD:** initialised independently and tested by printing fixed strings to both rows, verifying 4-bit mode, cursor positioning, and backlight control.
+- **DS3231 RTC:** validated by calling `RTC_SetTime()` once to seed a known value, then reading back through `RTC_GetTime()` over multiple boots to confirm BCD conversion and battery-backed persistence.
+- **IR sensor:** the raw ADC value is printed on boot (`IR on boot: %d`) so the threshold could be tuned empirically by placing and removing pills and observing the logged value.
+- **Servo:** tested with a homing routine that drives the servo to compartment 0 at startup, then by cycling through all four calibrated pulse widths (500, 683, 866, 1050 us) to verify mechanical alignment.
+- **Buzzer and switch:** tested as simple GPIO toggles. The switch state is logged on boot (`Switch is HIGH/LOW`) to confirm pull-up wiring before the dose cycle relies on it.
+- **Bluetooth (HC-05 on UART1):** validated by sending `SET HH:MM` commands from the Arduino Bluetooth app and confirming the parsed schedule echoes back on UART2.
 
 ## 5.2 Integration Testing:
 
