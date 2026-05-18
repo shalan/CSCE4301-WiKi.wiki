@@ -118,7 +118,7 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 
 ## 4.1 Software Architecture:
 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+The firmware uses FreeRTOS running on the STM32L432KC. A single task, `StartDefaultTask`, handles Bluetooth input, reads the DS3231 RTC every 5 seconds, and triggers the dose-dispensing state machine when a scheduled time matches. All peripheral access is done through blocking HAL calls with `osDelay()` yielding the CPU to the scheduler. SysTick drives the kernel tick.
 
 ## 4.2 Flowcharts & State Machines:
 
