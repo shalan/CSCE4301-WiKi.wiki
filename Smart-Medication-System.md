@@ -219,11 +219,6 @@ Both of us:
 System integration — Connecting all the modules (Bluetooth, RTC, LCD, buzzer, switch) into one working flow took both of us debugging side by side
 End-to-end testing — Verified the full sequence (send dose time → display → alert → acknowledge / miss) by testing together
 
-
-## 7.2 Timeline:
-
-![Timeline](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/Timeline.png)
-
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository:
