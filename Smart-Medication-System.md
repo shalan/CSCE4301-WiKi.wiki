@@ -11,6 +11,8 @@
 
 **Milestone 3 Presentation:** https://canva.link/gsxf2pqk3uec3s4
 
+**Final Presentation:**
+
 # 1. The Proposal
 
 ## Abstract:
@@ -63,6 +65,14 @@ The STM32L432KC MCU acts as the central controller, coordinating all subsystems 
 # 3. Hardware Design
 
 ## Component Selection:
+
+- **Controller (STM32L432KC):** Chosen for its 32-bit ARM Cortex-M4 core running at 80MHz, built-in FPU for faster timing calculations, and ultra-low-power modes that suit an always-on medical device.
+- **Real-Time Clock (DS3231):** Chosen for its built-in temperature-compensated crystal oscillator (TCXO), providing ±2 ppm accuracy (~1 minute drift per year), which is critical when missing a dose time has medical consequences.
+- **Pill Dispensing Motor (SG90 Servo):** Chosen for its precise angular positioning via PWM, simple 3-wire interface, and sufficient torque (1.8 kg·cm) to rotate a lightweight pill wheel without needing a driver board.
+- **IR Sensor (TCRT5000):** Chosen for short-range pill detection because its reflective optical design works reliably at <10mm distances, has no minimum dead zone, and provides a clean digital output when paired with a comparator.
+- **Display (16×2 LCD over UART):** Chosen to free up GPIO pins on the STM32L432KC (which has limited I/O) and simplify wiring, since UART requires only TX/RX lines and the LCD's onboard controller handles character rendering.
+- **Alerting (Passive Buzzer + RGB LED):** Chosen as dual-modality alerts to accommodate hearing-impaired users. The RGB LED provides visual cues (green = taken, red = missed, blue = upcoming) while the passive buzzer allows tone variation for different alert types.
+- **Acknowledgment Button:** Chosen to shut off the active dose timer once pressed, confirming the patient has taken their medication and preventing the system from logging the event as a missed dose.
 
 ## Schematics & Wiring:
 
