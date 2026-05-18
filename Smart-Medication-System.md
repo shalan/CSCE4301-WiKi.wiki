@@ -181,8 +181,12 @@ We are using Keil µVision 5 and STM32CubeIDE as our development environments. S
 
 ## 5.2 Integration Testing:
 
-How the system was tested as a whole.
 
+- **End-to-end dose cycle:** a schedule was sent over Bluetooth with a dose time set one to two minutes ahead of the current RTC time. The system was then observed through a full cycle: LCD updating each minute, servo rotating to the next compartment at the scheduled time, buzzer sounding, IR sensor detecting pill removal, and the schedule advancing to the next entry.
+- **Acknowledgement paths:** all four outcomes of the two-phase state machine were tested individually, namely pill removed in Phase 1, switch pressed then pill removed in Phase 2, 30-second timeout in Phase 1, and 30-second timeout in Phase 2. Each path was confirmed through the UART2 log and the LCD status message.
+- **Multi-dose scheduling:** the maximum of four doses was set with closely spaced times to confirm correct sequencing, servo advancement through all four compartments, and proper shifting of the schedule array after each dose.
+- **Power-cycle recovery:** the board was reset mid-schedule to verify that the saved schedule reloaded from flash, the servo returned to compartment 0, and the next dose alarm still fired at the correct time.
+- **Stress and edge cases:** rapid Bluetooth commands, empty schedules, dose times set to the current minute, and IR sensor occlusion were tested to confirm the firmware handles boundary conditions without locking up or triggering false alarms.
 ## 5.3 Challenges & Solutions:
 
 A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
