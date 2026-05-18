@@ -56,7 +56,7 @@ A brief text description of how the major modules (e.g., motor control, user int
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
-<img width="2829" height="1268" alt="Circuit diagram" src="https://github.com/user-attachments/assets/a7804642-6929-404c-8099-4d22845f0894" />
+<img width="1500" height="600" alt="Circuit diagram" src="https://github.com/user-attachments/assets/a7804642-6929-404c-8099-4d22845f0894" />
 
 ## Bill of Materials (BOM): 
 A table listing component names, part numbers, quantities, costs, and links to datasheets.
