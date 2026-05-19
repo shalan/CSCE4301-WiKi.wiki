@@ -235,12 +235,8 @@ Both of us:
 System integration — Connecting all the modules (Bluetooth, RTC, LCD, buzzer, switch) into one working flow took both of us debugging side by side
 End-to-end testing — Verified the full sequence (send dose time → display → alert → acknowledge / miss) by testing together
 
-# 8. Appendices & References
-
-## 8.1 Source Code Repository:
+# 8. Source Code Repository:
 
 [Smart-Medical-Dispenser-Github-Link](https://github.com/nadiadessouky24/Smart-Medication-Dispenser)
 
-## 8.2 References:
 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
