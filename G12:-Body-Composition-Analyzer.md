@@ -125,6 +125,21 @@ BF% = (W - FFM) / W × 100
 ```text
 SMM (kg) = ((height² / R) × 0.401) + (sex × 3.825) - (age × 0.071) + 5.102
 ```
+**Total Body Water (TBW) — Watson Formula:**
+```text
+Male:   TBW = 2.447 - (0.09516 × age) + (0.1074 × height) + (0.3362 × weight)
+
+Female: TBW = -2.097 + (0.1069 × height) + (0.2466 × weight)
+```
+
+> Source: Watson PE, Watson ID, Batt RD. *Total body water volumes for adult males and females estimated from simple anthropometric measurements.* American Journal of Clinical Nutrition, 1980.
+
+**Basal Metabolic Rate (BMR) — Mifflin-St Jeor Equation:**
+```text
+Male:   BMR = (10 × weight) + (6.25 × height) - (5 × age) + 5
+
+Female: BMR = (10 × weight) + (6.25 × height) - (5 × age) - 161
+```
 
 > Janssen I, Heymsfield SB, Baumgartner RN, Ross R. *Estimation of skeletal muscle mass by bioelectrical impedance analysis.* Journal of Applied Physiology, 2000.
 
