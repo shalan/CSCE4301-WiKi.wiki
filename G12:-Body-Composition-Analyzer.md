@@ -63,20 +63,18 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | Component | Part Number / Model | Quantity | Estimated Cost (EGP) | Egyptian Store / Reference |
 |---|---:|---:|---:|---|
 | ESP32 Development Board | ESP32 30-pin WiFi + Bluetooth Dev Board | 1 | 260 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/esp-32) |
-| Load Cell | 50kg Strain Gauge Load Cell | 1 | 350 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-load-cell-50kg-load-cell-50kg-weight-sensor-strain-gauge-7308) |
+| Operational Amplifier | LM358P (Original) Dual Operational Amplifier | 1 | 10 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/lm358-original-lm358p-original-5922) |
+| Load Cell | 100kg Strain Gauge Load Cell | 1 | 350 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-load-cell-100kg-load-cell-100kg-weight-sensor-strain-gauge-7305) |
 | HX711 Load Cell ADC | HX711 24-bit ADC Module | 1 | 75 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-hx711-adc-hx711-weight-scale-analog-to-digital-converter-adc-24-bit-7087) |
 | Instrumentation Amplifier | AD620AN | 1 | 160 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ad620an-low-power-instrumentation-amplifier) |
 | Ultrasonic Sensor | HC-SR04 Ultrasonic Sensor Module | 1 | 55 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ultrasonic-sensor-module) |
 | ECG Electrodes | Ag/AgCl Disposable ECG Electrodes | 4 | 40 EGP total | [Future Electronics Egypt](https://store.fut-electronics.com/products/ecg-electrode) |
-| Breadboard | 840-pin Breadboard | 1 | 60 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/boards) |
-| Jumper Wires | Breadboard Jumper Wire Kit | 1 set | 70 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/boards) |
-| Resistors | Assorted resistors / required values | Several | ~20–40 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/) |
-| Capacitors | Ceramic/electrolytic capacitors | Several | ~20–40 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/all) |
-| Signal Diode | 1N4148 Diode | 2 | 2 EGP total | [Future Electronics Egypt](https://store.fut-electronics.com/products/diode-1n4148-300ma-100v) |
-| Breadboard Power Module | MB102 3.3V / 5V Power Supply Module | 1 | 60 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/boards) |
+| Breadboard | 840-pin Breadboard | 1 | 35 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/bb01-bread-board-bb-01-breadboard-830-tie-point-6143) |
+| Resistors | Carbon Resistance 1/4W | Several | 10 EGP | [Future Electronics Egypt](https://www.ram-e-shop.com/shop/carbon-resistance-1-4w-price-per-4-resistors-9506?category=75#attr=301) |
+| Capacitors | 100nF Ceramic/electrolytic capacitors | 2 | 1 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/c-pf-104-ceramic-capacitor-pf104-100nf-25v-6240) |
 | USB Cable | ESP32 USB cable | 1 | ~45 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/) |
 
-**Estimated Total:** ~1,117–1,157 EGP
+**Estimated Total:** ~2,000 EGP
 
 ## Power Budget: 
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
