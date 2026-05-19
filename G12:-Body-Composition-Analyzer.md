@@ -81,7 +81,23 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 # 4. Software Implementation
 
 ## Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+
+This project runs on FreeRTOS (native to ESP).
+
+**Task structure:**
+- `app_main()` initializes the sensors, BLE stack, and measurement manager
+- `ble_service_init()` brings up NimBLE, configures the GATT service, and starts advertising
+- `ble_host_task()` runs the NimBLE event loop
+- `measurement_manager` waits for a BLE start command and runs the weight, height, and BIA cycle
+
+**BLE control plane:**
+- Device name: `BodyComp`
+- Primary service UUID: `12345678-1234-5678-1234-567812345678`
+- Characteristics:
+  - User Profile: read/write age and sex
+  - Measurement Start: write `0x01` to trigger a measurement
+  - Status: read/notify state, error code, and progress
+  - Result: read/notify weight, height, impedance, body fat percentage, and FFM
 
 ## User Flowcharts: 
 <div align="center">
@@ -144,7 +160,7 @@ Male:   TBW = 2.447 - (0.09516 × age) + (0.1074 × height) + (0.3362 × weight)
 Female: TBW = -2.097 + (0.1069 × height) + (0.2466 × weight)
 ```
 
-> Source: Watson PE, Watson ID, Batt RD. *Total body water volumes for adult males and females estimated from simple anthropometric measurements.* American Journal of Clinical Nutrition, 1980.
+> Watson PE, Watson ID, Batt RD. *Total body water volumes for adult males and females estimated from simple anthropometric measurements.* American Journal of Clinical Nutrition, 1980.
 
 **Basal Metabolic Rate (BMR) — Mifflin-St Jeor Equation:**
 ```text
@@ -169,20 +185,7 @@ The current prototype runs as a BLE-driven ESP32 firmware rather than a laptop-t
 - HC-SR04 for height measurement
 - DAC + ADC + Goertzel for BIA impedance measurement
 
-**Task structure:**
-- `app_main()` initializes the sensors, BLE stack, and measurement manager
-- `ble_service_init()` brings up NimBLE, configures the GATT service, and starts advertising
-- `ble_host_task()` runs the NimBLE event loop
-- `measurement_manager` waits for a BLE start command and runs the weight, height, and BIA cycle
 
-**BLE control plane:**
-- Device name: `BodyComp`
-- Primary service UUID: `12345678-1234-5678-1234-567812345678`
-- Characteristics:
-  - User Profile: read/write age and sex
-  - Measurement Start: write `0x01` to trigger a measurement
-  - Status: read/notify state, error code, and progress
-  - Result: read/notify weight, height, impedance, body fat percentage, and FFM
 
 
 **Implementation notes:**
