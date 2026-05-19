@@ -266,7 +266,6 @@ gantt
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
-Link to your GitHub/GitLab repo.
-
+[Repo Link](https://github.com/MoShamy/Body-Composition)
 ## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
