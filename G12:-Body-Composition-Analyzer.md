@@ -120,11 +120,13 @@ Where:
 ```
 BF% = (W - FFM) / W × 100
 ```
+
+**Skeletal Muscle Mass (SMM):**
+```
 SMM = ((height² / R) × 0.401)
       + (sex × 3.825)
       - (age × 0.071)
       + 5.102
-
 ```
 Used for converting raw impedance measurement into clinically relevant body composition metrics.
 
