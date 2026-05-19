@@ -84,8 +84,6 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
 
 ## User Flowcharts: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
-
 <div align="center">
   <img width="200" height="1000" alt="User_Flowchart" src="https://github.com/user-attachments/assets/2e133b5a-dfaf-41e8-a51a-2b1b93983a82" />
 </div>
