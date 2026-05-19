@@ -209,7 +209,8 @@ Milestone 3 Demo: https://drive.google.com/file/d/1z7dHnxBu5OYP-HgLB1DswZt31e5LY
 
 ## 6.3 Performance Metrics:
 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
+- **Pill detection reliability**: 100% true-positive rate across 10 test doses with TCRT5000, exceeding the 95% target.
+- **Compartment alignment**: All 4 compartments reached within ±2° of commanded position after servo replacement (target: ±5°).
 
 # 7. Project Management
 
