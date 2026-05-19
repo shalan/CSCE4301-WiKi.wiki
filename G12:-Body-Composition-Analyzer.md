@@ -60,22 +60,23 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 
 ## Bill of Materials (BOM)
 
-| Component | Part Number / Model | Quantity | Estimated Cost | Datasheet / Reference |
-|------------|--------------------|----------|----------------|------------------------|
-| ESP32 Development Board | ESP32 DevKit V1 (30-pin) | 1 | \$8–12 | https://www.espressif.com/en/products/devkits/esp32-devkitc |
-| Load Cell | 50kg Aluminum Load Cell | 1 | \$5–10 | https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/loadcell.pdf |
-| HX711 ADC Module | HX711 | 1 | \$2–5 | https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf |
-| Instrumentation Amplifier | AD620AN | 1 | \$5–8 | https://www.analog.com/media/en/technical-documentation/data-sheets/ad620.pdf |
-| Ultrasonic Sensor | HC-SR04 | 1 | \$2–4 | https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf |
-| ECG Electrodes | Ag/AgCl Disposable Electrodes | 4 | \$3–6 | https://www.3m.com/3M/en_US/p/d/b00042019/ |
-| Breadboard | Standard Solderless Breadboard | 1 | \$3–5 | https://www.busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf |
-| Jumper Wires | Male-Male / Male-Female Jumper Kit | 1 Set | \$2–5 | https://components101.com/wires/jumper-wires |
-| Resistor Kit | Assorted Resistor Kit | 1 Set | \$3–6 | https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf |
-| Capacitor Kit | Ceramic/Electrolytic Capacitor Kit | 1 Set | \$3–6 | https://www.murata.com/en-global/products/capacitor/ceramiccapacitor |
-| Diode | 1N4148 Signal Diode | 2 | \<\$1 | https://www.vishay.com/docs/81857/1n4148.pdf |
-| USB Cable | USB to Micro-USB / USB-C Cable | 1 | \$2–5 | N/A |
+| Component | Part Number / Model | Quantity | Estimated Cost (EGP) | Egyptian Store / Reference |
+|---|---:|---:|---:|---|
+| ESP32 Development Board | ESP32 30-pin WiFi + Bluetooth Dev Board | 1 | 260 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/esp-32) |
+| Load Cell | 50kg Strain Gauge Load Cell | 1 | 350 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-load-cell-50kg-load-cell-50kg-weight-sensor-strain-gauge-7308) |
+| HX711 Load Cell ADC | HX711 24-bit ADC Module | 1 | 75 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-hx711-adc-hx711-weight-scale-analog-to-digital-converter-adc-24-bit-7087) |
+| Instrumentation Amplifier | AD620AN | 1 | 160 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ad620an-low-power-instrumentation-amplifier) |
+| Ultrasonic Sensor | HC-SR04 Ultrasonic Sensor Module | 1 | 55 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ultrasonic-sensor-module) |
+| ECG Electrodes | Ag/AgCl Disposable ECG Electrodes | 4 | 40 EGP total | [Future Electronics Egypt](https://store.fut-electronics.com/products/ecg-electrode) |
+| Breadboard | 840-pin Breadboard | 1 | 60 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/boards) |
+| Jumper Wires | Breadboard Jumper Wire Kit | 1 set | 70 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/boards) |
+| Resistors | Assorted resistors / required values | Several | ~20–40 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/) |
+| Capacitors | Ceramic/electrolytic capacitors | Several | ~20–40 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/all) |
+| Signal Diode | 1N4148 Diode | 2 | 2 EGP total | [Future Electronics Egypt](https://store.fut-electronics.com/products/diode-1n4148-300ma-100v) |
+| Breadboard Power Module | MB102 3.3V / 5V Power Supply Module | 1 | 60 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/collections/boards) |
+| USB Cable | ESP32 USB cable | 1 | ~45 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/) |
 
-```
+**Estimated Total:** ~1,117–1,157 EGP
 
 ## Power Budget: 
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
