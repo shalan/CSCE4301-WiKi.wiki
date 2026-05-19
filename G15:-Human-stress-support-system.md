@@ -78,17 +78,20 @@ A BLE peripheral module receives UART event logs from the STM32 on PA2 and broad
 wirelessly to a paired smartphone. This allows clinicians, researchers, or the user themselves
 to observe real-time stress events and mode transitions.
 
-### 6. Breathing Guide LED — PB3 (Biofeedback Output)
+### 6. Breathing Guide OLED — PB3 (Biofeedback Output)
 A PWM-driven LED connected to PB3 produces a smooth dimming/brightening pattern that guides
 the user through a regulated breathing cycle (e.g., 4s inhale / 4s exhale). This serves as
 the primary real-time intervention when stress is detected. Right now, this LED is the 1.3" OLED
 
-### 7. Smartphone Terminal (User-Facing Output)
+### 7. Breathing Guide Buzzer — PB3 (Biofeedback Output)
+A PWM-driven buzzer connected to PB3 produces a musical tone that rises up when the user is breathing in, and falls down when the user breaths out.
+
+### 8. Smartphone Terminal (User-Facing Output)
 A generic BLE serial terminal app on the smartphone displays event logs streamed from the
 system, including stress detection events, mode transitions, and session metadata — providing
 human-readable visibility into system state.
 
-### 8. Power Supply Subsystem
+### 9. Power Supply Subsystem
 
 • MCP73831: A charge controller IC that handles one cell Lithium Polymer batteries using a 5V input from USB connections. The battery is charged safely with temperature control and overcharge prevention features, thus enabling convenient charging from any available USB port.
 
@@ -123,7 +126,7 @@ Explanations of any complex logic used (e.g., PID control loops, digital filteri
 ## 4.4 Development Environment:
 Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
 
-# 5. Testing, Validation & Debugging
+# 5. Testing, Validation & Debugging:
 
 ## 5.1 Unit Testing:
 For the MAX30102, we tried to just read heart rate data from it and pass it to TeraTerm to be displayed.
@@ -153,7 +156,7 @@ Our progress presentation: https://drive.google.com/file/d/1ApTdS9diCfHVNc1OeKTF
 ## 6.3 Performance Metrics:
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
 
-## 7. Project Management (ToDo)
+## 7. Project Management:
 
 ### 7.1 Division of Labor
 
@@ -187,7 +190,7 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository:
-Link to your GitHub/GitLab repo.
+https://github.com/Islamauc/Human_stress_control
 
 ## 8.2 References:
 Links to datasheets, tutorials, academic papers, and course materials used during development.
