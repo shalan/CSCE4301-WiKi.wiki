@@ -60,7 +60,7 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 
 ## Bill of Materials (BOM)
 
-| Component | Part Number / Model | Quantity | Estimated Cost (EGP) | Egyptian Store / Reference |
+| Component | Part Number / Model | Quantity | Estimated Cost (2026) | Local Store Link |
 |---|---:|---:|---:|---|
 | ESP32 Development Board | ESP32 30-pin WiFi + Bluetooth Dev Board | 1 | 260 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/esp-32) |
 | Operational Amplifier | LM358P (Original) Dual Operational Amplifier | 1 | 10 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/lm358-original-lm358p-original-5922) |
@@ -73,8 +73,7 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | Resistors | Carbon Resistance 1/4W | Several | 10 EGP | [Future Electronics Egypt](https://www.ram-e-shop.com/shop/carbon-resistance-1-4w-price-per-4-resistors-9506?category=75#attr=301) |
 | Capacitors | 100nF Ceramic/electrolytic capacitors | 2 | 1 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/c-pf-104-ceramic-capacitor-pf104-100nf-25v-6240) |
 
-
-**Estimated Total:** ~2,000 EGP
+Estimated Total = 2,000 EGP
 
 ## Power Budget: 
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
