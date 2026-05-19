@@ -57,6 +57,17 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 
 ## Component Selection:
 
+| STM32 Nucleo-L432KC | Capacitive Soil Moisture Sensor | Water Level Sensor |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/04092124-52f0-433b-abce-456c4304ed26" width="200"> | <img src="https://github.com/user-attachments/assets/4950b56e-cd0c-4392-8c7a-33dd1e14d3c1" width="200"> | <img src="https://github.com/user-attachments/assets/cea7239e-8f36-4102-8e2b-7f77e47bb927" width="200"> |
+| **TEMT6000 Light Sensor** | **DHT22 (Temp + Humidity)** | **16x2 LCD with I2C Backpack** |
+| <img src="https://github.com/user-attachments/assets/f0f21ab3-a40f-4d7b-95a8-5edae852bcf8" width="200"> | <img src="https://github.com/user-attachments/assets/25846297-32ae-4b83-a434-8989087ededa" width="200"> | <img src="https://github.com/user-attachments/assets/1fa9dec7-b68c-4468-9850-4e03e5afb4f5" width="200"> |
+| **4x4 Matrix Keypad (PmodKYPD)** | **Relay Board** | **TIP122 Transistor** |
+| <img src="https://github.com/user-attachments/assets/e42f7226-1080-453f-97b0-fcd39be76d89" width="200"> | <img src="https://github.com/user-attachments/assets/91721547-f32f-4b13-8f0f-9c31d4e15164" width="200"> | <img src="https://github.com/user-attachments/assets/126a1bee-9252-4df2-bbcb-7a502bd4af68" width="200"> |
+| **Water Pump** | **12V DC Fan** | **12V LED Grow Light Strip** |
+| <img src="https://github.com/user-attachments/assets/86cdcec6-6605-4b5c-8abf-a44429113e10" width="200"> | <img src="https://github.com/user-attachments/assets/a371a653-ea0d-4628-b42f-d15c88d8e14c" width="200"> | <img src="https://github.com/user-attachments/assets/9d87b515-7bde-4dd7-8690-3d38618e08c5" width="200"> |
+| **Resistors** | **GPIO Expander (PCF8574)** | **Peltier** |
+| <img src="https://github.com/user-attachments/assets/29300582-0a2f-4f8d-97c3-4dc8ef3287af" width="200"> | <img src="https://github.com/user-attachments/assets/de58d21b-2666-48d7-a972-256e53ab5dd8" width="200"> | <img src="https://github.com/user-attachments/assets/55f9f912-5405-4f81-b519-aa390f70f706" width="200"> |
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
