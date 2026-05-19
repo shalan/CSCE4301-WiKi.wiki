@@ -58,8 +58,24 @@ A brief text description of how the major modules (e.g., motor control, user int
 Circuit diagrams, pinout tables, and breadboard layouts.
 <img width="1500" height="600" alt="Circuit diagram" src="https://github.com/user-attachments/assets/a7804642-6929-404c-8099-4d22845f0894" />
 
-## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+## Bill of Materials (BOM)
+
+| Component | Part Number / Model | Quantity | Estimated Cost | Datasheet / Reference |
+|------------|--------------------|----------|----------------|------------------------|
+| ESP32 Development Board | ESP32 DevKit V1 (30-pin) | 1 | \$8–12 | https://www.espressif.com/en/products/devkits/esp32-devkitc |
+| Load Cell | 50kg Aluminum Load Cell | 1 | \$5–10 | https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/loadcell.pdf |
+| HX711 ADC Module | HX711 | 1 | \$2–5 | https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf |
+| Instrumentation Amplifier | AD620AN | 1 | \$5–8 | https://www.analog.com/media/en/technical-documentation/data-sheets/ad620.pdf |
+| Ultrasonic Sensor | HC-SR04 | 1 | \$2–4 | https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf |
+| ECG Electrodes | Ag/AgCl Disposable Electrodes | 4 | \$3–6 | https://www.3m.com/3M/en_US/p/d/b00042019/ |
+| Breadboard | Standard Solderless Breadboard | 1 | \$3–5 | https://www.busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf |
+| Jumper Wires | Male-Male / Male-Female Jumper Kit | 1 Set | \$2–5 | https://components101.com/wires/jumper-wires |
+| Resistor Kit | Assorted Resistor Kit | 1 Set | \$3–6 | https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf |
+| Capacitor Kit | Ceramic/Electrolytic Capacitor Kit | 1 Set | \$3–6 | https://www.murata.com/en-global/products/capacitor/ceramiccapacitor |
+| Diode | 1N4148 Signal Diode | 2 | \<\$1 | https://www.vishay.com/docs/81857/1n4148.pdf |
+| USB Cable | USB to Micro-USB / USB-C Cable | 1 | \$2–5 | N/A |
+
+```
 
 ## Power Budget: 
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
