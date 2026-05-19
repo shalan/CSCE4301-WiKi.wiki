@@ -173,26 +173,9 @@ Female: BMR = (10 × weight) + (6.25 × height) - (5 × age) - 161
 
 Used for converting raw impedance measurement into clinically relevant body composition metrics.
 
-### Current Firmware Architecture
-
-The current prototype runs as a BLE-driven ESP32 firmware rather than a laptop-tethered demo.
-
-**Technologies used:**
-- ESP32 with ESP-IDF 6.1.0
-- FreeRTOS for task scheduling
-- NimBLE GATT for the mobile control plane
-- HX711 for weight acquisition
-- HC-SR04 for height measurement
-- DAC + ADC + Goertzel for BIA impedance measurement
-
-
-
-
-**Implementation notes:**
-- NimBLE UUID byte order is little-endian in code, so the displayed UUID string must be interpreted carefully when defining 128-bit values.
 
 ## Development Environment: 
-ESP-IDF 6.1.0, ESP32 toolchain, FreeRTOS, and NimBLE BLE stack. Development and validation were done from VS Code with the ESP-IDF extension, and iPhone-side testing used nRF Connect as the BLE client.
+ESP-IDF 6.1.0, ESP32 toolchain, FreeRTOS, and NimBLE BLE stack. Development and validation were done from VS Code with the ESP-IDF extension, and iPhone-side testing used nRF Connect as the BLE client. Mobile app development using Flutter & Dart.
 
 # 5. Testing, Validation & Debugging
 
