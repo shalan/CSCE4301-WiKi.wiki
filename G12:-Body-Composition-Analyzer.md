@@ -72,7 +72,7 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | Breadboard | 840-pin Breadboard | 1 | 35 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/bb01-bread-board-bb-01-breadboard-830-tie-point-6143) |
 | Resistors | Carbon Resistance 1/4W | Several | 10 EGP | [Future Electronics Egypt](https://www.ram-e-shop.com/shop/carbon-resistance-1-4w-price-per-4-resistors-9506?category=75#attr=301) |
 | Capacitors | 100nF Ceramic/electrolytic capacitors | 2 | 1 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/c-pf-104-ceramic-capacitor-pf104-100nf-25v-6240) |
-| USB Cable | ESP32 USB cable | 1 | ~45 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/) |
+
 
 **Estimated Total:** ~2,000 EGP
 
