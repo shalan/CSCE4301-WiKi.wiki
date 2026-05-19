@@ -123,7 +123,7 @@ BF% = (W - FFM) / W × 100
 
 **Skeletal Muscle Mass (SMM):**
 ```text
-SMM = ((height² / R) × 0.401) + (sex × 3.825) - (age × 0.071) + 5.102
+SMM (kg) = ((height² / R) × 0.401) + (sex × 3.825) - (age × 0.071) + 5.102
 ```
 
 > Janssen I, Heymsfield SB, Baumgartner RN, Ross R. *Estimation of skeletal muscle mass by bioelectrical impedance analysis.* Journal of Applied Physiology, 2000.
