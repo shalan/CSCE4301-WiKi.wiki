@@ -40,12 +40,23 @@ The system is also designed to be genuinely useful beyond a single plant type. B
 
 
 ## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+Based on your code, here is the subsystem breakdown:
 
+---
+**Watering subsystem** monitors soil moisture via an ADC interrupt-driven soil moisture sensor and a water level sensor. When soil moisture drops below the configured dry threshold and the reservoir is not empty, the subsystem activates the water pump relay for a fixed duration, then enforces a cooldown period before the next watering cycle can trigger. All readings are published to shared globals for the display layer to consume.
+
+**Light subsystem** continuously reads light intensity from a TEMT6000 phototransistor via ADC. When light falls below the configured threshold, it drives a TIP122 transistor via TIM1 PWM to power an LED grow light strip, with brightness inversely proportional to current light level. When sufficient light is detected the strip is dimmed to zero.
+
+**Climate subsystem** reads temperature and humidity from a DHT22 sensor over a GPIO pin, timed using TIM2 at 1µs resolution. Based on humidity readings it drives a ventilation fan via TIM1 PWM Channel 3 at three discrete speeds (off, 50%, and full) according to configurable humidity thresholds.
+
+**Display and input layer** runs in the defaultTask and owns the LCD exclusively. It renders one of four screens corresponding to each subsystem watering, light, climate, or settings and refreshing every 500ms from the shared sensor globals. Screen navigation is handled by both a physical keypad (scanned every 50ms) and a UART serial interface (used mainly for debugging), allowing the user to cycle between views and enter a settings menu where all thresholds can be adjusted at runtime without reflashing. Settings changes take effect immediately since all subsystem tasks read thresholds from shared volatile globals.
+
+The subsystems interact exclusively through shared volatile globals and a FreeRTOS message queue where sensor tasks write readings and the display task reads them, with an LCD mutex preventing shared display access. No subsystem task touches the LCD directly.
 
 # 3. Hardware Design
 
 ## Component Selection:
+
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
