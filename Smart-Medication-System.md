@@ -19,9 +19,9 @@
 
 Medication non-adherence is a serious healthcare problem, particularly among elderly patients who often miss doses due to forgetfulness or lack of supervision. The Smart Medication Dispenser was proposed to fill that gap with an affordable, microcontroller-driven device that automatically dispenses pills, alerts the patient, and confirms the dose was actually taken.
 
-The device is built around the STM32L432KC and uses a DS3231 RTC module to track time and trigger scheduled alarms. When a dose is due, an SG90 servo motor rotates a four-compartment pill wheel until the correct compartment aligns with a fixed dispensing slot, allowing the pill to drop into a collection tray. A buzzer and RGB LED then alert the patient. An IR sensor (TCRT5000) detects whether the pill was removed from the tray, and the patient presses an acknowledgment button to confirm. If no pill removal is detected within 30 seconds, the system logs the event as a missed dose with a timestamp on a 16x2 LCD over UART, giving caregivers clear visibility into adherence patterns.
+The device is built around the STM32L432KC and uses a DS3231 RTC module to track time and trigger scheduled alarms. When a dose is due, an SG90 servo motor rotates a four-compartment pill wheel until the correct compartment aligns with a fixed slot, containing the medicine. A buzzer and RGB LED then alert the patient. An IR sensor (TCRT5000) detects whether the pill was removed from the tray, and the patient presses an acknowledgment button to confirm. If no pill removal is detected within 30 seconds, the system logs the event as a missed dose with a timestamp on a 16x2 LCD over UART.
 
-To keep the system practical and self-contained, patients or caregivers can configure up to four daily dose times directly on the device using  their phone via a bluetooth module. The schedule is stored in EEPROM so it persists through power cycles.b This whole system will be powered by a 5V power source.
+To keep the system practical and self-contained, patients or caregivers can configure up to four daily dose times directly on the device using  their phone via a bluetooth module. This whole system will be powered by a 5V power source.
 
 ## Project Objectives & Scope:
 
