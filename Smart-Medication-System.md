@@ -236,6 +236,9 @@ Both of us:
 System integration — Connecting all the modules (Bluetooth, RTC, LCD, buzzer, switch) into one working flow took both of us debugging side by side
 End-to-end testing — Verified the full sequence (send dose time → display → alert → acknowledge / miss) by testing together
 
+Milestone 4: 
+The servo motor integration and full system debugging were carried out collaboratively as a team, with both us working side by side through hardware wiring, PWM calibration, compartment alignment testing, and iterative resolution of issues encountered during bring-up and validation.
+
 # 8. Source Code Repository:
 
 [Smart-Medical-Dispenser-Github-Link](https://github.com/nadiadessouky24/Smart-Medication-Dispenser)
