@@ -205,7 +205,14 @@ High-quality photos of the completed build.
 
 ## 6.2 Video Demonstration:
 
-Milestone 3 Demo: https://drive.google.com/file/d/1z7dHnxBu5OYP-HgLB1DswZt31e5LYsPW/view?usp=sharing
+**Milestone 3 Demo:** https://drive.google.com/file/d/1z7dHnxBu5OYP-HgLB1DswZt31e5LYsPW/view?usp=sharing
+
+**Final Demos:**
+Test Case #1 2 Doses Scheduled, Dose is Taken Both Times: https://drive.google.com/file/d/1dsN542W62pzrkOd2GxBwiRHfnSsPAOUA/view?usp=sharing
+
+Test Case #2 Missing a Dose, Only Acknowledging: https://drive.google.com/file/d/1mLqRG5BqPnS8tjoSn4WUKRID6Ou_6wFW/view?usp=sharing
+
+Test Case #3 Watching the Servo Go to Next Compartment: https://drive.google.com/file/d/1b53s8RHW9uRkd6c1nuwBuT1PgjfNlWQz/view?usp=sharing
 
 ## 6.3 Performance Metrics:
 
