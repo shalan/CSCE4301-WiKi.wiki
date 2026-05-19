@@ -19,7 +19,7 @@
 
 Medication non-adherence is a serious healthcare problem, particularly among elderly patients who often miss doses due to forgetfulness or lack of supervision. The Smart Medication Dispenser was proposed to fill that gap with an affordable, microcontroller-driven device that automatically dispenses pills, alerts the patient, and confirms the dose was actually taken.
 
-The device is built around the STM32L432KC and uses a DS3231 RTC module to track time and trigger scheduled alarms. When a dose is due, an SG90 servo motor rotates a four-compartment pill wheel until the correct compartment aligns with a fixed slot, containing the medicine. A buzzer and RGB LED then alert the patient. An IR sensor (TCRT5000) detects whether the pill was removed from the tray, and the patient presses an acknowledgment button to confirm. If no pill removal is detected within 30 seconds, the system logs the event as a missed dose with a timestamp on a 16x2 LCD over UART.
+The device is built around the STM32L432KC and uses a DS3231 RTC module to track time and trigger scheduled alarms. When a dose is due, an SG90 servo motor rotates a four-compartment pill wheel until the correct compartment aligns with a fixed slot, containing the medicine. A buzzer alerts the patient. An IR sensor (TCRT5000) detects whether the pill was removed from the tray, and the patient presses an acknowledgment button to confirm. If no pill removal is detected within 30 seconds, the system logs the event as a missed dose with a timestamp on a 16x2 LCD over UART.
 
 To keep the system practical and self-contained, patients or caregivers can configure up to four daily dose times directly on the device using  their phone via a bluetooth module. This whole system will be powered by a 5V power source.
 
@@ -189,7 +189,13 @@ We are using Keil µVision 5 and STM32CubeIDE as our development environments. S
 - **Stress and edge cases:** rapid Bluetooth commands, empty schedules, dose times set to the current minute, and IR sensor occlusion were tested to confirm the firmware handles boundary conditions without locking up or triggering false alarms.
 ## 5.3 Challenges & Solutions:
 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+1. **Worn servo gear teeth** — The SG90's internal gear teeth had worn down, preventing reliable rotation to commanded positions. Resolved by replacing the servo.
+
+2. **Servo undervoltage under load** — Powering the SG90 from the Nucleo's 3.3 V rail caused voltage sag during the 250–400 mA inrush current associated with movement, leading to erratic positioning. Resolved by migrating the servo to a dedicated 5 V supply with a shared ground reference to the STM32.
+
+3. **UART receive overrun during dose execution** — Blocking calls within `HandleDoseCycle()` prevented timely servicing of incoming HC-05 traffic, resulting in RX register overflow and assertion of the ORE flag, which locked further reception. Resolved by migrating Bluetooth reception to interrupt-driven mode via `HAL_UART_Receive_IT()`, with parsing deferred to a ring buffer processed in the main loop.
+
+4. **Mechanical switch contact bounce** — Transient contact oscillation on the SPDT acknowledgment switch (1–10 ms) was being interpreted as a valid user input, causing premature termination of the dose cycle. Resolved by introducing a 20 ms confirmation interval with state re-verification before accepting the input as a registered press.
 
 # 6. Results & Demonstration
 
