@@ -83,7 +83,7 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 ## Software Architecture: 
 Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
 
-## Flowcharts & State Machines: 
+## User Flowcharts: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
 
 <div align="center">
