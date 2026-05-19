@@ -74,9 +74,9 @@ The STM32L432KC MCU acts as the central controller, coordinating all subsystems 
 - **Alerting (Passive Buzzer + RGB LED):** Chosen as dual-modality alerts to accommodate hearing-impaired users. The RGB LED provides visual cues (green = taken, red = missed, blue = upcoming) while the passive buzzer allows tone variation for different alert types.
 - **Acknowledgment Button:** Chosen to shut off the active dose timer once pressed, confirming the patient has taken their medication and preventing the system from logging the event as a missed dose.
 
-## Schematics & Wiring:
-
-Circuit diagrams, pinout tables, and breadboard layouts.
+## Wiring:
+![connections](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/DEMO/con1.png)
+![connections2](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/DEMO/servo.png)
 
 ## Bill of Materials (BOM):
 
@@ -200,8 +200,8 @@ We are using Keil µVision 5 and STM32CubeIDE as our development environments. S
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype:
-
-High-quality photos of the completed build.
+![img1](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/DEMO/Pill-dispenser.png)
+![img2](https://github.com/nadiadessouky24/Smart-Medication-Dispenser/blob/main/photos/DEMO/FULL.png)
 
 ## 6.2 Video Demonstration:
 
