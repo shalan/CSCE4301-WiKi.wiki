@@ -157,17 +157,17 @@ run at a fixed 5-second cadence without blocking the UI.
 
 | # | Component                  | Qty | Part / Notes                         | Approx. cost (EGP) |
 |---|----------------------------|-----|--------------------------------------|--------------------|
-| 1 | NUCLEO-L432KC dev board    | 1   | STM32L432KCU6, on-board ST-LINK V2-1 | 800                |
+| 1 | NUCLEO-L432KC dev board    | 1   | STM32L432KCU6, on-board ST-LINK V2-1 | 1250                |
 | 2 | MQ-135 gas sensor module   | 1   | NH₃ / VOC, on-board comparator       | 90                 |
-| 3 | MQ-3 gas sensor module     | 1   | Ethanol, on-board comparator         | 90                 |
-| 4 | DHT22 (AM2302) 3-pin module | 1  | T + RH digital, 1-wire, on-board pull-up | 180             |
+| 3 | MQ-3 gas sensor module     | 1   | Ethanol, on-board comparator         | 80                 |
+| 4 | DHT22 (AM2302) 3-pin module | 1  | T + RH digital, 1-wire, on-board pull-up | 260             |
 | 5 | 16×2 LCD + I²C backpack    | 1   | HD44780 + PCF8574                    | 150                |
 | 6 | Push button (momentary)    | 1   | Tactile switch                       | 5                  |
-| 7 | 18650 Li-ion cell          | 1   | 3.7 V, ~2600 mAh                     | 200                |
-| 8 | TP4056 charge module       | 1   | USB-C input                          | 40                 |
-| 9 | MT3608 boost converter     | 1   | Adjustable, set to 5 V               | 50                 |
+| 7 | 18650 Li-ion cell          | 2   | 3.7 V, ~2600 mAh                     | 200                |
+| 8 | TP4056 charge module       | 1   | USB-C input                          | 30                 |
+| 9 | MT3608 boost converter     | 1   | Adjustable, set to 5 V               | 25                 |
 | 10| Breadboard + jumpers       | —   | Prototyping                          | 80                 |
-|   | **Total**                  |     |                                      | **≈ 1 685 EGP**    |
+|   | **Total**                  |     |                                      | **≈ 2 370  EGP**    |
 
 ## 3.4 Power Budget
 
