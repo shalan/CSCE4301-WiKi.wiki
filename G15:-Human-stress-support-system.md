@@ -217,4 +217,13 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 https://github.com/Islamauc/Human_stress_control
 
 ## 8.2 References:
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+The MAX30102 FIFO reading and register map: https://github.com/sparkfun/SparkFun_MAX3010x_Sensor_Library
+
+The DC removal high-pass IIR filter (x - xprev + yprev * 0.995) is a standard single-pole high-pass used in many PPG implementations:
+https://github.com/aromring/MAX30102_by_RF
+
+Peak detection, and HRV calculation targeting STM32, the RMSSD and SDNN calculations:
+https://github.com/pscholl/etherhrv
+
+3-point peak detector logic (prev2 < prev && prev > current) is described in: 
+https://github.com/blakeMilner/real_time_HRV
