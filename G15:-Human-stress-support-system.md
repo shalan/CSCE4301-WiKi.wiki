@@ -107,9 +107,24 @@ human-readable visibility into system state.
 
 ## Schematics & Wiring:
 Circuit diagrams, pinout tables, and breadboard layouts.
+Our circuit: 
+<img width="775" height="435" alt="image" src="https://github.com/user-attachments/assets/5bf65248-af0c-46cd-b0b7-bba1d1756c0b" />
+<img width="770" height="435" alt="image" src="https://github.com/user-attachments/assets/aefa2d6d-19cf-4fb9-9ace-66b960c388ac" />
+<img width="767" height="434" alt="image" src="https://github.com/user-attachments/assets/023d005c-9811-4145-9322-0a95efd9a52f" />
+
+
 
 ## Bill of Materials (BOM):
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+| Component Name | Part Number | Qty | Cost (EGP) | Datasheet |
+| :--- | :--- | :--- | :--- | :--- |
+| Li-Po Battery 3.7V 500mAh (30*40*5mm) | 503040 | 1 | 135.00 | [View PDF](https://panda-bg.com/resources/prod_8908_2544-363229-battery-cell-37v-550-mah-li-po-503040.pdf) |
+| Lithium Battery Charger Module (Micro USB) | TP4056 | 1 | 17.50 | [View PDF](https://www.javanelec.com/stfiles/getappdocument/1/true/6e203fe4-c888-446f-a2ec-e0751e0fd167.pdf) |
+
+---
+**Order Totals:**
+* **Subtotal:** 697.50 EGP
+* **Card Fee (2%):** 13.95 EGP
+* **Total:** 711.45 EGP *(Supplier: Micro Ohm Store)*
 
 ## Power Budget:
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
