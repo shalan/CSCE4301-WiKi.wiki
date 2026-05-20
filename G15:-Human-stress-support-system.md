@@ -170,15 +170,22 @@ The application leverages three primary RTOS threads, prioritized based on their
     * **Execution:** Operates as a state machine monitoring global system flags (finger_detected, hrv.valid, hrv.stress_index). Depending on the state, it renders a live scrolling waveform, displays static status messages ("PLACE FINGER", "ANALYZING..."), or triggers a guided breathing exercise animation if high stress is detected.
 
 ## 4.2 Flowcharts & State Machines:
-### 4.2.1 Data Acquisition & Peak Detection Pipeline (Task_FIFO)
-<img width="588" height="572" alt="image" src="https://github.com/user-attachments/assets/0686fd77-3cf3-458e-b5c3-b1e0b3e73c91" />
----
-### 4.2.2 User Interface Mode Selection (Task_Display)
-<img width="878" height="544" alt="image" src="https://github.com/user-attachments/assets/dd140e40-5906-464c-8e26-38108ee93803" />
----
-### 4.2.3 Guided Breathing Feedback State Machine
-<img width="801" height="495" alt="image" src="https://github.com/user-attachments/assets/4652713f-363f-416e-ba29-df97d86afde1" />
 
+### 4.2.1 Data Acquisition & Peak Detection Pipeline (`Task_FIFO`)
+
+![Data Acquisition & Peak Detection Pipeline](https://github.com/user-attachments/assets/0686fd77-3cf3-458e-b5c3-b1e0b3e73c91)
+
+---
+
+### 4.2.2 User Interface Mode Selection (`Task_Display`)
+
+![User Interface Mode Selection](https://github.com/user-attachments/assets/dd140e40-5906-464c-8e26-38108ee93803)
+
+---
+
+### 4.2.3 Guided Breathing Feedback State Machine
+
+![Guided Breathing Feedback State Machine](https://github.com/user-attachments/assets/4652713f-363f-416e-ba29-df97d86afde1)
 ## 4.3 Key Algorithms:
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
 
