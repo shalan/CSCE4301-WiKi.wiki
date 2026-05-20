@@ -133,7 +133,41 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 # 4. Software Implementation
 
 ## 4.1 Software Architecture:
-<img width="932" height="535" alt="image" src="https://github.com/user-attachments/assets/5332b490-42b7-461e-936f-01322bac0777" />
+
+The software for our system is built on a real-time, preemptive multitasking architecture utilizing FreeRTOS. This design decouples time-critical sensor acquisition and signal processing from computationally expensive algorithmic analysis and slower user interface updates.
+
+### 4.1.1 System Layer Architecture
+
+The firmware follows a modular, four-tier embedded architecture to separate hardware-specific interactions from high-level application logic:
+
+* **Application Layer:** Contains the core FreeRTOS threads (Task_FIFO, Task_HRV, Task_Display), the non-blocking audio/UI state machines, and the primary application logic.
+* **Middleware/Library Layer:**
+    * **FreeRTOS:** Manages task scheduling, prioritization, and execution.
+    * **u8g2:** Handles graphical rendering and buffer management for the OLED display.
+    * **DSP & HRV Modules:** Custom libraries (hrv.h, display.h) handling the mathematical computation of R-R intervals and stress indexing.
+* **Hardware Abstraction Layer (HAL):** Utilizes the STM32 HAL to manage peripheral interfaces (I2C, UART, TIM, DMA) without exposing raw register manipulation to the upper layers.
+* **Hardware Layer:** The physical STM32 microcontroller interacting directly with the MAX30102 sensor, SSD1306 OLED, PWM buzzer, and external BLE module.
+
+### 4.1.2 Task Concurrency Model
+
+The application leverages three primary RTOS threads, prioritized based on their strict timing requirements:
+
+1. **Data Acquisition Thread (Task_FIFO)**
+    * **Priority:** Above Normal
+    * **Role:** Acts as the time-critical producer in the system. It continuously polls the MAX30102 via I2C for raw photoplethysmography (PPG) data.
+    * **Execution:** Processes incoming signals through a digital filter (process_ppg_signal), dynamically recalculates peak-detection envelopes, and logs precise microsecond timestamps (via TIM2) when a systolic peak (heartbeat) is detected.
+    * **Ancillary Duties:** Manages the non-blocking state machine for audio feedback (Music_Update) to ensure tone generation does not interrupt I2C reads.
+
+2. **Biometric Analysis Thread (Task_HRV)**
+    * **Priority:** Normal
+    * **Role:** Handles the heavy mathematical computation decoupled from the fast sensor loop.
+    * **Execution:** Wakes periodically to evaluate the buffer of R-R intervals collected by the FIFO task. It calculates time-domain Heart Rate Variability (HRV) metrics such as SDNN and RMSSD, translating them into a normalized `stress_index` (0-100 scale).
+    * **Telemetry:** Formats the computed biometric data and transmits it over UART (to a BLE module) within a protected critical section.
+
+3. **User Interface Thread (Task_Display)**
+    * **Priority:** Below Normal
+    * **Role:** Manages the OLED screen updates and user feedback.
+    * **Execution:** Operates as a state machine monitoring global system flags (finger_detected, hrv.valid, hrv.stress_index). Depending on the state, it renders a live scrolling waveform, displays static status messages ("PLACE FINGER", "ANALYZING..."), or triggers a guided breathing exercise animation if high stress is detected.
 
 ## 4.2 Flowcharts & State Machines:
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
