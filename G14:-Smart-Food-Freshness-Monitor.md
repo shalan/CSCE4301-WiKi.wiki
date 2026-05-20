@@ -210,32 +210,37 @@ independent fields — no mutex is required for the current cadence.
 
 **Boot sequence**
 
-```
-Reset
-  └─ HAL_Init() ─ SystemClock_Config (80 MHz, MSI+PLL)
-       └─ MX_GPIO/ADC1/DMA/I2C1/TIM2/USART2_Init
-            └─ osKernelInitialize → create 4 tasks
-                 └─ osKernelStart → SensorReadTask warm-up (33 s)
-                      └─ ADC DMA continuous + DisplayTask renders “Initializing…”
-                           └─ Steady state: scoring loop @5 s, LCD refresh @1 s
+```mermaid
+flowchart TD
+    A[Reset] --> B[HAL_Init &<br/>SystemClock_Config<br/>80 MHz MSI+PLL]
+    B --> C[MX_GPIO / ADC1 / DMA /<br/>I2C1 / TIM2 / USART2 Init]
+    C --> D[osKernelInitialize<br/>create 4 tasks]
+    D --> E[osKernelStart]
+    E --> F[SensorReadTask warm-up<br/>33 s heater stabilisation]
+    F --> G[ADC DMA continuous +<br/>DisplayTask shows<br/>'Initializing…']
+    G --> H[Steady state:<br/>scoring loop @ 5 s<br/>LCD refresh @ 1 s]
 ```
 
 **Food-mode state machine** (driven by button press)
 
-```
-   ┌───────┐   press   ┌────────┐   press   ┌────────┐   press   ┌────────┐
-   │ MEAT  │ ────────▶ │ BREAD  │ ────────▶ │ FRUIT  │ ────────▶ │ DAIRY  │
-   └───────┘           └────────┘           └────────┘           └────────┘
-        ▲                                                              │
-        └──────────────────────── press ───────────────────────────────┘
+```mermaid
+stateDiagram-v2
+    [*] --> MEAT
+    MEAT --> BREAD: press
+    BREAD --> FRUIT: press
+    FRUIT --> DAIRY: press
+    DAIRY --> MEAT: press
 ```
 
 **Freshness state machine** (output of every scoring cycle)
 
-```
-score >= 70  →  STATUS_FRESH   (LCD label: "FRESH")
-40 <= score < 70  →  STATUS_WARN  (LCD label: "WARN ")
-score < 40   →  STATUS_SPOIL   (LCD label: "SPOIL")
+```mermaid
+flowchart LR
+    S([score]) --> Q{score &ge; 70?}
+    Q -- yes --> F[STATUS_FRESH<br/>LCD: 'FRESH']
+    Q -- no --> Q2{score &ge; 40?}
+    Q2 -- yes --> W[STATUS_WARN<br/>LCD: 'WARN ']
+    Q2 -- no --> SP[STATUS_SPOIL<br/>LCD: 'SPOIL']
 ```
 
 ## 4.3 Key Algorithms
