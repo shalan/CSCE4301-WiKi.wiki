@@ -8,11 +8,11 @@
 
 
 
-Initial Proposal Presentation: https://docs.google.com/presentation/d/15qIhvaUgoBuKYNqpRnmv-6q4hrBTbnAHyQtF4mhVkXQ/edit
+[Initial Proposal Presentation](https://docs.google.com/presentation/d/15qIhvaUgoBuKYNqpRnmv-6q4hrBTbnAHyQtF4mhVkXQ/edit)
 
-Progress Presentation: https://docs.google.com/presentation/d/1iJ_KwXfODH8SZaMu5e3o40hrdalOv2xpgm2F6IHnFfA/edit?slide=id.g3d63db8e731_0_15#slide=id.g3d63db8e731_0_15
+[Progress Presentation](https://docs.google.com/presentation/d/1iJ_KwXfODH8SZaMu5e3o40hrdalOv2xpgm2F6IHnFfA/edit?slide=id.g3d63db8e731_0_15#slide=id.g3d63db8e731_0_15)
 
-Final Presentation: https://docs.google.com/presentation/d/1yA2vummIRzYLGS2uCpnEJDrOUXCZSGapRp8SkPjGbIw/edit?slide=id.g3e36e8cf39b_0_13#slide=id.g3e36e8cf39b_0_13
+[Final Presentation](https://docs.google.com/presentation/d/1yA2vummIRzYLGS2uCpnEJDrOUXCZSGapRp8SkPjGbIw/edit?slide=id.g3e36e8cf39b_0_13#slide=id.g3e36e8cf39b_0_13)
 
 ## 1. The Proposal
 
@@ -37,8 +37,8 @@ to a smartphone terminal.
 - Interface the sensor with STM32L432KC via I2C 
 - Apply DSP signal processing to detect pulse peaks and compute inter-beat intervals 
 - Implement system control logic: if stressed → enable Breathing Mode; else → Monitor
-- Drive a breathing guide LED (PB3) and buzzer with a dimming/pulsing pattern and musical tone when stress is detected
-- Transmit event logs wirelessly via BLE Bluetooth Module over UART (PA2) to a smartphone terminal
+- Drive a breathing guide on OLED and buzzer with breathing pattern and musical tone when stress is detected
+- Transmit event logs wirelessly via BLE Bluetooth Module over UART to a smartphone terminal
 - Power the full system from a regulated 3.7V LiPo battery with onboard LDO regulation to 3.3V
 
 ### Stretch Goals
@@ -52,13 +52,6 @@ to a smartphone terminal.
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
-Original Version:
-<img width="1265" height="705" alt="image" src="https://github.com/user-attachments/assets/e9e26360-0139-4bbb-bef8-de10c3729056" />
-
-Progress Presentation Version:
-<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/bf962160-889b-4677-87d7-e1ad51b4ecc6" />
-
-Final Version:
 <img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/fd5c8be0-ca4d-45f5-a0f0-93a133e6a48b" />
 
 
@@ -77,7 +70,7 @@ The processing flow of PPG data in this software component is done in a systemat
 ### 4. System Control Logic (Decision & Coordination)
 Acting as the system's central state machine, this module interprets the stress classification
 output and routes behavior accordingly:
-- **If Stressed** → activates Breathing Guide mode (LED dimming pattern via PB3 and buzzer sound)
+- **If Stressed** → activates Breathing Guide mode (OLED animation pattern via PB3 and buzzer sound)
 - **Else** → remains in passive Monitor mode
 It also packages event data and dispatches them over UART (PA2) to the BLE module.
 
@@ -87,11 +80,11 @@ wirelessly to a paired smartphone. This allows clinicians, researchers, or the u
 to observe real-time stress events and mode transitions.
 
 ### 6. Breathing Guide OLED — PB3 (Biofeedback Output)
-A PWM-driven LED connected to PB3 produces a smooth dimming/brightening pattern that guides
+A PWM-driven LED connected to PB3 produces a smooth pattern that guides
 the user through a regulated breathing cycle (e.g., 4s inhale / 4s exhale). This serves as
-the primary real-time intervention when stress is detected. Right now, this LED is the 1.3" OLED
+the primary real-time intervention when stress is detected. Right now, this is 1.3" OLED
 
-### 7. Breathing Guide Buzzer — PB3 (Biofeedback Output)
+### 7. Breathing Guide Buzzer — (Biofeedback Output)
 A PWM-driven buzzer connected to PB3 produces a musical tone that rises up when the user is breathing in, and falls down when the user breaths out.
 
 ### 8. Smartphone Terminal (User-Facing Output)
@@ -105,7 +98,7 @@ human-readable visibility into system state.
 
 • 3.7V LiPo Cell: Provides the energy for the circuit. A small-sized 500-1000 mAh LiPo battery provides many hours of usage time, depending on the overall power consumption of the system.
 
-• MCP1700 Voltage Regulator: Converts the LiPo battery voltage (between 3.0V to 4.2V) to 3.3V DC power. This DC power rail supplies all devices in the system, from microcontrollers, sensors, Bluetooth module, and indicator LEDs. Voltage regulation is essential to ensure accurate measurements using ADC and I2C communication between devices.
+• MCP1700 Voltage Regulator: Converts the LiPo battery voltage (between 3.0V to 4.2V) to 3.3V DC power. This DC power rail supplies all devices in the system, from microcontrollers, sensors, Bluetooth module, and OLEDs. Voltage regulation is essential to ensure accurate measurements using ADC and I2C communication between devices.
 
 
 
@@ -123,8 +116,6 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 
 ---
 **Order Totals:**
-* **Subtotal:** 697.50 EGP
-* **Card Fee (2%):** 13.95 EGP
 * **Total:** 711.45 EGP *(Supplier: Micro Ohm Store)*
 
 ## Power Budget:
@@ -253,7 +244,6 @@ For the OLED, we first tried to just display any graph on it before then trying 
 The MAX30102 and OLED were both tested individually and in cooperation, with the heart data being read by the sensor and displayed on the OLED as a graph. This is highlighted in the demo video above.
 
 ## 5.3 Challenges & Solutions:
-Phase 1:
 * The physical connection between the sensor and the circuit board. For now, we had to press on the sensor to ensure this connection is stable, but sometimes this works other times not. A sustainable solution is needed. We are considering soldering the pins to ensure this connection. This will be done in consultation with the CSCE workshop.
 
 * Validating the heart rate with real, official measurement of the heart rate to ensure proper functionality.
@@ -273,8 +263,8 @@ Phase 1:
 
 
 ## 6.2 Video Demonstration:
-Our progress presentation video: https://drive.google.com/file/d/1ApTdS9diCfHVNc1OeKTF8sYErBYlYOBw/view?usp=drive_link
-Final presentation video: https://drive.google.com/file/d/1waWHkF-M01dHLum32-Ylnsn3v-d4LmJX/view
+[Our progress presentation video](https://drive.google.com/file/d/1ApTdS9diCfHVNc1OeKTF8sYErBYlYOBw/view?usp=drive_link)
+[Final presentation video](https://drive.google.com/file/d/1waWHkF-M01dHLum32-Ylnsn3v-d4LmJX/view)
 
 ## 6.3 Performance Metrics:
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
@@ -289,8 +279,6 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | **Shaza Ali** | Firmware & DSP: ECG signal processing algorithm (DCP, R-peak detection, HRV stress classification), System Control Logic state machine, PWM LED breathing pattern (PB3) |
 | **Islam Abdeen** | Wireless & Integration: BLE UART communication (PA2), smartphone terminal setup, system integration testing, documentation and demo preparation |
 
-> Note: All members are jointly responsible for system-level debugging, final integration
-> testing, and project presentation.
 
 ---
 
@@ -304,7 +292,7 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | M2 — Hardware assembly: MAX30102 + STM32 wiring | Week 2 | 
 | M3 — DSP module implmentation | Week 2 |
 | M4 — Stress classification logic tested | Week 3 | 
-| M5 — LED breathing pattern implemented (PB3 PWM) | Week 3 | 
+| M5 — OLED breathing pattern implemented (PB3 PWM) | Week 3 | 
 | M6 — BLE UART event logging to smartphone terminal | Week 4 | 
 | M7 — Full system integration & end-to-end test | Week 4 | 
 | M8 — Final demo & documentation submission | Week 5 |
