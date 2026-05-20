@@ -57,8 +57,12 @@ to a smartphone terminal.
 Original Version:
 <img width="1265" height="705" alt="image" src="https://github.com/user-attachments/assets/e9e26360-0139-4bbb-bef8-de10c3729056" />
 
-Updated Version:
+Progress Presentation Version:
 <img width="534" height="279" alt="image" src="https://github.com/user-attachments/assets/bf962160-889b-4677-87d7-e1ad51b4ecc6" />
+
+Final Version:
+<img width="499" height="290" alt="image" src="https://github.com/user-attachments/assets/fd5c8be0-ca4d-45f5-a0f0-93a133e6a48b" />
+
 
 
 ## 2.2 Subsystem Breakdown
@@ -75,7 +79,7 @@ The processing flow of PPG data in this software component is done in a systemat
 ### 4. System Control Logic (Decision & Coordination)
 Acting as the system's central state machine, this module interprets the stress classification
 output and routes behavior accordingly:
-- **If Stressed** → activates Breathing Guide mode (LED dimming pattern via PB3)
+- **If Stressed** → activates Breathing Guide mode (LED dimming pattern via PB3 and buzzer sound)
 - **Else** → remains in passive Monitor mode
 It also packages event data and dispatches them over UART (PA2) to the BLE module.
 
@@ -157,7 +161,7 @@ For the OLED, we first tried to just display any graph on it before then trying 
 The MAX30102 and OLED were both tested individually and in cooperation, with the heart data being read by the sensor and displayed on the OLED as a graph. This is highlighted in the demo video above.
 
 ## 5.3 Challenges & Solutions:
-* The physical connection between the sensor and the circuit board.For now, we had to press on the sensor to ensure this connection is stable, but sometimes this works other times not. A sustainable solution is needed. We are considering soldering the pins to ensure this connection. This will be done in consultation with the CSCE workshop.
+* The physical connection between the sensor and the circuit board. For now, we had to press on the sensor to ensure this connection is stable, but sometimes this works other times not. A sustainable solution is needed. We are considering soldering the pins to ensure this connection. This will be done in consultation with the CSCE workshop.
 
 * Validating the heart rate with real, official measurement of the heart rate to ensure proper functionality.
 
@@ -173,6 +177,7 @@ Current version of project
 
 ## 6.2 Video Demonstration:
 Our progress presentation: https://drive.google.com/file/d/1ApTdS9diCfHVNc1OeKTF8sYErBYlYOBw/view?usp=drive_link
+Final presentation: https://drive.google.com/file/d/1waWHkF-M01dHLum32-Ylnsn3v-d4LmJX/view
 
 ## 6.3 Performance Metrics:
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
