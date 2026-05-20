@@ -284,18 +284,6 @@ The application leverages three primary RTOS threads, prioritized based on their
     * **Execution:** Operates as a state machine monitoring global system flags (finger_detected, hrv.valid, hrv.stress_index). Depending on the state, it renders a live scrolling waveform, displays static status messages ("PLACE FINGER", "ANALYZING..."), or triggers a guided breathing exercise animation if high stress is detected.
 
 
-### 4.1.3 Graphical Display Pipeline Software Logic
-
-The system rendering interface uses the `u8g2` display driver library. To protect precious microcontroller RAM space, the screen memory map updates dynamically inside `display_update()` using logical structural partitions:
-
-1. **Screen Mapping Boundaries:** Text statistics are bounded to fixed upper pixel areas. Header rows `0` to `10` display heart rate metrics, while rows `11` to `22` map text strings indicating stress severity classifications (`VERY RELAXED` to `HIGH STRESS`). A pixel split line at index `25` isolates monitoring text from pure drawing blocks.
-2. **On-the-Fly Min-Max Waveform Scaling:** To make sure the scrolling graph utilizes the entire bottom viewport (`WAVE_TOP = 27` to `WAVE_BOT = 63`) without clipping data, raw data segments are normalized across runtime extremes ($w_{\min}$, $w_{\max}$) via linear mapping:
-   
-   $$\text{Pixel Position } (y) = \text{WAVE\_BOT} - \left[ \frac{(\text{wave}[i] - w_{\min}) \times (\text{WAVE\_BOT} - \text{WAVE\_TOP})}{w_{\max} - w_{\min}} \right]$$
-
-3. **Divide-by-Zero Protection Fallback:** If data streams read completely flat (i.e., when a user lifts their finger), the `get_wave_range()` check returns zero. The algorithm safely handles this condition by skipping scale normalization entirely, outputting a flat center line (`mid`), and drawing `"CALCULATING..."` to prevent system stability lockups.
-4. **Buffer Flushing:** All geometry blocks write directly into a fast RAM page array. Calling `u8g2_SendBuffer()` pushes data packages to the physical SSD1306 display via the `I2C` hardware controller.
-
 
 ## 4.2 Flowcharts & State Machines:
 
