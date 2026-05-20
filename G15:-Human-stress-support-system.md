@@ -236,6 +236,9 @@ $\Delta t > 2000\ \text{ms}$ (< 30 BPM) | Lost signal or finger lifted | Anchor 
 $550\ \text{ms} \leq \Delta t \leq 2000\ \text{ms}$ | Valid cardiac event | Accepted — timestamp logged
 
 </body></html>
+
+---
+
 ## 4.4 Development Environment:
 Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
 
