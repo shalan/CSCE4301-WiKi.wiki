@@ -196,7 +196,7 @@ The application leverages three primary RTOS threads, prioritized based on their
 <p>The raw IR value (i_v) is first parsed through process_ppg_signal(), which eliminates low-frequency baseline drift (DC tracking) and high-frequency ambient noise using a digital bandpass structure.</p>
 <h3>Phase Correction (Inversion)</h3>
 <p>In the physical world, an influx of oxygenated blood during cardiac systole absorbs <em>more</em> infrared light, causing a sharp <strong>drop</strong> in the raw photodiode output voltage. To align this with standard medical visualization, the filtered output is inverted:</p>
-<pre> class="language-c">flt = -flt;
+<pre> flt = -flt;
 </pre>
 <p>This converts negative-going absorption drops into standard <strong>positive-going systolic peaks</strong>, facilitating traditional peak-detection processing.</p>
 <hr>
