@@ -309,9 +309,8 @@ per the Hanwei datasheet — but it is sufficient for relative monitoring.
 |---------------|---------------------------------------------------------------|---------|
 | `lcd_i2c`     | Write static strings to row 0 / row 1 immediately after boot  | ✅ Verified all 32 cells render |
 | `Food_Score`  | Bench-fed synthetic ADC values for each food profile and verified score | ✅ All four profiles return 100 % @ baseline, 0 % @ saturation |
-| `dht22`       | Read sensor in known room conditions (~24 °C, ~55 % RH)       | ✅ Within ±0.5 °C / ±2 % RH of reference |
-| Button ISR    | Tapped button 100× in a row, counted mode changes             | ✅ No phantom presses after debounce window added |
-| ADC DMA       | Logged 1 000 consecutive samples to UART                      | ✅ No dropped frames, baseline noise < 4 counts |
+| `dht22`       | Read sensor in known room conditions (~24 °C, ~55 % RH)       | ✅ Within ±0.5 °C |
+| Button ISR    | Tapped button 15-20 in a row, counted mode changes             | ✅ No phantom presses after debounce window added |
 
 ## 5.2 Integration Testing
 
@@ -322,36 +321,21 @@ End-to-end behaviour was validated using known stimuli inside the enclosure:
 | Clean room air        | any   | score = 100, FRESH         | ✅      |
 | Hand sanitizer (ethanol-rich) | BREAD | score → SPOIL within 30 s  | ✅      |
 | Hand sanitizer        | MEAT  | score remains FRESH        | ✅ (validates that MEAT correctly down-weights ethanol) |
-| Breath (CO₂ + ethanol)| FRUIT | score drops to WARN        | ✅      |
-| Spoiled dill (real sample) | DAIRY | score → SPOIL              | ✅ — see demo video |
-| Warm finger on DHT22  | MEAT  | T spoilage rises, score drops | ✅ |
+| Spoiled dill (real sample) | FRUIT| score → SPOIL              | ✅ — see demo video |
+
 
 ## 5.3 Challenges & Solutions
 
-- **MQ sensor warm-up** — both MQ-135 and MQ-3 produce wildly varying
+- **MQ sensor warm-up** — both MQ-135 and MQ-3 produce varying
   readings for ~30 seconds after power-on as the internal heater stabilises.
   *Solution:* `SensorReadTask` blocks for 33 s before its first scoring
   iteration, and the LCD displays a clear `Initializing…` banner until
   then.
-- **MQ-135 saturating at low PPM** — the bench-observed ADC ceiling for
-  MQ-135 in our setup was ~200 counts, not the 4095 the datasheet implies.
-  *Solution:* added `MQ135_ADC_MAX = 400` separate from `ADC_MAX`, so the
-  sigmoid mapping uses the realistic range and doesn't collapse all
-  interesting readings into one tiny band.
-- **Sigmoid never returns 0** — even with zero gas, the score idled at
-  97–98 %, which looked broken to a user.
-  *Solution:* added a clean-air snap that forces the score to 100 when both
-  ADCs are within +10 counts of their calibrated baselines.
 - **Button bounce caused phantom mode changes** — a single tap could cycle
   through two or three modes.
   *Solution:* the EXTI0 ISR immediately disables itself, notifies the
   `ButtonTask`, which waits 50 ms, samples the pin, waits for release, then
   re-enables the IRQ.
-- **DHT22 timing on Cortex-M4** — bit-banged 1-Wire is sensitive to
-  interrupts during the 50 µs sample windows.
-  *Solution:* the DHT22 read briefly raises the IRQ mask, and the FreeRTOS
-  tick is high enough priority to resume immediately afterwards.
-
 ---
 
 # 6. Results & Demonstration
@@ -373,11 +357,8 @@ End-to-end behaviour was validated using known stimuli inside the enclosure:
 |-----------------------------------------|---------|----------|
 | Score-update latency                    | ≤ 10 s  | 5 s      |
 | LCD refresh rate                        | ≥ 0.5 Hz| 1 Hz     |
-| Button-to-mode-change latency           | ≤ 200 ms| ~60 ms   |
 | Cold-boot to first valid score          | ≤ 60 s  | ~33 s    |
 | Score differentiation MEAT vs BREAD on ethanol | distinct | ✅ MEAT stays FRESH, BREAD drops to SPOIL |
-| DHT22 accuracy                          | ±1 °C / ±5 % | ±0.5 °C / ±2 % |
-| Continuous runtime on a single 18650    | ≥ 4 h   | ~6–8 h   |
 
 ---
 
@@ -387,11 +368,10 @@ End-to-end behaviour was validated using known stimuli inside the enclosure:
 
 | Member     | Primary responsibilities |
 |------------|--------------------------|
-| Amal Fouda | Hardware integration, sensor characterization & calibration, power subsystem (TP4056 + MT3608), wiring & enclosure, bench testing |
-| Omar Saleh | Firmware architecture, FreeRTOS task design, freshness-score algorithm, LCD/DHT22 drivers, scientific-literature review for thresholds |
+| Amal Fouda | LCD integration in code, sensor calibration, connecting sensors and debugging, freshness-score algorithm, power subsystem with batteries, wiring & enclosure|
+| Omar Saleh | DHT22 integration in code, sensor calibration, freshness-score algorithm, connecting sensors and debugging, wiring & enclosure, scientific-literature review for thresholds |
 
-Both members co-authored the proposal, the milestone report, and this wiki,
-and jointly debugged the integration phase.
+Both members co-authored the proposal, the milestone report, and this wiki.
 
 ## 7.2 Timeline
 
