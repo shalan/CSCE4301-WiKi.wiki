@@ -7,8 +7,6 @@
 
 **GitHub Repo:** https://github.com/amalfouda/Smart-Food-Freshness-Monitor.git
 
-![Board and sensor connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
-
 ---
 
 # 1. The Proposal
