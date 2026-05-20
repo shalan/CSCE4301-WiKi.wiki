@@ -169,12 +169,9 @@ Phase 1:
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype:
-Progress Presentation version of project 
-<img width="371" height="281" alt="image" src="https://github.com/user-attachments/assets/447bb451-01e4-4175-985e-567346d6e587" />
- 
 <img width="775" height="435" alt="image" src="https://github.com/user-attachments/assets/5bf65248-af0c-46cd-b0b7-bba1d1756c0b" />
-<img width="770" height="435" alt="image" src="https://github.com/user-attachments/assets/aefa2d6d-19cf-4fb9-9ace-66b960c388ac" />
-<img width="767" height="434" alt="image" src="https://github.com/user-attachments/assets/023d005c-9811-4145-9322-0a95efd9a52f" />
+<img width="775" height="435" alt="image" src="https://github.com/user-attachments/assets/aefa2d6d-19cf-4fb9-9ace-66b960c388ac" />
+<img width="775" height="434" alt="image" src="https://github.com/user-attachments/assets/023d005c-9811-4145-9322-0a95efd9a52f" />
 
 
 
