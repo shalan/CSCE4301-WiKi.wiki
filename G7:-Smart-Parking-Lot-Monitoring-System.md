@@ -6,7 +6,7 @@
 | Omar Bahgat | [omar-bahgat](https://github.com/omar-bahgat) |
 
 **Github Repo:** [Smart-Parking-Monitoring-System](https://github.com/MohamedOmarSabry/Smart-Parking-Monitoring-System)
-
+**Slides:** https://docs.google.com/presentation/d/1uUrfWUeO_vPw7ezTstOx5_Tj4jY8Nsr5jzRdlio0HSc/edit?usp=sharing
 
 # 1. The Proposal
 
@@ -24,14 +24,13 @@ The result is a fully automated, wireless, low-cost alternative to manual monito
 * Real-time slot monitoring
 * Occupancy detection (free vs occupied using distance thresholds)
 * LED indicators per slot (green = free, red = occupied)
-* LED matrix display showing number of available slots per lane
 * WiFi-based communication (ESP32) sending JSON data to a backend server
 * Web-based dashboard for live monitoring and visualization
 
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-<img width="834" height="388" alt="block-diagram" src="https://github.com/user-attachments/assets/135294e3-27a2-40e4-9c97-77eb2bb59865" />
+<img width="919" height="436" alt="Screenshot 2026-05-20 at 9 52 11 AM" src="https://github.com/user-attachments/assets/f95d8618-f284-48da-a41b-81c589f97875" />
 
 ## Subsystem Breakdown: 
 
@@ -55,21 +54,21 @@ A lightweight server (Flask or Node.js) receives JSON on every state change and 
 
 ## Component Selection:
 
-|      **ESP32 Board**      |   **32×16 LED Matrix**   |   **Ultrasonic Sensor**   |     **RGB LED**     | **5VDC 2A Wall Adapter** |
-| :-----------------------: | :----------------------: | :-----------------------: | :-----------------: | :----------------------: |
-| <img src="https://github.com/user-attachments/assets/a4465005-4ef3-41c7-9ac2-4eef88aec9ce" width="200"/> | <img src="https://github.com/user-attachments/assets/0e6f4435-73fb-4092-a99a-40a58ed08075" width="200"/> | <img src="https://github.com/user-attachments/assets/1a05b67b-3724-4c64-94f9-f8583fd02095" width="200"/> | <img src="https://github.com/user-attachments/assets/e815294b-8de8-422b-bc20-fa8cf62340d1" width="200"/> | <img src="https://github.com/user-attachments/assets/b1952fb9-b8dc-4bd8-9571-6142b2a67b69" width="200"/> |
+|      **ESP32 Board**      |   **Ultrasonic Sensor**   |     **RGB LED**     | **5VDC 2A Wall Adapter** |
+| :-----------------------: | :-----------------------: | :-----------------: | :----------------------: |
+| <img src="https://github.com/user-attachments/assets/a4465005-4ef3-41c7-9ac2-4eef88aec9ce" width="200"/> | <img src="https://github.com/user-attachments/assets/1a05b67b-3724-4c64-94f9-f8583fd02095" width="200"/> | <img src="https://github.com/user-attachments/assets/e815294b-8de8-422b-bc20-fa8cf62340d1" width="200"/> | <img src="https://github.com/user-attachments/assets/b1952fb9-b8dc-4bd8-9571-6142b2a67b69" width="200"/> |
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
 
-## Bill of Materials (BOM): 
+## Bill of Materials (BOM):
 | Component | Part Number | Quantity | Unit Cost (EGP) | Total Cost (EGP) | Datasheet |
 |---|---|---|---|---|---|
-| ESP32 Microcontroller Board | ESP32-WROOM-32 | 7 | — | — | [Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf) |
-| RGB LED (5mm) | L-7113ID | 4 | — | — | — |
-| HC-SR04 Ultrasonic Sensor | HC-SR04 | 4 | — | — | [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) |
-| MAX7219 32x16 LED Matrix Module | HX-2088 | 1 | — | — | [Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX7219-MAX7221.pdf) |
-| 5VDC 2A Wall Adapter | SS-MW5V2A | 1 | — | — | — |
+| ESP32 Microcontroller Board | ESP32-WROOM-32 | 5 | 350 | 1,750 | [Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf) |
+| RGB LED (5mm) | L-7113ID | 2 | 1.5 | 3 | — |
+| HC-SR04 Ultrasonic Sensor | HC-SR04 | 2 | 50 | 100 | [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) |
+| 5VDC 2A Wall Adapter | SS-MW5V2A | 1 | 60 | 60 | — |
+| | | | **Total** | **1,913** | |
 
 ## Power Budget: 
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
@@ -83,8 +82,7 @@ The current firmware follows a **bare-metal superloop** design running on the ES
 2. Compute distance in cm (`duration_µs / 58`)
 3. Classify slot state: distance < 20 cm → `OCCUPIED`, otherwise → `FREE`
 4. Set red LED GPIO high/low to reflect state
-5. Update the MAX7219 LED matrix (digit `0` = occupied, digit `1` = free) via bit-banged SPI
-6. HTTP POST a JSON payload `{"occupied": true/false}` to the Node.js backend over WiFi.
+5. HTTP POST a JSON payload `{"occupied": true/false}` to the Node.js backend over WiFi.
 
 The backend is a **Node.js/Express** server that accepts POST requests from the ESP32 and serves the current state via a GET endpoint. The frontend is a vanilla **HTML/CSS/JS** dashboard that polls `GET /sensor` every second and updates the DOM.
 
@@ -157,9 +155,18 @@ A log of major bugs, hardware failures, or design flaws you encountered, and the
 
 ## Final Prototype: 
 High-quality photos of the completed build.
+High-quality photos of the completed build.
+
+<p align="center">
+  <img width="700" alt="WhatsApp Image 2026-05-20 at 9 32 08 AM" src="https://github.com/user-attachments/assets/419a24bb-a238-4f4b-a4e2-a4538f8cf453" />
+  <br/><br/>
+  <img width="700" alt="image" src="https://github.com/user-attachments/assets/4360e174-96b0-4cbb-88cf-bd3ed50c47c6" />
+</p>
+
 
 ## Video Demonstration: 
 A link to a short video showing the system working in real-time under various conditions.
+
 
 ## Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
