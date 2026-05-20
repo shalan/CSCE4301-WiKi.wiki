@@ -133,7 +133,7 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 # 4. Software Implementation
 
 ## 4.1 Software Architecture:
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+<img width="932" height="535" alt="image" src="https://github.com/user-attachments/assets/5332b490-42b7-461e-936f-01322bac0777" />
 
 ## 4.2 Flowcharts & State Machines:
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
