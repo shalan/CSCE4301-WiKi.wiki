@@ -240,7 +240,8 @@ $550\ \text{ms} \leq \Delta t \leq 2000\ \text{ms}$ | Valid cardiac event | Acce
 ---
 
 ## 4.4 Development Environment:
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+The system firmware was developed using STM32CubeIDE with the GNU Arm Embedded Toolchain, utilizing an ST-LINK/V2 over Serial Wire Debug (SWD) for real-time hardware profiling. The companion mobile application was built using the Flutter framework and Dart to provide a seamless, cross-platform user interface. This application connects wirelessly to the microcontroller's USART1 peripheral via an external Bluetooth Low Energy (BLE) transceiver to decode, log, and visualize the streamed biometric telemetry in real time.
+
 
 # 5. Testing, Validation & Debugging:
 
