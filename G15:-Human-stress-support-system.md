@@ -55,9 +55,58 @@ to a smartphone terminal.
 
 ## 2.2 Subsystem Breakdown
 
-### 1. MAX30102 PPG Sensor 
-MAX30102 is a PPG sensor with high level of integration used for applications involving heart rate and blood oxygen measurements. The operation principle of MAX30102 sensor is based on illumination of biological tissue using red and infrared light sources and detecting light absorption or reflection from the blood vessels. The optical signal generated in such way changes periodically depending on the heart activity.
+## 1. MAX30102 PPG Sensor
 
+The MAX30102 is a highly integrated, dual-wavelength optical sensor module designed for pulse oximetry and heart-rate monitoring applications. Manufactured by Maxim Integrated, the device embeds an unmodulated optical subsystem, digital conversion circuitry, and an automated communication interface within a single $5.6\text{ mm} \times 3.3\text{ mm} \times 1.55\text{ mm}$ 14-pin optical module.
+
+### A. Internal Physical Layout & Optical Subsystem
+
+The internal architecture of the chip consists of two distinct silicon subsystems mounted on a shared substrate beneath an optically transparent glass window: the LED Transmitter Array and the Receiver/Digitizer Processing Core.
+
+- **LED Transmitter Array:** Contains two specialized semiconductor emitters. A Red LED with a dominant peak wavelength of $660\text{ nm}$ ($\pm 15\text{ nm}$ spectral bandwidth) for tracking deoxyhemoglobin ($Hb$), and an Infrared (IR) LED with a peak wavelength of $880\text{ nm}$ ($\pm 15\text{ nm}$ spectral bandwidth) for isolating oxyhemoglobin ($HbO_2$).
+- **Receiver Front-End:** Comprises a single integrated silicon photodiode tailored for maximum quantum efficiency across the $600\text{ nm} \text{ to } 950\text{ nm}$ band, protected by an ambient light rejection grid.
+- **Analog-to-Digital Converter:** Features an on-chip, low-noise $18$-bit Delta-Sigma ($\Delta\Sigma$) ADC designed specifically for processing weak biosignals.
+- **Hardware FIFO Engine:** A $32 \times 3$ byte deep hardware-managed circular data queue. It stores up to 32 data samples containing optical absorption info, preventing data loss if the host microcontroller experiences FreeRTOS thread scheduling delays.
+
+### B. Primary Control Registers & Bit Field Implementations
+
+Operational behavior is strictly managed by modifying the following internal 8-bit memory-mapped registers:
+
+- **Interrupt Status 1 (`0x00`) & Interrupt Enable 1 (`0x02`):**
+  - `A_FULL`: Asserted when the internal hardware FIFO hits a designated threshold level (configured via the `FIFO_A_FULL[3:0]` bits in register `0x06`).
+  - `PPG_RDY`: Asserted as soon as a new data sample pair finishes converting in the ADC core, triggering a read event.
+
+- **FIFO Pointers (`0x04` - `0x06`):**
+  - `FIFO_WR_PTR[4:0]`: Points to the specific GDDRAM index where the internal ADC will write the next sample pair.
+  - `FIFO_RD_PTR[4:0]`: Points to the index where the host MCU (`I2C1`) will extract the next packet.
+  - `OVF_COUNTER[4:0]`: Tracks dropped bytes if the FIFO queue completely fills up before a host read event occurs.
+
+- **Mode Configuration Register (`0x09`):**
+  - `SHDN` (Bit 7): Setting to `1` terminates all internal biasing networks and LED driver clocks, putting the chip into an ultra-low-leakage sleep mode ($0.7\ \mu\text{A}$ typical).
+  - `MODE[2:0]` (Bits 2–0): Programmed to `0x02` for **Heart Rate Mode** (active IR LED execution only) or `0x03` for **SpO2 Mode** (interleaved Red and IR flashing execution).
+
+- **SpO2 Configuration Register (`0x0A`):**
+  - `SPO2_ADC_RGE[1:0]` (Bits 6–5): Adjusts the full-scale input dynamic current range of the photodiode ADC. Setting to `0x01` assigns a full-scale range of $4096\text{ nA}$ ($LSB = 15.6\text{ pA}$); setting to `0x03` maximizes the scale to $16384\text{ nA}$ ($LSB = 62.5\text{ pA}$).
+  - `LED_PW[1:0]` (Bits 1–0): Assigns LED pulse width durations of $69\ \mu\text{s}$, $118\ \mu\text{s}$, $215\ \mu\text{s}$, or $411\ \mu\text{s}$, establishing the corresponding resolution limits of the internal converter ($15$, $16$, $17$, or $18$ bits respectively).
+
+### C. Electrical Operating Specifications & Limits
+
+- **Core Analog Supply Voltage ($V_{DD}$):** $1.70\text{ V}$ Minimum to $2.00\text{ V}$ Maximum (Nominal: $1.8\text{ V}$).
+- **LED Anode Driver Voltage ($V_{LED}$):** $3.10\text{ V}$ Minimum to $5.25\text{ V}$ Maximum (Nominal: $3.3\text{ V}$ or $5.0\text{ V}$ to achieve the required LED forward voltage).
+- **Operating Current Profiles:**
+  - *Active Sensor Loop:* ~ $600\ \mu\text{A}$ nominal runtime current.
+  - *Deep Shutdown State:* $0.7\ \mu\text{A}$ typical ($10\ \mu\text{A}$ maximum absolute ceiling).
+- **Ambient Light Cancellation Capability:** Rejects up to $85.6\ \mu\text{A}$ of continuous, non-pulsatile direct ambient current before input amplifier saturation limits are reached.
+
+To filter out sensor anomalies when no user is present, a software-defined filter boundary is maintained:
+
+```c
+#define FINGER_THRESHOLD 30000UL
+```
+
+If the raw 18-bit IR channel intensity drops below this hardware threshold baseline, the firmware instantly flags `finger_detected = 0`. This clears the dynamic DSP pipeline and resets the adaptive peak-detection thresholds to prevent ambient electrical noise or background static from feeding false positive inputs into the HRV analysis loop.
+
+---
 ### 2. I²C Interface 
 The I2C module of the STM32L432KC microcontroller fetches the PPG signal samples from the MAX30102 sensor at the appropriate frequency (usually 100 to 200 Hz, to reliably extract HRV).
 
@@ -71,18 +120,62 @@ output and routes behavior accordingly:
 - **Else** → remains in passive Monitor mode
 It also packages event data and dispatches them over UART (PA2) to the BLE module.
 
-### 5. Bluetooth Module 
-A BLE peripheral module receives UART event logs from the STM32 on PA2 and broadcasts them
-wirelessly to a paired smartphone. This allows clinicians, researchers, or the user themselves
-to observe real-time stress events and mode transitions.
+## 5. Bluetooth Module
 
-### 6. Breathing Guide OLED 
-A PWM-driven LED connected to PB3 produces a smooth pattern that guides
-the user through a regulated breathing cycle (e.g., 4s inhale / 4s exhale). This serves as
-the primary real-time intervention when stress is detected. Right now, this is 1.3" OLED
+Wireless telemetry transmission is handled by a JDY-31 Bluetooth SPP (Serial Port Profile) transceiver module connected to the microcontroller's hardware USART2 peripheral interface via pin PA2 (TX) and PA3 (RX). Operating at a configuration profile of 9600 bps (or scalable up to 115200 bps), the module accepts structured telemetry frames pushed from `Task_HRV` every calculation cycle.
 
-### 7. Breathing Guide Buzzer
-A PWM-driven buzzer connected to PB3 produces a musical tone that rises up when the user is breathing in, and falls down when the user breaths out.
+The payload data packets follow a comma-separated format detailing current physiological performance characteristics:
+
+```
+"STRESS: [Index], BPM: [Live_BPM], STATE: [Mode]"
+```
+
+This allows remote BLE terminal applications to intercept, graph, and parse the data without adding processing overhead to the microcontroller core.
+
+---
+
+## 6. Breathing Guide OLED
+
+The visual biofeedback channel uses a 1.3-inch monochrome dot-matrix OLED panel driven by the SSD1306 controller chip. Unlike traditional thin-film transistor liquid crystal matrices (TFT LCDs) that rely on a continuous CCFL or LED white backlight panel, an organic light-emitting diode structure features self-illuminating pixels. This results in an infinite contrast ratio and zero static power dissipation for black pixels.
+
+### A. Graphical Display Data RAM (GDDRAM) Memory Layout
+
+The SSD1306 features an on-chip 1024×8-bit static memory map structured into a distinct coordinate grid:
+
+- **Page Structures:** The 64 vertical display lines are partitioned into 8 structural pages indexed from Page 0 to Page 7. Each individual page describes an 8-pixel tall horizontal row block spanning 128 vertical columns wide.
+- **Data Word Configuration:** When a byte is written to the GDDRAM over the system bus, it is mapped as a vertical 8-pixel array. Bit $D_0$ controls the top-most pixel status of that specific page-column intersection, while bit $D_7$ controls the bottom-most pixel. A value of `1` indicates pixel illumination; a value of `0` turns the pixel off.
+
+### B. Driving Protocols & Initialization Commands
+
+To bring the display panel up from a cold-start state, the host controller must stream a sequence of specialized command packets over the active peripheral interface:
+
+- **Memory Addressing Mode Command (`0x20`):** Preceded by an execution mode selection byte:
+  - `0x00` **(Horizontal Addressing Mode):** After data is written into a page column, the internal column address pointer automatically increments. When it reaches column 127, the pointer resets to column 0 on the succeeding page row. This allows the host microcontroller to flush its local 1024-byte RAM buffer using a single, high-speed continuous streaming sequence.
+
+- **Charge Pump Regulator Command (`0x8D`):** Followed by an activation byte (`0x14`). The internal organic layers cannot illuminate using basic 3.3 V logic currents; they require a driving voltage ($V_{CC}$) between 7.0 V and 9.0 V. Sending command `0x14` engages an on-chip switched-capacitor charge pump circuit. This circuit dynamically steps up the low-voltage 3.3 V input logic supply line to the 9 V potential required to drive the matrix, eliminating the need for an external step-up converter.
+
+- **Set Contrast Control (`0x81`):** Accompanied by a value from `0x00` to `0xFF`. This register directly adjusts the reference current sourced from the segment driver circuits, allowing fine-grained control over panel brightness and power draw.
+
+### C. Electrical Characteristics
+
+- **Logic Interface Voltage ($V_{DD}$):** 1.65 V to 3.3 V.
+- **Operating Panel Voltage ($V_{CC}$):** 7.0 V Minimum to 15.0 V Maximum (Nominal: 9.0 V generated by the on-chip charge pump booster).
+- **Active Current Consumption:** Displays draw power proportionally to the number of active pixels:
+  - *All Pixels Extinguished:* ~ 10 μA standby state.
+  - *Typical Graphic Content (30% Illumination Profile):* ~ 9.0 mA to 12.0 mA.
+  - *Full Matrix Illumination (100% White Sheet State):* ~ 22.0 mA to 28.0 mA maximum draw.
+
+To prevent high-frequency sampling collisions on the primary I2C1 bus where the MAX30102 operates, the display panel is isolated on an independent peripheral bus using the I2C3 controller (mapped to data line PC9/SDA and clock line PA8/SCL). Hardware communications are abstracted using the `u8g2` graphics engine library.
+
+When a high-stress classification event shifts the master state machine into Breathing Mode, `Task_Display` stops rendering the live scrolling waveform and branches into the respiratory pacing loop. The layout engine renders text variables centered on row 12 based on the active `BreathState_t` status. Concurrently, a geometric circle drawing block executes:
+
+```c
+u8g2_DrawCircle(u8g2, 64, 40, breath_radius, U8G2_DRAW_ALL);
+```
+
+The variable `breath_radius` is updated asynchronously by the pacing loop, scaling smoothly between a baseline minimum of 8 pixels and a full-scale radius of 24 pixels. This expansion and contraction mimics a physical lung volume profile, providing the user with a real-time visual target for respiratory pacing.
+
+---
 
 ### 8. Smartphone Terminal
 A generic BLE serial terminal app on the smartphone displays event logs streamed from the
