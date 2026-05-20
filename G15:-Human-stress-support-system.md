@@ -161,11 +161,14 @@ For the OLED, we first tried to just display any graph on it before then trying 
 The MAX30102 and OLED were both tested individually and in cooperation, with the heart data being read by the sensor and displayed on the OLED as a graph. This is highlighted in the demo video above.
 
 ## 5.3 Challenges & Solutions:
+Phase 1:
 * The physical connection between the sensor and the circuit board. For now, we had to press on the sensor to ensure this connection is stable, but sometimes this works other times not. A sustainable solution is needed. We are considering soldering the pins to ensure this connection. This will be done in consultation with the CSCE workshop.
 
 * Validating the heart rate with real, official measurement of the heart rate to ensure proper functionality.
 
 * Overcoming the unavailability of the CC1101 RF modules by transitioning from a wireless watch-based display to an integrated OLED interface
+
+ 
 
 
 # 6. Results & Demonstration
