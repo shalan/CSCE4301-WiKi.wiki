@@ -202,12 +202,15 @@ The system interconnects all parts using a central 3.3V power and ground distrib
 
 
 ## Bill of Materials (BOM):
-| Component Name | Part Number | Qty | Cost (EGP) | Datasheet |
-| :--- | :--- | :--- | :--- | :--- |
-| Li-Po Battery 3.7V 500mAh (30*40*5mm) | 503040 | 1 | 135.00 | [View PDF](https://panda-bg.com/resources/prod_8908_2544-363229-battery-cell-37v-550-mah-li-po-503040.pdf) |
-| Lithium Battery Charger Module (Micro USB) | TP4056 | 1 | 17.50 | [View PDF](https://www.javanelec.com/stfiles/getappdocument/1/true/6e203fe4-c888-446f-a2ec-e0751e0fd167.pdf) |
+| Component Name | Part Number | Qty | Cost (EGP) |
+| :--- | :--- | :--- | :--- |
+| OLED 1.3 Inch I2C IIC 4-pin Display Module (Blue) | N/A | 1 | 325.00 |
+| Heart Rate Sensor – Pulse Oximeter (Not Soldered) | MAX30102 | 1 | 220.00 |
+| Li-Po Battery 3.7V 500mAh (2-Wire Lead, 30*40*5mm) | 503040 | 1 | 135.00 |
+| Lithium Battery Charger Module (Micro USB & Protection) | TP4056 | 1 | 17.50 |
 
 ---
+**Total:** 697.50 EGP
 
 
 ## Power Budget:
