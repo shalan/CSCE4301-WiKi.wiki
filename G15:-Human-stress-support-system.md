@@ -58,33 +58,33 @@ to a smartphone terminal.
 ### 1. MAX30102 PPG Sensor 
 MAX30102 is a PPG sensor with high level of integration used for applications involving heart rate and blood oxygen measurements. The operation principle of MAX30102 sensor is based on illumination of biological tissue using red and infrared light sources and detecting light absorption or reflection from the blood vessels. The optical signal generated in such way changes periodically depending on the heart activity.
 
-### 2. I²C Interface — PB6/PB7 (Capture & Convert)
+### 2. I²C Interface 
 The I2C module of the STM32L432KC microcontroller fetches the PPG signal samples from the MAX30102 sensor at the appropriate frequency (usually 100 to 200 Hz, to reliably extract HRV).
 
-### 3. DSP: PPG Signal Processing (Detect Stress)
+### 3. DSP: PPG Signal Processing 
 The processing flow of PPG data in this software component is done in a systematic manner; starting from bandpass filtering for extracting the pulse wave, followed by peak detection for identifying every heart beat, inter-beat interval calculation, and HRV feature analysis.
 
-### 4. System Control Logic (Decision & Coordination)
+### 4. System Control Logic 
 Acting as the system's central state machine, this module interprets the stress classification
 output and routes behavior accordingly:
 - **If Stressed** → activates Breathing Guide mode (OLED animation pattern via PB3 and buzzer sound)
 - **Else** → remains in passive Monitor mode
 It also packages event data and dispatches them over UART (PA2) to the BLE module.
 
-### 5. Bluetooth Module — BLE (Wireless Output)
+### 5. Bluetooth Module 
 A BLE peripheral module receives UART event logs from the STM32 on PA2 and broadcasts them
 wirelessly to a paired smartphone. This allows clinicians, researchers, or the user themselves
 to observe real-time stress events and mode transitions.
 
-### 6. Breathing Guide OLED — PB3 (Biofeedback Output)
+### 6. Breathing Guide OLED 
 A PWM-driven LED connected to PB3 produces a smooth pattern that guides
 the user through a regulated breathing cycle (e.g., 4s inhale / 4s exhale). This serves as
 the primary real-time intervention when stress is detected. Right now, this is 1.3" OLED
 
-### 7. Breathing Guide Buzzer — (Biofeedback Output)
+### 7. Breathing Guide Buzzer
 A PWM-driven buzzer connected to PB3 produces a musical tone that rises up when the user is breathing in, and falls down when the user breaths out.
 
-### 8. Smartphone Terminal (User-Facing Output)
+### 8. Smartphone Terminal
 A generic BLE serial terminal app on the smartphone displays event logs streamed from the
 system, including stress detection events, mode transitions, and session metadata — providing
 human-readable visibility into system state.
@@ -114,8 +114,7 @@ The system interconnects all parts using a central 3.3V power and ground distrib
 | **MAX30102 Sensor** | SDA <br> SCL | PB7 <br> PB6 | I2C1 (Data)<br> I2C1 (Clock) | Fetches continuous raw PPG infrared/red sample streams. |
 | **SSD1306 OLED** | SDA <br> SCL | PB9 <br> PB8 | I2C1 (Data)<br> I2C1 (Clock) | Renders the real-time waveform array and breathing guide. |
 | **Active Buzzer** | Positive (+) | PB3 | TIM16 / CH1 (PWM) | Generates matching musical tone shifts during inhale/exhale cycles. |
-| **JDY-31 BLE** | RXD <br> TXD | PA2 <br> PA3 | USART2 (TX)<br> USART2 (RX) | Streams event logs and HRV metrics to the mobile app. |
-| **Power Supply** | OUT <br> GND | VIN <br> GND | Power Rails | Distributes regulated 3.3V DC line across sub-circuits. |
+| **HM10 BLE** | RXD <br> TXD | PA2 <br> PA3 | USART2 (TX)<br> USART2 (RX) | Streams event logs and HRV metrics to the mobile app. |
 
 
 ## Bill of Materials (BOM):
@@ -125,8 +124,6 @@ The system interconnects all parts using a central 3.3V power and ground distrib
 | Lithium Battery Charger Module (Micro USB) | TP4056 | 1 | 17.50 | [View PDF](https://www.javanelec.com/stfiles/getappdocument/1/true/6e203fe4-c888-446f-a2ec-e0751e0fd167.pdf) |
 
 ---
-**Order Totals:**
-* **Total:** 711.45 EGP *(Supplier: Micro Ohm Store)*
 
 
 ## Power Budget:
@@ -139,7 +136,7 @@ $$I_{\text{Total}} = I_{\text{MCU}} + I_{\text{Sensor}} + I_{\text{OLED}} + I_{\
 | **STM32L432KC Nucleo**| 8.00 | 26.00 | 100% | 26.00 |
 | **MAX30102 Sensor** | 0.60 | 5.00 | 100% | 5.00 |
 | **SSD1306 OLED Panel**| 0.00 | 22.00 | 45% | 9.90 |
-| **JDY-31 BLE Module** | 15.00 | 40.00 | 20% | 23.00 |
+| **HM10 BLE Module** | 15.00 | 40.00 | 20% | 23.00 |
 | **Active Buzzer** | 0.00 | 30.00 | 10% | 3.00 |
 | **MCP1700 Regulator** | 0.01 | 0.01 | 100% | 0.01 |
 | **SYSTEM TOTALS** | **23.61 mA** | **128.01 mA** | — | **66.91 mA** |
@@ -302,14 +299,43 @@ The system rendering interface uses the `u8g2` display driver library. To protec
 The system firmware was developed using STM32CubeIDE with the GNU Arm Embedded Toolchain, utilizing an ST-LINK/V2 over Serial Wire Debug (SWD) for real-time hardware profiling. The companion mobile application was built using the Flutter framework and Dart to provide a seamless, cross-platform user interface. This application connects wirelessly to the microcontroller's USART1 peripheral via an external Bluetooth Low Energy (BLE) transceiver to decode, log, and visualize the streamed biometric telemetry in real time.
 
 
-# 5. Testing, Validation & Debugging:
+## 5. Testing, Validation & Debugging
 
-## 5.1 Unit Testing:
-For the MAX30102, we tried to just read heart rate data from it and pass it to TeraTerm to be displayed.
-For the OLED, we first tried to just display any graph on it before then trying to pass the MAX30102 data to it.
+### 5.1 Unit Testing
+Before integrating the entire embedded pipeline, individual hardware sub-circuits and driver components were isolated and tested to ensure standalone functional integrity.
 
-## 5.2 Integration Testing:
-The MAX30102 and OLED were both tested individually and in cooperation, with the heart data being read by the sensor and displayed on the OLED as a graph. This is highlighted in the demo video above.
+* **MAX30102 PPG Sensor Unit Test:**
+    * *Objective:* Verify basic register accessibility, correct I2C addressing, and optical data transmission.
+    * *Method:* The sensor was wired independently to the STM32 I2C1 bus. The firmware was stripped down to a basic initialization routine that configured the sensor's register maps. Raw sample bytes from the optical FIFO array were printed directly to a PC using a serial terminal (e.g., TeraTerm).
+    * *Success Criteria:* The microcontroller successfully established communication with the sensor, and raw, responsive numerical streams fluctuated consistently based on physical contact with the photodiode.
+* **SSD1306 OLED Display Unit Test:**
+    * *Objective:* Validate display driver configuration and graphical rendering logic.
+    * *Method:* The 1.3" display panel was tested standalone using the `u8g2` graphics framework. Basic rendering commands were dispatched over the I2C bus to construct sample coordinate graphs, text boxes, and primitive geometric shapes.
+    * *Success Criteria:* The panel rendered crisp, high-contrast visual blocks without display artifacts, screen tearing, or I2C communication timeouts.
+* **Active Buzzer Unit Test:**
+    * *Objective:* Confirm independent PWM frequency modulation via the hardware timer.
+    * *Method:* The active electromagnetic buzzer was connected directly to pin **PB3**. The `TIM16` peripheral was initialized in PWM mode to loop through a basic sequence of frequencies, sweeping across standard audio musical scales.
+    * *Success Criteria:* The buzzer output clear, audible tones at varying pitch steps that matched the programmed timer register frequencies.
+* **JDY-31 BLE Module Unit Test:**
+    * *Objective:* Ensure proper Bluetooth pairing and transparent UART passthrough.
+    * *Method:* The BLE module was mounted on a test bench with its TX/RX lines cross-connected to a USB-to-UART hardware converter bridge. AT commands were transmitted to verify baseline baud-rate parameters, and basic string patterns were broadcast wirelessly.
+    * *Success Criteria:* The module established a stable wireless link with a smartphone and reliably mirrored serial characters to a mobile serial terminal app without byte dropping.
+
+---
+
+### 5.2 Integration Testing
+To validate the reliability, responsiveness, and accuracy of the multi-threaded system, an incremental integration testing protocol was performed across 5 progressive implementation stages:
+
+* **Stage 1: Optical Acquisition & Graphics Synchronization Validation**
+    * *Description:* We verified that the MAX30102 sensor safely captures the incoming pulse waveform array over the I2C1 bus without causing data frame overruns. The raw signal conditioning parameters were tracked using an ST-Link debugger, confirming that the dynamic 70% threshold tracks changing envelope states. The computed real-time heart rate data was then successfully dispatched over the secondary I2C bus to confirm it displays properly on the SSD1306 OLED interface as a clean, scrolling real-time plot without display lag.
+* **Stage 2: Forced Biofeedback Animation Verification**
+    * *Description:* We evaluated the visual performance of the breathing assistant state machine under high-stress conditions. To test this before completing the full automated HRV parsing script, the global trigger threshold parameter was manually bypassed to simulate high stress. We confirmed that `Task_Display` shifts out of the passive monitor graph and begins rendering the geometric breathing animation, expanding and contracting the bounding box radius smoothly within the targeted 4-second inhale, 2-second hold, and 6-second exhale structural windows.
+* **Stage 3: Forced PWM Audio-Drive Pacing Verification**
+    * *Description:* Using the same manual low-stress bypass configuration, we verified the functionality of the auditory breathing assistant. We monitored the output pin **PB3** using an oscilloscope to ensure that the TIM16 hardware timer reloads its compare registers smoothly when switching audio frequencies (`BUZZER_FREQ`). The active buzzer correctly translated the program's frequency sweeps into clear, non-blocking musical scales without freezing the concurrent I2C sensor reading thread.
+* **Stage 4: Isolated Wireless Telemetry Link Verification**
+    * *Description:* We tested the Bluetooth communication pipeline by evaluating the mobile application on an isolated test bench. The JDY-31 module was supplied with mock ASCII data packets over a standard USB-to-UART bridge to verify that the mobile application detects, accepts, and parses incoming comma-separated data streams correctly without losing data packets.
+* **Stage 5: End-to-End System Validation Under Dynamic Loading**
+    * *Description:* A final end-to-end integration test was conducted across various simulated user states. We verified that when the user is at rest, the system remains in passive monitoring mode. When physical stressors or paced hyperventilation were introduced to alter heart rate variability parameters, the system correctly captured the change, raised the internal stress index, initiated the BLE warning transmissions, and turned on the coordinated OLED graphics and buzzer audio feedback.
 
 ## 5.3 Challenges & Solutions:
 * **Physical Sensor Connection Stability:** The structural connection between the sensor breakouts and prototyping modules was highly sensitive to contact force variance.
@@ -331,6 +357,7 @@ The MAX30102 and OLED were both tested individually and in cooperation, with the
 
 ## 6.2 Video Demonstration:
 [Our progress presentation video](https://drive.google.com/file/d/1ApTdS9diCfHVNc1OeKTF8sYErBYlYOBw/view?usp=drive_link)
+
 [Final presentation video](https://drive.google.com/file/d/1waWHkF-M01dHLum32-Ylnsn3v-d4LmJX/view)
 
 ## 6.3 Performance Metrics:
