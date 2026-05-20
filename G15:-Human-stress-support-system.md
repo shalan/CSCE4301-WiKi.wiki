@@ -10,6 +10,8 @@
 
 **Demo Video of progress presentation:** https://drive.google.com/file/d/1ApTdS9diCfHVNc1OeKTF8sYErBYlYOBw/view?usp=drive_link
 
+Presentation: https://docs.google.com/presentation/d/1yA2vummIRzYLGS2uCpnEJDrOUXCZSGapRp8SkPjGbIw/edit?slide=id.g3e36e8cf39b_0_13#slide=id.g3e36e8cf39b_0_13
+
 ## 1. The Proposal
 
 ## Abstract / Elevator Pitch
