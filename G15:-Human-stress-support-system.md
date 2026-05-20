@@ -39,7 +39,7 @@ to a smartphone terminal.
 - Interface the sensor with STM32L432KC via I2C 
 - Apply DSP signal processing to detect pulse peaks and compute inter-beat intervals 
 - Implement system control logic: if stressed → enable Breathing Mode; else → Monitor
-- Drive a breathing guide LED (PB3) with a dimming/pulsing pattern when stress is detected
+- Drive a breathing guide LED (PB3) and buzzer with a dimming/pulsing pattern and musical tone when stress is detected
 - Transmit event logs wirelessly via BLE Bluetooth Module over UART (PA2) to a smartphone terminal
 - Power the full system from a regulated 3.7V LiPo battery with onboard LDO regulation to 3.3V
 
@@ -49,7 +49,7 @@ to a smartphone terminal.
 - Develop a dedicated mobile app (beyond a serial terminal) for data visualization
 - Implement low-power sleep modes between ADC samples to extend battery life
 - Add SD card or flash logging for offline session data storage
----
+
 
 # 2. System Architecture
 
@@ -58,10 +58,10 @@ Original Version:
 <img width="1265" height="705" alt="image" src="https://github.com/user-attachments/assets/e9e26360-0139-4bbb-bef8-de10c3729056" />
 
 Progress Presentation Version:
-<img width="534" height="279" alt="image" src="https://github.com/user-attachments/assets/bf962160-889b-4677-87d7-e1ad51b4ecc6" />
+<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/bf962160-889b-4677-87d7-e1ad51b4ecc6" />
 
 Final Version:
-<img width="499" height="290" alt="image" src="https://github.com/user-attachments/assets/fd5c8be0-ca4d-45f5-a0f0-93a133e6a48b" />
+<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/fd5c8be0-ca4d-45f5-a0f0-93a133e6a48b" />
 
 
 
