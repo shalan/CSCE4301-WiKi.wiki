@@ -170,7 +170,7 @@ The application leverages three primary RTOS threads, prioritized based on their
     * **Execution:** Operates as a state machine monitoring global system flags (finger_detected, hrv.valid, hrv.stress_index). Depending on the state, it renders a live scrolling waveform, displays static status messages ("PLACE FINGER", "ANALYZING..."), or triggers a guided breathing exercise animation if high stress is detected.
 
 ## 4.2 Flowcharts & State Machines:
-### 4,2.1 Data Acquisition & Peak Detection Pipeline (Task_FIFO)
+### 4.2.1 Data Acquisition & Peak Detection Pipeline (Task_FIFO)
 <img width="588" height="572" alt="image" src="https://github.com/user-attachments/assets/0686fd77-3cf3-458e-b5c3-b1e0b3e73c91" />
 ---
 ### 4.2.2 User Interface Mode Selection (Task_Display)
