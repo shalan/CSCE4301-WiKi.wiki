@@ -312,10 +312,10 @@ per the Hanwei datasheet, but it is sufficient for relative monitoring.
 
 | Module        | Test                                                          | Outcome |
 |---------------|---------------------------------------------------------------|---------|
-| `lcd_i2c`     | Write static strings to row 0 / row 1 immediately after boot  | ✅ Verified all 32 cells render |
-| `Food_Score`  | Bench-fed synthetic ADC values for each food profile and verified score | ✅ All four profiles return 100 % @ baseline, 0 % @ saturation |
-| `dht22`       | Read sensor in known room conditions (~24 °C, ~55 % RH)       | ✅ Within ±0.5 °C |
-| Button ISR    | Tapped button 15-20 in a row, counted mode changes             | ✅ No phantom presses after debounce window added |
+| `lcd_i2c`     | Write static strings to row 0 / row 1 immediately after boot  | Verified all 32 cells render |
+| `Food_Score`  | Bench-fed synthetic ADC values for each food profile and verified score | All four profiles return 100 % @ baseline, 0 % @ saturation |
+| `dht22`       | Read sensor in known room conditions (~24 °C, ~55 % RH)       | Within ±0.5 °C |
+| Button ISR    | Tapped button 15-20 in a row, counted mode changes             | No phantom presses after debounce window added |
 
 ## 5.2 Integration Testing
 
