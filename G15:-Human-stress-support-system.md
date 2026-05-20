@@ -55,11 +55,11 @@ to a smartphone terminal.
 
 ## 2.2 Subsystem Breakdown
 
-## 1. MAX30102 PPG Sensor
+### 1. MAX30102 PPG Sensor
 
 The MAX30102 is a highly integrated, dual-wavelength optical sensor module designed for pulse oximetry and heart-rate monitoring applications. Manufactured by Maxim Integrated, the device embeds an unmodulated optical subsystem, digital conversion circuitry, and an automated communication interface within a single $5.6\text{ mm} \times 3.3\text{ mm} \times 1.55\text{ mm}$ 14-pin optical module.
 
-### A. Internal Physical Layout & Optical Subsystem
+#### A. Internal Physical Layout & Optical Subsystem
 
 The internal architecture of the chip consists of two distinct silicon subsystems mounted on a shared substrate beneath an optically transparent glass window: the LED Transmitter Array and the Receiver/Digitizer Processing Core.
 
@@ -68,7 +68,7 @@ The internal architecture of the chip consists of two distinct silicon subsystem
 - **Analog-to-Digital Converter:** Features an on-chip, low-noise $18$-bit Delta-Sigma ($\Delta\Sigma$) ADC designed specifically for processing weak biosignals.
 - **Hardware FIFO Engine:** A $32 \times 3$ byte deep hardware-managed circular data queue. It stores up to 32 data samples containing optical absorption info, preventing data loss if the host microcontroller experiences FreeRTOS thread scheduling delays.
 
-### B. Primary Control Registers & Bit Field Implementations
+#### B. Primary Control Registers & Bit Field Implementations
 
 Operational behavior is strictly managed by modifying the following internal 8-bit memory-mapped registers:
 
@@ -89,7 +89,7 @@ Operational behavior is strictly managed by modifying the following internal 8-b
   - `SPO2_ADC_RGE[1:0]` (Bits 6–5): Adjusts the full-scale input dynamic current range of the photodiode ADC. Setting to `0x01` assigns a full-scale range of $4096\text{ nA}$ ($LSB = 15.6\text{ pA}$); setting to `0x03` maximizes the scale to $16384\text{ nA}$ ($LSB = 62.5\text{ pA}$).
   - `LED_PW[1:0]` (Bits 1–0): Assigns LED pulse width durations of $69\ \mu\text{s}$, $118\ \mu\text{s}$, $215\ \mu\text{s}$, or $411\ \mu\text{s}$, establishing the corresponding resolution limits of the internal converter ($15$, $16$, $17$, or $18$ bits respectively).
 
-### C. Electrical Operating Specifications & Limits
+#### C. Electrical Operating Specifications & Limits
 
 - **Core Analog Supply Voltage ($V_{DD}$):** $1.70\text{ V}$ Minimum to $2.00\text{ V}$ Maximum (Nominal: $1.8\text{ V}$).
 - **LED Anode Driver Voltage ($V_{LED}$):** $3.10\text{ V}$ Minimum to $5.25\text{ V}$ Maximum (Nominal: $3.3\text{ V}$ or $5.0\text{ V}$ to achieve the required LED forward voltage).
@@ -115,7 +115,7 @@ output and routes behavior accordingly:
 - **Else** → remains in passive Monitor mode
 It also packages event data and dispatches them over UART (PA2) to the BLE module.
 
-## 5. Bluetooth Module
+### 5. Bluetooth Module
 
 Wireless telemetry transmission is handled by a HM10 Bluetooth module connected to the microcontroller's hardware USART2 peripheral interface via pin PA2 (TX) and PA3 (RX). Operating at a configuration profile of 9600 bps (or scalable up to 115200 bps), the module accepts structured telemetry frames pushed from `Task_HRV` every calculation cycle.
 
@@ -129,18 +129,18 @@ This allows remote BLE terminal applications to intercept, graph, and parse the 
 
 ---
 
-## 6. Breathing Guide OLED
+### 6. Breathing Guide OLED
 
 The visual biofeedback channel uses a 1.3-inch monochrome dot-matrix OLED panel driven by the SSD1306 controller chip. Unlike traditional thin-film transistor liquid crystal matrices (TFT LCDs) that rely on a continuous CCFL or LED white backlight panel, an organic light-emitting diode structure features self-illuminating pixels. This results in an infinite contrast ratio and zero static power dissipation for black pixels.
 
-### A. Graphical Display Data RAM (GDDRAM) Memory Layout
+#### A. Graphical Display Data RAM (GDDRAM) Memory Layout
 
 The SSD1306 features an on-chip 1024×8-bit static memory map structured into a distinct coordinate grid:
 
 - **Page Structures:** The 64 vertical display lines are partitioned into 8 structural pages indexed from Page 0 to Page 7. Each individual page describes an 8-pixel tall horizontal row block spanning 128 vertical columns wide.
 - **Data Word Configuration:** When a byte is written to the GDDRAM over the system bus, it is mapped as a vertical 8-pixel array. Bit $D_0$ controls the top-most pixel status of that specific page-column intersection, while bit $D_7$ controls the bottom-most pixel. A value of `1` indicates pixel illumination; a value of `0` turns the pixel off.
 
-### B. Driving Protocols & Initialization Commands
+#### B. Driving Protocols & Initialization Commands
 
 To bring the display panel up from a cold-start state, the host controller must stream a sequence of specialized command packets over the active peripheral interface:
 
@@ -172,12 +172,12 @@ The variable `breath_radius` is updated asynchronously by the pacing loop, scali
 
 ---
 
-### 8. Smartphone Terminal
+### 7. Smartphone Terminal
 A generic BLE serial terminal app on the smartphone displays event logs streamed from the
 system, including stress detection events, mode transitions, and session metadata — providing
 human-readable visibility into system state.
 
-### 9. Power Supply Subsystem
+### 8. Power Supply Subsystem
 
 • MCP73831: A charge controller IC that handles one cell Lithium Polymer batteries using a 5V input from USB connections. The battery is charged safely with temperature control and overcharge prevention features, thus enabling convenient charging from any available USB port.
 
