@@ -314,3 +314,11 @@ https://github.com/pscholl/etherhrv
 
 3-point peak detector logic (prev2 < prev && prev > current) is described in: 
 https://github.com/blakeMilner/real_time_HRV
+
+https://www.researchgate.net/publication/395273001_Real_Time_Heart_Rate_And_Oxygen_Value_Monitoring_Using_Arduino_Uno_Based_MAX30102_Sensor_ModuleReal_Time_Heart_Rate_And_Oxygen_Value_Monitoring_Using_Arduino_Uno_Based_MAX30102_Sensor_Module
+
+https://www.who.int/news-room/questions-and-answers/item/stress
+
+https://www.garmin.com/en-US/blog/health/top-10-features-to-monitor-your-health/
+
+
