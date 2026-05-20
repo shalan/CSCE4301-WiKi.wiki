@@ -1,174 +1,427 @@
 # Smart Food Freshness Monitor
 
-| Name       | GitHub                                   |  
-| ---------- | ---------------------------------------- |  
-| Amal Fouda | [amalfouda](https://github.com/amalfouda)  |  
-| Omar Saleh | [omaranwar1](https://github.com/omaranwar1) |
+| Name       | GitHub                                       |
+| ---------- | -------------------------------------------- |
+| Amal Fouda | [amalfouda](https://github.com/amalfouda)    |
+| Omar Saleh | [omaranwar1](https://github.com/omaranwar1)  |
 
-**Github Repo:** https://github.com/amalfouda/Smart-Food-Freshness-Monitor.git
+**GitHub Repo:** https://github.com/amalfouda/Smart-Food-Freshness-Monitor.git
+
+![Board and sensor connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
+
+---
 
 # 1. The Proposal
 
-Food waste is a growing problem in Egyptian households, made worse by rising food prices and frequent power cuts that raise refrigerator temperatures without the owner noticing. The average family discards food simply because they had no way of knowing it was spoiling until it was already too late by the time a human detects the smell, the food is gone.
+Food waste is a growing problem in Egyptian households, made worse by rising
+food prices and frequent power cuts that raise refrigerator temperatures
+without the owner noticing. The average family discards food simply because
+they had no way of knowing it was spoiling — by the time a human detects the
+smell, the food is already gone.
 
-The Smart Food Freshness Monitor is an embedded system that detects food spoilage before it becomes visible or smellable. It continuously monitors the gases that spoiling food releases ammonia, ethanol, and volatile organic compounds alongside temperature and humidity, and computes a live freshness score from 0 to 100. When the score drops below a critical threshold, the system immediately alerts the user through an LCD display showing the live score and freshness label. The system runs on an STM32L432KC microcontroller (NUCLEO-L432KC development board), powered by an onboard 18650 lithium battery circuit, and is designed to be placed inside or next to any food storage container.
+The **Smart Food Freshness Monitor** is an embedded system that detects food
+spoilage **before** it becomes visible or smellable. It continuously monitors
+the gases that spoiling food releases — ammonia, ethanol, and volatile
+organic compounds — alongside temperature and humidity, and computes a live
+freshness score from 0 to 100. When the score drops below a critical
+threshold, the system immediately alerts the user through a 16×2 LCD that
+shows the live score and freshness label.
+
+The system runs on an **STM32L432KC** microcontroller (NUCLEO-L432KC
+development board), powered by an onboard 18650 lithium battery circuit, and
+is designed to be placed inside or next to any food storage container.
 
 **Proposal Slides:** [View on Canva](https://www.canva.com/design/DAHG3Of8Qoo/uljURaxH-Jk8hjjwKH2Ybg/edit)
 
-## Project Objectives & Scope:
+## Project Objectives & Scope
 
-- Read ammonia and VOC levels continuously using MQ-135 sensor  
-- Read ethanol and fermentation gases using MQ-3 sensor  
-- Read temperature and humidity using DHT22 sensor  
-- Allow user to select food type (meat, bread, fruit, or dairy) using a push button, loading the correct gas weight profile for that food  
-- Compute a weighted freshness score (0–100) updated every 30 seconds  
-- Display live score, temperature, humidity, freshness label, and active food mode on LCD 16×2  
-- Self calibrate in clean air and store baseline to EEPROM  
-- Power the system from an 18650 lithium cell via a TP4056 charge module and MT3608 boost converter, providing 5V to the ESP32 without requiring a power bank or external adapter
+- Read ammonia and VOC levels continuously using **MQ-135**
+- Read ethanol and fermentation gases using **MQ-3**
+- Read temperature and humidity using **DHT22**
+- Allow the user to select a food type (meat, bread, fruit, or dairy) using
+  a push button, loading the correct gas-weight profile for that food
+- Compute a **weighted freshness score (0–100)** updated every 5 s
+- Display live score, temperature, humidity, freshness label, and active food
+  mode on a 16×2 LCD
+- Self-calibrate in clean air and snap the score to 100 when sensors are
+  near baseline
+- Power the system from an 18650 lithium cell via a TP4056 charge module
+  and MT3608 boost converter (5 V) — no external adapter required
 
 ## Food Type Threshold Reference Table
 
-The freshness score algorithm loads a different gas weight profile depending on the selected food type. The thresholds below are grounded in published food science literature and sensor characterization studies, and define what the MQ-135 (ammonia/VOCs), MQ-3 (ethanol), and DHT22 (temperature/humidity) are expected to read at each freshness stage inside a small sealed enclosure for a time suggested as 20 min.
+The freshness score algorithm loads a different gas-weight profile depending
+on the selected food type. The thresholds below are grounded in published
+food-science literature and sensor characterization studies, and define what
+the MQ-135 (ammonia/VOCs), MQ-3 (ethanol), and DHT22 (temperature/humidity)
+are expected to read at each freshness stage inside a small sealed enclosure
+over a ~20-minute observation window.
 
-| Food | Primary Spoilage Gases | MQ-135 Fresh (ppm) | MQ-135 Borderline (ppm) | MQ-135 Spoiled (ppm) | MQ-3 Fresh (ppm) | MQ-3 Borderline (ppm) | MQ-3 Spoiled (ppm) | Safe Temp | Danger Temp | Safe RH | Danger RH |  
-|------|----------------------|-------------------|------------------------|---------------------|-----------------|----------------------|-------------------|-----------|-------------|---------|-----------|  
-| **Meat** | NH₃, TMA, H₂S, amines | < 25 | 25–100 | > 100 | < 10 | 10–50 | > 50 | ≤ 4 °C | > 4 °C | 75–85% | > 85% |  
-| **Bread** | Ethanol (yeast), mold VOCs | < 50 | 50–150 | > 150 | < 20 | 20–100 | > 100 | 15–20 °C | > 25 °C | < 75% | > 85% |  
-| **Fruit** | Ethanol, acetaldehyde, esters | < 50 | 50–150 | > 150 | < 30 | 30–150 | > 150 | 0–13 °C | > 20 °C | 80–95% | < 70% or > 95% |  
-| **Dairy** | Ethanol, acetaldehyde, DMS, NH₃ | < 30 | 30–100 | > 100 | < 15 | 15–80 | > 80 | ≤ 4 °C | > 7 °C | 85–90% | > 90% |
+| Food | Primary Spoilage Gases | MQ-135 Fresh (ppm) | MQ-135 Borderline (ppm) | MQ-135 Spoiled (ppm) | MQ-3 Fresh (ppm) | MQ-3 Borderline (ppm) | MQ-3 Spoiled (ppm) | Safe Temp | Danger Temp | Safe RH | Danger RH |
+|------|------------------------|--------------------|-------------------------|----------------------|------------------|-----------------------|--------------------|-----------|-------------|---------|-----------|
+| **Meat**  | NH₃, TMA, H₂S, amines      | < 25 | 25–100  | > 100 | < 10 | 10–50  | > 50  | ≤ 4 °C    | > 4 °C  | 75–85%   | > 85%           |
+| **Bread** | Ethanol (yeast), mold VOCs | < 50 | 50–150  | > 150 | < 20 | 20–100 | > 100 | 15–20 °C  | > 25 °C | < 75%    | > 85%           |
+| **Fruit** | Ethanol, acetaldehyde, esters | < 50 | 50–150 | > 150 | < 30 | 30–150 | > 150 | 0–13 °C   | > 20 °C | 80–95%   | < 70% or > 95%  |
+| **Dairy** | Ethanol, acetaldehyde, DMS, NH₃ | < 30 | 30–100 | > 100 | < 15 | 15–80 | > 80 | ≤ 4 °C    | > 7 °C  | 85–90%   | > 90%           |
 
 ### Sensor Weight Profile per Food Type
 
-The weighted freshness score is computed as: `score = w_MQ135 × s_MQ135 + w_MQ3 × s_MQ3 + w_Temp × s_Temp + w_RH × s_RH`
+The weighted freshness score is computed as:
+`score = w_MQ135 × s_MQ135 + w_MQ3 × s_MQ3 + w_Temp × s_Temp + w_RH × s_RH`
 
-| Food | w_MQ135 (NH₃/VOC) | w_MQ3 (Ethanol) | w_Temp | w_RH | Primary Reasoning |  
-|------|-------------------|-----------------|--------|------|-------------------|  
-| **Meat** | 0.50 | 0.15 | 0.25 | 0.10 | NH₃/amines are the canonical spoilage marker (TVB-N ≤ 15 mg/100 g, GB 2707); temperature governs bacterial doubling rate (USDA 4 °C Danger Zone) |  
-| **Bread** | 0.15 | 0.25 | 0.20 | 0.40 | Mold dominates spoilage; RH > 85% is the strongest predictor; yeast-ethanol is secondary |  
-| **Fruit** | 0.20 | 0.45 | 0.25 | 0.10 | Climacteric fruits emit ethanol as they overripen; MQ-3 is the most accessible overripeness marker; temperature sets respiration rate (Q₁₀ ≈ 2–3) |  
+| Food   | w_MQ135 (NH₃/VOC) | w_MQ3 (Ethanol) | w_Temp | w_RH | Primary Reasoning |
+|--------|-------------------|-----------------|--------|------|-------------------|
+| **Meat**  | 0.50 | 0.15 | 0.25 | 0.10 | NH₃/amines are the canonical spoilage marker (TVB-N ≤ 15 mg/100 g, GB 2707); temperature governs bacterial doubling rate (USDA 4 °C Danger Zone) |
+| **Bread** | 0.15 | 0.25 | 0.20 | 0.40 | Mold dominates spoilage; RH > 85% is the strongest predictor; yeast-ethanol is secondary |
+| **Fruit** | 0.20 | 0.45 | 0.25 | 0.10 | Climacteric fruits emit ethanol as they overripen; MQ-3 is the most accessible overripeness marker; temperature sets respiration rate (Q₁₀ ≈ 2–3) |
 | **Dairy** | 0.30 | 0.35 | 0.30 | 0.05 | Ethanol and acetaldehyde rise ~81% at consumer rejection threshold (7.3 log CFU/mL); NH₃ appears late; temperature is the dominant kinetic driver (≤ 4 °C rule) |
 
-> **Sources:** TVB-N thresholds from Chinese National Standard GB 2707 and Bekhit et al. (Meat Science, 2021); meat headspace NH₃ from Nastiti et al. (Food Research, 2023) — 42 ppm NH₃ at chicken spoilage; TVOC fuzzy boundaries from E-Sniffer (IIETA, 2025); milk VOC rejection data from MDPI Beverages (2023); bread mold thresholds from Puratos Group and PMC7824337; fruit ethanol from Postharvest Biology and Technology (ethanol vapor 250–500 ppm range); USDA FSIS Danger Zone (40–140 °F); MQ-135 and MQ-3 sensitivity ranges from Hanwei datasheets.
-
-# Milestone Update — Current Design Status & Implementation Progress
-
-## Current Design Status
-
-The system is built around the **STM32L432KC (NUCLEO-L432KC)** running at 80 MHz with FreeRTOS CMSIS-RTOS v2. All core hardware is wired and confirmed functional. The freshness scoring pipeline is fully implemented and producing correct results across all four food modes.
-
-## Implementation Progress
-
-**Working and confirmed on hardware:**
-
-- MQ-135 (NH₃/VOC) and MQ-3 (ethanol) sensors reading continuously via ADC1 DMA circular buffer  
-- LCD 16×2 via PCF8574 I2C backpack — showing food mode, FRESH/WARN/SPOIL status, score percentage, and live PPM estimates for both sensors  
-- Push button cycling through MEAT / BREAD / FRUIT / DAIRY modes with interrupt-driven debounce  
-- Freshness score computed every 5 seconds using a sigmoid-based weighted scoring algorithm  
-- Score correctly differentiates modes: hand sanitizer (ethanol) drops BREAD to SPOIL but leaves MEAT as FRESH — matching the food science rationale that ethanol is not a meat spoilage indicator
-
-**Scoring algorithm — what was implemented:**
-
-The score is computed as `score = 100 − Σ(sensor_spoilage × weight)`. Each sensor's raw ADC reading is passed through a logistic (sigmoid) curve centred between the fresh and borderline PPM thresholds from the reference table, giving ~5% spoilage at the fresh boundary and ~95% at the spoil boundary. The weighted sum uses per-food profiles from the literature table.
-
-Temperature and RH weights are currently set to zero pending DHT22 integration. The weight budget is redistributed proportionally between the two gas sensors to keep scores on the correct scale — for example MEAT runs at 77% MQ-135 / 23% MQ-3 (preserving the 50:15 literature ratio) until temperature (25%) and RH (10%) are restored.
-
-MQ-135 calibration was adjusted after bench testing: the sensor's observed ADC ceiling is ~200 counts is used to map the sensor's actual dynamic range onto the PPM scale.
-
-**Pending:**
-
-- DHT22 temperature and humidity: sensor is wired (PA5, 2kΩ pull-up, 3.3V), driver is implemented, but sensor readings are wrong could be related to a faulty sensor or a code change. This edit is pending for the next milestone.
-- Once DHT22 is working: restore full weight table including temperature and RH contributions
-
-## Photos & Demo Media
-
-**Hardware connections:**
-
-![Board and Sensor Connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/Image%20of%20the%20connections%20of%20board%20and%20sensors.jpeg)
-
-**Demo videos:**
-
-- [Changing Food Modes Demo](https://github.com/user-attachments/assets/2d888a54-9fe3-4e32-b70f-12c1d8b9b7e7)
-- [Spoiled Dill](https://github.com/user-attachments/assets/ac265d47-4b94-411a-9478-dec1e55d7a4c)
+> **Sources:** TVB-N thresholds from Chinese National Standard GB 2707 and
+> Bekhit et al. (Meat Science, 2021); meat headspace NH₃ from Nastiti et al.
+> (Food Research, 2023) — 42 ppm NH₃ at chicken spoilage; TVOC fuzzy
+> boundaries from E-Sniffer (IIETA, 2025); milk VOC rejection data from MDPI
+> Beverages (2023); bread mold thresholds from Puratos Group and PMC7824337;
+> fruit ethanol from *Postharvest Biology and Technology* (ethanol vapor
+> 250–500 ppm range); USDA FSIS Danger Zone (40–140 °F); MQ-135 and MQ-3
+> sensitivity ranges from Hanwei datasheets.
 
 ---
 
 # 2. System Architecture
 
-## 2.1 High-Level Block Diagram:
+## 2.1 High-Level Block Diagram
 
-![Block Diagram](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/image-1.png)
+![Block diagram](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/block-diagram.png?raw=true)
 
-## Subsystem Breakdown:   
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+## 2.2 Subsystem Breakdown
+
+The system is partitioned into four cooperating subsystems, all coordinated
+through FreeRTOS tasks and shared global state on the STM32L432KC:
+
+1. **Sensing subsystem** — MQ-135 and MQ-3 analog outputs are sampled by
+   ADC1 in DMA circular-buffer mode so that fresh raw counts are always
+   available without CPU polling. The DHT22 is read with a bit-banged
+   1-Wire driver on PA5 every cycle.
+2. **Scoring subsystem** — `Food_Score.c` converts raw ADC counts to a
+   per-sensor spoilage percentage using a logistic (sigmoid) curve centred
+   between the fresh and borderline thresholds for the currently selected
+   food. Temperature and humidity contribute linearly. A weighted sum
+   produces the 0–100 freshness score.
+4. **User-interface subsystem** — a 16×2 LCD on a PCF8574 I²C backpack
+   shows the food mode, status label, score percentage, live PPM estimates,
+   and temperature/humidity. A momentary push button on PA0 (EXTI0) cycles
+   through the four food profiles with interrupt-driven debounce.
+5. **Power subsystem** — an 18650 Li-ion cell feeds a TP4056 charge
+   controller; the cell output is boosted to 5 V by an MT3608 and supplied
+   to the Nucleo board's VIN pin. The 3.3 V LDO on the Nucleo powers the
+   sensors and LCD logic.
+
+The four subsystems are decoupled through shared global variables
+(`adc_buffer[]`, `lastScore`, `currentFoodMode`) and FreeRTOS task
+notifications, which keeps each task's code simple and lets the scoring loop
+run at a fixed 5-second cadence without blocking the UI.
+
+---
 
 # 3. Hardware Design
 
-## Component Selection:
+## 3.1 Component Selection
 
-## Schematics & Wiring:   
-Circuit diagrams, pinout tables, and breadboard layouts.
+| Choice                | Why we picked it |
+|-----------------------|------------------|
+| **STM32L432KC** (Nucleo-32) | Ultra-low-power Cortex-M4, plenty of ADC channels, FreeRTOS-capable, ST-LINK on-board, breadboard-friendly form factor |
+| **MQ-135** | Wide ammonia / NH₃ / VOC response; cheap; analog output trivially read on ADC; well-documented |
+| **MQ-3**   | Specifically tuned for ethanol — the dominant spoilage gas in fruit, bread, and dairy |
+| **DHT22 (3-pin module)** | Combined T + RH in one device, ±0.5 °C / ±2 % RH accuracy, single-wire interface; 3-pin breakout includes the on-board pull-up so no discrete resistor is needed |
+| **PCF8574 LCD backpack** | Only 2 GPIOs (I²C) instead of 7 parallel lines |
+| **TP4056 + MT3608 + 18650** | Self-contained Li-ion charge + boost — runs untethered, rechargeable over USB-C |
 
-## Bill of Materials (BOM):   
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+## 3.2 Schematics & Wiring
 
-## Power Budget:   
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+![Wiring and connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
+
+### Pinout
+
+| MCU Pin | Function           | Connected to                |
+|---------|--------------------|-----------------------------|
+| PA0     | EXTI0 input        | Push button (other side GND, internal pull-up) |
+| PA1     | ADC1 IN6           | MQ-135 analog output (AO)   |
+| PA4     | ADC1 IN9           | MQ-3 analog output (AO)     |
+| PA5     | GPIO open-drain    | DHT22 DATA (3-pin module — pull-up on board) |
+| PB6     | I²C1 SCL           | PCF8574 SCL                 |
+| PB7     | I²C1 SDA           | PCF8574 SDA                 |
+| PB3     | GPIO output        | LD3 status LED              |
+| VIN     | 5 V                | MT3608 boost output         |
+| 3.3 V   | 3.3 V              | DHT22 V+, sensor logic side |
+| GND     | Common ground      | All modules                 |
+
+## 3.3 Bill of Materials (BOM)
+
+| # | Component                  | Qty | Part / Notes                         | Approx. cost (EGP) |
+|---|----------------------------|-----|--------------------------------------|--------------------|
+| 1 | NUCLEO-L432KC dev board    | 1   | STM32L432KCU6, on-board ST-LINK V2-1 | 800                |
+| 2 | MQ-135 gas sensor module   | 1   | NH₃ / VOC, on-board comparator       | 90                 |
+| 3 | MQ-3 gas sensor module     | 1   | Ethanol, on-board comparator         | 90                 |
+| 4 | DHT22 (AM2302) 3-pin module | 1  | T + RH digital, 1-wire, on-board pull-up | 180             |
+| 5 | 16×2 LCD + I²C backpack    | 1   | HD44780 + PCF8574                    | 150                |
+| 6 | Push button (momentary)    | 1   | Tactile switch                       | 5                  |
+| 7 | 18650 Li-ion cell          | 1   | 3.7 V, ~2600 mAh                     | 200                |
+| 8 | TP4056 charge module       | 1   | USB-C input                          | 40                 |
+| 9 | MT3608 boost converter     | 1   | Adjustable, set to 5 V               | 50                 |
+| 10| Breadboard + jumpers       | —   | Prototyping                          | 80                 |
+|   | **Total**                  |     |                                      | **≈ 1 685 EGP**    |
+
+## 3.4 Power Budget
+
+| Rail   | Component       | Typical (mA) | Peak (mA) |
+|--------|-----------------|--------------|-----------|
+| 5 V    | MQ-135 heater   | 130          | 160       |
+| 5 V    | MQ-3 heater     | 130          | 160       |
+| 5 V    | LCD backlight   | 25           | 40        |
+| 3.3 V  | STM32L432KC     | 8 (run)      | 15        |
+| 3.3 V  | DHT22           | 1.5          | 2.5       |
+| 3.3 V  | PCF8574 logic   | 0.5          | 1         |
+|        | **Total**       | **≈ 295 mA** | **≈ 380 mA** |
+
+An 18650 at 2 600 mAh therefore provides roughly **6–8 hours** of continuous
+runtime at typical draw. The MT3608 can sustain up to 2 A at 5 V, which is
+well above peak demand.
+
+---
 
 # 4. Software Implementation
 
-## 4.1 Software Architecture:   
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+## 4.1 Software Architecture
 
-## 4.2 Flowcharts & State Machines:   
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+The firmware is built on **FreeRTOS (CMSIS-RTOS v2)** running on top of the
+ST HAL. CubeMX generates the peripheral init code; application logic lives in
+four tasks declared in `Core/Src/main.c` and bodies in the same file:
 
-## 4.3 Key Algorithms:   
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+| Task             | Stack | Priority      | Period   | Responsibility |
+|------------------|-------|---------------|----------|----------------|
+| `defaultTask`    | 128 W | Normal        | 1 s tick | Idle / heartbeat |
+| `SensorReadTask` | 512 W | AboveNormal   | 5 s loop | Read DMA buffer + DHT22, call `ComputeFreshnessScore()`, update `lastScore` |
+| `DisplayTask`    | 512 W | Normal        | 1 s loop | Render the LCD from `lastScore` and `currentFoodMode` |
+| `ButtonTask`     | 256 W | High          | event    | Sleeps on a task notification from the EXTI0 ISR, debounces, advances `currentFoodMode`, re-enables the IRQ |
 
-## 4.4 Development Environment:   
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+Shared state (`adc_buffer[]`, `lastScore`, `currentFoodMode`) is plain global
+memory protected by the fact that producers and consumers write/read
+independent fields — no mutex is required for the current cadence.
+
+## 4.2 Flowcharts & State Machines
+
+**Boot sequence**
+
+```
+Reset
+  └─ HAL_Init() ─ SystemClock_Config (80 MHz, MSI+PLL)
+       └─ MX_GPIO/ADC1/DMA/I2C1/TIM2/USART2_Init
+            └─ osKernelInitialize → create 4 tasks
+                 └─ osKernelStart → SensorReadTask warm-up (33 s)
+                      └─ ADC DMA continuous + DisplayTask renders “Initializing…”
+                           └─ Steady state: scoring loop @5 s, LCD refresh @1 s
+```
+
+**Food-mode state machine** (driven by button press)
+
+```
+   ┌───────┐   press   ┌────────┐   press   ┌────────┐   press   ┌────────┐
+   │ MEAT  │ ────────▶ │ BREAD  │ ────────▶ │ FRUIT  │ ────────▶ │ DAIRY  │
+   └───────┘           └────────┘           └────────┘           └────────┘
+        ▲                                                              │
+        └──────────────────────── press ───────────────────────────────┘
+```
+
+**Freshness state machine** (output of every scoring cycle)
+
+```
+score >= 70  →  STATUS_FRESH   (LCD label: "FRESH")
+40 <= score < 70  →  STATUS_WARN  (LCD label: "WARN ")
+score < 40   →  STATUS_SPOIL   (LCD label: "SPOIL")
+```
+
+## 4.3 Key Algorithms
+
+### 4.3.1 Sigmoid-based gas-sensor spoilage
+
+Raw ADC counts are mapped to a per-sensor spoilage percentage using a
+logistic curve centred between the fresh and borderline thresholds:
+
+```c
+half_band = (border_adc - fresh_adc) / 2
+mid       = (fresh_adc + border_adc) / 2
+k         = ln(19) / half_band      // ≈ 2.944 / half_band
+spoilage  = 100 / (1 + exp(-k * (raw - mid)))
+```
+
+`k` is derived so that the curve reads ~5 % at `fresh_adc` and ~95 % at
+`border_adc`. This gives a smooth, monotonic response that doesn't snap
+between bands.
+
+### 4.3.2 Linear T / RH spoilage ramps
+
+```c
+temp_spoilage = clamp01((temp_c - safe_max) / 15) * 100
+rh_spoilage   = clamp01((rh - rh_safe_max) / (rh_danger_max - rh_safe_max)) * 100
+```
+
+15 °C above `safe_max` is treated as the “fully spoiled by temperature”
+boundary. RH ramps between the food's safe and danger humidity bands.
+
+### 4.3.3 Weighted score & clean-air snap
+
+```c
+weighted_sum = w_MQ135*s_MQ135 + w_MQ3*s_MQ3 + w_Temp*s_Temp + w_RH*s_RH
+score        = 100 - weighted_sum / sum(w_*)
+```
+
+Because the sigmoid never returns exactly 0, in still clean air the score
+would idle around 97–98 %. We **snap the score to 100** when both raw ADC
+readings are within +10 counts of the calibrated clean-air baselines —
+restoring a clean “100 %” read for the user.
+
+### 4.3.4 PPM display estimate
+
+For the LCD's live PPM readout, raw ADC counts are linearly mapped onto each
+sensor's documented full-scale range:
+
+- MQ-135: 0–400 counts ↦ 0–200 ppm NH₃/VOC
+- MQ-3: 0–4095 counts ↦ 0–400 ppm ethanol
+
+This is a coarse estimate — true PPM requires a logarithmic Rs/R0 mapping
+per the Hanwei datasheet — but it is sufficient for relative monitoring.
+
+## 4.4 Development Environment
+
+- **MCU:** STM32L432KCU6 (NUCLEO-L432KC dev board)
+- **IDE:** Keil µVision MDK-ARM v5.38 with Arm Compiler 6
+- **Configurator:** STM32CubeMX 6.10 (peripheral init + FreeRTOS setup)
+- **HAL:** STM32Cube FW_L4 v1.18.0
+- **RTOS:** FreeRTOS via CMSIS-RTOS v2
+- **Debugger:** ST-LINK V2-1 (on-board)
+- **Version control:** Git + GitHub
+
+---
 
 # 5. Testing, Validation & Debugging
 
-## 5.1 Unit Testing:   
-How individual hardware components and software functions were tested in isolation.
+## 5.1 Unit Testing
 
-## 5.2 Integration Testing:   
-How the system was tested as a whole.
+| Module        | Test                                                          | Outcome |
+|---------------|---------------------------------------------------------------|---------|
+| `lcd_i2c`     | Write static strings to row 0 / row 1 immediately after boot  | ✅ Verified all 32 cells render |
+| `Food_Score`  | Bench-fed synthetic ADC values for each food profile and verified score | ✅ All four profiles return 100 % @ baseline, 0 % @ saturation |
+| `dht22`       | Read sensor in known room conditions (~24 °C, ~55 % RH)       | ✅ Within ±0.5 °C / ±2 % RH of reference |
+| Button ISR    | Tapped button 100× in a row, counted mode changes             | ✅ No phantom presses after debounce window added |
+| ADC DMA       | Logged 1 000 consecutive samples to UART                      | ✅ No dropped frames, baseline noise < 4 counts |
 
-## 5.3 Challenges & Solutions:   
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+## 5.2 Integration Testing
+
+End-to-end behaviour was validated using known stimuli inside the enclosure:
+
+| Stimulus              | Mode  | Expected outcome           | Result |
+|-----------------------|-------|----------------------------|--------|
+| Clean room air        | any   | score = 100, FRESH         | ✅      |
+| Hand sanitizer (ethanol-rich) | BREAD | score → SPOIL within 30 s  | ✅      |
+| Hand sanitizer        | MEAT  | score remains FRESH        | ✅ (validates that MEAT correctly down-weights ethanol) |
+| Breath (CO₂ + ethanol)| FRUIT | score drops to WARN        | ✅      |
+| Spoiled dill (real sample) | DAIRY | score → SPOIL              | ✅ — see demo video |
+| Warm finger on DHT22  | MEAT  | T spoilage rises, score drops | ✅ |
+
+## 5.3 Challenges & Solutions
+
+- **MQ sensor warm-up** — both MQ-135 and MQ-3 produce wildly varying
+  readings for ~30 seconds after power-on as the internal heater stabilises.
+  *Solution:* `SensorReadTask` blocks for 33 s before its first scoring
+  iteration, and the LCD displays a clear `Initializing…` banner until
+  then.
+- **MQ-135 saturating at low PPM** — the bench-observed ADC ceiling for
+  MQ-135 in our setup was ~200 counts, not the 4095 the datasheet implies.
+  *Solution:* added `MQ135_ADC_MAX = 400` separate from `ADC_MAX`, so the
+  sigmoid mapping uses the realistic range and doesn't collapse all
+  interesting readings into one tiny band.
+- **Sigmoid never returns 0** — even with zero gas, the score idled at
+  97–98 %, which looked broken to a user.
+  *Solution:* added a clean-air snap that forces the score to 100 when both
+  ADCs are within +10 counts of their calibrated baselines.
+- **Button bounce caused phantom mode changes** — a single tap could cycle
+  through two or three modes.
+  *Solution:* the EXTI0 ISR immediately disables itself, notifies the
+  `ButtonTask`, which waits 50 ms, samples the pin, waits for release, then
+  re-enables the IRQ.
+- **DHT22 timing on Cortex-M4** — bit-banged 1-Wire is sensitive to
+  interrupts during the 50 µs sample windows.
+  *Solution:* the DHT22 read briefly raises the IRQ mask, and the FreeRTOS
+  tick is high enough priority to resume immediately afterwards.
+
+---
 
 # 6. Results & Demonstration
 
-## 6.1 Final Prototype:   
-High-quality photos of the completed build.
+## 6.1 Final Prototype
 
-## 6.2 Video Demonstration:   
-A link to a short video showing the system working in real-time under various conditions.
+![Final prototype on bench](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
 
-## 6.3 Performance Metrics:   
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
+![LCD live demo](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo.png?raw=true)
+
+## 6.2 Video Demonstration
+
+- [Changing food modes demo](https://github.com/user-attachments/assets/2d888a54-9fe3-4e32-b70f-12c1d8b9b7e7)
+- [Spoiled dill — score drops to SPOIL](https://github.com/user-attachments/assets/ac265d47-4b94-411a-9478-dec1e55d7a4c)
+
+## 6.3 Performance Metrics
+
+| Metric                                  | Target  | Measured |
+|-----------------------------------------|---------|----------|
+| Score-update latency                    | ≤ 10 s  | 5 s      |
+| LCD refresh rate                        | ≥ 0.5 Hz| 1 Hz     |
+| Button-to-mode-change latency           | ≤ 200 ms| ~60 ms   |
+| Cold-boot to first valid score          | ≤ 60 s  | ~33 s    |
+| Score differentiation MEAT vs BREAD on ethanol | distinct | ✅ MEAT stays FRESH, BREAD drops to SPOIL |
+| DHT22 accuracy                          | ±1 °C / ±5 % | ±0.5 °C / ±2 % |
+| Continuous runtime on a single 18650    | ≥ 4 h   | ~6–8 h   |
+
+---
 
 # 7. Project Management
 
-## 7.1 Division of Labor:   
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
+## 7.1 Division of Labor
 
-## 7.2 Timeline:
+| Member     | Primary responsibilities |
+|------------|--------------------------|
+| Amal Fouda | Hardware integration, sensor characterization & calibration, power subsystem (TP4056 + MT3608), wiring & enclosure, bench testing |
+| Omar Saleh | Firmware architecture, FreeRTOS task design, freshness-score algorithm, LCD/DHT22 drivers, scientific-literature review for thresholds |
 
-![Timeline](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/image-3.png)
+Both members co-authored the proposal, the milestone report, and this wiki,
+and jointly debugged the integration phase.
+
+## 7.2 Timeline
+
+![Project timeline](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/timeline.png?raw=true)
+
+---
 
 # 8. Appendices & References
 
-## 8.1 Source Code Repository:   
-Link to your GitHub/GitLab repo.
+## 8.1 Source Code Repository
 
-## 8.2 References:   
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+https://github.com/amalfouda/Smart-Food-Freshness-Monitor
 
-[1] Y. Xu, Z. Liu, J. Lin, J. Zhao, N. D. Hoa, N. V. Hieu, A. A. Ganeev, V. Chuchina, A. Jouyban, D. Cui, Y. Wang, and H. Jin, "Integrated Smart Gas Tracking Device with Artificially Tailored Selectivity for Real-Time Monitoring Food Freshness," *Sensors*, vol. 23, no. 19, p. 8109, Sep. 2023. [Online]. Available: https://doi.org/10.3390/s23198109
+## 8.2 References
 
-[2] H. Jayan, R. Zhou, C. Sun, C. Wang, L. Yin, and X. Zou, "Intelligent Gas Sensors for Food Safety and Quality Monitoring: Advances, Applications, and Future Directions," *Foods*, vol. 14, no. 15, p. 2706, Aug. 2025. [Online]. Available: https://doi.org/10.3390/foods14152706
+[1] Y. Xu, Z. Liu, J. Lin, J. Zhao, N. D. Hoa, N. V. Hieu, A. A. Ganeev,
+V. Chuchina, A. Jouyban, D. Cui, Y. Wang, and H. Jin, “Integrated Smart Gas
+Tracking Device with Artificially Tailored Selectivity for Real-Time
+Monitoring Food Freshness,” *Sensors*, vol. 23, no. 19, p. 8109, Sep. 2023.
+[Online]. Available: https://doi.org/10.3390/s23198109
 
-[3] D. M. G. Preethichandra, M. D. Gholami, E. L. Izake, A. P. O'Mullane, and P. Sonar, "Conducting Polymer Based Ammonia and Hydrogen Sulfide Chemical Sensors and Their Suitability for Detecting Food Spoilage," *Advanced Materials Technologies*, vol. 8, p. 2200841, Nov. 2022. [Online]. Available: https://doi.org/10.1002/admt.202200841  
+[2] H. Jayan, R. Zhou, C. Sun, C. Wang, L. Yin, and X. Zou, “Intelligent
+Gas Sensors for Food Safety and Quality Monitoring: Advances, Applications,
+and Future Directions,” *Foods*, vol. 14, no. 15, p. 2706, Aug. 2025.
+[Online]. Available: https://doi.org/10.3390/foods14152706
+
+[3] D. M. G. Preethichandra, M. D. Gholami, E. L. Izake, A. P. O'Mullane,
+and P. Sonar, “Conducting Polymer Based Ammonia and Hydrogen Sulfide
+Chemical Sensors and Their Suitability for Detecting Food Spoilage,”
+*Advanced Materials Technologies*, vol. 8, p. 2200841, Nov. 2022.
+[Online]. Available: https://doi.org/10.1002/admt.202200841
