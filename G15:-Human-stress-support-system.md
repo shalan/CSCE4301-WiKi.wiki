@@ -98,11 +98,6 @@ Operational behavior is strictly managed by modifying the following internal 8-b
   - *Deep Shutdown State:* $0.7\ \mu\text{A}$ typical ($10\ \mu\text{A}$ maximum absolute ceiling).
 - **Ambient Light Cancellation Capability:** Rejects up to $85.6\ \mu\text{A}$ of continuous, non-pulsatile direct ambient current before input amplifier saturation limits are reached.
 
-To filter out sensor anomalies when no user is present, a software-defined filter boundary is maintained:
-
-```c
-#define FINGER_THRESHOLD 30000UL
-```
 
 If the raw 18-bit IR channel intensity drops below this hardware threshold baseline, the firmware instantly flags `finger_detected = 0`. This clears the dynamic DSP pipeline and resets the adaptive peak-detection thresholds to prevent ambient electrical noise or background static from feeding false positive inputs into the HRV analysis loop.
 
@@ -122,7 +117,7 @@ It also packages event data and dispatches them over UART (PA2) to the BLE modul
 
 ## 5. Bluetooth Module
 
-Wireless telemetry transmission is handled by a JDY-31 Bluetooth SPP (Serial Port Profile) transceiver module connected to the microcontroller's hardware USART2 peripheral interface via pin PA2 (TX) and PA3 (RX). Operating at a configuration profile of 9600 bps (or scalable up to 115200 bps), the module accepts structured telemetry frames pushed from `Task_HRV` every calculation cycle.
+Wireless telemetry transmission is handled by a HM10 Bluetooth module connected to the microcontroller's hardware USART2 peripheral interface via pin PA2 (TX) and PA3 (RX). Operating at a configuration profile of 9600 bps (or scalable up to 115200 bps), the module accepts structured telemetry frames pushed from `Task_HRV` every calculation cycle.
 
 The payload data packets follow a comma-separated format detailing current physiological performance characteristics:
 
@@ -195,7 +190,7 @@ human-readable visibility into system state.
 * **MAX30102 PPG Sensor:** Chosen for its integrated 18-bit ADC, low-noise optical design, and hardware FIFO which enables reliable, continuous sample capture without loading the MCU CPU.
 * **1.3" SSD1306 OLED Display:** Uses a $128 \times 64$ high-contrast pixel format. Selected because it operates over standard I2C, features no backlight matrix (saving battery power), and interfaces easily with light-weight graphics frameworks like `u8g2`.
 * **Active Electro-Magnetic Buzzer:** A simple, low-power tone transducer running on a 3.3V rail. It is driven via PWM from `TIM16` to dynamically adjust sound pitch in response to the user's breathing state machine.
-* **JDY-31 Bluetooth Module:** Provides an affordable, robust Serial Port Profile (SPP) UART-to-BLE transparent wireless pass-through, broadcasting real-time ASCII metadata packets directly to terminal devices.
+* **HM10 Bluetooth Module:** Provides an affordable, robust Serial Port Profile (SPP) UART-to-BLE transparent wireless pass-through, broadcasting real-time ASCII metadata packets directly to terminal devices.
 * **MCP1700 LDO Voltage Regulator:** Features a ultra-low quiescent standby current ($1.6\ \mu\text{A}$), protecting battery capacity while keeping a fixed 3.3V reference level necessary for accurate sensor readings.
 
 ## Schematics & Wiring:
@@ -303,7 +298,6 @@ The application leverages three primary RTOS threads, prioritized based on their
 
 ![Guided Breathing Feedback State Machine](https://github.com/user-attachments/assets/4652713f-363f-416e-ba29-df97d86afde1)
 
-## 4.3 Key Algorithms:
 <html><head></head><body><h1>4.3 Complex Logic Explanations</h1>
 <p>The accuracy of this biometric monitoring system relies on real-time Digital Signal Processing (DSP), adaptive threshold algorithms, and statistical analysis of heart rhythms. Below is a detailed breakdown of the mathematical and algorithmic logic implemented within the firmware.</p>
 <hr>
