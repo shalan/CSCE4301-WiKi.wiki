@@ -6,7 +6,8 @@
 | Omar Bahgat | [omar-bahgat](https://github.com/omar-bahgat) |
 
 **Github Repo:** [Smart-Parking-Monitoring-System](https://github.com/MohamedOmarSabry/Smart-Parking-Monitoring-System)
-**Slides:** https://docs.google.com/presentation/d/1uUrfWUeO_vPw7ezTstOx5_Tj4jY8Nsr5jzRdlio0HSc/edit?usp=sharing
+
+**Slides:** [Slides](https://docs.google.com/presentation/d/1uUrfWUeO_vPw7ezTstOx5_Tj4jY8Nsr5jzRdlio0HSc/edit?usp=sharing)
 
 # 1. The Proposal
 
@@ -142,11 +143,17 @@ Open `frontend/index.html` with the VS Code **Live Server** extension (right-cli
 
 # 5. Testing, Validation & Debugging
 
-## Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
+## Unit Testing:
+Each node was tested in isolation via the serial debug terminal before integration.
 
-## Integration Testing: 
-How the system was tested as a whole.
+| Slot Node | Lane Node | Main Node |
+|---|---|---|
+| Obstructed the ultrasonic sensor and verified distance readings in the terminal | Verified Slot–Lane Wi-Fi communication via the terminal | Confirmed all Lanes connected successfully and appeared in terminal output |
+| Confirmed the occupancy flag triggers at the expected distance threshold | Inspected outgoing JSON payloads in the terminal for correctness | Verified occupancy data is transmitted to the backend via terminal logs |
+| Observed LED color changes during occupied and vacant states | Confirmed Slot–Lane connectivity through terminal logs | Connected to the Main AP and validated the web interface end-to-end |
+
+## Integration Testing:
+Once all nodes passed unit testing, the full system was brought up tier by tier — Slots first, then Lanes, then the Main controller — verifying at each stage that occupancy data flowed correctly through to the web dashboard.
 
 ## Challenges & Solutions: 
 A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
@@ -167,19 +174,17 @@ High-quality photos of the completed build.
 ## Video Demonstration: 
 A link to a short video showing the system working in real-time under various conditions.
 
-
-## Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
-
 # 7. Project Management
 
-## 7.1 Division of Labor: 
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
-* System Design
-* Hardware Build
-* System Implementation
-* Integration
-* Test & Debug
+## 7.1 Division of Labor:
+
+| Area | Mohamed Sabry | Omar Bahgat |
+|---|---|---|
+| System Design | Hardware architecture & tier hierarchy | Software architecture & data flow |
+| Hardware Build | Wiring, sensors & LED indicators | Power setup & ESP32 configuration |
+| System Implementation | Firmware (ESP-IDF, occupancy logic) | Backend (Node.js) & web dashboard |
+| Integration | Slot–Lane–Central controller linking | WiFi communication & JSON pipeline |
+| Test & Debug | Hardware validation & sensor tuning | End-to-end testing & edge cases |
 
 ## 7.2 Timeline: 
 
@@ -191,7 +196,6 @@ A clear breakdown of who worked on what (professors usually require this to grad
 - [x] Validate ultrasonic sensor readings and tune the occupancy detection threshold
 - [x] Wire red LED indicator and LED matrix display
 - [x] Implement occupancy detection — slot correctly classified as free or occupied
-- [x] LED and matrix display update in real time when slot state changes
 ---
  
 ### Week 2 — Wireless Communication & Web Dashboard
@@ -208,20 +212,20 @@ A clear breakdown of who worked on what (professors usually require this to grad
  
 > **Goal:** Scale the single-slot prototype to multiple slots per lane and bring up the full three-tier hardware hierarchy.
  
-- [ ] Extend firmware to support multiple slots simultaneously
-- [ ] Implement Lane Controller — collects slot states wirelessly and updates the lane display
-- [ ] Implement Central Controller — aggregates all lane data and drives the central display
+- [x] Extend firmware to support multiple slots simultaneously
+- [x] Implement Lane Controller — collects slot states wirelessly and updates the lane display
+- [x] Implement Central Controller — aggregates all lane data and drives the central display
 ---
  
 ### Week 4 — Testing & Demo Prep
  
 > **Goal:** Full system working end-to-end; dashboard complete; documented and ready to present.
  
-- [ ] Expand dashboard to show a per-slot status map and total occupancy percentage
-- [ ] Switch dashboard to real-time push updates instead of polling (using web sockets)
-- [ ] End-to-end integration testing across all hardware tiers
-- [ ] Handle edge cases 
-- [ ] Full system demo dry run
+- [x] Expand dashboard to show a per-slot status map and total occupancy percentage
+- [x] Switch dashboard to real-time push updates instead of polling (using web sockets)
+- [x] End-to-end integration testing across all hardware tiers
+- [x] Handle edge cases 
+- [x] Full system demo dry run
 
 
 # 8. Appendices & References
@@ -230,3 +234,6 @@ A clear breakdown of who worked on what (professors usually require this to grad
 **Github Repo:** [Smart-Parking-Monitoring-System](https://github.com/MohamedOmarSabry/Smart-Parking-Monitoring-System)
 ## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
+## Datasheets
+- [ESP32-WROOM-32 Microcontroller](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf)
+- [HC-SR04 Ultrasonic Sensor](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
