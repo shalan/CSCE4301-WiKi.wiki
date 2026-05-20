@@ -11,7 +11,7 @@
 
 **Milestone 3 Presentation:** https://canva.link/gsxf2pqk3uec3s4
 
-**Final Presentation:**
+**Final Presentation:** https://canva.link/olqzg2743kiidno
 
 # 1. The Proposal
 
