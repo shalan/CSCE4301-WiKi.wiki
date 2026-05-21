@@ -213,19 +213,21 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 
 ## 3.4 Power Budget
 
-| Rail   | Component       | Typical (mA) | Peak (mA) |
-|--------|-----------------|--------------|-----------|
-| 5 V    | MQ-135 heater   | 130          | 160       |
-| 5 V    | MQ-3 heater     | 130          | 160       |
-| 5 V    | LCD backlight   | 25           | 40        |
-| 3.3 V  | STM32L432KC     | 8 (run)      | 15        |
-| 3.3 V  | DHT22           | 1.5          | 2.5       |
-| 3.3 V  | PCF8574 logic   | 0.5          | 1         |
-|        | **Total**       | **≈ 295 mA** | **≈ 380 mA** |
+| Rail  | Component         | Typical (mA) | Peak (mA) |
+|-------|-------------------|--------------|-----------|
+| 5 V   | MQ-135 heater     | 150          | 150       |
+| 5 V   | MQ-3 heater       | 150          | 150       |
+| 5 V   | LCD + backlight   | 17           | 20        |
+| 3.3 V | STM32L432KC       | 7 (run 80MHz)| 8.5       |
+| 3.3 V | DHT22             | 0.2          | 1.5       |
+| 3.3 V | PCF8574 logic     | 0.1          | 0.5       |
+|       | **Total**         | **≈ 324 mA** | **≈ 331 mA** |
 
-An 18650 at 2 600 mAh therefore provides roughly **6–8 hours** of continuous
-runtime at typical draw. The MT3608 can sustain up to 2 A at 5 V, which is
-well above peak demand.
+Two 3.7 V Li-Ion cells in series (7.4 V nominal) feed the Mini-360 buck converter.
+Assuming 90 % buck efficiency, the input current from the battery is roughly
+324 mA × (5 V / 7.4 V) / 0.9 ≈ **243 mA**.
+A 2 600 mAh pack therefore provides roughly **10–11 hours** of continuous runtime.
+The Mini-360 is rated for 1.8 A continuous output, well above the 331 mA peak demand.
 
 ---
 
