@@ -28,12 +28,10 @@ by which point it is already wasted there was no affordable way to know that
 food was *going* bad while it could still be used or frozen.
 
 The monitor closes that gap. The user selects the food type (meat, bread,
-fruit, or dairy) with a push button, which loads a literature-grounded
-gas-weight profile so the score reflects the spoilage chemistry of that
+fruit, or dairy) with a push button, which loads a weight profile so the score reflects the spoilage chemistry of that
 specific food, and the system flags FRESH / WARN / SPOIL in real time. It
 runs on an STM32L432KC (NUCLEO-L432KC) with FreeRTOS and is powered by an
-onboard 18650 lithium battery circuit, so it needs no external adapter and
-can sit untethered wherever food is stored.
+onboard 18650 lithium battery circuit, so it needs no external adapter.
 
 **Presentation Slides:**
 - Proposal: [View on Canva](https://canva.link/37slgwo965ofa90)
