@@ -32,7 +32,7 @@ food you're checking (meat, bread, fruit, or dairy). Each option uses
 different sensor weights, since for example ethanol matters a lot for fruit
 but barely matters for meat. The screen then shows FRESH, WARN, or SPOIL as
 things change. It all runs on an STM32L432KC (NUCLEO-L432KC) board with
-FreeRTOS, and we power it from an 18650 battery so it doesn't need to be
+FreeRTOS, and we power it from two 18650 batteries so it doesn't need to be
 plugged into anything.
 
 **Presentation Slides:**
