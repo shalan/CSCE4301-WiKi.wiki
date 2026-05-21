@@ -54,8 +54,7 @@ plugged into anything.
   mode on a 16×2 LCD
 - Self-calibrate in clean air and snap the score to 100 when sensors are
   near baseline
-- Power the system from an 18650 lithium cell via a TP4056 charge module
-  and MT3608 boost converter (5 V) 
+- Power the system from two series-connected 3.7V lithium-ion cells (7.4V nominal) stepped down to 5V via a Mini-360 buck converter
 
 ### Stretch Goals *future work*
 
