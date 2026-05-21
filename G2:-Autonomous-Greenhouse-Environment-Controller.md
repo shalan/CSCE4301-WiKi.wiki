@@ -90,16 +90,35 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 # 4. Software Implementation
 
 ## 4.1 Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+The system's firmware runs on FreeRTOS (CMSIS-V2) on the STM32 Nucleo-L432KC. The system is fully interrupt-driven with no polling loops anywhere in the code and sensors are read either via hardware ADC interrupts or via timed GPIO bit-banging with interrupts disabled only during critical timing windows.
+
+We organised the system into four FreeRTOS tasks, each owning a distinct subsystem:
+
+| Task | Priority | Stack | Responsibility |
+|---|---|---|---|
+| `defaultTask` | Normal | 512 words | LCD rendering, keypad scanning, UART input handling, screen state machine |
+| `StartWatering` | Low | 128 words | Soil moisture ADC, water level ADC, pump relay control, cooldown logic |
+| `StartLightCtrl` | Low | 128 words | Light sensor ADC, grow light PWM duty cycle via TIM1 CH1 |
+| `StartClimateCtrl` | Low | 128 words | DHT11 bit-bang read, fan PWM speed control via TIM1 CH3 |
+
+Tasks communicate through shared volatile globals and a FreeRTOS message queue. The LCD is protected by a mutex so only one task can write to it at a time. The `defaultTask` owns the display entirely and all other tasks update globals which the display task reads on its 500ms refresh cycle. A FreeRTOS semaphore prevents concurrent pump activations, and a one-shot software timer enforces the post-watering cooldown period before the next pump cycle is allowed, to allow time for the soil to absorb the water.
+
 
 ## 4.2 Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
 
 ## 4.3 Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+The core control logic across all three subsystems uses a simple closed-loop control where an actuator has two states (on/off) determined by whether a sensor reading crosses a configured threshold. When soil moisture drops below the dry threshold the pump turns on; when light drops below the lux threshold the grow light turns on.
+
+The ventilation fan uses three-state hysteresis controller to have three different modes based on two thresholds.
+
+PWM is used to have different the led strip glow with different light intensities according to the light sensor readings.
+
 
 ## 4.4 Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+- STM32CubeMX was used for peripheral and pin configuration. Used to configure ADC, I2C, UART, TIM1, TIM2, GPIO, and FreeRTOS middleware with auto-generated HAL initialisation code.
+
+- 
 
 # 5. Testing, Validation & Debugging
 
