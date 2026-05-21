@@ -236,7 +236,7 @@ to the 5 V the sensors and LCD need.
 | 8 | Li-ion charge module | TP4056 (USB-C) | 1 | 30 | [Datasheet](https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf) |
 | 9 | Boost converter | MT3608 | 1 | 25 | [Datasheet](https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf) |
 | 10| Breadboard + jumper wires | — | — | 80 | — |
-|   | **Total** | | | **≈ 2,370 EGP** | |
+|   | **Total** | | | **2,370 EGP** | |
 
 ## 3.4 Power Budget
 
