@@ -145,10 +145,7 @@ through FreeRTOS tasks and shared global state on the STM32L432KC:
    shows the food mode, status label, score percentage, live PPM estimates,
    and temperature. A push button on PA0  cycles
    through the four food profiles with debouncing.
-4. **Power subsystem** an 18650 Li-ion cell feeds a TP4056 charge
-   controller; the cell output is boosted to 5 V by an MT3608 and supplied
-   to the Nucleo board's VIN pin. The 3.3 V LDO on the Nucleo powers the
-   sensors and LCD logic.
+4. **Power subsystem** Two 18650 Li-ion cells in series (7.4 V nominal) feed a Mini-360 buck converter that steps the voltage down to a regulated 5 V for the sensors, LCD, and the Nucleo's VIN pin. The Nucleo's onboard 3.3 V then powers the STM32 core and DHT22. 
 
 The four subsystems are decoupled through shared global variables
 (`adc_buffer[]`, `lastScore`, `currentFoodMode`) and the FreeRTOS task
