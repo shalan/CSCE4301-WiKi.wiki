@@ -16,15 +16,15 @@
 The **Smart Food Freshness Monitor** is a self-contained embedded device that
 detects food spoilage *before* it becomes visible or smellable. Placed inside
 or next to any food storage container, it continuously sniffs the gases that
-spoiling food releases — ammonia and volatile organic compounds (MQ-135) and
-ethanol (MQ-3) — alongside temperature and humidity (DHT22), and fuses them
+spoiling food releases ammonia and volatile organic compounds (MQ-135) and
+ethanol (MQ-3) alongside temperature and humidity (DHT22), and fuses them
 into a single live freshness score from 0 to 100 shown on a 16×2 LCD.
 
 We built it because food waste is a growing problem in Egyptian households,
 made worse by rising food prices and frequent power cuts that quietly raise
 refrigerator temperatures without the owner noticing. The core problem is one
 of *timing*: families discard food only after it visibly or smellably spoils,
-by which point it is already wasted — there was no affordable way to know that
+by which point it is already wasted there was no affordable way to know that
 food was *going* bad while it could still be used or frozen.
 
 The monitor closes that gap. The user selects the food type (meat, bread,
@@ -54,18 +54,17 @@ can sit untethered wherever food is stored.
   mode on a 16×2 LCD
 - Self-calibrate in clean air and snap the score to 100 when sensors are
   near baseline
-- Power the system from an 18650 lithium cell via a TP4056 charge module
-  and MT3608 boost converter (5 V) — no external adapter required
+- Power the system from a 18650 lithium cell via a TP4056 charge module
+  and MT3608 boost converter (5 V) no external adapter required
 
 ### Stretch Goals — *future work*
 
-- Wireless alerting (Wi-Fi/BLE) to push a notification when a food drops to
+- Wireless alerting to push a notification when a food drops to
   WARN/SPOIL while the user is away
 - On-device data logging and a companion app to chart freshness trends over
   time
-- Per-sensor Rs/R₀ calibration against reference gases for true (lab-grade)
+- Per-sensor calibration against reference gases for true (lab-grade)
   PPM readings instead of relative estimates
-- Drift/aging compensation and periodic auto-recalibration
 - Expanded food library beyond the four base profiles (e.g. fish, cooked
   leftovers, vegetables)
 
