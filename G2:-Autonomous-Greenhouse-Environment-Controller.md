@@ -75,6 +75,9 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | :-- | :-- | :--: | :--: | :-- |
 | Microcontroller | STM32L432KC (Nucleo-32) | 1 | 750 | [Datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
 | LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
+| Light Sensor | TEMT6000 | 1 | x | x |
+| Peltier | x | 2 | 84 | x |
+| Temperature & Humidity Sensor | DHT 22 | 1 | x | x |
 | **Total** |  |  | **x EGP** |  |
 
 ## Power Budget: 
