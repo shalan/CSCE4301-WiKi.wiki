@@ -76,7 +76,7 @@ in [§5](#5-testing-validation--debugging).
 
 | ID    | Requirement | Verified by |
 |-------|-------------|-------------|
-| FR-1  | The system shall continuously sample MQ-135 (NH₃/VOC) and MQ-3 (ethanol) without blocking the UI | §5.1 ADC DMA test |
+| FR-1  | The system shall continuously sample MQ-135 (NH₃/VOC) and MQ-3 (ethanol) without blocking the UI | [§5.1] (ADC DMA test) |
 | FR-2  | The system shall read temperature and humidity from the DHT22 | §5.1 `dht22` test |
 | FR-3  | The user shall be able to select one of four food types (meat, bread, fruit, dairy) via a push button | §5.1 Button ISR test |
 | FR-4  | Selecting a food type shall load that food's gas-weight profile | §5.2 MEAT-vs-BREAD test |
