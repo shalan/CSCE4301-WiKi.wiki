@@ -69,8 +69,13 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
 
-## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+## Bill of Materials (BOM):
+
+| Component | Part Number | Quantity | Cost (EGP) | Datasheet |
+| :-- | :-- | :--: | :--: | :-- |
+| Microcontroller | STM32L432KC (Nucleo-32) | 1 | 750 | [Datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
+| LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
+| **Total** |  |  | **x EGP** |  |
 
 ## Power Budget: 
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
