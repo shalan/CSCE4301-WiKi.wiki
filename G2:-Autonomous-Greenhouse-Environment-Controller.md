@@ -40,9 +40,6 @@ The system is also designed to be genuinely useful beyond a single plant type. B
 
 
 ## Subsystem Breakdown: 
-Based on your code, here is the subsystem breakdown:
-
----
 **Watering subsystem** monitors soil moisture via an ADC interrupt-driven soil moisture sensor and a water level sensor. When soil moisture drops below the configured dry threshold and the reservoir is not empty, the subsystem activates the water pump relay for a fixed duration, then enforces a cooldown period before the next watering cycle can trigger. All readings are published to shared globals for the display layer to consume.
 
 **Light subsystem** continuously reads light intensity from a TEMT6000 phototransistor via ADC. When light falls below the configured threshold, it drives a TIP122 transistor via TIM1 PWM to power an LED grow light strip, with brightness inversely proportional to current light level. When sufficient light is detected the strip is dimmed to zero.
