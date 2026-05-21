@@ -177,8 +177,7 @@ I²C interface reduces wiring to two lines (SDA and SCL) instead of seven parall
 Single momentary push button wired to an EXTI interrupt with software debounce, allowing the user to instantly cycle through the four food profiles (meat, bread, fruit, dairy).
 
 **Power (2× Li-Ion 3.7V + Mini-360 buck converter)**
-Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converter steps this down to a regulated 5V for the sensors, LCD, and Nucleo VIN pin. The Nucleo's onboard LDO then supplies 3.3V to the DHT22 and STM32 core. Batteries are charged externally with no onboard charging circuit.
-
+Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converter steps this down to a regulated 5V for the sensors, LCD, and Nucleo VIN pin. The Nucleo's onboard LDO then supplies 3.3V to the DHT22 and STM32 core. Batteries are charged externally.
 ## 3.2 Schematics & Wiring
 
 ![Wiring and connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
@@ -199,19 +198,18 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 
 ## 3.3 Bill of Materials (BOM)
 
-| # | Component | Part Number | Qty | Unit Cost (EGP) | Datasheet |
-|---|-----------|-------------|-----|-----------------|-----------|
-| 1 | STM32 dev board | NUCLEO-L432KC (STM32L432KCU6) | 1 | 1250 | [Datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
-| 2 | Ammonia / VOC gas sensor | MQ-135 | 1 | 90 | [Datasheet](https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf) |
-| 3 | Ethanol gas sensor | MQ-3 | 1 | 80 | [Datasheet](https://www.sparkfun.com/datasheets/Sensors/MQ-3.pdf) |
-| 4 | Temp + humidity sensor | DHT22 / AM2302 (3-pin) | 1 | 260 | [Datasheet](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf) |
-| 5 | 16×2 LCD + I²C backpack | HD44780 + PCF8574 | 1 | 150 | [LCD](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) , [PCF8574](https://www.ti.com/lit/ds/symlink/pcf8574.pdf) |
-| 6 | Push button | 12×12 mm tactile switch | 1 | 5 | — |
-| 7 | 18650 Li-ion cell | 18650 (3.7 V, ~2600 mAh) | 2 | 200 | — |
-| 8 | Li-ion charge module | TP4056 (USB-C) | 1 | 30 | [Datasheet](https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf) |
-| 9 | Boost converter | MT3608 | 1 | 25 | [Datasheet](https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf) |
-| 10| Breadboard + jumper wires | — | — | 80 | — |
-|   | **Total** | | | **2,370 EGP** | |
+| Component | Part Number | Qty | Unit Cost (EGP) | Datasheet |
+|-----------|-------------|-----|-----------------|-----------|
+| STM32 dev board | NUCLEO-L432KC (STM32L432KCU6) | 1 | 1,250 | [Datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
+| Ammonia / VOC gas sensor | MQ-135 | 1 | 90 | [Datasheet](https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf) |
+| Ethanol gas sensor | MQ-3 | 1 | 80 | [Datasheet](https://www.sparkfun.com/datasheets/Sensors/MQ-3.pdf) |
+| Temp + humidity sensor | DHT22 / AM2302 (3-pin) | 1 | 260 | [Datasheet](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf) |
+| 16×2 LCD + I²C backpack | HD44780 + PCF8574 | 1 | 150 | [LCD](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf), [PCF8574](https://www.ti.com/lit/ds/symlink/pcf8574.pdf) |
+| Push button | 12×12 mm tactile switch | 1 | 5 | — |
+| 18650 Li-ion cell | 18650 (3.7 V, ~2600 mAh) | 2 | 200 | — |
+| Buck converter | Mini-360 (step-down, 4.75–23 V in, 1–17 V out) | 1 | 35 | — |
+| Breadboard + jumper wires | — | — | 80 | — |
+| **Total** | | | **2,150 EGP** | |
 
 ## 3.4 Power Budget
 
