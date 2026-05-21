@@ -38,7 +38,7 @@ All of this runs on a single ESP32-CAM, streaming wirelessly over WiFi using HTT
 
 ## 2.1 High-Level Block Diagram
 
-![System Block Diagram](https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/block_diagram.png)
+![System Block Diagram](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/block_diagram.png)
 
 ## Subsystem Breakdown
 
@@ -59,11 +59,11 @@ On the output side, the ESP32-CAM drives the DFPlayer Mini over UART to initiate
 | Component | Photo | Role | Interface |
 |-----------|-------|------|-----------|
 | ESP32-CAM (AI-Thinker) | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/ESP32-CAM.png" width="100"> | Central MCU, video streaming, WiFi | ADC, GPIO, UART, WiFi |
-| MAX9814 | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/MAX9814.png" width="100"> | Microphone with auto gain control | Analog out to ADC |
-| LM35 | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/LM35.png" width="100"> | Temperature sensing | Analog out to ADC |
-| HC-SR501 | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/HC-SR501.png" width="100"> | PIR motion detection | Digital GPIO |
-| DFPlayer Mini (MP3-TF-16P) | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/MP3.png" width="100"> | MP3 lullaby playback | UART |
-| 4Ω 3W Speaker | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/Speaker.png" width="100"> | Audio output for lullabies | Direct to DFPlayer Mini |
+| MAX9814 | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/MAX9814.png" width="100"> | Microphone with auto gain control | Analog out to ADC |
+| LM35 | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/LM35.png" width="100"> | Temperature sensing | Analog out to ADC |
+| HC-SR501 | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/HC-SR501.png" width="100"> | PIR motion detection | Digital GPIO |
+| DFPlayer Mini (MP3-TF-16P) | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/MP3.png" width="100"> | MP3 lullaby playback | UART |
+| 4Ω 3W Speaker | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/Speaker.png" width="100"> | Audio output for lullabies | Direct to DFPlayer Mini |
 
 ## Schematics & Wiring
 
@@ -102,7 +102,7 @@ The firmware runs on the ESP32-CAM using the Arduino framework via PlatformIO. T
 
 ## 4.3 Flowcharts & State Machines
 
-![Software Diagram](https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/software_diagram.png)
+![Software Diagram](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/software_diagram.png)
 
 **Sensor fusion logic:**
 
