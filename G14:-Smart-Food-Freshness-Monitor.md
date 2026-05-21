@@ -42,7 +42,7 @@ plugged into anything.
 
 ## Project Objectives & Scope
 
-### Minimum Viable Product (MVP) — *delivered*
+### Minimum Viable Product (MVP) *delivered*
 
 - Read ammonia and VOC levels continuously using **MQ-135**
 - Read ethanol and fermentation gases using **MQ-3**
@@ -55,9 +55,9 @@ plugged into anything.
 - Self-calibrate in clean air and snap the score to 100 when sensors are
   near baseline
 - Power the system from an 18650 lithium cell via a TP4056 charge module
-  and MT3608 boost converter (5 V) — no external adapter required
+  and MT3608 boost converter (5 V) 
 
-### Stretch Goals — *future work*
+### Stretch Goals *future work*
 
 - Wireless alerting to push a notification when a food drops to
   WARN/SPOIL while the user is away
@@ -116,7 +116,7 @@ The weighted freshness score is computed as:
 
 > **Sources:** TVB-N thresholds from Chinese National Standard GB 2707 and
 > Bekhit et al. (Meat Science, 2021); meat headspace NH₃ from Nastiti et al.
-> (Food Research, 2023) — 42 ppm NH₃ at chicken spoilage; TVOC fuzzy
+> (Food Research, 2023) 42 ppm NH₃ at chicken spoilage; TVOC fuzzy
 > boundaries from E-Sniffer (IIETA, 2025); milk VOC rejection data from MDPI
 > Beverages (2023); bread mold thresholds from Puratos Group and PMC7824337;
 > fruit ethanol from *Postharvest Biology and Technology* (ethanol vapor
@@ -169,10 +169,10 @@ run at a fixed 5-second cadence without blocking the UI.
 |-----------------------|------------------|
 | **STM32L432KC** (Nucleo-32) | Ultra-low-power Cortex-M4, plenty of ADC channels, FreeRTOS-capable, ST-LINK on-board, breadboard-friendly form factor |
 | **MQ-135** | Wide ammonia / NH₃ / VOC response; cheap; analog output trivially read on ADC; well-documented |
-| **MQ-3**   | Specifically tuned for ethanol — the dominant spoilage gas in fruit, bread, and dairy |
+| **MQ-3**   | Specifically tuned for ethanol the dominant spoilage gas in fruit, bread, and dairy |
 | **DHT22 (3-pin module)** | Combined T + RH in one device, ±0.5 °C / ±2 % RH accuracy, single-wire interface; 3-pin breakout includes the on-board pull-up so no discrete resistor is needed |
 | **PCF8574 LCD backpack** | Only 2 GPIOs (I²C) instead of 7 parallel lines |
-| **TP4056 + MT3608 + 18650** | Self-contained Li-ion charge + boost — runs untethered, rechargeable over USB-C |
+| **TP4056 + MT3608 + 18650** | Self-contained Li-ion charge + boost  runs untethered, rechargeable over USB-C |
 
 ## 3.2 Schematics & Wiring
 
@@ -185,7 +185,7 @@ run at a fixed 5-second cadence without blocking the UI.
 | PA0     | EXTI0 input        | Push button (other side GND, internal pull-up) |
 | PA1     | ADC1 IN6           | MQ-135 analog output (AO)   |
 | PA4     | ADC1 IN9           | MQ-3 analog output (AO)     |
-| PA5     | GPIO open-drain    | DHT22 DATA (3-pin module — pull-up on board) |
+| PA5     | GPIO open-drain    | DHT22 DATA (3-pin module pull-up on board) |
 | PB6     | I²C1 SCL           | PCF8574 SCL                 |
 | PB7     | I²C1 SDA           | PCF8574 SDA                 |
 | PB3     | GPIO output        | LD3 status LED              |
@@ -206,7 +206,7 @@ run at a fixed 5-second cadence without blocking the UI.
 | 7 | 18650 Li-ion cell          | 2   | 3.7 V, ~2600 mAh                     | 200                |
 | 8 | TP4056 charge module       | 1   | USB-C input                          | 30                 |
 | 9 | MT3608 boost converter     | 1   | Adjustable, set to 5 V               | 25                 |
-| 10| Breadboard + jumpers       | —   | Prototyping                          | 80                 |
+| 10| Breadboard + jumpers       |  -  | Prototyping                          | 80                 |
 |   | **Total**                  |     |                                      | **≈ 2 370  EGP**    |
 
 ## 3.4 Power Budget
@@ -244,7 +244,7 @@ four tasks declared in `Core/Src/main.c` and bodies in the same file:
 
 Shared state (`adc_buffer[]`, `lastScore`, `currentFoodMode`) is plain global
 memory protected by the fact that producers and consumers write/read
-independent fields — no mutex is required for the current cadence.
+independent fields no mutex is required for the current cadence.
 
 ## 4.2 Flowcharts & State Machines
 
@@ -320,7 +320,7 @@ score        = 100 - weighted_sum / sum(w_*)
 
 Because the sigmoid never returns exactly 0, in still clean air the score
 would idle around 97–98 %. We **snap the score to 100** when both raw ADC
-readings are within +10 counts of the calibrated clean-air baselines —
+readings are within +10 counts of the calibrated clean-air baselines
 restoring a clean “100 %” read for the user.
 
 ### 4.3.4 PPM display estimate
@@ -331,8 +331,8 @@ sensor's documented full-scale range:
 - MQ-135: 0–400 counts ↦ 0–200 ppm NH₃/VOC
 - MQ-3: 0–4095 counts ↦ 0–400 ppm ethanol
 
-This is a coarse estimate — true PPM requires a logarithmic Rs/R0 mapping
-per the Hanwei datasheet — but it is sufficient for relative monitoring.
+This is a coarse estimate true PPM requires a logarithmic Rs/R0 mapping
+per the Hanwei datasheet but it is sufficient for relative monitoring.
 
 ## 4.4 Development Environment
 
@@ -366,17 +366,17 @@ End-to-end behaviour was validated using known stimuli inside the enclosure:
 | Clean room air        | any   | score = 100, FRESH         | ✅      |
 | Hand sanitizer (ethanol-rich) | BREAD | score → SPOIL within 30 s  | ✅      |
 | Hand sanitizer        | MEAT  | score remains FRESH        | ✅ (validates that MEAT correctly down-weights ethanol) |
-| Spoiled dill (real sample) | FRUIT| score → SPOIL              | ✅ — see demo video |
+| Spoiled dill (real sample) | FRUIT| score → SPOIL              | ✅ see demo video |
 
 
 ## 5.3 Challenges & Solutions
 
-- **MQ sensor warm-up** — both MQ-135 and MQ-3 produce varying
+- **MQ sensor warm-up** both MQ-135 and MQ-3 produce varying
   readings for ~30 seconds after power-on as the internal heater stabilises.
   *Solution:* `SensorReadTask` blocks for 33 s before its first scoring
   iteration, and the LCD displays a clear `Initializing…` banner until
   then.
-- **Button bounce caused phantom mode changes** — a single tap could cycle
+- **Button bounce caused phantom mode changes** a single tap could cycle
   through two or three modes.
   *Solution:* the EXTI0 ISR immediately disables itself, notifies the
   `ButtonTask`, which waits 50 ms, samples the pin, waits for release, then
@@ -419,7 +419,7 @@ End-to-end behaviour was validated using known stimuli inside the enclosure:
 ## 6.2 Video Demonstration
 
 - [Changing food modes demo](https://github.com/user-attachments/assets/2d888a54-9fe3-4e32-b70f-12c1d8b9b7e7)
-- [Spoiled dill — score drops to SPOIL](https://github.com/user-attachments/assets/ac265d47-4b94-411a-9478-dec1e55d7a4c)
+- [Spoiled dill score drops to SPOIL](https://github.com/user-attachments/assets/ac265d47-4b94-411a-9478-dec1e55d7a4c)
 
 ## 6.3 Performance Metrics
 
