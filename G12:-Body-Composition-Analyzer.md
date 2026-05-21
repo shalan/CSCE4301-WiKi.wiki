@@ -47,7 +47,13 @@ To initiate the process, the user will enter the required information into the l
 <img width="689" height="788" alt="Block Diagram" src="https://github.com/user-attachments/assets/65f2eb58-5df9-477a-ad89-27b891507899" />
 
 ## Subsystem Breakdown: 
-A brief text description of how the major modules (e.g., motor control, user interface, wireless communication) interact.
+
+|Subsystem|Connection Protocol|Description|
+|---|---|---|
+|Ultrasonic Sensor| GPIO: TRIG, ECHO |Height measurment module, that measures height by emmiting a high frequency sound, recieving it's echo, and using the intermediate time to determine distance travelled|
+|Load Cell| Bit Banging |Measures weight of user|
+|Body Impedence Circuit| GPIO: Goertzel's DFT |Measures the bodily impedence by using the MCUs built in ADC and DAC. A low current signal is sent into the body, and the echo measured, filtered and transformed, then used to calculate bodily impedence.|
+|Mobile App| Bluetooth| Acts as the user interface for the system. Users enter their Age and Sex, sends a _start_ signal to the MCU (begins measurments), recieves progress/status feedback for a progress bar loading screen, then recieves measurments and metrics, and displays them to the user. |
 
 
 # 3. Hardware Design
