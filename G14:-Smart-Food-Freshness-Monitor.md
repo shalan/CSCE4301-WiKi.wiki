@@ -11,27 +11,38 @@
 
 # 1. The Proposal
 
-Food waste is a growing problem in Egyptian households, made worse by rising
-food prices and frequent power cuts that raise refrigerator temperatures
-without the owner noticing. The average family discards food simply because
-they had no way of knowing it was spoiling by the time a human detects the
-smell, the food is already gone.
+## Abstract / Elevator Pitch
 
-The **Smart Food Freshness Monitor** is an embedded system that detects food
-spoilage **before** it becomes visible or smellable. It continuously monitors
-the gases that spoiling food releases ammonia, ethanol, and volatile
-organic compounds alongside temperature and humidity, and computes a live
-freshness score from 0 to 100. When the score drops below a critical
-threshold, the system immediately alerts the user through a 16×2 LCD that
-shows the live score and freshness label.
+The **Smart Food Freshness Monitor** is a self-contained embedded device that
+detects food spoilage *before* it becomes visible or smellable. Placed inside
+or next to any food storage container, it continuously sniffs the gases that
+spoiling food releases — ammonia and volatile organic compounds (MQ-135) and
+ethanol (MQ-3) — alongside temperature and humidity (DHT22), and fuses them
+into a single live freshness score from 0 to 100 shown on a 16×2 LCD.
 
-The system runs on an **STM32L432KC** microcontroller (NUCLEO-L432KC
-development board), powered by an onboard 18650 lithium battery circuit, and
-is designed to be placed inside or next to any food storage container.
+We built it because food waste is a growing problem in Egyptian households,
+made worse by rising food prices and frequent power cuts that quietly raise
+refrigerator temperatures without the owner noticing. The core problem is one
+of *timing*: families discard food only after it visibly or smellably spoils,
+by which point it is already wasted — there was no affordable way to know that
+food was *going* bad while it could still be used or frozen.
 
-**Proposal Slides:** [View on Canva](https://www.canva.com/design/DAHG3Of8Qoo/uljURaxH-Jk8hjjwKH2Ybg/edit)
+The monitor closes that gap. The user selects the food type (meat, bread,
+fruit, or dairy) with a push button, which loads a literature-grounded
+gas-weight profile so the score reflects the spoilage chemistry of that
+specific food, and the system flags FRESH / WARN / SPOIL in real time. It
+runs on an STM32L432KC (NUCLEO-L432KC) with FreeRTOS and is powered by an
+onboard 18650 lithium battery circuit, so it needs no external adapter and
+can sit untethered wherever food is stored.
+
+**Presentation Slides:**
+- Proposal: [View on Canva](https://canva.link/37slgwo965ofa90)
+- First Milestone: _placeholder_
+- Final: [View on Canva](https://canva.link/37slgwo965ofa90)
 
 ## Project Objectives & Scope
+
+### Minimum Viable Product (MVP) — *delivered*
 
 - Read ammonia and VOC levels continuously using **MQ-135**
 - Read ethanol and fermentation gases using **MQ-3**
@@ -44,7 +55,19 @@ is designed to be placed inside or next to any food storage container.
 - Self-calibrate in clean air and snap the score to 100 when sensors are
   near baseline
 - Power the system from an 18650 lithium cell via a TP4056 charge module
-  and MT3608 boost converter (5 V), no external adapter required
+  and MT3608 boost converter (5 V) — no external adapter required
+
+### Stretch Goals — *future work*
+
+- Wireless alerting (Wi-Fi/BLE) to push a notification when a food drops to
+  WARN/SPOIL while the user is away
+- On-device data logging and a companion app to chart freshness trends over
+  time
+- Per-sensor Rs/R₀ calibration against reference gases for true (lab-grade)
+  PPM readings instead of relative estimates
+- Drift/aging compensation and periodic auto-recalibration
+- Expanded food library beyond the four base profiles (e.g. fish, cooked
+  leftovers, vegetables)
 
 ## Food Type Threshold Reference Table
 
