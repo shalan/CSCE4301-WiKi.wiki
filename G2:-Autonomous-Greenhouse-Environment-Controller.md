@@ -44,7 +44,7 @@ The system is also designed to be genuinely useful beyond a single plant type. B
 
 **Light subsystem** continuously reads light intensity from a TEMT6000 phototransistor via ADC. When light falls below the configured threshold, it drives a TIP122 transistor via TIM1 PWM to power an LED grow light strip, with brightness inversely proportional to current light level. When sufficient light is detected the strip is dimmed to zero.
 
-**Climate subsystem** reads temperature and humidity from a DHT22 sensor over a GPIO pin, timed using TIM2 at 1µs resolution. Based on humidity readings it drives a ventilation fan via TIM1 PWM Channel 3 at three discrete speeds (off, 50%, and full) according to configurable humidity thresholds.
+**Climate subsystem** reads temperature and humidity from a DHT22 sensor over a GPIO pin, timed using TIM2 at 1µs resolution. Based on humidity readings it drives a ventilation fan via TIM1 PWM Channel 3 at three discrete speeds (off, 50%, and full) according to configurable humidity thresholds. And based on the temperature thresholds it activates and disables the peltier to cool the greenhouse.
 
 **Display and input layer** runs in the defaultTask and owns the LCD exclusively. It renders one of four screens corresponding to each subsystem watering, light, climate, or settings and refreshing every 500ms from the shared sensor globals. Screen navigation is handled by both a physical keypad (scanned every 50ms) and a UART serial interface (used mainly for debugging), allowing the user to cycle between views and enter a settings menu where all thresholds can be adjusted at runtime without reflashing. Settings changes take effect immediately since all subsystem tasks read thresholds from shared volatile globals.
 
