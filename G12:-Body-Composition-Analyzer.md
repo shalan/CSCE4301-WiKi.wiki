@@ -65,24 +65,38 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 <img width="1500" height="600" alt="Circuit diagram" src="https://github.com/user-attachments/assets/a7804642-6929-404c-8099-4d22845f0894" />
 
 ## Bill of Materials (BOM)
+| Component                 |                          Part Number / Model | Quantity | Estimated Cost (2026) | Local Store Link                                                                                                                   | Datasheet                                                                                                                                               |
+| ------------------------- | -------------------------------------------: | -------: | --------------------: | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESP32 Development Board   |      ESP32 30-pin WiFi + Bluetooth Dev Board |        1 |               260 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/esp-32)                                                      | [ESP32-WROOM-32 Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf)                                 |
+| Operational Amplifier     | LM358P (Original) Dual Operational Amplifier |        1 |                10 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/lm358-original-lm358p-original-5922)                                             | [LM358P Datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf)                                                                                         |
+| Load Cell                 |                 100kg Strain Gauge Load Cell |        1 |               750 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-load-cell-100kg-load-cell-100kg-weight-sensor-strain-gauge-7305)             | [100kg Load Cell Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/loadcell.pdf)                                                         |
+| HX711 Load Cell ADC       |                      HX711 24-bit ADC Module |        1 |                75 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-hx711-adc-hx711-weight-scale-analog-to-digital-converter-adc-24-bit-7087)    | [HX711 Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf)                                                              |
+| Instrumentation Amplifier |                                      AD620AN |        1 |               160 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ad620an-low-power-instrumentation-amplifier)                 | [AD620AN Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ad620.pdf)                                                      |
+| Ultrasonic Sensor         |             HC-SR04 Ultrasonic Sensor Module |        1 |                55 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ultrasonic-sensor-module)                                    | [HC-SR04 Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)                                                                   |
+| ECG Electrodes            |            Ag/AgCl Disposable ECG Electrodes |        3 |          30 EGP total | [Future Electronics Egypt](https://store.fut-electronics.com/products/ecg-electrode)                                               |                                                                 |
+| Breadboard                |                           840-pin Breadboard |        1 |                35 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/bb01-bread-board-bb-01-breadboard-830-tie-point-6143)                            |                                                                                |
+| Resistors                 |                       Carbon Resistance 1/4W |  Several |                10 EGP | [Future Electronics Egypt](https://www.ram-e-shop.com/shop/carbon-resistance-1-4w-price-per-4-resistors-9506?category=75#attr=301) | [Generic Carbon Film Resistor Datasheet](https://www.yageo.com/upload/media/product/app/datasheet/lr_series_51.pdf)                                     |
+| Capacitors                |        100nF Ceramic/electrolytic capacitors |        2 |                 1 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/c-pf-104-ceramic-capacitor-pf104-100nf-25v-6240)                                 | [100nF Ceramic Capacitor Datasheet](https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_commercial_general_en.pdf) |
 
-| Component | Part Number / Model | Quantity | Estimated Cost (2026) | Local Store Link |
-|---|---:|---:|---:|---|
-| ESP32 Development Board | ESP32 30-pin WiFi + Bluetooth Dev Board | 1 | 260 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/esp-32) |
-| Operational Amplifier | LM358P (Original) Dual Operational Amplifier | 1 | 10 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/lm358-original-lm358p-original-5922) |
-| Load Cell | 100kg Strain Gauge Load Cell | 1 | 750 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-load-cell-100kg-load-cell-100kg-weight-sensor-strain-gauge-7305) |
-| HX711 Load Cell ADC | HX711 24-bit ADC Module | 1 | 75 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/kit-hx711-adc-hx711-weight-scale-analog-to-digital-converter-adc-24-bit-7087) |
-| Instrumentation Amplifier | AD620AN | 1 | 160 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ad620an-low-power-instrumentation-amplifier) |
-| Ultrasonic Sensor | HC-SR04 Ultrasonic Sensor Module | 1 | 55 EGP | [Future Electronics Egypt](https://store.fut-electronics.com/products/ultrasonic-sensor-module) |
-| ECG Electrodes | Ag/AgCl Disposable ECG Electrodes | 3 | 30 EGP total | [Future Electronics Egypt](https://store.fut-electronics.com/products/ecg-electrode) |
-| Breadboard | 840-pin Breadboard | 1 | 35 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/bb01-bread-board-bb-01-breadboard-830-tie-point-6143) |
-| Resistors | Carbon Resistance 1/4W | Several | 10 EGP | [Future Electronics Egypt](https://www.ram-e-shop.com/shop/carbon-resistance-1-4w-price-per-4-resistors-9506?category=75#attr=301) |
-| Capacitors | 100nF Ceramic/electrolytic capacitors | 2 | 1 EGP | [RAM Electronics](https://www.ram-e-shop.com/shop/c-pf-104-ceramic-capacitor-pf104-100nf-25v-6240) |
 
-Estimated Total = 2,000 EGP
+Estimated Total ≃ **2,000 EGP**
 
 ## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+
+Peak Current required per part:
+| Part | Est. Peak Current Drawn (mA) |
+|-|-|
+ESP32 Dev Board | 240 
+LM358P| 1.5
+100kg Load Cell| 3
+HX711| 1.5
+AD620AN| 1.3
+HC-SR04| 15
+Total| 262.3
+
+Considering possible fluctuations, it would be sensible to round up to 300mA.
+
+At an input of 5v, this would require **1.5 Watts of instantaneous power**.
 
 # 4. Software Implementation
 
