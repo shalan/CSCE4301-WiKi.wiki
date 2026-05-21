@@ -20,10 +20,10 @@ gas sensors (an MQ-135 for ammonia and general VOCs, and an MQ-3 for ethanol),
 plus a DHT22 for temperature and humidity, and turns all of that into one
 freshness score from 0 to 100 on a small LCD screen.
 
-The reason we picked this problem is that a lot of food gets thrown out at
-home for no good reason. With food prices going up and power cuts that warm up
-the fridge without anyone noticing, people end up tossing things only once
-they already look or smell bad. By then it's too late. We wanted a cheap way
+We built it because food waste is a growing problem in Egyptian households,
+made worse by rising food prices and frequent power cuts that quietly raise
+refrigerator temperatures without the owner noticing. People end up tossing things only once
+they already look or smell bad. By then it's too late. We wanted a way
 to catch food while it's still on the way down, so it can be used or frozen in
 time.
 
@@ -59,13 +59,12 @@ plugged into anything.
 
 ### Stretch Goals — *future work*
 
-- Wireless alerting (Wi-Fi/BLE) to push a notification when a food drops to
+- Wireless alerting to push a notification when a food drops to
   WARN/SPOIL while the user is away
 - On-device data logging and a companion app to chart freshness trends over
   time
-- Per-sensor Rs/R₀ calibration against reference gases for true (lab-grade)
+- Per-sensor  calibration against reference gases for true (lab-grade)
   PPM readings instead of relative estimates
-- Drift/aging compensation and periodic auto-recalibration
 - Expanded food library beyond the four base profiles (e.g. fish, cooked
   leftovers, vegetables)
 
