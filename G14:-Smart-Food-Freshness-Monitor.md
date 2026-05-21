@@ -136,28 +136,28 @@ The weighted freshness score is computed as:
 The system is partitioned into four cooperating subsystems, all coordinated
 through FreeRTOS tasks and shared global state on the STM32L432KC:
 
-1. **Sensing subsystem** MQ-135 and MQ-3 analog outputs are sampled by
+1. **Sensing subsystem**: MQ-135 and MQ-3 analog outputs are sampled by
    ADC1 in DMA circular-buffer mode so that fresh raw counts are always
    available without CPU polling. The DHT22 is read with a bit-banged
    1-Wire driver on PA5 every cycle.
-2. **Scoring subsystem** `Food_Score.c` converts raw ADC counts to a
+2. **Scoring subsystem**: `Food_Score.c` converts raw ADC counts to a
    per-sensor spoilage percentage using a logistic (sigmoid) curve centred
    between the fresh and borderline thresholds for the currently selected
    food. Temperature and humidity contribute linearly. A weighted sum
    produces the 0–100 freshness score.
 3. **User-interface subsystem** A 16×2 LCD on a PCF8574 I²C backpack
    shows the food mode, status label, score percentage, live PPM estimates,
-   and temperature/humidity. A momentary push button on PA0  cycles
-   through the four food profiles with interrupt-driven debounce.
+   and temperature. A push button on PA0  cycles
+   through the four food profiles with debouncing.
 4. **Power subsystem** an 18650 Li-ion cell feeds a TP4056 charge
    controller; the cell output is boosted to 5 V by an MT3608 and supplied
    to the Nucleo board's VIN pin. The 3.3 V LDO on the Nucleo powers the
    sensors and LCD logic.
 
 The four subsystems are decoupled through shared global variables
-(`adc_buffer[]`, `lastScore`, `currentFoodMode`) and FreeRTOS task
-notifications, which keeps each task's code simple and lets the scoring loop
-run at a fixed 5-second cadence without blocking the UI.
+(`adc_buffer[]`, `lastScore`, `currentFoodMode`) and the FreeRTOS task
+notifications, which keep each task's code simple and let the scoring loop
+run at a fixed 5-second cycle without blocking the UI.
 
 ---
 
