@@ -157,7 +157,7 @@ through FreeRTOS tasks and shared global state on the STM32L432KC:
 The four subsystems are decoupled through shared global variables
 (`adc_buffer[]`, `lastScore`, `currentFoodMode`) and the FreeRTOS task
 notifications, which keep each task's code simple and let the scoring loop
-run at a fixed 5-second cycle without blocking the UI.
+run at a fixed 5-second cycle without blocking the LCD Display.
 
 ---
 
