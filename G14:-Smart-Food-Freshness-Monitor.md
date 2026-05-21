@@ -74,17 +74,17 @@ Each requirement below is testable and is traced to the evidence in
 [§6.3 Performance Metrics](#63-performance-metrics) and the testing tables
 in [§5](#5-testing-validation--debugging).
 
-| ID    | Requirement | Verified by |
-|-------|-------------|-------------|
-| FR-1  | The system shall continuously sample MQ-135 (NH₃/VOC) and MQ-3 (ethanol) without blocking the UI | [§5.1] (ADC DMA test) |
-| FR-2  | The system shall read temperature and humidity from the DHT22 | §5.1 `dht22` test |
-| FR-3  | The user shall be able to select one of four food types (meat, bread, fruit, dairy) via a push button | §5.1 Button ISR test |
-| FR-4  | Selecting a food type shall load that food's gas-weight profile | §5.2 MEAT-vs-BREAD test |
-| FR-5  | The system shall compute a 0–100 freshness score and refresh it at least every 10 s | §6.3 (5 s measured) |
-| FR-6  | The LCD shall display the active food mode, freshness label, score %, and sensor readings | §5.1 `lcd_i2c` test |
-| FR-7  | The score shall classify freshness into FRESH / WARN / SPOIL bands | §4.2 freshness state machine, §5.2 |
-| FR-8  | In clean air the system shall report a score of 100 (FRESH) | §5.2 clean-air test |
-| FR-9  | The system shall run untethered on its onboard 18650 battery circuit | §3.4 power budget |
+| ID    | Requirement |
+|-------|-------------|
+| FR-1  | The system shall continuously sample MQ-135 (NH₃/VOC) and MQ-3 (ethanol) without blocking the UI |
+| FR-2  | The system shall read temperature and humidity from the DHT22 |
+| FR-3  | The user shall be able to select one of four food types (meat, bread, fruit, dairy) via a push button | 
+| FR-4  | Selecting a food type shall load that food's gas-weight profile |
+| FR-5  | The system shall compute a 0–100 freshness score and refresh it at least every 10 s | 
+| FR-6  | The LCD shall display the active food mode, freshness label, score %, and sensor readings | 
+| FR-7  | The score shall classify freshness into FRESH / WARN / SPOIL bands | 
+| FR-8  | In clean air the system shall report a score of 100 (FRESH) |
+| FR-9  | The system shall run on its  18650 battery circuit |
 
 ## Food Type Threshold Reference Table
 
