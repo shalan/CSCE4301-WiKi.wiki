@@ -74,10 +74,14 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | Component | Part Number | Quantity | Cost (EGP) | Datasheet |
 | :-- | :-- | :--: | :--: | :-- |
 | Microcontroller | STM32L432KC (Nucleo-32) | 1 | 750 | [Datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
-| LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
+| Soil Moisture Sensor | FC-28 | 1 | x | x |
 | Light Sensor | TEMT6000 | 1 | x | x |
-| Peltier | x | 2 | 84 | x |
 | Temperature & Humidity Sensor | DHT 22 | 1 | x | x |
+| Water Level Sensor | HW-038 | 1 | x | x 
+| Peltier | x | 1 | x | x |
+| Water Pump | - | 1 | x | - |
+| Matrix Keypad | PmodKYPD | 1 | x | x |
+| LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
 | **Total** |  |  | **x EGP** |  |
 
 ## Power Budget: 
