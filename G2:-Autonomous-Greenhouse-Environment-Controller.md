@@ -117,8 +117,9 @@ PWM is used to have different the led strip glow with different light intensitie
 
 ## 4.4 Development Environment: 
 - STM32CubeMX was used for peripheral and pin configuration. Used to configure ADC, I2C, UART, TIM1, TIM2, GPIO, and FreeRTOS middleware with auto-generated HAL initialisation code.
-
-- 
+- FreeRTOS was used to accommodate for our real time requirements and provided task scheduling, queues, mutexes, semaphores, and software timers.
+- Keil MDK was used to build and compile our code and to debug.
+- GitHub was used for version control and to host our wiki page.
 
 # 5. Testing, Validation & Debugging
 
