@@ -207,7 +207,7 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 | 16×2 LCD + I²C backpack | HD44780 + PCF8574 | 1 | 150 | [LCD](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf), [PCF8574](https://www.ti.com/lit/ds/symlink/pcf8574.pdf) |
 | Push button | 12×12 mm tactile switch | 1 | 5 | — |
 | 18650 Li-ion cell | 18650 (3.7 V, ~2600 mAh) | 2 | 200 | — |
-| Buck converter | Mini-360 (step-down, 4.75–23 V in, 1–17 V out) | 1 | 35 | — |
+| Buck converter | Mini-360 (step-down) | 1 | 35 | — |
 | Breadboard + jumper wires | — | — | 80 | — |
 | **Total** | | | **2,150 EGP** | |
 
