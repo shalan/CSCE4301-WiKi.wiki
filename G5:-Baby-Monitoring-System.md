@@ -58,7 +58,7 @@ On the output side, the ESP32-CAM drives the DFPlayer Mini over UART to initiate
 
 | Component | Photo | Role | Interface |
 |-----------|-------|------|-----------|
-| ESP32-CAM (AI-Thinker) | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/ESP32-CAM.png" width="100"> | Central MCU, video streaming, WiFi | ADC, GPIO, UART, WiFi |
+| ESP32-CAM (AI-Thinker) | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/ESP32-CAM.png" width="100"> | Central MCU, video streaming, WiFi | ADC, GPIO, UART, WiFi |
 | MAX9814 | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/MAX9814.png" width="100"> | Microphone with auto gain control | Analog out to ADC |
 | LM35 | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/LM35.png" width="100"> | Temperature sensing | Analog out to ADC |
 | HC-SR501 | <img src="https://raw.githubusercontent.com/mazinbersy/Baby-Monitoring-System/main/images/HC-SR501.png" width="100"> | PIR motion detection | Digital GPIO |
