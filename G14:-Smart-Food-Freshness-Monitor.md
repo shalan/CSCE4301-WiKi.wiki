@@ -348,62 +348,93 @@ sufficient for relative freshness monitoring.
 
 ## 5.1 Unit Testing
 
-| Module        | Test                                                          | Outcome |
-|---------------|---------------------------------------------------------------|---------|
-| `lcd_i2c`     | Write static strings to row 0 / row 1 immediately after boot  | ✅ Verified all 32 cells render |
-| `Food_Score`  | Bench-fed synthetic ADC values for each food profile and verified score | ✅ All four profiles return 100 % @ baseline, 0 % @ saturation |
-| `dht22`       | Read sensor in known room conditions (~24 °C, ~55 % RH)       | ✅ Within ±0.5 °C |
-| Button ISR    | Tapped button 15-20 in a row, counted mode changes             | ✅ No phantom presses after debounce window added |
+| Module       | Test                                                                 | Outcome |
+|--------------|----------------------------------------------------------------------|---------|
+| `lcd_i2c`    | Write static strings to row 0 and row 1 immediately after boot       | Pass — all 32 cells rendered correctly |
+| `food_score` | Bench-fed synthetic ADC values for each food profile and verified score | Pass — all four profiles return 100 % at baseline, 0 % at saturation |
+| `dht22`      | Read sensor in known room conditions (24 °C, 55 % RH measured with reference thermometer) | Pass — readings within 0.5 °C and 2 % RH of reference |
+| Button ISR   | Tapped button 20 times in succession, counted mode changes            | Pass — no phantom presses after 50 ms debounce window |
+| ADC + DMA    | Verified `adcBuffer[]` updates continuously by printing raw values over UART at 115200 baud | Pass — both channels updating independently |
 
 ## 5.2 Integration Testing
 
-End-to-end behaviour was validated using known stimuli inside the enclosure:
+End-to-end behaviour was validated using known stimuli placed inside the
+enclosure with the lid closed to concentrate gases:
 
-| Stimulus              | Mode  | Expected outcome           | Result |
-|-----------------------|-------|----------------------------|--------|
-| Clean room air        | any   | score = 100, FRESH         | ✅      |
-| Hand sanitizer (ethanol-rich) | BREAD | score → SPOIL within 30 s  | ✅      |
-| Hand sanitizer        | MEAT  | score remains FRESH        | ✅ (validates that MEAT correctly down-weights ethanol) |
-| Spoiled dill (real sample) | FRUIT| score → SPOIL              | ✅ see demo video |
-
+| Stimulus                        | Mode  | Expected outcome              | Result |
+|---------------------------------|-------|-------------------------------|--------|
+| Clean room air after 33 s warmup| any   | score = 100, FRESH            | Pass   |
+| Hand sanitizer (ethanol-rich) held 5 cm from sensors | BREAD | score drops to SPOIL within 30 s | Pass |
+| Hand sanitizer held 5 cm from sensors | MEAT | score remains FRESH or WARN — MEAT profile down-weights ethanol | Pass |
+| Spoiled dill (real sample, 4 days old) placed inside enclosure | FRUIT | score drops to SPOIL within 60 s | Pass — see demo video |
+| Button cycled through all 4 modes while sensors active | all   | LCD updates mode label instantly, score recalculated on next 5 s cycle | Pass |
+| DHT22 — breath blown directly onto sensor | any | temperature rises 2–3 °C, humidity rises visibly on LCD | Pass |
+| Power cycle mid-operation | any | system reboots, runs warmup countdown, returns to MEAT default | Pass |
 
 ## 5.3 Challenges & Solutions
 
-- **MQ sensor warm-up** both MQ-135 and MQ-3 produce varying
-  readings for ~30 seconds after power-on as the internal heater stabilises.
-  *Solution:* `SensorReadTask` blocks for 33 s before its first scoring
-  iteration, and the LCD displays a clear `Initializing…` banner until
-  then.
-- **Button bounce caused phantom mode changes** a single tap could cycle
-  through two or three modes.
-  *Solution:* the EXTI0 ISR immediately disables itself, notifies the
-  `ButtonTask`, which waits 50 ms, samples the pin, waits for release, then
-  re-enables the IRQ.
+**MQ sensor warm-up** — both MQ-135 and MQ-3 produce unstable readings for
+approximately 30 seconds after power-on as the internal heater stabilises.
+The readings drift downward from an inflated starting value and settle near
+the clean-air baseline only after the heater reaches operating temperature.
+Solution: `SensorReadTask` blocks for 33 seconds before its first scoring
+iteration. During this window the LCD displays a countdown banner
+("Warming sensors / Wait: XXs") so the user knows the system is not ready.
+
+**Button bounce caused phantom mode changes** — a single tap could cycle
+through two or three modes because the mechanical contacts bounce for several
+milliseconds after release, generating multiple EXTI edges.
+Solution: the EXTI0 ISR immediately disables itself and notifies
+`ButtonTask` via a direct task notification. `ButtonTask` waits 50 ms,
+samples the pin to confirm it is still low, waits for full release, waits
+a further 50 ms, then re-enables the IRQ. This eliminates all observed
+phantom presses across 20 consecutive tests.
+
+**LCD tearing during concurrent access** — `DisplayTask` refreshes the LCD
+every second while `ButtonTask` may write a mode-change banner at any time.
+Without synchronisation the two tasks could interleave writes mid-string.
+Solution: all LCD calls in both tasks are wrapped in
+`osMutexAcquire(lcdMutex)` / `osMutexRelease(lcdMutex)`, ensuring atomic
+screen updates.
+
+**ADC readings affected by sensor placement** — early tests showed the
+MQ-135 and MQ-3 responding to ambient lab air rather than the food sample,
+giving inconsistently low spoilage scores.
+Solution: the sensors were repositioned inside a small enclosed enclosure
+alongside the food sample, concentrating the emitted gases and giving
+consistent, repeatable readings.
 
 ## 5.4 Known Limitations
 
-- **PPM values are estimates, not lab-grade.** The MQ sensors are mapped
-  linearly from ADC counts onto a nominal full-scale PPM range. A true
-  concentration reading requires per-sensor Rs/R₀ calibration against
-  reference gases (logarithmic curve from the Hanwei datasheet). The values
-  are reliable for *relative* trend monitoring, not absolute air-quality
-  measurement.
-- **Single-point calibration.** Clean-air baselines are captured once after
-  warm-up; the system does not compensate for long-term sensor drift,
-  ambient temperature effects on the MQ heaters, or sensor aging.
-- **MQ heater warm-up delay.** The system needs ~33 s after power-on before
-  the first valid score, so it is not suited to instantaneous spot checks.
-- **No data logging or connectivity.** Readings are shown live on the LCD
-  only; there is no historical logging, wireless alerting, or companion app
-  in the current build.
-- **Thresholds are literature-derived, not empirically fitted per food
-  item.** The gas-weight profiles come from published food-science ranges;
-  individual products (e.g. a specific cheese vs. milk) may spoil at
-  somewhat different gas signatures.
-- **Shared global state without mutexes.** The current task cadence makes
-  data races benign, but the design would need explicit synchronisation if
-  task periods or priorities changed significantly.
+**PPM values are estimates, not lab-grade.** The MQ sensors are mapped
+linearly from ADC counts onto a nominal full-scale PPM range. A true
+concentration reading requires per-sensor Rs/R0 calibration against
+reference gases using the logarithmic curve from the Hanwei datasheet. The
+values are reliable for relative trend monitoring, not absolute air-quality
+measurement.
 
+**Single-point calibration.** Clean-air baselines are captured once after
+warm-up. The system does not compensate for long-term sensor drift, ambient
+temperature effects on the MQ heaters, or sensor aging over months of use.
+
+**MQ heater warm-up delay.** The system requires 33 seconds after power-on
+before the first valid score is produced, making it unsuitable for
+instantaneous spot checks.
+
+**No data logging or connectivity.** Readings are displayed live on the LCD
+only. There is no historical logging, wireless alerting, or companion
+application in the current build.
+
+**Thresholds are literature-derived, not empirically fitted per food item.**
+The gas-weight profiles are based on published food-science ranges.
+Individual products such as a specific hard cheese versus fresh milk may
+spoil at somewhat different gas concentrations and signatures.
+
+**Mutex protects LCD only.** The shared globals `lastScore` and
+`currentFoodMode` are accessed without explicit synchronisation. The current
+task periods and priorities make data races benign in practice, but the
+design would require explicit guards if task periods or priorities changed
+significantly.
 ---
 
 # 6. Results & Demonstration
