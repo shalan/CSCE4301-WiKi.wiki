@@ -210,34 +210,33 @@ to the 5 V the sensors and LCD need.
 
 ### Pinout
 
-| MCU Pin | Function           | Connected to                |
-|---------|--------------------|-----------------------------|
-| PA0     | EXTI0 input        | Push button (other side GND, internal pull-up) |
-| PA1     | ADC1 IN6           | MQ-135 analog output (AO)   |
-| PA4     | ADC1 IN9           | MQ-3 analog output (AO)     |
-| PA5     | GPIO open-drain    | DHT22 DATA (3-pin module pull-up on board) |
-| PB6     | I²C1 SCL           | PCF8574 SCL                 |
-| PB7     | I²C1 SDA           | PCF8574 SDA                 |
-| PB3     | GPIO output        | LD3 status LED              |
-| VIN     | 5 V                | MT3608 boost output         |
-| 3.3 V   | 3.3 V              | DHT22 V+, sensor logic side |
-| GND     | Common ground      | All modules                 |
+| STM32 Pin | Connected To           |
+|-----------|------------------------|
+| PA0       | Push button (to GND)   |
+| PA1       | MQ-135 analog out      |
+| PA4       | MQ-3 analog out        |
+| PA5       | DHT22 data             |
+| PB6       | LCD SCL (I²C)          |
+| PB7       | LCD SDA (I²C)          |
+| VIN       | 5 V from MT3608        |
+| 3V3       | DHT22 + sensor logic   |
+| GND       | Common ground          |
 
 ## 3.3 Bill of Materials (BOM)
 
-| # | Component                  | Qty | Part / Notes                         | Approx. cost (EGP) |
-|---|----------------------------|-----|--------------------------------------|--------------------|
-| 1 | NUCLEO-L432KC dev board    | 1   | STM32L432KCU6, on-board ST-LINK V2-1 | 1250                |
-| 2 | MQ-135 gas sensor module   | 1   | NH₃ / VOC, on-board comparator       | 90                 |
-| 3 | MQ-3 gas sensor module     | 1   | Ethanol, on-board comparator         | 80                 |
-| 4 | DHT22 (AM2302) 3-pin module | 1  | T + RH digital, 1-wire, on-board pull-up | 260             |
-| 5 | 16×2 LCD + I²C backpack    | 1   | HD44780 + PCF8574                    | 150                |
-| 6 | Push button (momentary)    | 1   | Tactile switch                       | 5                  |
-| 7 | 18650 Li-ion cell          | 2   | 3.7 V, ~2600 mAh                     | 200                |
-| 8 | TP4056 charge module       | 1   | USB-C input                          | 30                 |
-| 9 | MT3608 boost converter     | 1   | Adjustable, set to 5 V               | 25                 |
-| 10| Breadboard + jumpers       |  -  | Prototyping                          | 80                 |
-|   | **Total**                  |     |                                      | **≈ 2 370  EGP**    |
+| # | Component | Part Number | Qty | Unit Cost (EGP) | Datasheet |
+|---|-----------|-------------|-----|-----------------|-----------|
+| 1 | STM32 dev board | NUCLEO-L432KC (STM32L432KCU6) | 1 | 1250 | [PDF](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
+| 2 | Ammonia / VOC gas sensor | MQ-135 | 1 | 90 | [PDF](https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf) |
+| 3 | Ethanol gas sensor | MQ-3 | 1 | 80 | [PDF](https://www.sparkfun.com/datasheets/Sensors/MQ-3.pdf) |
+| 4 | Temp + humidity sensor | DHT22 / AM2302 (3-pin) | 1 | 260 | [PDF](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf) |
+| 5 | 16×2 LCD + I²C backpack | HD44780 + PCF8574 | 1 | 150 | [LCD](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) · [PCF8574](https://www.ti.com/lit/ds/symlink/pcf8574.pdf) |
+| 6 | Momentary push button | 6×6 mm tactile switch | 1 | 5 | — |
+| 7 | 18650 Li-ion cell | 18650 (3.7 V, ~2600 mAh) | 2 | 200 | — |
+| 8 | Li-ion charge module | TP4056 (USB-C) | 1 | 30 | [PDF](https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf) |
+| 9 | Boost converter | MT3608 | 1 | 25 | [PDF](https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf) |
+| 10| Breadboard + jumper wires | — | — | 80 | — |
+|   | **Total** | | | **≈ 2,370 EGP** | |
 
 ## 3.4 Power Budget
 
