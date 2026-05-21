@@ -430,11 +430,7 @@ The gas-weight profiles are based on published food-science ranges.
 Individual products such as a specific hard cheese versus fresh milk may
 spoil at somewhat different gas concentrations and signatures.
 
-**Mutex protects LCD only.** The shared globals `lastScore` and
-`currentFoodMode` are accessed without explicit synchronisation. The current
-task periods and priorities make data races benign in practice, but the
-design would require explicit guards if task periods or priorities changed
-significantly.
+
 ---
 
 # 6. Results & Demonstration
