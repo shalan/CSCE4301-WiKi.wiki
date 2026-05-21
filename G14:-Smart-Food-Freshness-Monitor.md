@@ -187,13 +187,13 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 
 | STM32 Pin | Connected To           |
 |-----------|------------------------|
-| PA0       | Push button (to GND)   |
-| PA1       | MQ-135 analog out      |
-| PA4       | MQ-3 analog out        |
-| PA5       | DHT22 data             |
+| PB0       | Push button (to GND)   |
+| PA0       | MQ-135 analog out      |
+| PA1       | MQ-3 analog out        |
+| PA6       | DHT22 data             |
 | PB6       | LCD SCL (I²C)          |
 | PB7       | LCD SDA (I²C)          |
-| VIN       | 5 V from MT3608        |
+| VIN       | 5 V from Mini-360      |
 | 3V3       | DHT22  |
 | GND       | Common ground          |
 
