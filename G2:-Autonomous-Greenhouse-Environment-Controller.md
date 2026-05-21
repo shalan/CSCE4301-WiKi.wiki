@@ -121,15 +121,15 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | Mon, Mar 30, 2026 | Project kick-off | Project handout issued. Team brainstorming begins. | Done |
 | Tue, Apr 14, 2026 | Milestone 1: Team formation | Team formed, roles assigned across hardware, control logic, and UI/comms. | Done |
 | Wed, Apr 15, 2026 | Milestone 2: Proposal presentation | In-class presentation covering problem statement, block diagram, sensor/actuator choices, and FreeRTOS task structure. | Done |
-| Mon, Apr 20, 2026 | Checkpoint A: Wiki/page setup | Wiki page live with approved proposal, block diagram, component list, and functional requirements. | — |
-| Tue, Apr 22, 2026 | Hardware sourcing | SHT31, BH1750, moisture sensor, float switch, SSD1306 OLED, ESP32, and Nucleo all in hand. | — |
-| Thu, Apr 24, 2026 | Dev environment setup | STM32CubeIDE with RTOS configured on Nucleo. ESP32 Bluetooth serial confirmed working with phone. | — |
-| Wed, Apr 29, 2026 | Milestone 3: Progress presentation & demo | Live demo of at least one complete interrupt-driven sensor loop i.e. sensor firing, RTOS task responding, actuator switching correctly. | — |
-| Fri, May 2, 2026 | All sensor interrupts working | All sensors wired to Nucleo. ISRs confirmed firing and posting to RTOS queues correctly. | — |
-| Mon, May 4, 2026 | Actuator control + interlock | Pump, fan, and grow light switching correctly per thresholds. Interlock FSM preventing conflicting states. | — |
-| Wed, May 6, 2026 | Checkpoint B: Integration update | Wiki updated showing which subsystem loops are integrated, any wiring or timing issues found, and plan for final week. | — |
-| Fri, May 8, 2026 | OLED + Bluetooth config | OLED displaying live readings and alerts. Thresholds adjustable from phone over Bluetooth. | — |
-| Mon, May 11, 2026 | Full system integration | All three subsystem loops running together under RTOS. System stable over an extended run with no task starvation or interlock violations. | — |
+| Mon, Apr 20, 2026 | Checkpoint A: Wiki/page setup | Wiki page live with approved proposal, block diagram, component list, and functional requirements. | Done |
+| Tue, Apr 22, 2026 | Hardware sourcing | SHT31, BH1750, moisture sensor, float switch, SSD1306 OLED, ESP32, and Nucleo all in hand. | Done |
+| Thu, Apr 24, 2026 | Dev environment setup | STM32CubeIDE with RTOS configured on Nucleo. ESP32 Bluetooth serial confirmed working with phone. | Done |
+| Wed, Apr 29, 2026 | Milestone 3: Progress presentation & demo | Live demo of at least one complete interrupt-driven sensor loop i.e. sensor firing, RTOS task responding, actuator switching correctly. | Done |
+| Fri, May 2, 2026 | All sensor interrupts working | All sensors wired to Nucleo. ISRs confirmed firing and posting to RTOS queues correctly. | Done |
+| Mon, May 4, 2026 | Actuator control + interlock | Pump, fan, and grow light switching correctly per thresholds. Interlock FSM preventing conflicting states. | Done |
+| Wed, May 6, 2026 | Checkpoint B: Integration update | Wiki updated showing which subsystem loops are integrated, any wiring or timing issues found, and plan for final week. | Done |
+| Fri, May 8, 2026 | OLED + Bluetooth config | OLED displaying live readings and alerts. Thresholds adjustable from phone over Bluetooth. | Done |
+| Mon, May 11, 2026 | Full system integration | All three subsystem loops running together under RTOS. System stable over an extended run with no task starvation or interlock violations. | Done |
 | Wed, May 13, 2026 | Milestone 4: Final demo & presentation | Final in-class presentation and live demo of the complete system. Final code and completed wiki page submitted. | — |
 
 # 8. Appendices & References
