@@ -237,18 +237,18 @@ The Mini-360 is rated for 1.8 A continuous output, well above the 331 mA peak de
 
 The firmware is built on **FreeRTOS (CMSIS-RTOS v2)** running on top of the
 ST HAL. CubeMX generates the peripheral init code; application logic lives in
-four tasks declared in `Core/Src/main.c` and bodies in the same file:
+four tasks:
 
-| Task             | Stack | Priority      | Period   | Responsibility |
-|------------------|-------|---------------|----------|----------------|
-| `defaultTask`    | 128 W | Normal        | 1 s tick | Idle / heartbeat |
-| `SensorReadTask` | 512 W | AboveNormal   | 5 s loop | Read DMA buffer + DHT22, call `ComputeFreshnessScore()`, update `lastScore` |
-| `DisplayTask`    | 512 W | Normal        | 1 s loop | Render the LCD from `lastScore` and `currentFoodMode` |
-| `ButtonTask`     | 256 W | High          | event    | Sleeps on a task notification from the EXTI0 ISR, debounces, advances `currentFoodMode`, re-enables the IRQ |
+| Task             | Stack | Priority     | Period   | Responsibility |
+|------------------|-------|--------------|----------|----------------|
+| `defaultTask`    | 128 W | Normal       | 1 s tick | Idle / heartbeat |
+| `SensorReadTask` | 256 W | Normal       | 5 s loop | Read DMA buffer + DHT22, call `ComputeFreshnessScore()`, update `lastScore` |
+| `DisplayTask`    | 256 W | BelowNormal  | 1 s loop | Render the LCD from `lastScore` and `currentFoodMode` under `lcdMutex` |
+| `ButtonTask`     | 128 W | AboveNormal  | event    | Sleeps on a task notification from the EXTI0 ISR, debounces, advances `currentFoodMode`, re-enables the IRQ |
 
-Shared state (`adc_buffer[]`, `lastScore`, `currentFoodMode`) is plain global
-memory protected by the fact that producers and consumers write/read
-independent fields no mutex is required for the current cadence.
+Shared state (`adcBuffer[]`, `lastScore`, `currentFoodMode`) is plain global
+memory. LCD access is protected by `lcdMutex` — all writes in `DisplayTask`
+and `ButtonTask` are wrapped in `osMutexAcquire` / `osMutexRelease`.
 
 ## 4.2 Flowcharts & State Machines
 
@@ -261,7 +261,7 @@ flowchart TD
     C --> D[osKernelInitialize<br/>create 4 tasks]
     D --> E[osKernelStart]
     E --> F[SensorReadTask warm-up<br/>33 s heater stabilisation]
-    F --> G[ADC DMA continuous +<br/>DisplayTask shows<br/>'Initializing…']
+    F --> G[ADC DMA continuous +<br/>DisplayTask shows<br/>'Warming sensors / Wait: XXs']
     G --> H[Steady state:<br/>scoring loop @ 5 s<br/>LCD refresh @ 1 s]
 ```
 
@@ -280,9 +280,9 @@ stateDiagram-v2
 
 ```mermaid
 flowchart LR
-    S([score]) --> Q{score &ge; 70?}
+    S([score]) --> Q{score ≥ 70?}
     Q -- yes --> F[STATUS_FRESH<br/>LCD: 'FRESH']
-    Q -- no --> Q2{score &ge; 40?}
+    Q -- no --> Q2{score ≥ 40?}
     Q2 -- yes --> W[STATUS_WARN<br/>LCD: 'WARN ']
     Q2 -- no --> SP[STATUS_SPOIL<br/>LCD: 'SPOIL']
 ```
@@ -302,8 +302,8 @@ spoilage  = 100 / (1 + exp(-k * (raw - mid)))
 ```
 
 `k` is derived so that the curve reads ~5 % at `fresh_adc` and ~95 % at
-`border_adc`. This gives a smooth, monotonic response that doesn't snap
-between bands.
+`border_adc`, giving a smooth monotonic response that does not snap between
+bands.
 
 ### 4.3.2 Linear T / RH spoilage ramps
 
@@ -312,7 +312,7 @@ temp_spoilage = clamp01((temp_c - safe_max) / 15) * 100
 rh_spoilage   = clamp01((rh - rh_safe_max) / (rh_danger_max - rh_safe_max)) * 100
 ```
 
-15 °C above `safe_max` is treated as the “fully spoiled by temperature”
+15 °C above `safe_max` is treated as the fully-spoiled-by-temperature
 boundary. RH ramps between the food's safe and danger humidity bands.
 
 ### 4.3.3 Weighted score & clean-air snap
@@ -322,33 +322,27 @@ weighted_sum = w_MQ135*s_MQ135 + w_MQ3*s_MQ3 + w_Temp*s_Temp + w_RH*s_RH
 score        = 100 - weighted_sum / sum(w_*)
 ```
 
-Because the sigmoid never returns exactly 0, in still clean air the score
-would idle around 97–98 %. We **snap the score to 100** when both raw ADC
-readings are within +10 counts of the calibrated clean-air baselines
-restoring a clean “100 %” read for the user.
+Because the sigmoid never returns exactly 0, in clean air the score
+would idle around 97–98 %. The score is **snapped to 100** when both raw ADC
+readings are within 10 counts of the calibrated clean-air baselines,
+restoring a clean 100 % read for the user.
 
 ### 4.3.4 PPM display estimate
 
-For the LCD's live PPM readout, raw ADC counts are linearly mapped onto each
-sensor's documented full-scale range:
-
-- MQ-135: 0–400 counts ↦ 0–200 ppm NH₃/VOC
-- MQ-3: 0–4095 counts ↦ 0–400 ppm ethanol
-
-This is a coarse estimate true PPM requires a logarithmic Rs/R0 mapping
-per the Hanwei datasheet but it is sufficient for relative monitoring.
+For the LCD live PPM readout, raw ADC counts are linearly mapped onto each
+sensor's documented full-scale range. This is a coarse estimate — true PPM
+requires a logarithmic Rs/R0 mapping per the Hanwei datasheet — but is
+sufficient for relative freshness monitoring.
 
 ## 4.4 Development Environment
 
 - **MCU:** STM32L432KCU6 (NUCLEO-L432KC dev board)
-- **IDE:** Keil µVision MDK-ARM v5.38 with Arm Compiler 6
-- **Configurator:** STM32CubeMX 6.10 (peripheral init + FreeRTOS setup)
-- **HAL:** STM32Cube FW_L4 v1.18.0
+- **IDE:** STM32CubeIDE
+- **Configurator:** STM32CubeMX (peripheral init + FreeRTOS setup)
+- **HAL:** STM32Cube FW_L4
 - **RTOS:** FreeRTOS via CMSIS-RTOS v2
 - **Debugger:** ST-LINK V2-1 (on-board)
 - **Version control:** Git + GitHub
-
----
 
 # 5. Testing, Validation & Debugging
 
