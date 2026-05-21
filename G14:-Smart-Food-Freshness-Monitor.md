@@ -219,7 +219,7 @@ to the 5 V the sensors and LCD need.
 | PB6       | LCD SCL (I²C)          |
 | PB7       | LCD SDA (I²C)          |
 | VIN       | 5 V from MT3608        |
-| 3V3       | DHT22 + sensor logic   |
+| 3V3       | DHT22  |
 | GND       | Common ground          |
 
 ## 3.3 Bill of Materials (BOM)
