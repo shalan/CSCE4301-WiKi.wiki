@@ -165,14 +165,44 @@ run at a fixed 5-second cycle without blocking the LCD Display.
 
 ## 3.1 Component Selection
 
-| Choice                | Why we picked it |
-|-----------------------|------------------|
-| **STM32L432KC** (Nucleo-32) | Ultra-low-power Cortex-M4, plenty of ADC channels, FreeRTOS-capable, ST-LINK on-board, breadboard-friendly form factor |
-| **MQ-135** | Wide ammonia / NH₃ / VOC response; cheap; analog output trivially read on ADC; well-documented |
-| **MQ-3**   | Specifically tuned for ethanol the dominant spoilage gas in fruit, bread, and dairy |
-| **DHT22 (3-pin module)** | Combined T + RH in one device, ±0.5 °C / ±2 % RH accuracy, single-wire interface; 3-pin breakout includes the on-board pull-up so no discrete resistor is needed |
-| **PCF8574 LCD backpack** | Only 2 GPIOs (I²C) instead of 7 parallel lines |
-| **TP4056 + MT3608 + 18650** | Self-contained Li-ion charge + boost  runs untethered, rechargeable over USB-C |
+**Controller (STM32L432KC):** Chosen for its 32-bit ARM Cortex-M4 core
+running at 80 MHz with a built-in FPU, which the sigmoid scoring math leans on
+since it uses floating-point `expf()` calls every cycle. It also has a fast
+multi-channel ADC for the two gas sensors, low-power modes that suit an
+always-on monitor, and an on-board ST-LINK so we can flash and debug straight
+over USB without extra hardware.
+
+**Ammonia / VOC sensor (MQ-135):** Chosen because it responds to ammonia and
+the broad mix of volatile organic compounds that come off rotting protein,
+which is exactly the signature of spoiling meat and dairy. It's cheap, its
+analog output drops straight onto an ADC pin, and it's well documented, so we
+could focus on the scoring logic rather than sensor bring-up.
+
+**Ethanol sensor (MQ-3):** Chosen because it's tuned for ethanol, which is the
+main gas given off by overripening fruit, fermenting bread, and souring dairy.
+Pairing it with the MQ-135 lets us tell different kinds of spoilage apart
+instead of relying on one general gas reading.
+
+**Temperature & humidity sensor (DHT22 / AM2302):** Chosen because it gives
+both temperature and humidity from a single part over one data line, with
+±0.5 °C and ±2 % RH accuracy that's good enough to catch a fridge warming up.
+We used the 3-pin breakout module, which already has the pull-up resistor on
+board, so the wiring stays simple.
+
+**Display (16×2 LCD with PCF8574 I²C backpack):** Chosen to keep the wiring
+and pin count down. The I²C backpack drives the LCD over just two lines (SDA
+and SCL) instead of the seven parallel pins a bare HD44780 needs, which frees
+GPIO and keeps the breadboard clean.
+
+**Food-mode button:** Chosen as a single momentary push button so the user can
+cycle through the four food profiles (meat, bread, fruit, dairy). We wired it
+to an external interrupt (EXTI) with software debounce so a press is caught
+instantly without the CPU having to poll for it.
+
+**Power (18650 cell + TP4056 + MT3608):** Chosen so the device runs untethered
+near the food instead of being tied to a wall adapter. The TP4056 safely
+charges the 18650 lithium cell over USB-C, and the MT3608 boosts the cell up
+to the 5 V the sensors and LCD need.
 
 ## 3.2 Schematics & Wiring
 
