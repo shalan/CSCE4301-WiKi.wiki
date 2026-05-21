@@ -135,10 +135,7 @@ The weighted freshness score is computed as:
 The system is partitioned into four cooperating subsystems, all coordinated
 through FreeRTOS tasks and shared global state on the STM32L432KC:
 
-1. **Sensing subsystem**: MQ-135 and MQ-3 analog outputs are sampled by
-   ADC1 in DMA circular-buffer mode so that fresh raw counts are always
-   available without CPU polling. The DHT22 is read with a bit-banged
-   1-Wire driver on PA5 every cycle.
+1. **Sensing subsystem**: The MQ-135 and MQ-3 analog outputs feed into ADC1, which runs in DMA circular-buffer mode the DMA controller continuously writes fresh readings into adc_buffer[] in the background so the CPU never has to stop and wait for a conversion. The DHT22 is read separately by toggling PA5 directly in software once per scoring cycle.
 2. **Scoring subsystem**: `Food_Score.c` converts raw ADC counts to a
    per-sensor spoilage percentage using a logistic (sigmoid) curve centred
    between the fresh and borderline thresholds for the currently selected
