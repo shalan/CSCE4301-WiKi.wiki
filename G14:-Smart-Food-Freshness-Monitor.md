@@ -37,7 +37,7 @@ plugged into anything.
 
 **Presentation Slides:**
 - Proposal: [View on Canva](https://canva.link/37slgwo965ofa90)
-- First Milestone: _placeholder_
+- First Milestone: [View on Canva](https://canva.link/mwb1tnhl4eqaiui)
 - Final: [View on Canva](https://canva.link/37slgwo965ofa90)
 
 ## Project Objectives & Scope
