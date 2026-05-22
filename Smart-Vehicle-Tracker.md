@@ -20,7 +20,7 @@ MVP:
 * OBD-II engine data reading (speed, RPM) via ELM327 Bluetooth → HC-05 → UART
 * Continuous GPS position tracking with NMEA sentence parsing (NEO-6M)
 * Anti-theft detection: alert triggered when vehicle speed > 0 while system is armed
-* SMS alert to owner via SIM800L GSM module with Google Maps location link
+* SMS alert to owner via SIM800C GSM module with Google Maps location link
 * Arm/disarm system state via serial command or software flag
 * FreeRTOS task architecture with queues and semaphores for inter-task communication
 * UART serial logging of GPS coordinates, OBD-II data, and events
@@ -48,20 +48,90 @@ The system is organized around three input modules and two output modules, all m
  
 **Processing:** The MCU runs FreeRTOS with separate tasks for OBD-II communication, GPS parsing, alert logic, SMS transmission, and UART logging. The OBD-II task periodically requests vehicle speed and RPM from the ELM327. The GPS task parses $GPRMC sentences to extract coordinates. The Alert task monitors whether the system is armed and the vehicle is moving (speed > 0) — if both conditions are true, it triggers the SMS task. Tasks communicate through FreeRTOS queues (sensor data → alert logic) and semaphores (shared arm/disarm state).
  
-**Outputs:** The SIM800L GSM module connects over a third UART and sends SMS alerts to the owner's phone number using standard AT commands. The SMS contains the vehicle's current GPS coordinates formatted as coordinates. A UART debug log outputs all GPS coordinates, OBD-II readings, and system events to a serial terminal for development and diagnostics.
+**Outputs:** The SIM800C GSM module connects over a third UART and sends SMS alerts to the owner's phone number using standard AT commands. The SMS contains the vehicle's current GPS coordinates formatted as coordinates. A UART debug log outputs all GPS coordinates, OBD-II readings, and system events to a serial terminal for development and diagnostics.
 
 # 3. Hardware Design
 
-## Component Selection:
+## Component Selection
 
-## Schematics & Wiring: 
-Circuit diagrams, pinout tables, and breadboard layouts.
+The Vehicle Security System is built around a set of modules chosen to balance
+cost, availability, and the functional requirements of theft detection, location
+reporting, and owner notification.
 
-## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+## Component Selection
+
+| Component | Photo | Role | Why This Part |
+|---|---|---|---|
+| Nucleo-L432KC | ![Nucleo](<img width="497" height="342" alt="Screenshot 2026-05-22 at 9 51 26 PM" src="https://github.com/user-attachments/assets/ce2d9ed9-0705-4caf-a6af-50b20faab1d8" />) | FreeRTOS controller, coordinates all peripherals | Cortex-M4, low power, 2 USARTs, on-board ST-LINK |
+| SIM800C | ![SIM800C](<img width="593" height="536" alt="Screenshot 2026-05-22 at 9 49 21 PM" src="https://github.com/user-attachments/assets/69394cab-7b05-48a1-808d-178e7953e64f" />) | Sends SMS theft alerts | Quad-band GSM, simple AT-command interface |
+| NEO-6M GPS | ![NEO-6M](<img width="688" height="686" alt="Screenshot 2026-05-22 at 9 49 52 PM" src="https://github.com/user-attachments/assets/ff837d93-5def-41e3-ab7f-c74812a1b14f" />) | Provides vehicle latitude/longitude | Reliable NMEA over UART, good cold-start, low cost |
+| HC-05 | ![HC-05](<img width="386" height="376" alt="Screenshot 2026-05-22 at 9 50 54 PM" src="https://github.com/user-attachments/assets/e367afbd-5543-4962-8668-c6c4d36cfc5c" />) | Wireless link to the OBD-II adapter | Configurable as master, SPP, auto-pair with bound device |
+| ELM327 | ![ELM327](<img width="406" height="396" alt="Screenshot 2026-05-22 at 9 54 36 PM" src="https://github.com/user-attachments/assets/868e8352-89f3-4cc9-a434-148f160b3b86" />) | Reads vehicle speed from OBD-II | Standard ELM327 command set, all OBD-II protocols |
+| CD74HC4053E | ![Mux](<img width="370" height="355" alt="Screenshot 2026-05-22 at 9 51 46 PM" src="https://github.com/user-attachments/assets/5330a445-b078-4060-9761-e44b6a5383ea" />) | Routes UART1 between HC-05 and SIM800C | Triple 2-channel analog mux, lets 2 devices share 1 UART |
+| LiPo Battery | ![Battery](<img width="354" height="260" alt="Screenshot 2026-05-22 at 9 55 48 PM" src="https://github.com/user-attachments/assets/a45dd77a-db49-41f3-bc20-d4c2b2cc6327" />) | System power source | 3.7 V 2000 mAh, rechargeable, single-cell |
+## Schematics & Wiring
+
+### Pinout Table
+
+| Nucleo-L432KC Pin | Connects To | Function |
+|---|---|---|
+| PA9 (USART1_TX) | CD74HC4053E common input | UART1 TX, muxed to HC-05 or SIM800C |
+| PA10 (USART1_RX) | CD74HC4053E common input | UART1 RX, muxed to HC-05 or SIM800C |
+| PA2 (USART2_TX) | ST-LINK Virtual COM Port | PC console (TeraTerm) |
+| PA15 (USART2_RX) | ST-LINK Virtual COM Port | PC console (TeraTerm) |
+| PA3 (USART2_RX alt) | NEO-6M TX | GPS data input (dynamic routing) |
+| PB0 | CD74HC4053E select line | Mux channel select (LOW = HC-05, HIGH = SIM800C) |
+| PB3 | Status LED | System heartbeat / mode indicator |
+| 3V3 | NEO-6M VCC, HC-05 VCC, CD74HC4053E VCC | 3.3 V supply rail |
+| 5V | (see Power Budget) | Higher-voltage rail |
+| GND | Common ground for all modules | Shared reference |
+
+### CD74HC4053E Multiplexer Wiring
+
+| 4053 Pin | Connects To | Notes |
+|---|---|---|
+| Pin 16 (VCC) | 3.3 V | Logic supply |
+| Pin 8 (GND) | GND | Ground |
+| Pin 7 (VEE) | GND | Negative supply tied to ground for digital signals |
+| Pin 6 (INH) | GND | Inhibit held low to keep the mux enabled |
+| Pin 9, 10, 11 (select A/B/C) | PB0 / GND | Channel select lines |
+| Common / channel pins | PA9, PA10, HC-05 TXD/RXD, SIM800C TXD/RXD | Signal routing |
+
+##Breadboard Wiring:
+
+<img width="2160" height="1937" alt="E5D13275-210A-42A5-9F1F-E2150F38F429" src="https://github.com/user-attachments/assets/cd4bfb65-d0e9-41ca-b257-b67b6e79dc0c" />
+
+##Circuit diagram:
+<img width="1969" height="798" alt="image" src="https://github.com/user-attachments/assets/90a0e343-7b61-4891-be85-b924c9df34fd" />
+
+
+## Bill of Materials (BOM)
+
+| # | Component | Part Number | Qty | Unit Cost (EGP) | Source | Datasheet |
+|---|---|---|---|---|---|---|
+| 1 | Microcontroller board | Nucleo-L432KC | 1 | Provided by university | University lab | [ST Nucleo-L432KC](https://www.st.com/en/evaluation-tools/nucleo-l432kc.html) |
+| 2 | GSM module | SIM800C | 1 | Provided by university | University lab | [SIM800C datasheet](https://www.simcom.com/product/SIM800C.html) |
+| 3 | GPS module | u-blox NEO-6M | 1 | 600 | Purchased | [NEO-6M datasheet](https://www.u-blox.com/en/product/neo-6-series) |
+| 4 | Bluetooth module | HC-05 | 1 | Provided by university | University lab | [HC-05 datasheet](https://components101.com/wireless/hc-05-bluetooth-module) |
+| 5 | OBD-II adapter | ELM327 Mini (Bluetooth) | 1 | Provided by university | University lab | [ELM327 datasheet](https://www.elmelectronics.com/products/dsheets/) |
+| 6 | Analog multiplexer | CD74HC4053E | 1 | 22 | Purchased | [CD74HC4053 datasheet](https://www.ti.com/product/CD74HC4053) |
+| 7 | LiPo battery | 3.7 V 2000 mAh (MLP674361) | 1 | Provided by university | University lab | — |
+| | **Total out-of-pocket cost** | | | **622 EGP** | | |
 
 ## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+
+The table below estimates current draw per component. **The SIM800C is the
+critical case** — during GSM transmission it draws short current bursts far
+higher than its idle current, which is why it requires a dedicated supply.
+
+| Component | Voltage | Typical Current | Peak Current | Notes |
+|---|---|---|---|---|
+| Nucleo-L432KC | 3.3 V | ~10 mA | ~25 mA | MCU core + peripherals |
+| NEO-6M GPS | 3.3 V | ~45 mA | ~60 mA | Higher during satellite acquisition |
+| HC-05 Bluetooth | 3.3 V | ~30 mA | ~40 mA | Peak while pairing |
+| CD74HC4053E mux | 3.3 V | <1 mA | ~1 mA | CMOS, negligible draw |
+| Status LED | 3.3 V | ~5 mA | ~5 mA | Through a current-limiting resistor |
+| SIM800C GSM | 4.0 V | ~50 mA idle | **up to ~2 A** | Bursts during network transmission |
 
 # 4. Software Implementation
 
@@ -91,7 +161,7 @@ Next, we started working on the GPS module, we connected it over UART and starte
 Finally, we started working on the SMS module. We bought a chip from Vodafone Egypt and we connected it to the device then we started setting it up, there were a few AT commands for setting up the sim card before we could use it to send messages. We displayed all of these commands on the terminal emulator and the device gives some responses about the signal connection, the service provider, and the connectivity. we displayed these messages and found that we were indeed connecting successfully. We then proceeded to send text messages from the device and receive them on our phone and so we were sure that this module was working.
 
 ## 5.2 Integration Testing: 
-How the system was tested as a whole.
+After testing each component alone and making sure that it works we connected all of them together with the following flow. The system is initialized to alert mode, while in alert mode the microcontroller reads the speed from the OBD-II and if it increases above 0, the coordinates are fetched from the GPS module. After, using a multiplexor the UART is disconnected from the GPS and connected to the SMS module where the microcontroller sends the AT commands necessary to send an alert SMS message to the owner of the car. We tested the system by going into the car, connecting the OBD-II, and then putting the system in alert mode. we proceeded to wait for the SMS message and check if the coordinates match the place we are at and so we checked that the whole work flow was working properly.
 
 ## 5.3 Challenges & Solutions: 
 A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
@@ -111,11 +181,11 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 7.1 Division of Labor: 
 
-**Ismail** — OBD-II subsystem and Bluetooth communication. Responsible for configuring the HC-05 in master mode and pairing it with the ELM327, writing the OBD-II PID request/response parser over UART, and implementing the OBD-II FreeRTOS task. Also handles FreeRTOS task architecture setup (task creation, queue and mutex configuration).
+**Ismail** — OBD-II subsystem and Bluetooth communication. Responsible for configuring the HC-05 in master mode and pairing it with the ELM327, writing the OBD-II PID request/response parser over UART, and implementing the OBD-II FreeRTOS task. Also did the Alert logic, system integration, and testing. Responsible for the Alert FreeRTOS task (monitoring armed state + vehicle speed to trigger SMS), and the arm/disarm mechanism.
  
-**Youssef** — GPS subsystem and SMS alert system. Responsible for interfacing the NEO-6M GPS module, writing the NMEA parser to extract coordinates, interfacing the SIM800L GSM module, implementing the SMS sending logic with AT commands, and formatting the Google Maps link. Implements the GPS and SMS FreeRTOS tasks.
+**Youssef** — SMS alert system. Responsible for interfacing the SIM800C GSM module, implementing the SMS sending logic with AT commands. Implements SMS FreeRTOS tasks.
  
-**Amr** — Alert logic, system integration, and testing. Responsible for the Alert FreeRTOS task (monitoring armed state + vehicle speed to trigger SMS), the arm/disarm mechanism, UART debug logging, power supply design, and overall system integration. Also leads documentation (wiki page, presentation slides) and demo preparation.
+**Amr** —  Responsible for interfacing the NEO-6M GPS module, writing the NMEA parser to extract coordinates. In addition, worked in the overall integration of the system. Also leads documentation (wiki page, presentation slides) and demo preparation. 
  
 **Shared responsibilities:** All three members contribute to debugging, FreeRTOS tuning (task priorities, stack sizes), and the final demo.
 
@@ -127,7 +197,7 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 | Wed, Apr 15 | Milestone 2: Proposal presentation | In-class proposal slides, wiki Sections 1, 2.1, and 7 |
 | Apr 16–19 | — | Order HC-05, NEO-6M, SIM800L. Set up FreeRTOS project on STM32. Assign subsystems |
 | Mon, Apr 20 | Checkpoint A: Wiki/page setup | Full proposal on course wiki with block diagram, objectives, labor division, and timeline |
-| Apr 21–28 | Development sprint 1 | *Ismail:* HC-05 paired with ELM327, OBD-II PID requests returning speed/RPM on serial terminal. *Youssef:* GPS NMEA parsing working, SIM800L sending test SMS. *Amr:* FreeRTOS tasks created and scheduled, UART debug log running |
+| Apr 21–28 | Development sprint 1 | HC-05 paired with ELM327, OBD-II PID requests returning speed/RPM on serial terminal. GPS NMEA parsing working, SIM800L sending test SMS. FreeRTOS tasks created and scheduled, UART debug log running |
 | Wed, Apr 29 | Milestone 3: Progress demo | Live demo of at least one major subsystem (OBD-II reading speed or GPS + SMS working). In-class progress presentation |
 | Apr 30–May 5 | Development sprint 2 | Alert logic integrated: armed + speed > 0 → SMS sent with GPS coordinates. All tasks communicating via queues and mutexes. Full system integration begins |
 | Wed, May 6 | Checkpoint B: Integration update | Wiki update with integration status, testing evidence (screenshots, serial logs), and remaining issues |
@@ -137,7 +207,7 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
-https://github.com/ismaileldahshan1/Smart_Vehicle_Tracker
+Link to your GitHub/GitLab repo.
 
 ## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
