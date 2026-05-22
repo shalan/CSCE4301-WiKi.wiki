@@ -335,12 +335,12 @@ A bug in the code was the AT commands not working properly because of terminatin
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
-<img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/37b53dc5-5d23-401e-ba7f-2e0d43ac2e93" />
-<img width="2055" height="1919" alt="image" src="https://github.com/user-attachments/assets/30417e29-d065-4888-a085-9272e637044d" />
+<img width="1269" height="700" alt="image" src="https://github.com/user-attachments/assets/37b53dc5-5d23-401e-ba7f-2e0d43ac2e93" />
+<img width="2160" height="850" alt="E5D13275-210A-42A5-9F1F-E2150F38F429" src="https://github.com/user-attachments/assets/7be3692e-cdf8-4d2d-b58b-4b167c2c29e4" />
+
 
 
 ## 6.2 Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
 
 ## 6.3 Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
