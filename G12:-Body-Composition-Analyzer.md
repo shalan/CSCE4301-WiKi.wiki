@@ -69,8 +69,10 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 <img width="1500" height="600" alt="Circuit diagram" src="https://github.com/user-attachments/assets/a7804642-6929-404c-8099-4d22845f0894" />
 BIA Circuit: 
 <div align="center">
-  <img width="800" alt="BIA Circuit Diagram" src="https://github.com/user-attachments/assets/99e48ae0-0fb1-4fe2-8969-7cf8489d949a" />
+  <img width="800" alt="BIA Circuit Diagram" src="https://github.com/user-attachments/assets/67a344a0-33f1-4f3e-89b2-8b3b859c956d" />
 </div>
+
+
 
 
 
