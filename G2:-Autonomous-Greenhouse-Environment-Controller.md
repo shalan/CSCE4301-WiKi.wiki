@@ -85,7 +85,42 @@ Circuit diagrams, pinout tables, and breadboard layouts.
 | **Total** |  |  | **x EGP** |  |
 
 ## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+
+All calculations use P = V × I.
+
+### 3.3V Rail
+
+| Component | Voltage | Typical Current | Power |
+|---|---|---|---|
+| STM32L432KC (core + peripherals) | 3.3V | 25mA | 82.5mW |
+| Capacitive soil moisture sensor | 3.3V | 5mA | 16.5mW |
+| Water level sensor | 3.3V | 5mA | 16.5mW |
+| TEMT6000 light sensor | 3.3V | 1mA | 3.3mW |
+| DHT22 | 3.3V | 1.5mA | 4.95mW |
+| 16x2 LCD + I2C backpack | 3.3V | 25mA | 82.5mW |
+| **3.3V Rail Total** | | **63.5mA** | **209.5mW** |
+
+### 5V Rail 
+
+| Component | Voltage | Typical Current | Power |
+|---|---|---|---|
+| PmodKYPD keypad | 5V | 1mA | 5mW |
+| Relay board coil — Channel 1 (pump) | 5V | 36mA | 180mW |
+| Relay board coil — Channel 2 (fan + peltier) | 5V | 36mA | 180mW |
+| Submersible water pump (via relay CH1) | 5V | 200mA | 1000mW |
+| **5V Rail Total** | | **273mA** | **1365mW** |
+
+### 12V Rail
+
+| Component | Voltage | Typical Current | Power |
+|---|---|---|---|
+| LED grow light strip (1m, via TIP122) | 12V | 500mA | 6000mW |
+| Ventilation fan (via relay CH2) | 12V | 200mA | 2400mW |
+| Peltier module (via relay CH2, parallel with fans) | 12V | 400mA | 4800mW |
+| Peltier cooling fan (attached to peltier heatsink) | 12V | 200mA | 2400mW |
+| **12V Rail Total** | | **1300mA** | **15600mW** |
+
+There is enough headroom between what the power supply delivers and what our components draw.
 
 # 4. Software Implementation
 
