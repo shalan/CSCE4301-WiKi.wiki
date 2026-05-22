@@ -356,7 +356,7 @@ explicitly rather than estimated.
 | GPS cold-start to first valid fix | < 60 s | [measured seconds with sky view] | Achieved |
 | GPS coordinate accuracy | Within NEO-6M spec (~2.5 m) | Verified against known location | Achieved |
 | Theft detection latency (speed poll cycle) | < 1 s | 500 ms poll interval (by design) | Achieved |
-| End-to-end SMS alert delivery | SMS received by owner | ~5-10s | Verified with in real life tests. | Achieved |
+| End-to-end SMS alert delivery | SMS received by owner within 10s max | ~5-10s | Achieved |
 
 # 7. Project Management
 
