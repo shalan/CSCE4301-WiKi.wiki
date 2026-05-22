@@ -274,12 +274,11 @@ How the system was tested as a whole.
 - **Pass criteria:** all metrics delivered via notify, connection stable
 
 ## Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
 
-Notable issues resolved during this session:
-- NimBLE initialization order caused a LoadProhibited panic when GAP/GATT services were initialized before `nimble_port_init()`.
-- 128-bit UUIDs appeared reversed in the scanner until the NimBLE byte order was corrected.
-- The device name was added to advertising so the phone could clearly identify the correct ESP32.
+|Challenge|Solution|
+|-|-|
+|To have the height module placed above the user, and the load cell on the ground, would require at least 2.15 meters  between them. This would require lengthening the hypersonic sensors connection to the MCU significantly, risking a reduction in accuracy, as the connection protocol was only designed to be used in <20cm ranges.|We place the hypersonic sensor on a table next to the user, facing upwards. The sensor measures the distance from its position to the top of the users head (by placing a plastic sheet above the user). This decreases the distance between the sensors and the MCU, thereby maintaining legitimacy of the communication protocols. The Sensor is placed on a table rather than on the ground with the load cell, as it allows for measurements to occur at a lower total distance, increasing accuracy of measurement.
+|AD5933 Unavailable in local market. This IC is designed to measure bodily impedance very accurately, and was initially part of our design. When it came to purchasing chips, it was sold out/unavailable across Cairo.|We designed our own impedance measurement circuit (detailed above). It utilizes the ESP32’s built in ADC and DAC to produce low frequency current, and measure the echo receives. It is far less accurate, but with significant calibration, we managed to achieve stable, accurate results.|
 
 # 6. Results & Demonstration
 
