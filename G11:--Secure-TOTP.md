@@ -17,6 +17,13 @@ The core problem is that traditional passwords are static and easily compromised
 
 The engineering challenge lies in the synchronization and drift management between the hardware clock and real-world time, implementing a non-trivial cryptographic function in a resource-constrained environment, and demonstrating a complete hardware-software co-design with a meaningful security application.
 
+### Proposed Solution
+ 
+A standalone embedded TOTP token built on the STM32L432KCU microcontroller, paired with a DS1307 RTC module for timekeeping. The device computes HMAC-SHA1 over the current time and a shared secret key, applies RFC 4226 dynamic truncation to produce a 9-digit OTP, and displays it on a 16×2 LCD. A companion Python script running on a PC independently computes the same codes from the same secret — if both match, the system is validated.
+ 
+Time synchronization is handled over UART: pressing a button on the STM32 sends a `SYNC_REQ` to the PC, which responds with the current time. The MCU parses the response and programs the DS1307 over I2C, eliminating clock drift.
+
+
 ## Project Objectives & Scope: 
 #### Minimum Viable Product:
 - Microcontroller reads current time from an RTC module (DS3231 via I2C)
@@ -25,13 +32,19 @@ The engineering challenge lies in the synchronization and drift management betwe
 - PC-side Python script generates identical codes from the same shared secret
 - Codes match consistently across both devices
 ####
-#### Stretch Goals:
-- QR code generation on PC side for easy secret sharing
-- Button-triggered manual resync via UART between device and PC
-- Multiple accounts / secrets stored on device
-- Visual countdown timer showing seconds remaining before code refresh
-- Tamper detection (wrong PIN locks the device)
-
+### Functional Requirements
+ 
+| # | Requirement | Priority |
+|---|---|---|
+| FR-1 | MCU reads current time from DS1307 RTC via I2C | Must Have |
+| FR-2 | HMAC-SHA1 computed on-device using STM32 X-CUBE-CRYPTOLIB | Must Have |
+| FR-3 | OTP displayed on 16×2 LCD, refreshed every second | Must Have |
+| FR-4 | PC Python script generates identical codes from the same shared secret | Must Have |
+| FR-5 | Codes match consistently between device and PC | Must Have |
+| FR-6 | Button-triggered UART time sync between device and PC | Must Have |
+| FR-7 | OTP refreshes when the minute changes (time window boundary) | Must Have |
+| FR-8 | Sync timeout detected and reported over UART | Should Have |
+| FR-9 | Visual countdown or time display alongside OTP | Should Have |
 
 # 2. System Architecture
 
@@ -44,6 +57,22 @@ The engineering challenge lies in the synchronization and drift management betwe
 ## Subsystem Breakdown: 
 The system is organized into five interacting modules: secure key provisioning, time synchronization, OTP generation, user display, and PC-side validation. Before operation, the same shared secret is loaded onto both the MCU and the Python script, and it is never transmitted during runtime. At startup (or during manual resync), the PC sends a Unix timestamp to the MCU over UART, and the MCU programs the DS3231 RTC over I2C. During normal operation, the MCU reads RTC time every 30 seconds, applies HMAC-SHA1 with the shared secret, and generates the 6-digit TOTP value defined by RFC 6238. The code is shown on the OLED over SPI/I2C, while the PC script independently computes its own TOTP from system time and the same secret; matching outputs confirm correct synchronization and implementation.
 
+### 2.2 Software Architecture
+ 
+The firmware runs on **FreeRTOS (CMSIS-OS v2)** with four concurrent tasks:
+ 
+| Task | Priority | Stack | Responsibility |
+|---|---|---|---|
+| `RTC_Task` | Normal | 512 B | Reads DS1307 every second, updates shared time buffers |
+| `OTP_Task` | Normal | 1024 B | Computes HMAC-SHA1 every second, updates `current_otp` |
+| `Uart_Task` | BelowNormal+1 | 512 B | Prints time+OTP over UART; handles button-triggered SYNC |
+| `LCD_Task` | BelowNormal | 1024 B | Reads shared time+OTP, renders to LCD every second |
+ 
+Shared data is protected by two FreeRTOS mutexes:
+ 
+- `Time_Mutex` — guards `hourbuffer`, `minbuffer`, `secbuffer`
+- `OTP_Mutex` — guards `current_otp`
+A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an active UART sync to prevent race conditions.
 
 # 3. Hardware Design
 
