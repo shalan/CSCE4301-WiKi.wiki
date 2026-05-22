@@ -1,4 +1,4 @@
-# Project Title: (A clear, descriptive name for your system.)
+# Project Title: Secure TOTP
 
 | Name  | GitHub
 | ------------- | ------------- |
