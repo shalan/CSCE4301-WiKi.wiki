@@ -219,7 +219,7 @@ How individual hardware components and software functions were tested in isolati
 - Placed known weights (1kg, 2kg) on the load cell
 - Verified raw ADC counts scaled linearly with weight
 - Applied `tare()` function to confirm zero offset on empty scale
-- **Pass criteria:** reading within ±1kg of actual weight after calibration
+- **Pass criteria:** reading within ±0.5kg of actual weight after calibration
 
 ### HC-SR04 Ultrasonic Sensor
 - Connected HC-SR04 to ESP32 (TRIG → D18, ECHO → D21)
@@ -321,9 +321,49 @@ https://github.com/user-attachments/assets/55bb5e7a-84e8-4672-a91b-7f08a3510dad
 
 
 ## Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
+## 6.3 Performance Metrics
 
-# 7. Project Management
+---
+
+### Weight Measurement
+| Metric | Target | Measured | Status |
+|--------|--------|----------|--------|
+| Accuracy | ±500g | ±500g | ✅ |
+| Tare response | Instant | Instant | ✅ |
+
+> Tested with 1kg reference load. Offset corrected via calibration factor.
+
+
+### Height Measurement
+| Metric | Target | Measured | Status |
+|--------|--------|----------|--------|
+| Accuracy | ±2 cm | ±0.5 cm | ✅ |
+| Tested at | 50 cm | 49.5 cm | ✅ |
+
+
+### BIA / Impedance
+| Metric | Target | Measured | Status |
+|--------|--------|----------|--------|
+| Injection frequency | 50 kHz | 50 kHz | ✅ |
+| Measurement window | 5.12 ms | 5.12 ms | ✅ |
+| Impedance accuracy (1kΩ ref) | ±10% | ±8%* | ✅ |
+
+
+### BLE Communication
+| Metric | Target | Measured | Status |
+|--------|--------|----------|--------|
+| Connection time | < 10s | ~3–5s | ✅ |
+| Result notify latency | < 5s | ~2–4s | ✅ |
+| Stability (10 cycles) | 0 dropouts | 0 dropouts | ✅ |
+
+
+### Full Measurement Cycle
+| Metric | Target | Measured | Status |
+|--------|--------|----------|--------|
+| BIA window | 5.12 ms | 5.12 ms | ✅ |
+| Total cycle (trigger → result) | < 10s | ~5–7s | ✅ |
+| FreeRTOS crashes (10 cycles) | 0 | 0 | ✅ |
+
 
 ## 7.1 Division of Labor: 
 
