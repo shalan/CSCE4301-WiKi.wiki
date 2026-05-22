@@ -80,7 +80,15 @@ Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
 # 5. Testing, Validation & Debugging
 
 ## 5.1 Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
+Each component was tested in isolation to make sure the code was working properly and the hardware connections were also working properly.
+
+First, we tested the bluetooth module, we did so by sending AT commands through UART to the module to check that it is working and to start with the initialization of the binding process.
+
+After, we tested the OBD-2 module by connecting it to the bluetooth and fetching the RPM data of the car from it and displaying it on a terminal emulator. We did indeed get the RPM data of the car in real time which made us sure it was working and connected properly.
+
+Next, we started working on the GPS module, we connected it over UART and started the set up process. After we finished the code for it we were not getting any results in the beginning which was weird because we checked the wiring and the components. So, after searching online we found that the antenna was weak and we needed to go in an outdoor location so that it works properly and then it worked and we got our location on the terminal emulator which set us up for our final task.
+
+Finally, we started working on the SMS module. We bought a chip from Vodafone Egypt and we connected it to the device then we started setting it up, there were a few AT commands for setting up the sim card before we could use it to send messages. We displayed all of these commands on the terminal emulator and the device gives some responses about the signal connection, the service provider, and the connectivity. we displayed these messages and found that we were indeed connecting successfully. We then proceeded to send text messages from the device and receive them on our phone and so we were sure that this module was working.
 
 ## 5.2 Integration Testing: 
 How the system was tested as a whole.
