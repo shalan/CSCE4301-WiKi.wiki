@@ -67,7 +67,55 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 | <img src="https://github.com/user-attachments/assets/29300582-0a2f-4f8d-97c3-4dc8ef3287af" width="200"> | <img src="https://github.com/user-attachments/assets/de58d21b-2666-48d7-a972-256e53ab5dd8" width="200"> | <img src="https://github.com/user-attachments/assets/55f9f912-5405-4f81-b519-aa390f70f706" width="200"> |
 
 ## Schematics & Wiring: 
-Circuit diagrams, pinout tables, and breadboard layouts.
+
+### STM32 Nucleo-L432KC Pin Assignments
+
+| Pin | Label | Connected To | Interface | Notes |
+|---|---|---|---|---|
+| PA0 | ADC_Light_Sensor | TEMT6000 SIG | ADC1_IN5 | 10kΩ pull-down resistor to GND |
+| PA1 | ADC_Soil_Moisture | Capacitive moisture sensor SIG | ADC1_IN6 | Analog voltage 0–3.3V |
+| PA2 | VCP_TX | ST-Link (USB serial) | USART2 TX | Debug UART output |
+| PA3 | VCP_RX | ST-Link (USB serial) | USART2 RX | Debug UART input |
+| PA4 | GPIO_Water | Relay board IN1 | GPIO Output | Active LOW — HIGH = relay OFF at boot |
+| PA7 | ADC_Water_Level | Water level sensor SIG | ADC1_IN12 | Analog voltage 0–3.3V |
+| PA8 | TIM1_CH1 | TIP122 Base (via 1kΩ) | TIM1 PWM CH1 | PWM for grow light brightness |
+| PA10 | TIM1_CH3 (AF) | Fan PWM control | TIM1 PWM CH3 | PWM for ventilation fan speed |
+| PB3 | LD3 | Onboard green LED | GPIO Output | Onboard indicator |
+| PBx | GPIO_Pelt | Relay board IN2 | GPIO Output | Active LOW — controls peltier + cooling fan via relay CH2. Confirm pin from main.h |
+| PBx | GPIO_DHT | DHT22 data pin | GPIO Bi-directional | 4.7kΩ pull-up to 3.3V. Confirm pin from main.h |
+| PB6 | I2C1_SDA | LCD backpack SDA | I2C1 | Shared I2C bus |
+| PB7 | I2C1_SCL | LCD backpack SCL | I2C1 | Shared I2C bus |
+
+### I2C Bus Devices
+
+| Device | I2C Address | Connected To |
+|---|---|---|
+| LCD backpack (PCF8574) | 0x27 | I2C1 (PB6 SDA, PB7 SCL) |
+| Keypad I2C expander (PCF8574) | 0x20 | I2C1 (PB6 SDA, PB7 SCL) |
+
+### Relay Board Connections
+
+| Channel | Nucleo Control Pin | Load | Load Voltage |
+|---|---|---|---|
+| CH1 | PA4 | Submersible water pump | 5V |
+| CH2 | PBx (GPIO_Pelt) | Peltier module + cooling fan (parallel) | 12V |
+
+### Timer Channels
+
+| Timer | Channel | Pin | Function |
+|---|---|---|---|
+| TIM1 | CH1 | PA8 | Grow light PWM (brightness inversely proportional to lux) |
+| TIM1 | CH3 | PA10 | Ventilation fan PWM (3-stage: OFF / 50% / 100%) |
+| TIM2 | — | — | 1µs tick counter for DHT22 bit-bang timing |
+
+### Power Connections
+
+| Rail | Source | Powers |
+|---|---|---|
+| 3.3V | Nucleo onboard regulator | STM32, all sensors, LCD, DHT22 |
+| 5V | External 5V adapter | Relay board VCC, PmodKYPD, water pump load |
+| 12V | External 12V adapter | LED grow strip, ventilation fan, peltier module + cooling fan |
+| GND | Common ground | All components share a common ground |
 
 ## Bill of Materials (BOM):
 
