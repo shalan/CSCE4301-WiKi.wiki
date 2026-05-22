@@ -132,20 +132,20 @@ PWM is used to have different the led strip glow with different light intensitie
 * The entire subsystem was tested to check that the pump only works when water level is high and the soil is dry.
 
 **Light subsystem** 
-* * The light intensity sensor was tested to figure out the light threshold.
-* * The lights were tested by changing the duty cycle of the pwm signal and checking the light intensity.
-* * The whole subsystem was tested to make sure that the light intensity changes based on the amount of light detected by the light intensity sensor.
+*  The light intensity sensor was tested to figure out the light threshold.
+*  The lights were tested by changing the duty cycle of the pwm signal and checking the light intensity.
+*  The whole subsystem was tested to make sure that the light intensity changes based on the amount of light detected by the light intensity sensor.
 
 **Climate subsystem**
-* * Fan was tested by changing the duty cycle of the pwm signal.
-* * The DHT22 sensor was tested to check the temperature and humidity readings.
-* * Fan was tested to check it works as the humidity passes a certain threshold.
-* * Peltier was tested to see if it cools when temperature is too high and stops when it is not.
-* * The whole entire subsystem was then tested.
+*  Fan was tested by changing the duty cycle of the pwm signal.
+*  The DHT22 sensor was tested to check the temperature and humidity readings.
+*  Fan was tested to check it works as the humidity passes a certain threshold.
+*  Peltier was tested to see if it cools when temperature is too high and stops when it is not.
+*  The whole entire subsystem was then tested.
 
 **Display and input layer**
-* * LCD screen was tested to see if it displays the current readings for soil moisture, temperature, humidity, light intensity, and water level.
-* * The keypad was tested with the screen to see if the changes reflect on the screen.
+*  LCD screen was tested to see if it displays the current readings for soil moisture, temperature, humidity, light intensity, and water level.
+*  The keypad was tested with the screen to see if the changes reflect on the screen.
 
 
 
