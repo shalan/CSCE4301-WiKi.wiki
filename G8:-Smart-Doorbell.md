@@ -93,7 +93,70 @@ Visual diagrams mapping out the core logic, state transitions, and interrupt ser
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
 
 ## 4.4 Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+All firmware runs on the **ESP32-S3** using **ESP-IDF** as the toolchain and build system. The ESP32-S3 face detection firmware is built from the `esp-who/examples/human_face_detection/terminal/` directory. Docker Desktop is required to run the backend stack.
+ 
+**Project structure:**
+```
+project/
+|-- docker-compose.yml
+|-- pir_mqtt/                          # ESP32-S3 PIR firmware
+|   |-- main/main.c
+|-- esp-who/                           # ESP32-S3 face detection firmware
+|   |-- examples/human_face_detection/
+|       |-- terminal/
+|           |-- main/app_main.cpp
+|-- mosquitto/
+|   |-- config/
+|       |-- mosquitto.conf
+|       |-- pwfile
+|-- webserver/                         # Flask server and dashboard
+    |-- app.py
+    |-- database.py
+    |-- mqtt_client.py
+    |-- Dockerfile
+    |-- requirements.txt
+    |-- static/style.css
+    |-- templates/dashboard.html
+```
+ 
+**Running the backend:**
+```bash
+docker compose up --build
+```
+Open the dashboard at `http://localhost:5000`, or from any device on the same network at `http://<your-pc-ip>:5000`.
+ 
+**Flashing the ESP32-S3 PIR firmware:**
+ 
+Open `pir_mqtt/main/main.c` and update the network credentials:
+```c
+#define WIFI_SSID      "your-network"
+#define WIFI_PASS      "your-password"
+#define MQTT_BROKER    "your-pc-local-ip"
+```
+Then flash:
+```bash
+idf.py set-target esp32s3
+idf.py build flash monitor
+```
+ 
+**Flashing the ESP32-S3 face detection firmware:**
+ 
+Open `esp-who/examples/human_face_detection/terminal/main/app_main.cpp` and update:
+```c
+#define WIFI_SSID   "your-network"
+#define WIFI_PASS   "your-password"
+```
+And update the server IP:
+```c
+snprintf(url, sizeof(url), "http://<your-pc-local-ip>:5000/upload/image");
+```
+Then flash:
+```bash
+cd esp-who/examples/human_face_detection/terminal
+idf.py set-target esp32s3
+idf.py build flash monitor
+```
+When a face is detected, the ESP32-S3 captures a JPEG and POSTs it to the server automatically. Images are saved under `uploads/images/` and logged in the dashboard.
 
 # 5. Testing, Validation & Debugging
 
