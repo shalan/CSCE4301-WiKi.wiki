@@ -261,13 +261,13 @@ No PID control is currently used. The movement is based on calculated solar posi
 
 ## 4.4 Development Environment:
 
-PlatformIO —> build system / project manager (IDE extension for VS Code)
-GCC ARM Embedded (arm-none-eabi-gcc) —> cross-compiler toolchain
-STM32Cube HAL / framework-stm32cubel4 —> hardware abstraction layer (pulled automatically by PlatformIO)
-FreeRTOS / CMSIS-OS2 —> RTOS, included via the STM32Cube framework
-OpenOCD —> on-chip debugger / programmer (used by PlatformIO to flash via ST-Link)
-VS Code —> IDE
-TeraTerm —> serial monitor (UART2 debug output at 9600 baud)
+* PlatformIO —> build system / project manager (IDE extension for VS Code)
+* GCC ARM Embedded (arm-none-eabi-gcc) —> cross-compiler toolchain
+* STM32Cube HAL / framework-stm32cubel4 —> hardware abstraction layer (pulled automatically by PlatformIO)
+* FreeRTOS / CMSIS-OS2 —> RTOS, included via the STM32Cube framework
+* OpenOCD —> on-chip debugger / programmer (used by PlatformIO to flash via ST-Link)
+* VS Code —> IDE
+* TeraTerm —> serial monitor (UART2 debug output at 9600 baud)
 
 ---
 # 5. Progress
