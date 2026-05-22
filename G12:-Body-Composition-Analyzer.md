@@ -232,6 +232,13 @@ How individual hardware components and software functions were tested in isolati
 - Confirmed rejection of off-frequency noise components
 - **Pass criteria:** amplitude error < 5% on clean signal, stable under 10% added noise
 
+### BLE Communication
+- Confirmed device advertises as `BodyComp` via nRF Connect
+- Wrote age/sex to User Profile characteristic, verified readback
+- Triggered measurement via `0x01` write, confirmed task unblocked
+- Verified Result characteristic contains all expected metrics
+- **Pass criteria:** all characteristics R/W, notifications received
+
 
 ## Integration Testing: 
 How the system was tested as a whole.
