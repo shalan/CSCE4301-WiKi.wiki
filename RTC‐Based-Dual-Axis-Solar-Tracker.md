@@ -418,29 +418,26 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## 8.1 Division of Labor
 
-### Ramy Shehata – Hardware Integration and Servo Calibration
+### Ramy Shehata 
+* Developed the STM32 firmware structure and main codebase
+* Supported the integration of the STM32, GPS module, servo motors, and 3D-printed structure
+* Implemented the solar position calculation logic using GPS time and location
+* Prepared documentation updates, diagrams, and project wiki content
 
+### Seif ElAnsary
+
+* Integrated the NEO-7M GPS module with the STM32 through UART
+* Parsed GPS data for time, date, latitude, longitude, and fix status
+* Connected the calculated azimuth and elevation values to the servo control logic
 * Integrated the two SG90 servo motors with the 3D-printed dual-axis structure
 * Calibrated the servo movement and tested the safe mechanical range
+
+### Mohamed Mansour
+* Helped test the full system behavior after combining GPS, solar calculation, and servo movement
+* Helped with demo preparation, validation, and presentation material
 * Determined the gear ratio between the servo rotation and the tracker movement
 * Tested the 5V external power setup for the servos and confirmed common-ground wiring
 * Helped debug mechanical issues such as gear friction, sticking, and movement limits
-
-### Seif ElAnsary – Embedded Firmware, GPS, and Solar Tracking Logic
-
-* Developed the STM32 firmware structure and main codebase
-* Integrated the NEO-7M GPS module with the STM32 through UART
-* Parsed GPS data for time, date, latitude, longitude, and fix status
-* Implemented the solar position calculation logic using GPS time and location
-* Connected the calculated azimuth and elevation values to the servo control logic
-
-### Mohamed Mansour – System Integration, Documentation, and Testing Support
-
-* Supported the integration of the STM32, GPS module, servo motors, and 3D-printed structure
-* Helped test the full system behavior after combining GPS, solar calculation, and servo movement
-* Assisted with debugging hardware and software issues during integration
-* Prepared documentation updates, diagrams, and project wiki content
-* Helped with demo preparation, validation, and presentation material
 
 **Shared Responsibility**
 
