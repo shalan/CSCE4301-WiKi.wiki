@@ -2,9 +2,9 @@
 
 | Name | GitHub |
 |---|---|
-| Yousef Sayed | GH_UID1 |
-| Marwan Abudaif | GH_UID2 |
-| Hadi Hesham | GH_UID3 |
+| Yousef Sayed | yousefsebaie |
+| Marwan Abudaif | MarwanMoh11 |
+| Hadi Hesham | Hadihesham |
 
 **GitHub Repo:** https://github.com/MarwanMoh11/smart-redlight-tm4c123
 
@@ -410,8 +410,8 @@ The current build runs fully on the TM4C123GXL Launchpad. The two FSR pressure s
 
 | Team Member | Primary Responsibilities |
 |---|---|
-| **Yousef Sayed** | Hardware wiring, FSR sensor interfacing, sensor task implementation, axle-detection and pedestrian-filter firmware, violation logic, and ADC threshold calibration. |
-| **Marwan Abudaif** | Camera integration, traffic light task, timing cycle, system integration, and build system. |
+| **Yousef Sayed** | Hardware wiring, FSR sensor interfacing, sensor task implementation, axle-detection and pedestrian-filter firmware, violation logic. |
+| **Marwan Abudaif** | Camera integration, traffic light task, timing cycle, system integration,build system, and ADC threshold calibration. |
 | **Hadi Hesham** | UART logging task, PC terminal protocol, alert task, wiki documentation, proposal, final presentation, and integration testing. |
 
 All team members collaborated on:
@@ -456,7 +456,3 @@ https://github.com/MarwanMoh11/smart-redlight-tm4c123
 
 5. Interlink Electronics, **FSR Integration Guide**.  
    https://www.interlinkelectronics.com/fsr-402
-
-6. Richard Barry, **Mastering the FreeRTOS Real Time Kernel**.
-
-7. CSCE 4301 Course Materials, Embedded Systems, Spring 2026, AUC.
