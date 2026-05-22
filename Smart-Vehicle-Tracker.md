@@ -62,13 +62,13 @@ reporting, and owner notification.
 
 | Component | Photo | Role | Why This Part |
 |---|---|---|---|
-| Nucleo-L432KC | ![Nucleo](<img width="497" height="342" alt="Screenshot 2026-05-22 at 9 51 26 PM" src="https://github.com/user-attachments/assets/ce2d9ed9-0705-4caf-a6af-50b20faab1d8" />) | FreeRTOS controller, coordinates all peripherals | Cortex-M4, low power, 2 USARTs, on-board ST-LINK |
-| SIM800C | ![SIM800C](<img width="593" height="536" alt="Screenshot 2026-05-22 at 9 49 21 PM" src="https://github.com/user-attachments/assets/69394cab-7b05-48a1-808d-178e7953e64f" />) | Sends SMS theft alerts | Quad-band GSM, simple AT-command interface |
-| NEO-6M GPS | ![NEO-6M](<img width="688" height="686" alt="Screenshot 2026-05-22 at 9 49 52 PM" src="https://github.com/user-attachments/assets/ff837d93-5def-41e3-ab7f-c74812a1b14f" />) | Provides vehicle latitude/longitude | Reliable NMEA over UART, good cold-start, low cost |
-| HC-05 | ![HC-05](<img width="386" height="376" alt="Screenshot 2026-05-22 at 9 50 54 PM" src="https://github.com/user-attachments/assets/e367afbd-5543-4962-8668-c6c4d36cfc5c" />) | Wireless link to the OBD-II adapter | Configurable as master, SPP, auto-pair with bound device |
-| ELM327 | ![ELM327](<img width="406" height="396" alt="Screenshot 2026-05-22 at 9 54 36 PM" src="https://github.com/user-attachments/assets/868e8352-89f3-4cc9-a434-148f160b3b86" />) | Reads vehicle speed from OBD-II | Standard ELM327 command set, all OBD-II protocols |
-| CD74HC4053E | ![Mux](<img width="370" height="355" alt="Screenshot 2026-05-22 at 9 51 46 PM" src="https://github.com/user-attachments/assets/5330a445-b078-4060-9761-e44b6a5383ea" />) | Routes UART1 between HC-05 and SIM800C | Triple 2-channel analog mux, lets 2 devices share 1 UART |
-| LiPo Battery | ![Battery](<img width="354" height="260" alt="Screenshot 2026-05-22 at 9 55 48 PM" src="https://github.com/user-attachments/assets/a45dd77a-db49-41f3-bc20-d4c2b2cc6327" />) | System power source | 3.7 V 2000 mAh, rechargeable, single-cell |
+| Nucleo-L432KC | (<img width="497" height="342" alt="Screenshot 2026-05-22 at 9 51 26 PM" src="https://github.com/user-attachments/assets/ce2d9ed9-0705-4caf-a6af-50b20faab1d8" />) | FreeRTOS controller, coordinates all peripherals | Cortex-M4, low power, 2 USARTs, on-board ST-LINK |
+| SIM800C | (<img width="593" height="536" alt="Screenshot 2026-05-22 at 9 49 21 PM" src="https://github.com/user-attachments/assets/69394cab-7b05-48a1-808d-178e7953e64f" />) | Sends SMS theft alerts | Quad-band GSM, simple AT-command interface |
+| NEO-6M GPS | (<img width="688" height="686" alt="Screenshot 2026-05-22 at 9 49 52 PM" src="https://github.com/user-attachments/assets/ff837d93-5def-41e3-ab7f-c74812a1b14f" />) | Provides vehicle latitude/longitude | Reliable NMEA over UART, good cold-start, low cost |
+| HC-05 | (<img width="386" height="376" alt="Screenshot 2026-05-22 at 9 50 54 PM" src="https://github.com/user-attachments/assets/e367afbd-5543-4962-8668-c6c4d36cfc5c" />) | Wireless link to the OBD-II adapter | Configurable as master, SPP, auto-pair with bound device |
+| ELM327 | (<img width="406" height="396" alt="Screenshot 2026-05-22 at 9 54 36 PM" src="https://github.com/user-attachments/assets/868e8352-89f3-4cc9-a434-148f160b3b86" />) | Reads vehicle speed from OBD-II | Standard ELM327 command set, all OBD-II protocols |
+| CD74HC4053E | (<img width="370" height="355" alt="Screenshot 2026-05-22 at 9 51 46 PM" src="https://github.com/user-attachments/assets/5330a445-b078-4060-9761-e44b6a5383ea" />) | Routes UART1 between HC-05 and SIM800C | Triple 2-channel analog mux, lets 2 devices share 1 UART |
+| LiPo Battery | (<img width="354" height="260" alt="Screenshot 2026-05-22 at 9 55 48 PM" src="https://github.com/user-attachments/assets/a45dd77a-db49-41f3-bc20-d4c2b2cc6327" />) | System power source | 3.7 V 2000 mAh, rechargeable, single-cell |
 ## Schematics & Wiring
 
 ### Pinout Table
