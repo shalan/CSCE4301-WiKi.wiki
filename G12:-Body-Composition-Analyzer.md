@@ -330,26 +330,51 @@ Data visualization
 
 ```mermaid
 gantt
-    title Project Timeline
-    dateFormat  YYYY-MM-DD
-    axisFormat  %b %d
+    title Body Composition System — Planned vs Actual Timeline
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    excludes weekends
 
-    section Sensor Modules
-    Weight Module (Load Cell)        :m1, 2026-04-15, 2026-04-20
-    Impedance Module (BIA Circuit)   :m2, 2026-04-18, 2026-04-26
-    Height Module (Ultrasonic)       :m3, 2026-04-20, 2026-04-29
+    %% ---------------------------------------
+    %% REVISED PLANNED TIMELINE
+    %% ---------------------------------------
 
-    section Validation
-    Sensor Validation                :m4, 2026-04-23, 2026-05-01
+    section Revised Planned Timeline
 
-    section Demo Preparation
-    Progress Demo Integration        :m5, 2026-04-27, 2026-05-01
+    Weight Measurement Module (HX711 + Load Cell)     :done, p1, 2026-04-15, 5d
+    Height Measurement Module (Ultrasonic)            :done, p2, 2026-04-18, 7d
+    BIA Integration & Validation                  :done, p2, 2026-04-28, 8d
+    RTOS System Integration                       :done, crit, p3, 2026-05-04, 6d
 
-    section System Build
-    Full System Integration (RTOS)   :m6, 2026-05-01, 2026-05-10
+    BLE Communication Layer                       :done, crit, p4, 2026-05-08, 5d
+    Mobile App Development                        :done, crit, p5, 2026-05-10, 7d
+    App ↔ ESP32 Integration & Testing             :done, crit, p6, 2026-05-14, 5d
 
-    section Finalization
-    Final Testing & Calibration      :m7, 2026-05-10, 2026-05-13
+    Final Calibration, Polish & Documentation     :done, crit, p7, 2026-05-18, 4d
+
+    Final Project Delivery                        :milestone, m1, 2026-05-22, 0d
+
+    %% ---------------------------------------
+    %% ACTUAL EXECUTION TIMELINE
+    %% ---------------------------------------
+
+    section Actual Execution Timeline
+
+    Initial Project Setup & Repository Structure  :done, a1, 2026-04-20, 3d
+
+    Weight Measurement Module (HX711 + Load Cell)     :done, a2, 2026-05-01, 4d
+    Height Measurement Module (Ultrasonic)            :done, a3, 2026-05-03, 4d
+    BIA Circuit Integration                       :done, crit, a3, 2026-05-11, 5d
+
+    Measurement Manager & RTOS Coordination       :done, crit, a4, 2026-05-16, 2d
+    NimBLE GATT Service Integration               :done, crit, a5, 2026-05-16, 2d
+
+    Mobile App Development & BLE Integration      :done, crit, a6, 2026-05-17, 3d
+
+    Final Calibration, Debugging & Polish         :done, a7, 2026-05-18, 5d
+    Documentation & System Finalization           :done, a8, 2026-05-21, 2d
+
+    Final Working System                          :milestone, crit, m2, 2026-05-22, 0d
 ```
 
 # 8. Appendices & References
