@@ -63,8 +63,11 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 | <img src="https://github.com/user-attachments/assets/e42f7226-1080-453f-97b0-fcd39be76d89" width="200"> | <img src="https://github.com/user-attachments/assets/91721547-f32f-4b13-8f0f-9c31d4e15164" width="200"> | <img src="https://github.com/user-attachments/assets/126a1bee-9252-4df2-bbcb-7a502bd4af68" width="200"> |
 | **Water Pump** | **12V DC Fan** | **12V LED Grow Light Strip** |
 | <img src="https://github.com/user-attachments/assets/86cdcec6-6605-4b5c-8abf-a44429113e10" width="200"> | <img src="https://github.com/user-attachments/assets/a371a653-ea0d-4628-b42f-d15c88d8e14c" width="200"> | <img src="https://github.com/user-attachments/assets/9d87b515-7bde-4dd7-8690-3d38618e08c5" width="200"> |
-| **Resistors** | **GPIO Expander (PCF8574)** | **Peltier** |
-| <img src="https://github.com/user-attachments/assets/29300582-0a2f-4f8d-97c3-4dc8ef3287af" width="200"> | <img src="https://github.com/user-attachments/assets/de58d21b-2666-48d7-a972-256e53ab5dd8" width="200"> | <img src="https://github.com/user-attachments/assets/55f9f912-5405-4f81-b519-aa390f70f706" width="200"> |
+| **Resistors** | **GPIO Expander (PCF8574)** | **Peltier** |  **Voltage regulator** |
+| <img src="https://github.com/user-attachments/assets/29300582-0a2f-4f8d-97c3-4dc8ef3287af" width="200"> | <img src="https://github.com/user-attachments/assets/de58d21b-2666-48d7-a
+<img width="688" height="725" alt="Screenshot 2026-05-22 at 10 16 58 PM" src="https://github.com/user-attachments/assets/ffd02d0e-a63c-4789-8017-7bec3b2ddc3a" />
+<img width="688" height="725" alt="Screenshot 2026-05-22 at 10 16 58 PM" src="https://github.com/user-attachments/assets/ffd02d0e-a63c-4789-8017-7bec3b2ddc3a" />
+972-256e53ab5dd8" width="200"> | <img src="https://github.com/user-attachments/assets/55f9f912-5405-4f81-b519-aa390f70f706" width="200"> ||
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
@@ -168,7 +171,7 @@ How the system was tested as a whole.
   * Solution: Made it float in the water by attaching styrofoam to it 
 * Power Supply
   * Problem: We have only one power supply, but different components need different input voltages. water pump needs 5V, Nucleo needs 5v, peltier needs 12V, Fan needs 12V, and Lights need 12V.
-  * Solution: We kept the DC supply at 12V and used a (step down) to get 5V.  
+  * Solution: We kept the DC supply at 12V and used a voltage regulator to get 5V.  
 
 # 6. Results & Demonstration
 
