@@ -202,6 +202,37 @@ ESP-IDF 6.1.0, ESP32 toolchain, FreeRTOS, and NimBLE BLE stack. Development and 
 ## Unit Testing: 
 How individual hardware components and software functions were tested in isolation.
 
+### Load Cell + HX711
+- Connected load cell to HX711 and HX711 to ESP32 (DT → D19, SCK → D22)
+- Placed known weights (1kg, 2kg) on the load cell
+- Verified raw ADC counts scaled linearly with weight
+- Applied `tare()` function to confirm zero offset on empty scale
+- **Pass criteria:** reading within ±1kg of actual weight after calibration
+
+### HC-SR04 Ultrasonic Sensor
+- Connected HC-SR04 to ESP32 (TRIG → D18, ECHO → D21)
+- Held a flat surface at known distances (30cm, 50cm, 100cm, 150cm, 170cm)
+- Verified distance formula: `distance = (duration × 0.034) / 2`
+- **Pass criteria:** reading within ±1cm of actual distance
+
+### BIA Circuit
+- Tested DAC output on GPIO25 with oscilloscope
+- Tested AD620AN amplifier in isolation using a known resistor (1kΩ) instead of body
+- Replaced body with known resistors (200Ω, 500Ω, 1kΩ) and confirmed impedance calculation matched
+- **Pass criteria:** impedance reading within ±10% of known resistor value
+
+### Virtual GND (2.5V Rail)
+- Measured voltage at the R4/R5 divider node with a multimeter
+- Confirmed stable 2.5V ± 0.1V under load
+- Verified AD620 REF pin (pin 5) sits at 2.5V
+
+### Goertzel Algorithm
+- Processes 1024 samples at 200 kHz = 5.12 ms window
+- Verified amplitude extraction at 50 kHz matches expected value
+- Confirmed rejection of off-frequency noise components
+- **Pass criteria:** amplitude error < 5% on clean signal, stable under 10% added noise
+
+
 ## Integration Testing: 
 How the system was tested as a whole.
 
