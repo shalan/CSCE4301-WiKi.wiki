@@ -160,15 +160,61 @@ When a face is detected, the ESP32-S3 captures a JPEG and POSTs it to the server
 
 # 5. Testing, Validation & Debugging
 
-## 5.1 Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
-
+ 
+## 5.1 Unit Testing
+ 
+Each major subsystem was tested in isolation before integration to isolate failure points and verify correct behavior independently.
+ 
+---
+ 
+### Face Detection
+ 
+**Goal:** Confirm that the ESP-WHO human face detection pipeline correctly identifies faces and produces no false positives under normal indoor lighting.
+ 
+**Method:**
+- Monitored serial output (`idf.py monitor`) while standing in front of the camera at close range (under 1m) and at an angle, confirming detection fired correctly in both cases.
+- Also left the camera running with no one in frame for several minutes to check for false positives.
+**AXP313A power-on verification:** Before testing the model itself, confirmed the camera rails came up correctly by reading back AXP313A register `0x10` over I2C after `axp313a_power_on()` and checking the enable bits matched what was written. Failure here produces `esp_camera_init() FAILED`. Once rails were verified stable, this error disappeared.
+ 
+**Results:** Detection fired reliably for frontal faces at close range. At steep angles or distances beyond ~1m, detection became inconsistent, which is expected given the model is optimized for frontal 240×240 input. No false positives were observed with an empty frame.
+ 
+**Frame buffer timeout fix:** During early testing, `cam_hal: Failed to get frame: timeout` appeared frequently. Isolated this to a single frame buffer (`fb_count = 1`) being held by the detection pipeline while the upload task also tried to acquire it. Fix: set `fb_count = 2` in `camera_config_t`. After this change, the timeout error did not appear in 50+ subsequent detection cycles.
+ 
+**JPEG corruption fix:** Initial upload images showed horizontal scan-line artifacts. Isolated to `fmt2jpg()` being called with a hardcoded `PIXFORMAT_RGB565` argument that didn't match the actual buffer format in some build configurations. Replaced with `frame2jpg(fb, ...)`, which reads `fb->format` directly. Corruption disappeared entirely after the change.
 ## 5.2 Integration Testing: 
 How the system was tested as a whole.
 
 ## 5.3 Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
-
+### Challenge 1: Camera never initializes, AXP313A power rails
+ 
+**Symptom:** `esp_camera_init()` returned `ESP_FAIL` every time, regardless of pin configuration.  
+**Root cause:** The FireBeetle 2 ESP32-S3 uses an AXP313A PMIC to control the camera's power rails (AVDD, DVDD, DOVDD). The `esp-who` library assumes the camera is always powered; on this board it is not.  
+**Solution:** Wrote a custom `axp313a_power_on()` function that initializes the I2C master bus on GPIO 1/2, writes the enable and voltage registers (`0x10`, `0x16`, `0x17`), and waits 500ms for rails to stabilize before calling `esp_camera_init()`. Added a second I2C bus scan after power-on to confirm the OV2640 became visible at address `0x30`.
+ 
+---
+ 
+### Challenge 2: `cam_hal: Failed to get frame: timeout`
+ 
+**Symptom:** Intermittent frame grab timeouts appearing in serial logs during face detection + upload testing.  
+**Root cause:** `fb_count = 1` meant the single frame buffer was held by the detection pipeline at the same time the upload task called `esp_camera_fb_get()`.  
+**Solution:** Increased `fb_count` to 2 and set `fb_location = CAMERA_FB_IN_PSRAM`. With two buffers in the 8MB PSRAM, the pipeline and upload task can each hold a buffer simultaneously. Timeouts did not recur after this change.
+ 
+---
+ 
+### Challenge 3: Corrupted JPEG images (horizontal scan lines)
+ 
+**Symptom:** Images arriving at Flask had visible horizontal bands of noise across the frame.  
+**Root cause:** `fmt2jpg()` was called with a hardcoded `PIXFORMAT_RGB565` argument. In some build configurations the actual frame buffer format differed, causing the JPEG encoder to misinterpret the pixel data.  
+**Solution:** Replaced `fmt2jpg(fb->buf, fb->len, fb->width, fb->height, PIXFORMAT_RGB565, ...)` with `frame2jpg(fb, 80, &jpeg_buf, &jpeg_len)`. The latter reads `fb->format` directly from the frame buffer struct, eliminating any format mismatch. Corruption was completely resolved.
+ 
+---
+ 
+### Challenge 4: Excessive serial logging from detection model
+ 
+**Symptom:** Serial monitor was flooded with `Stage 1 candidates: 0` lines at every frame, making it impossible to read meaningful debug output.  
+**Root cause:** The `human_face_detection` component logs at `ESP_LOG_INFO` level by default, printing candidate counts every frame.  
+**Solution:** Added `esp_log_level_set("human_face_detection", ESP_LOG_NONE)` at startup to suppress all output from that component. Meaningful application logs (detection events, upload status, WiFi events) remained visible.
+ 
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
