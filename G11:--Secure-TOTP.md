@@ -217,7 +217,7 @@ With all four tasks running simultaneously:
 | *Moaz* | LCD driver (HD44780, 4-bit mode), display task, timing debug |
 | *Peter* | PC Python sync script, UART protocol, integration testing |
  
-> ⚠️ *Update with actual names and contributions before submission.*
+
  
 ---
  
@@ -225,9 +225,7 @@ With all four tasks running simultaneously:
  
 ### Demo Video
  
-> 📹 **Video placeholder — embed or link your demo here.**
->
-> Suggested content: power-on splash screen → OTP displaying and updating → button press triggering UART sync → OTP matching PC Python output side-by-side.
+
  
 https://github.com/user-attachments/assets/375b2cb7-8835-4a21-a7f3-76e297f111de
  
