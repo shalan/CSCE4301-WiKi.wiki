@@ -78,7 +78,13 @@ Calculations ensuring your power supply can handle the peak current draw of all 
 # 4. Software Implementation
 
 ## 4.1 Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+The system runs on a single **ESP32-S3** that handles both PIR motion detection and face detection, with firmware written in C++ using ESP-IDF v5.4 and esp-who. On the backend, a **Python/Flask + SocketIO** server subscribes to MQTT, stores events in SQLite, and serves a real-time dashboard. The full server stack (Mosquitto MQTT broker + Flask) runs via Docker Compose.
+ 
+The data flow looks like this:
+```
+PIR triggered  ->  MQTT publish      ->  Flask logs motion event  ->  Dashboard updates live
+Face detected  ->  HTTP POST JPEG    ->  Flask saves image + logs event  ->  Dashboard updates live
+```
 
 ## 4.2 Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
