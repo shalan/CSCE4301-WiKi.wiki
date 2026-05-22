@@ -6,7 +6,7 @@ Audio-to-Haptic Directional Alert Band
 |-------|--------|
 | Ahmed El Dessouky Hafez | https://github.com/AhmedDessouky |
 | Adham Mohamed Hassan | https://github.com/adham-khalil |
-| Andrew Antoine | |
+| Andrew Antoine | https://github.com/andrew6255 |
 
 **Github Repo:** https://github.com/adham-khalil/Audio-to-Haptic-Directional-Alert-Band
 
