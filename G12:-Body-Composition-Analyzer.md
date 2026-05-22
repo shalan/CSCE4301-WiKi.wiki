@@ -330,7 +330,7 @@ Data visualization
 
 ```mermaid
 gantt
-    title Body Composition System — Planned vs Actual Timeline
+    title Planned vs Actual Timeline
     dateFormat YYYY-MM-DD
     axisFormat %b %d
     excludes weekends
@@ -339,7 +339,7 @@ gantt
     %% REVISED PLANNED TIMELINE
     %% ---------------------------------------
 
-    section Revised Planned Timeline
+    section Planned Timeline
 
     Weight Measurement Module (HX711 + Load Cell)     :done, p1, 2026-04-15, 5d
     Height Measurement Module (Ultrasonic)            :done, p2, 2026-04-18, 7d
