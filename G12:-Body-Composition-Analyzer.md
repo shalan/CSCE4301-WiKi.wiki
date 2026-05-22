@@ -252,7 +252,10 @@ Notable issues resolved during this session:
 High-quality photos of the completed build.
 
 ## Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
+
+https://github.com/user-attachments/assets/55bb5e7a-84e8-4672-a91b-7f08a3510dad
+
+
 
 ## Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
