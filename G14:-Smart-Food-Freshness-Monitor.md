@@ -300,10 +300,6 @@ flowchart TD
     Q2 -- no --> SP[STATUS_SPOIL<br/>LCD: 'SPOIL']
 ```
 
-The extra branch is the power-cut guard for MEAT and DAIRY: a fridge warming
-past the danger point forces at least WARN as a power-cut early warning
-(see §4.3.5).
-
 ## 4.3 Key Algorithms
 
 ### 4.3.1 Sigmoid-based gas-sensor spoilage
