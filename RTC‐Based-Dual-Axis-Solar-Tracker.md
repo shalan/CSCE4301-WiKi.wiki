@@ -168,7 +168,8 @@ The overall flow is: GPS data is received, the solar position is calculated, tar
 ## 4.2 Flowcharts & State Machines:
 
 <img width="1128" height="556" alt="image" src="https://github.com/user-attachments/assets/2d96bfa8-6091-4049-a514-6f39b7dfaf59" />
-## 4.3 Key Algorithms
+
+## 4.3 Key Algorithms:
 
 ### Solar Position Algorithm
 
