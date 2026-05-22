@@ -44,7 +44,7 @@ To initiate the process, the user will enter the required information into the l
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-<img width="689" height="788" alt="Block Diagram" src="https://github.com/user-attachments/assets/65f2eb58-5df9-477a-ad89-27b891507899" />
+<img width="800" height="800" alt="Block Diagram" src="https://github.com/user-attachments/assets/e23392c1-07f2-4ba8-b78e-f2f84c4ec067" />
 
 ## Subsystem Breakdown: 
 
