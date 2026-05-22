@@ -125,11 +125,11 @@ PWM is used to have different the led strip glow with different light intensitie
 
 ## 5.1 Unit Testing: 
 **Watering subsystem**
-* * The water pump functionality was tested to find out the duration of each pump. 
-* * The soil moisture sensor was tested and a correct soil moisture threshold was derived.  
-* * The water pump was tested with the soil moisture to make sure it only wrks when the moisture level is less than the threshold. 
-* * Water level sensor was tested and a correct threshold of the tank water level was derived.
-* * The entire subsystem was tested to check that the pump only works when water level is high and the soil is dry.
+* The water pump functionality was tested to find out the duration of each pump. 
+*  The soil moisture sensor was tested and a correct soil moisture threshold was derived.  
+*  The water pump was tested with the soil moisture to make sure it only wrks when the moisture level is less than the threshold. 
+*  Water level sensor was tested and a correct threshold of the tank water level was derived.
+* The entire subsystem was tested to check that the pump only works when water level is high and the soil is dry.
 
 **Light subsystem** 
 * * The light intensity sensor was tested to figure out the light threshold.
