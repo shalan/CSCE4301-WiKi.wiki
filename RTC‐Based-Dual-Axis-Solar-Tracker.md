@@ -261,7 +261,13 @@ No PID control is currently used. The movement is based on calculated solar posi
 
 ## 4.4 Development Environment:
 
-Compilers, IDEs, and toolchains used (e.g., Keil, STM32CubeMX).
+PlatformIO —> build system / project manager (IDE extension for VS Code)
+GCC ARM Embedded (arm-none-eabi-gcc) —> cross-compiler toolchain
+STM32Cube HAL / framework-stm32cubel4 —> hardware abstraction layer (pulled automatically by PlatformIO)
+FreeRTOS / CMSIS-OS2 —> RTOS, included via the STM32Cube framework
+OpenOCD —> on-chip debugger / programmer (used by PlatformIO to flash via ST-Link)
+VS Code —> IDE
+TeraTerm —> serial monitor (UART2 debug output at 9600 baud)
 
 ---
 # 5. Progress
@@ -404,7 +410,7 @@ To solve this, the project was moved to PlatformIO as the build and upload envir
 
 ## 7.1 Final Prototype:
 
-High-quality photos of the completed build.
+<img width="796" height="601" alt="image" src="https://github.com/user-attachments/assets/08ebebd2-d4eb-4a4f-bfb0-cd169aef162a" />
 
 ## 7.2 Video Demonstration:
 
