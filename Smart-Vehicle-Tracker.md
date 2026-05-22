@@ -136,17 +136,174 @@ higher than its idle current, which is why it requires a dedicated supply.
 
 # 4. Software Implementation
 
-## 4.1 Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+## 4.1 Software Architecture
 
-## 4.2 Flowcharts & State Machines: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+The firmware uses an **RTOS-based architecture** built on **FreeRTOS** (via the
+CMSIS-RTOS v2 API). This was chosen over a bare-metal superloop because the
+system has three largely independent responsibilities that each block on I/O at
+different times — waiting for keyboard input, polling the OBD-II adapter, and
+sending an SMS. A superloop would force these into one sequential cycle where a
+slow operation (e.g., the multi-second SMS transmission) would stall everything
+else. With an RTOS, each responsibility runs as its own task and the scheduler
+handles switching between them.
 
-## 4.3 Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+The firmware is organized into **three tasks** and a set of **synchronization
+primitives**:
 
-## 4.4 Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+| Task | Responsibility |
+|---|---|
+| `MainTask` | Reads keyboard commands from the PC console (`a`, `s`, `t`, `g`), updates system mode, blinks the status LED |
+| `AlertTask` | Initializes the OBD-II link, polls vehicle speed while armed, detects theft |
+| `SmsTask` | Waits for a theft signal, then routes the mux to the SIM800C and sends the alert SMS |
+
+**Synchronization primitives:**
+
+| Primitive | Type | Purpose |
+|---|---|---|
+| `uart1MtxHandle` | Mutex | Protects shared access to USART1 / the multiplexer, so `AlertTask` and `SmsTask` never use the bus at the same time |
+| `gpsMtxHandle` | Mutex | Protects the shared GPS coordinate variables (`g_gps_lat_i`, `g_gps_lng_i`, `g_gps_valid`) |
+| `theftSemHandle` | Binary semaphore | Signals a theft event from `AlertTask` (or the manual `t` test) to `SmsTask` |
+
+This task-plus-primitive design means theft detection and SMS sending are
+decoupled: `AlertTask` simply releases the semaphore and continues monitoring,
+while `SmsTask` independently handles the slower SMS sequence.
+
+## 4.2 Flowcharts & State Machines
+
+### System Mode State Machine
+
+The system operates as a two-state machine. The owner toggles between states
+from the PC console.
+
+```mermaid
+stateDiagram-v2
+    [*] --> SAFE
+    SAFE --> ALERT : key 'a' pressed
+    ALERT --> SAFE : key 's' pressed
+    ALERT --> ALERT : speed <= threshold
+    ALERT --> SAFE : theft detected, SMS sent
+
+    note right of SAFE
+        Owner in vehicle.
+        No speed monitoring.
+        LED blinks slowly.
+    end note
+
+    note right of ALERT
+        Vehicle armed.
+        Speed polled via OBD-II.
+        LED blinks quickly.
+    end note
+```
+
+### AlertTask Logic Flow
+
+```mermaid
+flowchart TD
+    A[Start AlertTask] --> B[Initialize ELM327<br/>ATZ, ATE0, ATSP6, etc.]
+    B --> C{Mode == ALERT?}
+    C -- No --> C
+    C -- Yes --> D[Send 010D over OBD-II]
+    D --> E{Valid speed<br/>received?}
+    E -- No --> F[Increment fail counter]
+    E -- Yes --> G{Speed > threshold<br/>AND not already fired?}
+    G -- No --> C
+    G -- Yes --> H[Print THEFT<br/>Capture GPS fix]
+    H --> I[Release theft semaphore]
+    I --> C
+    F --> C
+```
+
+### SmsTask Logic Flow
+
+```mermaid
+flowchart TD
+    A[Start SmsTask] --> B[Wait on theft semaphore]
+    B --> C[Read GPS coordinates]
+    C --> D[Build SMS body string]
+    D --> E[Acquire UART1 mutex]
+    E --> F[Switch mux to SIM800C]
+    F --> G[Send AT, check reply]
+    G --> H{SIM800C<br/>responded?}
+    H -- No --> K[Switch mux back, release mutex]
+    H -- Yes --> I[Send ATE0, then SMS]
+    I --> K
+    K --> B
+```
+
+> **Note on ISRs:** This firmware does not use custom interrupt service
+> routines for the application logic. UART transfers use the HAL's blocking
+> (polled) API within each task, and FreeRTOS relies on the SysTick timer
+> interrupt for scheduling. The only ISR in the project is the standard
+> timer-tick handler (`HAL_TIM_PeriodElapsedCallback`).
+
+## 4.3 Key Algorithms
+
+### NMEA Coordinate Parsing (Floating-Point-Free)
+
+The NEO-6M outputs location in NMEA `$GPRMC` sentences, where coordinates are
+in `DDMM.MMMMM` format (degrees and minutes). Converting this to decimal
+degrees normally requires floating-point arithmetic. To keep the binary small
+enough for the toolchain's 32 KB limit, the firmware avoids floating-point
+entirely and works with **integers scaled by 100,000**.
+
+The conversion (`nmea_to_scaled_i`) works as follows:
+1. Split the NMEA field into a degree part and a minute part.
+2. Compute `minutes x 100000` as an integer.
+3. Convert to scaled decimal degrees: `degrees x 100000 + (minutes_scaled / 60)`.
+4. Apply a negative sign for the southern or western hemisphere.
+
+The result is stored as a 32-bit integer. When the SMS is built, a companion
+function (`format_coord`) splits this integer back into a whole part and a
+5-digit fractional part to print a human-readable coordinate — again without
+using floating-point `printf`.
+
+### OBD-II Speed Decoding
+
+Vehicle speed is requested with OBD-II PID `010D`. The ELM327 replies with a
+hex string of the form `41 0D XX`, where `XX` is a single byte representing
+speed in km/h (0-255). The decoding algorithm (`parse_speed_from_obd`):
+1. Strips all non-hexadecimal characters from the response buffer.
+2. Locates the `410D` response header.
+3. Converts the two hex digits immediately after it into an integer value.
+
+That value is the vehicle speed, compared directly against the theft threshold.
+
+### Theft Detection Logic
+
+Theft detection is a simple threshold check with a latch. While the system is
+in ALERT mode, each speed reading is compared against
+`SPEED_THEFT_THRESHOLD_KMH`. If the speed exceeds the threshold **and** the
+alert has not already fired this arming cycle (`g_alert_fired` flag), a theft
+event is triggered exactly once. The latch prevents repeated SMS messages while
+the vehicle continues moving. The flag resets when the owner re-arms or
+disarms the system.
+
+### Dynamic UART Pin Routing
+
+Because the Nucleo-L432KC has only two USARTs, USART2's receive line is shared
+between the PC console (pin PA15) and the GPS module (pin PA3) by
+**reconfiguring the GPIO alternate function at runtime**. The functions
+`uart2_rx_to_pc()` and `uart2_rx_to_gps()` reassign which physical pin is
+connected to the USART2 receiver, allowing one peripheral to serve two devices
+without a second physical multiplexer.
+
+## 4.4 Development Environment
+
+| Tool | Purpose |
+|---|---|
+| **Keil MDK-ARM (uVision)** | Primary IDE and build environment; ARM Compiler used to build the firmware |
+| **STM32CubeMX** | Initial project generation, clock configuration, peripheral and pin setup, FreeRTOS middleware configuration |
+| **STM32 HAL Library** | Hardware abstraction layer for GPIO, UART, timers, and clock control |
+| **CMSIS-RTOS v2 / FreeRTOS** | Real-time operating system providing task scheduling, mutexes, and semaphores |
+| **ST-LINK** | On-board debugger/programmer (integrated on the Nucleo board) for flashing and debugging |
+| **TeraTerm** | Serial terminal on the PC, used as the console interface (115200 or 9600 baud depending on build) |
+
+**Toolchain constraint:** The build targets the ARM Compiler's 32 KB code-size
+limit. This shaped several implementation choices — most notably the avoidance
+of floating-point `printf`, which would pull in large library routines and
+exceed the limit. Coordinate handling was implemented with scaled-integer
+arithmetic specifically to stay within this budget.
 
 # 5. Testing, Validation & Debugging
 
