@@ -58,10 +58,9 @@ To initiate the process, the user will enter the required information into the l
 
 # 3. Hardware Design
 
-## Component Sel
+## Component Selection
 
-<img width="1919" height="2212" alt="Blank diagram" src="https://github.com/user-attachments/assets/b51f9758-90d3-4ff5-b6cd-ad77399aa532" />
-ection:
+<img width="800" height="1100" alt="Blank diagram" src="https://github.com/user-attachments/assets/b51f9758-90d3-4ff5-b6cd-ad77399aa532" />
 
 
 ## Schematics & Wiring: 
