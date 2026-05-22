@@ -182,7 +182,7 @@ We organised the system into four FreeRTOS tasks, each owning a distinct subsyst
 | `defaultTask` | Normal | 512 words | LCD rendering, keypad scanning, UART input handling, screen state machine |
 | `StartWatering` | Low | 128 words | Soil moisture ADC, water level ADC, pump relay control, cooldown logic |
 | `StartLightCtrl` | Low | 128 words | Light sensor ADC, grow light PWM duty cycle via TIM1 CH1 |
-| `StartClimateCtrl` | Low | 128 words | DHT11 bit-bang read, fan PWM speed control via TIM1 CH3 |
+| `StartClimateCtrl` | Low | 128 words | DHT22 bit-bang read, fan PWM speed control via TIM1 CH3 |
 
 Tasks communicate through shared volatile globals and a FreeRTOS message queue. The LCD is protected by a mutex so only one task can write to it at a time. The `defaultTask` owns the display entirely and all other tasks update globals which the display task reads on its 500ms refresh cycle. A FreeRTOS semaphore prevents concurrent pump activations, and a one-shot software timer enforces the post-watering cooldown period before the next pump cycle is allowed, to allow time for the soil to absorb the water.
 
