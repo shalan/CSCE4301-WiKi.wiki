@@ -152,23 +152,23 @@ How the system was tested as a whole.
 
 ## 5.3 Challenges & Solutions: 
 * MCU pin interferance
-* * Problem: Pin PA6 on the Nucleo board caused the LCD screen to malfunction as it was interfering with the I2C pin
-* * Solution: Leaving the pin unused
+  * Problem: Pin PA6 on the Nucleo board caused the LCD screen to malfunction as it was interfering with the I2C pin
+  * Solution: Leaving the pin unused
 * Measurement inaccuracies 
-* * Problem: The temperature/humidity sensor we had at first was inaccurate
-* * Solution: we used the DHT22 sensor which is more accurate.
+  * Problem: The temperature/humidity sensor we had at first was inaccurate
+  * Solution: we used the DHT22 sensor which is more accurate.
 * LED lights
-* * Problem: The pins attached to the LED lights we used were too short
-* * Solution: we had to attach longer pins to it to be able to connect it properly to the wires.
+  * Problem: The pins attached to the LED lights we used were too short
+  * Solution: we had to attach longer pins to it to be able to connect it properly to the wires.
 * Keypad
-* * Problem: the keypad needed 8 GPIO pins and we did not have enough pins for it
-* * Solution: We used a GPIO Expander for the keypad
+  * Problem: the keypad needed 8 GPIO pins and we did not have enough pins for it
+  * Solution: We used a GPIO Expander for the keypad
 * Water level sensor
-* * Problem: Did not know how to attach it to the water it tank, so that only the sensor is submerged in water and not the wires attached to it
-* * Solution: Made it float in the water by attaching styrofoam to it 
+  * Problem: Did not know how to attach it to the water it tank, so that only the sensor is submerged in water and not the wires attached to it
+  * Solution: Made it float in the water by attaching styrofoam to it 
 * Power Supply
-* * Problem: We have only one power supply, but different components need different input voltages. water pump needs 5V, Nucleo needs 5v, peltier needs 12V, Fan needs 12V, and Lights need 12V.
-* * Solution: We kept the DC supply at 12V and used a (step down) to get 5V.  
+  * Problem: We have only one power supply, but different components need different input voltages. water pump needs 5V, Nucleo needs 5v, peltier needs 12V, Fan needs 12V, and Lights need 12V.
+  * Solution: We kept the DC supply at 12V and used a (step down) to get 5V.  
 
 # 6. Results & Demonstration
 
