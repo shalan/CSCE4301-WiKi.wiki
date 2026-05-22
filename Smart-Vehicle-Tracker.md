@@ -342,6 +342,8 @@ A bug in the code was the AT commands not working properly because of terminatin
 
 ## 6.2 Video Demonstration: 
 
+https://github.com/user-attachments/assets/c473e510-7978-4ea7-865c-652f3d7a6465
+
 ## 6.3 Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
 
