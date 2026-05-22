@@ -99,7 +99,7 @@ reporting, and owner notification.
 
 ##Breadboard Wiring:
 
-<img width="2160" height="1937" alt="E5D13275-210A-42A5-9F1F-E2150F38F429" src="https://github.com/user-attachments/assets/cd4bfb65-d0e9-41ca-b257-b67b6e79dc0c" />
+<img width="2160" height="850" alt="E5D13275-210A-42A5-9F1F-E2150F38F429" src="https://github.com/user-attachments/assets/cd4bfb65-d0e9-41ca-b257-b67b6e79dc0c" />
 
 ##Circuit diagram:
 <img width="1969" height="798" alt="image" src="https://github.com/user-attachments/assets/90a0e343-7b61-4891-be85-b924c9df34fd" />
