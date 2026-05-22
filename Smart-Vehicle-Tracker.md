@@ -335,7 +335,9 @@ A bug in the code was the AT commands not working properly because of terminatin
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
-High-quality photos of the completed build.
+<img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/37b53dc5-5d23-401e-ba7f-2e0d43ac2e93" />
+<img width="2055" height="1919" alt="image" src="https://github.com/user-attachments/assets/30417e29-d065-4888-a085-9272e637044d" />
+
 
 ## 6.2 Video Demonstration: 
 A link to a short video showing the system working in real-time under various conditions.
