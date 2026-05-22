@@ -67,6 +67,12 @@ To initiate the process, the user will enter the required information into the l
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
 <img width="1500" height="600" alt="Circuit diagram" src="https://github.com/user-attachments/assets/a7804642-6929-404c-8099-4d22845f0894" />
+BIA Circuit: 
+<div align="center">
+  <img width="800" alt="BIA Circuit Diagram" src="https://github.com/user-attachments/assets/99e48ae0-0fb1-4fe2-8969-7cf8489d949a" />
+</div>
+
+
 
 ## Bill of Materials (BOM)
 | Component                 |                          Part Number / Model | Quantity | Estimated Cost (2026) | Local Store Link                                                                                                                   | Datasheet                                                                                                                                               |
