@@ -148,7 +148,7 @@ PWM is used to have different the led strip glow with different light intensitie
 *  The keypad was tested with the screen to see if the changes reflect on the screen.
 
 ## 5.2 Integration Testing: 
-How the system was tested as a whole.
+Ran the entire systema and played with environmental conditions in order to see whether the expected actuator would trigger i.e. increased humidity to see if ventilation fan would activate, varied light source in the room to see how the LED strips would change, etc. 
 
 ## 5.3 Challenges & Solutions: 
 * MCU pin interferance
@@ -178,12 +178,12 @@ High-quality photos of the completed build.
 ## 6.2 Video Demonstration: 
 A link to a short video showing the system working in real-time under various conditions.
 
-## 6.3 Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
-
 # 7. Project Management
 
 ## 7.1 Division of Labor: 
+- Kareem worked on climate subsystem and light subsystem (Sensor)
+- Rana worked on water subsystem and light subsystem (LED Strip)
+- Arwa worked on LCD Display, Keypad and Testing
 
 ## 7.2 Timeline: 
 | Date | Milestone | Deliverable / Task | Status |
