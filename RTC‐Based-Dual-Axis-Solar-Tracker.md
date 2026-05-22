@@ -408,7 +408,15 @@ High-quality photos of the completed build.
 
 ## 7.2 Video Demonstration:
 
-A link to a short video showing the system working in real-time under various conditions.
+
+https://github.com/user-attachments/assets/ece22c25-1522-4e1e-9219-6899ded5c858
+
+
+https://github.com/user-attachments/assets/48466722-2bcf-4372-a588-85f837f1e10b
+
+
+https://github.com/user-attachments/assets/03837698-5f50-4421-a3f8-8111eb3ac52b
+
 
 ## 7.3 Performance Metrics
 
