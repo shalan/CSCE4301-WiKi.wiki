@@ -124,7 +124,30 @@ PWM is used to have different the led strip glow with different light intensitie
 # 5. Testing, Validation & Debugging
 
 ## 5.1 Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
+**Watering subsystem**
+* * The water pump functionality was tested to find out the duration of each pump. 
+* * The soil moisture sensor was tested and a correct soil moisture threshold was derived.  
+* * The water pump was tested with the soil moisture to make sure it only wrks when the moisture level is less than the threshold. 
+* * Water level sensor was tested and a correct threshold of the tank water level was derived.
+* * The entire subsystem was tested to check that the pump only works when water level is high and the soil is dry.
+
+**Light subsystem** 
+* * The light intensity sensor was tested to figure out the light threshold.
+* * The lights were tested by changing the duty cycle of the pwm signal and checking the light intensity.
+* * The whole subsystem was tested to make sure that the light intensity changes based on the amount of light detected by the light intensity sensor.
+
+**Climate subsystem**
+* * Fan was tested by changing the duty cycle of the pwm signal.
+* * The DHT22 sensor was tested to check the temperature and humidity readings.
+* * Fan was tested to check it works as the humidity passes a certain threshold.
+* * Peltier was tested to see if it cools when temperature is too high and stops when it is not.
+* * The whole entire subsystem was then tested.
+
+**Display and input layer**
+* * LCD screen was tested to see if it displays the current readings for soil moisture, temperature, humidity, light intensity, and water level.
+* * The keypad was tested with the screen to see if the changes reflect on the screen.
+
+
 
 ## 5.2 Integration Testing: 
 How the system was tested as a whole.
