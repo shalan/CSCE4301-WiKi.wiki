@@ -116,7 +116,7 @@ reporting, and owner notification.
 | 5 | OBD-II adapter | ELM327 Mini (Bluetooth) | 1 | Provided by university | University lab | [ELM327 datasheet](https://www.elmelectronics.com/products/dsheets/) |
 | 6 | Analog multiplexer | CD74HC4053E | 1 | 22 | Purchased | [CD74HC4053 datasheet](https://www.ti.com/product/CD74HC4053) |
 | 7 | LiPo battery | 3.7 V 2000 mAh (MLP674361) | 1 | Provided by university | University lab | — |
-| 8 | SIM card | _ | 1 | 300 | Vodafone Egypt | — |
+| 8 | SIM card | _ | 1 | 300 | Purchased | — |
 | | **Total out-of-pocket cost** | | | **922 EGP** | | |
 
 ## Power Budget: 
