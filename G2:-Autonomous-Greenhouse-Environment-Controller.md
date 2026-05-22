@@ -65,6 +65,8 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 | <img src="https://github.com/user-attachments/assets/86cdcec6-6605-4b5c-8abf-a44429113e10" width="200"> | <img src="https://github.com/user-attachments/assets/a371a653-ea0d-4628-b42f-d15c88d8e14c" width="200"> | <img src="https://github.com/user-attachments/assets/9d87b515-7bde-4dd7-8690-3d38618e08c5" width="200"> |
 | **Resistors** | **GPIO Expander (PCF8574)** | **Peltier** |
 | <img src="https://github.com/user-attachments/assets/29300582-0a2f-4f8d-97c3-4dc8ef3287af" width="200"> | <img src="https://github.com/user-attachments/assets/de58d21b-2666-48d7-a972-256e53ab5dd8" width="200"> | <img src="https://github.com/user-attachments/assets/55f9f912-5405-4f81-b519-aa390f70f706" width="200"> |
+| **Voltage Regulator** | 
+|<img width="200" alt="image" src="https://github.com/user-attachments/assets/388b70fe-f3ee-4249-892a-4a98f41c6f52" />| 
 
 ## Schematics & Wiring: 
 
