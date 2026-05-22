@@ -39,9 +39,8 @@ The final system handles the three required parking-space cases:
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-<img width="596" height="486" alt="Screenshot 2026-05-22 at 6 31 20 PM" src="https://github.com/user-attachments/assets/e36667ea-1242-4a33-98f1-a39f98f820f6" />
 
-<img width="2816" height="1536" alt="Arch" src="https://github.com/user-attachments/assets/36d765a8-c69d-471a-a83e-c3c99ace08e2" />
+<img width="522" height="699" alt="Screenshot 2026-05-22 at 7 22 10 PM" src="https://github.com/user-attachments/assets/c0e9e277-b0a3-41fe-8399-3883f9149398" />
 
 ## Subsystem Breakdown: 
 **Input Subsystem**
