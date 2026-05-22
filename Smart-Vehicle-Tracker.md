@@ -36,8 +36,6 @@ Stretch Goals:
 
 ## 2.1 High-Level Block Diagram: 
 
-<img width="1051" height="552" alt="image" src="https://github.com/user-attachments/assets/0a4f472b-1450-4740-9f41-1589e4c2d4f2" />
-
 
 Hardware Architecture connections:
 <img width="941" height="471" alt="image" src="https://github.com/user-attachments/assets/6b787253-20fb-4e82-bced-f4becd6f5b87" />
