@@ -58,7 +58,11 @@ To initiate the process, the user will enter the required information into the l
 
 # 3. Hardware Design
 
-## Component Selection:
+## Component Sel
+
+<img width="1919" height="2212" alt="Blank diagram" src="https://github.com/user-attachments/assets/b51f9758-90d3-4ff5-b6cd-ad77399aa532" />
+ection:
+
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
@@ -243,7 +247,31 @@ How individual hardware components and software functions were tested in isolati
 ## Integration Testing: 
 How the system was tested as a whole.
 
-The current integration path is BLE-first: the ESP32 advertises as BodyComp, an iPhone connects through nRF Connect, the app writes age and sex, and the firmware triggers the measurement manager task to collect weight, height, and BIA in a single cycle. Status and result data are exposed as BLE notifications so the full demo can run without a custom mobile app.
+### Test 1: BLE Connection + User Input
+- Connected iPhone to `BodyComp` via nRF Connect
+- Wrote age and sex to User Profile characteristic and verified readback
+- **Pass criteria:** profile characteristic readable/writable with correct values
+
+### Test 2: Weight + BIA Combined
+- Stood on load cell with electrodes attached, triggered via BLE `0x01`
+- Verified both HX711 and BIA task ran concurrently without interference
+- **Pass criteria:** both readings present in Result characteristic
+
+### Test 3: Full Sensing Cycle
+- Triggered full cycle with user under HC-SR04, on scale, with electrodes
+- Verified measurement manager correctly sequenced all three tasks
+- **Pass criteria:** weight (kg), height (cm), impedance (Ω) all non-zero
+
+### Test 4: Body Composition Computation
+- Fed real sensor readings into Deurenberg model with user profile
+- Cross-checked BF% against an online BIA reference calculator
+- **Pass criteria:** BF% within reasonable range for test subject
+
+
+### Test 5: BLE End-to-End Data Flow
+- Triggered full cycle from iPhone and monitored Status notifications
+- Verified Result characteristic auto-updated via BLE notify on completion
+- **Pass criteria:** all metrics delivered via notify, connection stable
 
 ## Challenges & Solutions: 
 A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
