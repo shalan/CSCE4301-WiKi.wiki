@@ -87,40 +87,51 @@ in [§5](#5-testing-validation--debugging).
 
 ## Food Type Threshold Reference Table
 
-The freshness score algorithm loads a different gas-weight profile depending
-on the selected food type. The thresholds below are grounded in published
-food-science literature and sensor characterization studies, and define what
+Each food type loads its own profile. The numbers below are what we expect
 the MQ-135 (ammonia/VOCs), MQ-3 (ethanol), and DHT22 (temperature/humidity)
-are expected to read at each freshness stage inside a small sealed enclosure
-over a ~20-minute observation window.
+to read at each stage of spoilage inside a small sealed enclosure. They come
+from published food-science studies and the sensor datasheets, adapted to our
+setup. See the sources note after the weight table.
 
 | Food | Primary Spoilage Gases | MQ-135 Fresh (ppm) | MQ-135 Borderline (ppm) | MQ-135 Spoiled (ppm) | MQ-3 Fresh (ppm) | MQ-3 Borderline (ppm) | MQ-3 Spoiled (ppm) | Safe Temp | Danger Temp | Safe RH | Danger RH |
 |------|------------------------|--------------------|-------------------------|----------------------|------------------|-----------------------|--------------------|-----------|-------------|---------|-----------|
 | **Meat**  | NH₃, TMA, H₂S, amines      | < 25 | 25–100  | > 100 | < 10 | 10–50  | > 50  | ≤ 4 °C    | > 4 °C  | 75–85%   | > 85%           |
 | **Bread** | Ethanol (yeast), mold VOCs | < 50 | 50–150  | > 150 | < 20 | 20–100 | > 100 | 15–20 °C  | > 25 °C | < 75%    | > 85%           |
-| **Fruit** | Ethanol, acetaldehyde, esters | < 50 | 50–150 | > 150 | < 30 | 30–150 | > 150 | 0–13 °C   | > 20 °C | 80–95%   | < 70% or > 95%  |
+| **Fruit** | Ethanol, acetaldehyde, esters | < 50 | 50–150 | > 150 | < 30 | 30–150 | > 150 | 0–13 °C   | > 20 °C | 80–95%   | > 95%           |
 | **Dairy** | Ethanol, acetaldehyde, DMS, NH₃ | < 30 | 30–100 | > 100 | < 15 | 15–80 | > 80 | ≤ 4 °C    | > 7 °C  | 85–90%   | > 90%           |
 
 ### Sensor Weight Profile per Food Type
 
-The weighted freshness score is computed as:
-`score = w_MQ135 × s_MQ135 + w_MQ3 × s_MQ3 + w_Temp × s_Temp + w_RH × s_RH`
+Each food gets its own set of sensor weights, because the gas that signals
+spoilage in one food barely matters in another. The score is a weighted
+average of the four spoilage readings, inverted so that 100 means fresh:
 
-| Food   | w_MQ135 (NH₃/VOC) | w_MQ3 (Ethanol) | w_Temp | w_RH | Primary Reasoning |
-|--------|-------------------|-----------------|--------|------|-------------------|
-| **Meat**  | 0.50 | 0.15 | 0.25 | 0.10 | NH₃/amines are the most significant spoilage marker (TVB-N ≤ 15 mg/100 g, GB 2707); temperature governs bacterial doubling rate (USDA 4 °C Danger Zone) |
-| **Bread** | 0.15 | 0.25 | 0.20 | 0.40 | Mold dominates spoilage; RH > 85% is the strongest predictor; yeast-ethanol is secondary |
-| **Fruit** | 0.20 | 0.45 | 0.25 | 0.10 | Climacteric fruits emit ethanol as they overripen; MQ-3 is the most accessible overripeness marker; temperature sets respiration rate (Q₁₀ ≈ 2–3) |
-| **Dairy** | 0.30 | 0.35 | 0.30 | 0.05 | Ethanol and acetaldehyde rise ~81% at consumer rejection threshold (7.3 log CFU/mL); NH₃ appears late; temperature is the dominant kinetic driver (≤ 4 °C rule) |
+`freshness = 100 − (Σ wᵢ · sᵢ) / (Σ wᵢ)`
 
-> **Sources:** TVB-N thresholds from Chinese National Standard GB 2707 and
-> Bekhit et al. (Meat Science, 2021); meat headspace NH₃ from Nastiti et al.
-> (Food Research, 2023) 42 ppm NH₃ at chicken spoilage; TVOC fuzzy
-> boundaries from E-Sniffer (IIETA, 2025); milk VOC rejection data from MDPI
-> Beverages (2023); bread mold thresholds from Puratos Group and PMC7824337;
-> fruit ethanol from *Postharvest Biology and Technology* (ethanol vapor
-> 250–500 ppm range); USDA FSIS Danger Zone (40–140 °F); MQ-135 and MQ-3
-> sensitivity ranges from Hanwei datasheets.
+where each `sᵢ` is that sensor's 0–100 spoilage reading. The weights below are
+the exact values from `profiles[]` in `Food_Score.c`. They're relative, so
+only the ratios matter, since the score divides by their sum.
+
+| Food   | MQ-135 (NH₃/VOC) | MQ-3 (Ethanol) | Temp | RH | Why it's weighted this way |
+|--------|------------------|----------------|------|----|----------------------------|
+| **Meat**  | 56 | 17 | 27 | 10 | Ammonia from bacterial breakdown is the clearest sign meat has turned, so the MQ-135 leads. Temperature comes next, since warm meat spoils fast. |
+| **Bread** | 25 | 42 | 33 | 40 | Bread goes off by growing mold in damp, warm air, so humidity and temperature matter nearly as much as the ethanol given off by yeast. |
+| **Fruit** | 22 | 50 | 28 | 10 | Overripe fruit gives off ethanol, so the MQ-3 dominates. Warm storage speeds ripening, so temperature is second. |
+| **Dairy** | 32 | 37 | 31 |  5 | Souring milk shows up first as ethanol and acetaldehyde, with ammonia later, so both gas sensors share the load. Keeping it cold is what matters most after that. |
+
+> **Where the numbers come from.** The thresholds and weights are adapted from
+> published food-science work and the sensor datasheets, then tuned for our
+> small sealed enclosure. They're meant for relative freshness scoring, not as
+> lab-calibrated limits.
+>
+> - Meat ammonia / TVB-N limits: Chinese National Standard GB 2707; Bekhit
+>   et al., *Meat Science* (2021); Nastiti et al., *Food Research* (2023),
+>   which reports ~42 ppm NH₃ around chicken spoilage.
+> - Milk VOC rejection levels: *Beverages* (MDPI, 2023).
+> - Bread mold and humidity limits: Puratos Group technical notes; PMC7824337.
+> - Fruit ethanol vapour (~250–500 ppm): *Postharvest Biology and Technology*.
+> - Temperature danger zone: USDA FSIS (4–60 °C / 40–140 °F).
+> - Sensor response ranges: Hanwei MQ-135 and MQ-3 datasheets.
 
 ---
 
@@ -205,10 +216,10 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 | Ethanol gas sensor | MQ-3 | 1 | 80 | [Datasheet](https://www.sparkfun.com/datasheets/Sensors/MQ-3.pdf) |
 | Temp + humidity sensor | DHT22 / AM2302 (3-pin) | 1 | 260 | [Datasheet](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf) |
 | 16×2 LCD + I²C backpack | HD44780 + PCF8574 | 1 | 150 | [LCD](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf), [PCF8574](https://www.ti.com/lit/ds/symlink/pcf8574.pdf) |
-| Push button | 12×12 mm tactile switch | 1 | 5 | — |
-| 18650 Li-ion cell | 18650 (3.7 V, ~2600 mAh) | 2 | 200 | — |
+| Push button | 12×12 mm tactile switch | 1 | 5 | N/A |
+| 18650 Li-ion cell | 18650 (3.7 V, ~2600 mAh) | 2 | 200 | N/A |
 | Step-down buck converter | Mini-360 | 1 | 35 | [Datasheet](https://www.matts-electronics.com/wp-content/uploads/2018/06/MINI-360.pdf) |
-| Breadboard + jumper wires | — | — | 80 | — |
+| Breadboard + jumper wires | N/A | N/A | 80 | N/A |
 | **Total** | | | **2,150 EGP** | |
 
 ## 3.4 Power Budget
@@ -247,7 +258,7 @@ four tasks:
 | `ButtonTask`     | 128 W | AboveNormal  | event    | Sleeps on a task notification from the EXTI0 ISR, debounces, advances `currentFoodMode`, re-enables the IRQ |
 
 Shared state (`adcBuffer[]`, `lastScore`, `currentFoodMode`) is plain global
-memory. LCD access is protected by `lcdMutex` — all writes in `DisplayTask`
+memory. LCD access is protected by `lcdMutex`; all writes in `DisplayTask`
 and `ButtonTask` are wrapped in `osMutexAcquire` / `osMutexRelease`.
 
 ## 4.2 Flowcharts & State Machines
@@ -279,13 +290,19 @@ stateDiagram-v2
 **Freshness state machine** (output of every scoring cycle)
 
 ```mermaid
-flowchart LR
+flowchart TD
     S([score]) --> Q{score ≥ 70?}
-    Q -- yes --> F[STATUS_FRESH<br/>LCD: 'FRESH']
+    Q -- yes --> G{MEAT or DAIRY<br/>and temp in<br/>danger zone?}
+    G -- no --> F[STATUS_FRESH<br/>LCD: 'FRESH']
+    G -- yes --> W[STATUS_WARN<br/>LCD: 'WARN ']
     Q -- no --> Q2{score ≥ 40?}
-    Q2 -- yes --> W[STATUS_WARN<br/>LCD: 'WARN ']
+    Q2 -- yes --> W
     Q2 -- no --> SP[STATUS_SPOIL<br/>LCD: 'SPOIL']
 ```
+
+The extra branch is the power-cut guard for MEAT and DAIRY: a fridge warming
+past the danger point forces at least WARN as a power-cut early warning
+(see §4.3.5).
 
 ## 4.3 Key Algorithms
 
@@ -330,9 +347,29 @@ restoring a clean 100 % read for the user.
 ### 4.3.4 PPM display estimate
 
 For the LCD live PPM readout, raw ADC counts are linearly mapped onto each
-sensor's documented full-scale range. This is a coarse estimate — true PPM
-requires a logarithmic Rs/R0 mapping per the Hanwei datasheet — but is
+sensor's documented full-scale range. This is a coarse estimate. True PPM
+requires a logarithmic Rs/R0 mapping per the Hanwei datasheet, but it is
 sufficient for relative freshness monitoring.
+
+### 4.3.5 Power-cut guard for meat and dairy
+
+Meat and dairy are the two foods here that genuinely have to stay cold, and
+the most common reason a home fridge warms up unnoticed is a power cut. The
+catch is that food doesn't start giving off spoilage gases the moment it
+warms; that lag can be hours, so waiting on the gas sensors would mean
+catching the problem far too late.
+
+So for these two modes we watch temperature on its own. If the temperature
+reading alone climbs deep into the danger zone (more than 80% of the way to
+full temperature spoilage, roughly 16–17 °C for meat and 19–20 °C for
+dairy), the status is bumped up to at least WARN even when the gases still
+read perfectly fresh, so a warming fridge is flagged before the food has had
+time to start giving off spoilage gases.
+
+The guard only ever pushes the status the safe way: it can turn FRESH into
+WARN, but it never softens an existing SPOIL back to WARN. Bread and fruit
+are left out: a warm room isn't an emergency for them the way it is for raw
+meat or milk.
 
 ## 4.4 Development Environment
 
@@ -350,11 +387,11 @@ sufficient for relative freshness monitoring.
 
 | Module       | Test                                                                 | Outcome |
 |--------------|----------------------------------------------------------------------|---------|
-| `lcd_i2c`    | Write static strings to row 0 and row 1 immediately after boot       | Pass — all 32 cells rendered correctly |
-| `food_score` | Bench-fed synthetic ADC values for each food profile and verified score | Pass — all four profiles return 100 % at baseline, 0 % at saturation |
-| `dht22`      | Read sensor in known room conditions (24 °C, 55 % RH measured with reference thermometer) | Pass — readings within 0.5 °C and 2 % RH of reference |
-| Button ISR   | Tapped button 20 times in succession, counted mode changes            | Pass — no phantom presses after 50 ms debounce window |
-| ADC + DMA    | Verified `adcBuffer[]` updates continuously by printing raw values over UART at 115200 baud | Pass — both channels updating independently |
+| `lcd_i2c`    | Write static strings to row 0 and row 1 immediately after boot       | Pass: all 32 cells rendered correctly |
+| `food_score` | Bench-fed synthetic ADC values for each food profile and verified score | Pass: all four profiles return 100 % at baseline, 0 % at saturation |
+| `dht22`      | Read sensor in known room conditions (24 °C, 55 % RH measured with reference thermometer) | Pass: readings within 0.5 °C and 2 % RH of reference |
+| Button ISR   | Tapped button 20 times in succession, counted mode changes            | Pass: no phantom presses after 50 ms debounce window |
+| ADC + DMA    | Verified `adcBuffer[]` updates continuously by printing raw values over UART at 115200 baud | Pass: both channels updating independently |
 
 ## 5.2 Integration Testing
 
@@ -365,15 +402,15 @@ enclosure with the lid closed to concentrate gases:
 |---------------------------------|-------|-------------------------------|--------|
 | Clean room air after 33 s warmup| any   | score = 100, FRESH            | Pass   |
 | Hand sanitizer (ethanol-rich) held 5 cm from sensors | BREAD | score drops to SPOIL within 30 s | Pass |
-| Hand sanitizer held 5 cm from sensors | MEAT | score remains FRESH or WARN — MEAT profile down-weights ethanol | Pass |
-| Spoiled dill (real sample, 4 days old) placed inside enclosure | FRUIT | score drops to SPOIL within 60 s | Pass — see demo video |
+| Hand sanitizer held 5 cm from sensors | MEAT | score remains FRESH or WARN; MEAT profile down-weights ethanol | Pass |
+| Spoiled dill (real sample, 4 days old) placed inside enclosure | FRUIT | score drops to SPOIL within 60 s | Pass: see demo video |
 | Button cycled through all 4 modes while sensors active | all   | LCD updates mode label instantly, score recalculated on next 5 s cycle | Pass |
-| DHT22 — breath blown directly onto sensor | any | temperature rises 2–3 °C, humidity rises visibly on LCD | Pass |
+| DHT22, breath blown directly onto sensor | any | temperature rises 2–3 °C, humidity rises visibly on LCD | Pass |
 | Power cycle mid-operation | any | system reboots, runs warmup countdown, returns to MEAT default | Pass |
 
 ## 5.3 Challenges & Solutions
 
-**MQ sensor warm-up** — both MQ-135 and MQ-3 produce unstable readings for
+**MQ sensor warm-up.** Both MQ-135 and MQ-3 produce unstable readings for
 approximately 30 seconds after power-on as the internal heater stabilises.
 The readings drift downward from an inflated starting value and settle near
 the clean-air baseline only after the heater reaches operating temperature.
@@ -381,7 +418,7 @@ Solution: `SensorReadTask` blocks for 33 seconds before its first scoring
 iteration. During this window the LCD displays a countdown banner
 ("Warming sensors / Wait: XXs") so the user knows the system is not ready.
 
-**Button bounce caused phantom mode changes** — a single tap could cycle
+**Button bounce caused phantom mode changes.** A single tap could cycle
 through two or three modes because the mechanical contacts bounce for several
 milliseconds after release, generating multiple EXTI edges.
 Solution: the EXTI0 ISR immediately disables itself and notifies
@@ -390,14 +427,14 @@ samples the pin to confirm it is still low, waits for full release, waits
 a further 50 ms, then re-enables the IRQ. This eliminates all observed
 phantom presses across 20 consecutive tests.
 
-**LCD tearing during concurrent access** — `DisplayTask` refreshes the LCD
+**LCD tearing during concurrent access.** `DisplayTask` refreshes the LCD
 every second while `ButtonTask` may write a mode-change banner at any time.
 Without synchronisation the two tasks could interleave writes mid-string.
 Solution: all LCD calls in both tasks are wrapped in
 `osMutexAcquire(lcdMutex)` / `osMutexRelease(lcdMutex)`, ensuring atomic
 screen updates.
 
-**ADC readings affected by sensor placement** — early tests showed the
+**ADC readings affected by sensor placement.** Early tests showed the
 MQ-135 and MQ-3 responding to ambient lab air rather than the food sample,
 giving inconsistently low spoilage scores.
 Solution: the sensors were repositioned inside a small enclosed enclosure
@@ -453,7 +490,7 @@ spoil at somewhat different gas concentrations and signatures.
 | Score-update latency                    | ≤ 10 s  | 5 s      |
 | LCD refresh rate                        | ≥ 0.5 Hz| 1 Hz     |
 | Cold-boot to first valid score          | ≤ 60 s  | ~33 s    |
-| Score differentiation MEAT vs BREAD on ethanol | distinct | ✅ MEAT stays FRESH, BREAD drops to SPOIL |
+| Score differentiation MEAT vs BREAD on ethanol | distinct | MEAT stays FRESH, BREAD drops to SPOIL |
 
 ---
 
