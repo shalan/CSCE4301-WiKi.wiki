@@ -289,6 +289,3 @@ A link to a short video showing the system working in real-time under various co
 
 ## 8.1 Source Code Repository: 
 **Github Repo:** https://github.com/KareemElnaghy/Autonomous-Greenhouse-Environment-Controller.git
-
-## 8.2 References: 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
