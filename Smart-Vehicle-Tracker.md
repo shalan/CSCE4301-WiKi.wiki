@@ -164,7 +164,15 @@ Finally, we started working on the SMS module. We bought a chip from Vodafone Eg
 After testing each component alone and making sure that it works we connected all of them together with the following flow. The system is initialized to alert mode, while in alert mode the microcontroller reads the speed from the OBD-II and if it increases above 0, the coordinates are fetched from the GPS module. After, using a multiplexor the UART is disconnected from the GPS and connected to the SMS module where the microcontroller sends the AT commands necessary to send an alert SMS message to the owner of the car. We tested the system by going into the car, connecting the OBD-II, and then putting the system in alert mode. we proceeded to wait for the SMS message and check if the coordinates match the place we are at and so we checked that the whole work flow was working properly.
 
 ## 5.3 Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+The first major challenge we faced was that we needed 3 UART connections but the nucleo board offered only 2. Our solution to this was to use a multiplexor and change between the SMS and GPS modules as we needed to do so.
+
+Also, the fist SMS module we got was not working and that was because of different power supply between it and the nucleo. After that problem we were searching for solutions and found a more advanced module online and so we decided to use that module.
+
+Another problem was that the second module we used for the SMS did not send links whatsoever and we found out that this is also the case on mobile phones, so, decided to just send the coordinates.
+
+A problem we faced with both our GPS and SMS modules was that they did not work inside rooms at all we needed to be in an outside location, this made testing and debugging even harder because we needed to go back and forth between our work station and going outside, however, the use case of our problem does not make this out to be a major issue as cars are all driven outside were these components will work.
+
+A bug in the code was the AT commands not working properly because of terminating characters in the strings and different communication issues, but they were resolved in the end.
 
 # 6. Results & Demonstration
 
