@@ -76,73 +76,185 @@ A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an 
 
 # 3. Hardware Design
 
-## Component Selection:
+### 3.2 Components & Bill of Materials 
+ 
+| Component | Part | Qty | Est. Cost |
+|---|---|---|---|
+| Microcontroller | STM32L432KCU (Nucleo-32) | 1 | ~$15 |
+| RTC Module | DS1307 breakout (I2C) | 1 | ~$2 |
+| Display | 16×2 HD44780 LCD | 1 | ~$3 |
+| Contrast pot | 10kΩ trimmer | 1 | ~$0.50 |
+| Button | Tactile pushbutton | 1 | ~$0.10 |
+| Breadboard + wires | — | 1 | ~$5 |
+| **Total** | | | **~$26** |
 
-## Schematics & Wiring: 
-Circuit diagrams, pinout tables, and breadboard layouts.
+## 2.4 Wiring / Pinout
+ 
+| Signal | STM32 Pin | Connected To |
+|---|---|---|
+| I2C1_SCL | PA9 | DS1307 SCL |
+| I2C1_SDA | PA10 | DS1307 SDA |
+| LCD RS | PB0 | HD44780 pin 4 |
+| LCD E | PB1 | HD44780 pin 6 |
+| LCD DB4 | PA3 | HD44780 pin 11 |
+| LCD DB5 | PA4 | HD44780 pin 12 |
+| LCD DB6 | PA5 | HD44780 pin 13 |
+| LCD DB7 | PA6 | HD44780 pin 14 |
+| UART TX | PA2 | USB-UART (ST-Link) |
+| UART RX | PA15 | USB-UART (ST-Link) |
+| Button | PA8 | Tactile switch → GND |
+ 
 
-## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
-
-## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
-
-# 4. Software Implementation
-
-## 4.1 Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
-
-## 4.2 Flowcharts & State Machines: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
-
-## 4.3 Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
-
-## 4.4 Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
-
-# 5. Testing, Validation & Debugging
-
-## 5.1 Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
-
-## 5.2 Integration Testing: 
-How the system was tested as a whole.
-
-## 5.3 Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
-
-# 6. Results & Demonstration
-
-## 6.1 Final Prototype: 
-High-quality photos of the completed build.
-
-## 6.2 Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
-
-## 6.3 Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
-
-# 7. Project Management
-
-## 7.1 Division of Labor: 
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
-
-## 7.2 Timeline: 
-
-| Date | Milestone | Status |
-| --- | --- | --- |
-| Apr 14, 2026 | Team formation finalized and submitted | ✅ Completed - Apr 14, 2026 |
-| Apr 15, 2026 | Proposal presentation and requirements validation | 🔄 In progress |
-| Apr 20, 2026 | Wiki deployment with system architecture and proposal | ⏳ Pending |
-| Apr 22-25, 2026 | RTC driver (I2C), OLED driver, HMAC-SHA1 implementation | ⏳ Pending |
-| Apr 26-28, 2026 | TOTP logic, 30-second window, code display on hardware | ⏳ Pending |
-| Apr 29, 2026 | Progress demo: hardware displays matching code vs PC script | ⏳ Pending |
-| May 1-5, 2026 | Full integration, drift compensation, edge-case testing | ⏳ Pending |
-| May 6, 2026 | Integration update and technical documentation on wiki | ⏳ Pending |
-| May 8-12, 2026 | Robustness testing, demo prep, final polish | ⏳ Pending |
-| May 13, 2026 | Final demo and presentation | ⏳ Pending |
-
+## 3. Implementation
+ 
+### 3.1 Major Implementation Details
+ 
+#### HMAC-SHA1 and OTP Generation
+ 
+The OTP is computed using ST's X-CUBE-CRYPTOLIB (`cmox_mac_compute` with `CMOX_HMAC_SHA1_ALGO`). The message input is a 2-byte seed composed of the current hour and minute in BCD. After HMAC-SHA1 produces a 20-byte MAC, RFC 4226 dynamic truncation is applied:
+ 
+```c
+uint8_t offset = mac_out[19] & 0x0F;
+uint32_t binary = ((mac_out[offset]     & 0x7F) << 24) |
+                  ((mac_out[offset + 1] & 0xFF) << 16) |
+                  ((mac_out[offset + 2] & 0xFF) <<  8) |
+                  ( mac_out[offset + 3] & 0xFF);
+current_otp = binary % 1000000000;  /* 9-digit OTP */
+```
+ 
+The OTP changes whenever the minute changes, giving a ~60-second validity window.
+ 
+#### RTC Communication (DS1307 over I2C)
+ 
+The DS1307 stores time in BCD format. Each field (seconds, minutes, hours) is read by first writing the register address then reading one byte back:
+ 
+```c
+HAL_I2C_Master_Transmit(&hi2c1, 0xD0, &reg, 1, 10);
+HAL_I2C_Master_Receive (&hi2c1, 0xD1, &val, 1, 10);
+```
+ 
+Hours are masked with `0x3F` to strip the 12/24-hour mode bit.
+ 
+#### LCD Driver (HD44780, 4-bit mode)
+ 
+The LCD is driven in 4-bit parallel mode. All timing inside the driver uses a NOP-based busy-wait loop to avoid conflicts with FreeRTOS's SysTick ownership:
+ 
+```c
+static void LCD_DelayMs(uint32_t ms) {
+    for (uint32_t i = 0; i < ms; i++)
+        for (volatile uint32_t j = 0; j < 3200; j++)
+            __NOP();
+}
+```
+ 
+`LCD_Init()` is called before `osKernelStart()`, and the task-level sleep uses `osDelay()` only outside LCD transactions.
+ 
+#### UART Time Synchronization
+ 
+When the button on PA8 is pressed (active low), `Uart_Task` sends `SYNC_REQ\r\n` over UART and blocks for up to 8 seconds waiting for a `SYNC:HHMMSS\r\n` response (13 bytes). The PC Python script detects `SYNC_REQ` and immediately replies with the current system time. The MCU parses the ASCII digits into BCD and writes them to the DS1307:
+ 
+```c
+uint8_t h = ((sync_buf[5]-'0') << 4) | (sync_buf[6]-'0');
+uint8_t m = ((sync_buf[7]-'0') << 4) | (sync_buf[8]-'0');
+uint8_t s = ((sync_buf[9]-'0') << 4) | (sync_buf[10]-'0');
+```
+ 
+### 3.2 Key Design Choices
+ 
+**FreeRTOS over bare-metal superloop** — Four independent concerns (RTC reading, OTP computation, UART I/O, LCD rendering) map cleanly to separate tasks. Mutexes prevent data races on shared time and OTP values without disabling interrupts.
+ 
+**NOP busy-wait for LCD timing** — FreeRTOS takes ownership of SysTick, which breaks `HAL_Delay()` inside tasks. `osDelay()` cannot be called mid-transaction (nibble write) without corrupting the LCD state machine. NOP loops are deterministic and OS-independent.
+ 
+**BCD time format throughout** — The DS1307 natively stores BCD. Keeping values in BCD until the final `snprintf` call eliminates conversion overhead and round-trip errors.
+ 
+**HMAC-SHA1 seeded with hour+minute only** — Using only H:M (not seconds) as the HMAC input gives a stable OTP for a full minute, matching standard TOTP window behavior and reducing unnecessary recomputation.
+ 
+### 3.3 Technical Challenges and Solutions
+ 
+| Challenge | Root Cause | Solution |
+|---|---|---|
+| LCD blank after splash screen | `HAL_Delay()` broken inside FreeRTOS tasks (SysTick hijacked) | Replaced all LCD timing with NOP busy-wait loops |
+| LCD never initialized | `LCD_Init()` called after `osKernelStart()`, which never returns | Moved `LCD_Init()` and splash screen before `osKernelStart()` |
+| GPIO pin mismatch | LCD defines used PA3–PA6 but `MX_GPIO_Init` initialized PA0,PA1,PA3,PA4 | Corrected GPIO init to PA3,PA4,PA5,PA6 matching the pinout |
+| SYNC TIMEOUT on STM32 | `HAL_UART_Receive` window expired before Python responded | Added `ser.flush()` on PC side; reduced Python processing latency |
+| Wrong `serial` package | `pip install serial` installs an unrelated package | Must use `pip install pyserial`; both expose `import serial` |
+| COM port not found on Linux | Windows-style `COM10` port name used on Linux host | Changed to `/dev/ttyACM0` (ST-Link CDC ACM device) |
+ 
+---
+ 
+## 4. Testing and Validation
+ 
+### 4.1 Unit Testing
+ 
+**RTC Driver** — Verified DS1307 I2C communication by writing a known time (21:47:00) at startup and reading it back over UART. Confirmed BCD encoding/decoding is consistent.
+ 
+**HMAC-SHA1 / OTP** — Cross-validated OTP output against the PC Python script using the same secret key and same H:M input. Both devices produced identical 9-digit values.
+ 
+**LCD Driver** — Isolated LCD hardware with a static "HELLO LCD / DEBUG OK" test in `StartLCDTask` before connecting shared data, confirming the display and wiring were correct independently of the RTOS.
+ 
+**UART Sync** — Manually triggered sync via button press and confirmed `SYNC OK` response over serial monitor. Verified DS1307 time updated to match PC time immediately after sync.
+ 
+### 4.2 Integration Testing
+ 
+With all four tasks running simultaneously:
+- UART output confirmed correct time and OTP printing every second
+- LCD confirmed displaying matching time and OTP values
+- OTP value on LCD matched OTP value on PC Python script
+- Button press triggered sync and OTP updated to reflect new time window within 1 second
+### 4.3 Known Limitations
+ 
+- OTP window is ~60 seconds (minute-granular), not the standard 30-second TOTP window, because the seed uses H:M only
+- DS1307 has no automatic drift compensation — long-term accuracy depends on periodic UART sync
+- No persistent secret key storage — key is hardcoded in firmware and Python script
+- LCD NOP timing is calibrated for 32 MHz system clock; recalibration needed if clock frequency changes
+---
+ 
+## 5. Division of Labor
+ 
+| Team Member | Primary Contributions |
+|---|---|
+| *(Member 1)* | STM32 firmware architecture, FreeRTOS task design, RTC I2C driver |
+| *(Member 2)* | HMAC-SHA1 integration (X-CUBE-CRYPTOLIB), OTP truncation logic |
+| *(Member 3)* | LCD driver (HD44780, 4-bit mode), display task, timing debug |
+| *(Member 4)* | PC Python sync script, UART protocol, integration testing |
+ 
+> ⚠️ *Update with actual names and contributions before submission.*
+ 
+---
+ 
+## 6. Media
+ 
+### Demo Video
+ 
+> 📹 **Video placeholder — embed or link your demo here.**
+>
+> Suggested content: power-on splash screen → OTP displaying and updating → button press triggering UART sync → OTP matching PC Python output side-by-side.
+ 
+```
+[ VIDEO EMBED OR LINK HERE ]
+```
+ 
+### Photos
+ 
+> 📷 *Add photos of your completed breadboard build, LCD displaying OTP, and UART terminal output here.*
+ 
+```
+[ PHOTO: Breadboard wiring — STM32 + DS1307 + LCD ]
+[ PHOTO: LCD showing "T:HH:MM:SS / O:DDDDDDDDD" ]
+[ PHOTO: PC terminal showing matching OTP values ]
+```
+ 
+### UART Output Sample
+ 
+```
+STM32: Time: 01:12:34 | OTP: 778974206
+STM32: Time: 01:12:35 | OTP: 778974206
+STM32: SYNC_REQ
+Sent:  SYNC:011236
+STM32: SYNC OK
+STM32: Time: 01:12:36 | OTP: 778974206
+STM32: Time: 01:13:00 | OTP: 711066181   ← OTP updates on minute boundary
+```
 
 # 8. Appendices & References
 
@@ -150,4 +262,10 @@ A clear breakdown of who worked on what (professors usually require this to grad
 Link to your GitHub/GitLab repo.
 
 ## 8.2 References: 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+  
+- [RFC 6238 — TOTP: Time-Based One-Time Password Algorithm](https://datatracker.ietf.org/doc/html/rfc6238)
+- [STM32L432KC Datasheet — STMicroelectronics](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html)
+- [DS1307 RTC Datasheet — Maxim Integrated](https://datasheets.maximintegrated.com/en/ds/DS1307.pdf)
+- [HD44780 LCD Controller Datasheet — Hitachi](https://cdn-shop.adafruit.com/datasheets/HD44780.pdf)
+- [X-CUBE-CRYPTOLIB — ST Cryptographic Library](https://www.st.com/en/embedded-software/x-cube-cryptolib.html)
+- [FreeRTOS CMSIS-OS v2 Documentation](https://arm-software.github.io/CMSIS_5/RTOS2/html/index.html)
