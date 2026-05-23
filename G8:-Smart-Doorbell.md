@@ -80,7 +80,7 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 | Doorbell Push Button | GPIO 12 | Doorbell wakeup and trigger |
 | Passive Buzzer | GPIO 3 | Doorbell sound using LEDC PWM | 
 
-## Schematics & Wiri
+## Schematics & Wiring
 Circuit diagrams, pinout tables, and breadboard layouts.
 
 <img width="600" alt="firebeetle_pins" src="https://github.com/user-attachments/assets/1c947b80-4699-440b-b865-a5aa059fbbc0" />
@@ -384,7 +384,8 @@ Each major subsystem was tested in isolation before integration to isolate failu
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
-![IMG_1274](https://github.com/user-attachments/assets/c536c4ff-f738-401c-9699-1f793ef870a6)
+<img width="965" height="876" alt="Screenshot 2026-05-23 134454" src="https://github.com/user-attachments/assets/16ee1039-bd90-40b0-8ce1-611530382537" />
+
 
 ## 6.2 Video Demonstration
 ▶ [Watch Demo Video](https://youtu.be/jQfqNh2iyew)
