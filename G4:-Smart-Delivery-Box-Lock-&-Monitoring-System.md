@@ -20,8 +20,6 @@
 
 ## Abstract / Elevator Pitch: 
 
-## Abstract / Elevator Pitch
-
 The increasing reliance on online shopping has made package delivery a routine part of daily life. However, unattended deliveries are often vulnerable to theft and can be inconvenient for homeowners who are not present or who are busy when a delivery arrives. This creates a need for a real-time, convenient, and secure solution that allows homeowners to monitor and manage deliveries remotely.
 
 This project implements a Smart Delivery Lock Box and Monitoring System using an ESP32-CAM as the main embedded controller. A push button is used as the delivery-event trigger. When pressed, the ESP32-CAM captures an image of the visitor or delivery person, attaches a timestamp from the RTC module, and uploads the image to a cloud server over Wi-Fi. The mobile application displays the captured image and allows the homeowner to approve or deny access.
@@ -29,7 +27,6 @@ This project implements a Smart Delivery Lock Box and Monitoring System using an
 When access is approved, the ESP32-CAM activates a relay-controlled electric latch to unlock the delivery box for a limited time, after which the system automatically relocks. The system also includes a Bluetooth Low Energy fallback mode that allows direct local control from the mobile application when Wi-Fi or server connectivity is unavailable. This design combines image capture, cloud communication, timestamping, local fallback control, and electronic latch actuation to improve the security and convenience of package deliveries.
 
 ## Project Objectives & Scope: 
-## Project Objectives & Scope
 
 ### Minimum Viable Product (MVP)
 
@@ -65,7 +62,6 @@ When access is approved, the ESP32-CAM activates a relay-controlled electric lat
 Link to Product: https://www.iparcelbox.com/product/iparcelbox-large/
 
 
-
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
@@ -74,7 +70,6 @@ Link to Product: https://www.iparcelbox.com/product/iparcelbox-large/
 <!-- ## 2.2 Flowchart: 
 
 ![Flowchart](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/flowchart.png?raw=true) -->
-
 
 
 ## Subsystem Breakdown
@@ -119,8 +114,6 @@ The power subsystem uses a 12V adapter as the main supply. The 12V rail powers t
 
 ## Schematics & Wiring
 
-
-
 The system uses three main voltage rails: 12V, 5V, and 3.3V. The 12V adapter provides the main input power. The 12V rail is used directly for the electric latch through the relay contacts, while two DC-DC buck converters generate the regulated 5V and 3.3V rails used by the control electronics.
 
 ![Components Diagram](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/Untitled%20Sketch%202_bb.png?raw=true)
@@ -159,9 +152,6 @@ The system uses three main voltage rails: 12V, 5V, and 3.3V. The 12V adapter pro
 | Female DC Jack Terminal Adapter | 5.5mm barrel jack to screw terminal adapter | 1 | TBD | TBD | [DC jack reference](https://components101.com/connectors/dc-power-jack-connector) |
 | NPN Transistor | 2N2222 NPN transistor | 1 | TBD | TBD | [2N2222 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/21675/STMICROELECTRONICS/2N2222.html) |
 | Resistor | 10kΩ resistor | 1–2 | Lab available | 0 | Generic resistor reference |
-| Flyback Diode | 1N4007 diode | 1 | Lab available | 0 | [1N4007 Datasheet](https://www.datasheets.com/vishay/1n4007) |
-| Bulk Capacitor | 1000µF electrolytic capacitor | 1 | Lab available | 0 | Generic electrolytic capacitor reference |
-| Decoupling Capacitor | 100nF ceramic capacitor | 1 | Lab available | 0 | Generic ceramic capacitor reference |
 | USB-to-TTL Programmer | USB serial adapter, 5V-capable | 1 | TBD | TBD | Adapter reference |
 | Jumper Wires | Male-to-male / female-to-female jumper wires | As needed | Lab available | 0 | Generic wiring |
 
@@ -238,18 +228,6 @@ The selected power design is sufficient:
 
 # 4. Software Implementation
 
-
-This fixes the internal 12V 5A vs 12V 2A contradiction. Your page currently says both in different places. :contentReference[oaicite:2]{index=2}
-
----
-
-# 4. Software Implementation
-
-## 4.1 Functional Requirements
-
-Replace the full functional requirements list with this:
-
-```markdown
 ## 4.1 Functional Requirements
 
 1. The system shall detect a delivery event using a push button connected to the ESP32-CAM.
