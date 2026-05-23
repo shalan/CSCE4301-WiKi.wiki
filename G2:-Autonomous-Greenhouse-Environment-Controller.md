@@ -267,8 +267,8 @@ Ran the entire systema and played with environmental conditions in order to see 
 
 
 ## 6.2 Video Demonstration: 
-[Here is a link with several short video demos for each of our subsystems
-](https://drive.google.com/file/d/1tVPtzK4cqI-r1Oe_DkUYopvIDsOFTRhL/view?usp=sharing)
+Here is a link with several short video demos for each of our subsystems:  [Video Demos](https://drive.google.com/drive/folders/1zbLQYCJEfIeQVcZ94OFpi71h1kkt5UiK?usp=sharing)
+
 
 # 7. Project Management
 
