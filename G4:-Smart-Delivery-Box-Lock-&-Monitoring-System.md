@@ -1,4 +1,4 @@
-# Project Title:
+# Smart Delivery Lock Box and Monitoring System
 
 | Name  | GitHub
 | ------------- | ------------- |
@@ -20,32 +20,41 @@
 
 ## Abstract / Elevator Pitch: 
 
-The increasing reliance on online shopping has made package delivery a routine part of daily life. However, unattended deliveries are often vulnerable to theft and can be inconvenient for homeowners who are not present or who are busy to receive them. This creates a need for a real-time, convenient, and secure solution that allows homeowners to monitor and manage deliveries remotely.
+## Abstract / Elevator Pitch
 
-This project proposes a Smart Delivery Lock and Door Monitoring System that detects the presence of a person using a motion sensor and captures timestamped images of visitors. These images are transmitted over Wi-Fi to a mobile application, allowing the homeowner to view activity at their door in real time. When a delivery is made, the homeowner can remotely control access to a secure delivery box through the application.
+The increasing reliance on online shopping has made package delivery a routine part of daily life. However, unattended deliveries are often vulnerable to theft and can be inconvenient for homeowners who are not present or who are busy when a delivery arrives. This creates a need for a real-time, convenient, and secure solution that allows homeowners to monitor and manage deliveries remotely.
 
-The system also includes a keypad-based PIN mechanism as a local access backup, ensuring functionality even without the mobile app. This system integrates motion sensing, WiFi communication, and servo actuation to achieve a solution that enhances both the security and convenience of home package deliveries.
+This project implements a Smart Delivery Lock Box and Monitoring System using an ESP32-CAM as the main embedded controller. A push button is used as the delivery-event trigger. When pressed, the ESP32-CAM captures an image of the visitor or delivery person, attaches a timestamp from the RTC module, and uploads the image to a cloud server over Wi-Fi. The mobile application displays the captured image and allows the homeowner to approve or deny access.
+
+When access is approved, the ESP32-CAM activates a relay-controlled electric latch to unlock the delivery box for a limited time, after which the system automatically relocks. The system also includes a Bluetooth Low Energy fallback mode that allows direct local control from the mobile application when Wi-Fi or server connectivity is unavailable. This design combines image capture, cloud communication, timestamping, local fallback control, and electronic latch actuation to improve the security and convenience of package deliveries.
 
 ## Project Objectives & Scope: 
+## Project Objectives & Scope
 
 ### Minimum Viable Product (MVP)
-* Detect the presence of a person using a PIR motion sensor
-* Capture image(s) upon motion detection using an ESP32-CAM
-* Transmit captured image(s) to the user over Wi-Fi
-* Allow the user to view images through a mobile application
-* Enable the user to remotely open and close the delivery box
-* Provide local access via a keypad and secure PIN
-* Verify entered PIN before unlocking the box
-* Automatically relock the box after a predefined time
-* Indicate lock status using LED (red = locked, green = unlocked)
-* Provide audible feedback using a buzzer when the box is open
+
+* Detect a delivery event using a push button connected to the ESP32-CAM.
+* Capture image(s) when the push button is pressed.
+* Timestamp captured images using an RTC module connected over I2C.
+* Transmit captured images and timestamps to a cloud server over Wi-Fi.
+* Allow the user to view captured images through a mobile application.
+* Allow the user to approve or deny access from the mobile application.
+* Poll the cloud server for the user’s decision after an image is uploaded.
+* Activate an electric latch through a relay-controlled circuit when access is approved.
+* Automatically relock the delivery box after a predefined time interval.
+* Provide a Bluetooth Low Energy fallback path for local control when Wi-Fi or server connectivity is unavailable.
+* Use regulated power rails for the different system voltages: 12V for the latch, 5V for the ESP32-CAM and relay module, and 3.3V for the RTC module.
+
 ### Stretch Goals
-* Capture multiple images or image bursts for improved visibility
-* Maintain a timestamped log of delivery events and access attempts
-* Implement cooldown logic to prevent repeated motion-triggered captures
-* Display lock status and system feedback within the mobile application
-* Add basic security features such as limiting incorrect PIN attempts
-* Improve enclosure design and physical robustness of the lock box and the locking mechanism
+
+* Capture multiple frames or discard stale frames to improve image quality under changing lighting conditions.
+* Use the ESP32-CAM onboard flash LED during capture to improve low-light visibility.
+* Maintain a timestamped log of delivery events and access attempts.
+* Display lock status and system feedback within the mobile application.
+* Add basic failure recovery, including automatic restart after critical initialization failures.
+* Add Wi-Fi health monitoring and automatic switching to BLE fallback mode.
+* Improve enclosure design and physical robustness of the lock box and locking mechanism.
+* Add persistent image storage through an external service such as Cloudinary or Firebase Storage.
 
 ## Real Life Example: 
 
@@ -68,17 +77,21 @@ Link to Product: https://www.iparcelbox.com/product/iparcelbox-large/
 
 
 
-## Subsystem Breakdown: 
+## Subsystem Breakdown
 
-The system is organized around a single ESP32-CAM, which serves as the central embedded controller and integrates the sensing, communication, and access-control functions. On the input side, the ESP32-CAM interfaces with a push button, an RTC module over I2C, and a keypad through GPIO. The push button acts as the event trigger for visitor detection, causing the ESP32-CAM to capture an image using its onboard camera. The RTC provides the current date and time so that each captured image and access event can be associated with an accurate timestamp. The keypad provides a local user input path for PIN-based access when remote control is not used.
+The system is organized around a single ESP32-CAM, which serves as the central embedded controller and integrates image acquisition, communication, timing, and access-control functions. On the input side, the ESP32-CAM interfaces with a push button and a DS3231 RTC module. The push button acts as the delivery-event trigger, while the RTC provides the date and time used to timestamp captured images and access events.
 
-The wireless communication subsystem supports both primary remote connectivity and local fallback control. Under normal operation, the ESP32-CAM communicates with a cloud server over Wi-Fi/HTTP. After a trigger event, the ESP32-CAM uploads the captured image and its timestamp to the cloud server, which then makes this information available to the mobile application. The mobile application also sends user commands, such as lock and unlock requests, to the cloud server, which forwards them to the ESP32-CAM. In addition to this cloud-based path, the system includes a Bluetooth fallback link between the mobile application and the ESP32-CAM. This allows direct local control if internet connectivity is unavailable while the user remains within Bluetooth range.
+The image acquisition subsystem is based on the ESP32-CAM onboard OV2640 camera. When the trigger button is pressed, the firmware captures an image, attaches a timestamp, and prepares the image for transmission. The onboard flash LED may be enabled briefly before capture to improve visibility in low-light conditions.
 
-The access-control and actuation subsystem is implemented directly on the ESP32-CAM. When a valid unlock request is received either from the cloud-connected mobile application, the Bluetooth link, or the keypad after successful PIN verification, the ESP32-CAM drives the electric latch through a GPIO-controlled output stage to unlock or lock the delivery box door. The ESP32-CAM also enforces local control logic such as relocking after a predefined timeout. The status indication subsystem consists of an LED and a buzzer, both controlled by the ESP32-CAM through GPIO. The LED provides continuous visual feedback on the current lock state, while the buzzer provides audible feedback during lock and unlock operations. Overall, the architecture consolidates event triggering, image acquisition, timestamping, cloud communication, local backup communication, and physical lock control into a single embedded platform.
+The wireless communication subsystem supports both primary cloud communication and local fallback control. Under normal operation, the ESP32-CAM connects to Wi-Fi and communicates with a cloud server using HTTPS. After a trigger event, the ESP32-CAM uploads the captured image and timestamp to the server. The mobile application retrieves the image from the server and allows the user to send an unlock or deny response. The ESP32-CAM then polls the server’s command endpoint to receive the decision.
+
+If Wi-Fi or server communication remains unavailable for a defined period, the system switches to Bluetooth Low Energy fallback mode. In this mode, the mobile application can connect directly to the ESP32-CAM over BLE and send a local control command without requiring internet access. This fallback path improves reliability when the cloud path is unavailable but the user is physically near the box.
+
+The access-control subsystem uses a relay-controlled electric latch. The ESP32-CAM drives the relay input through a GPIO-controlled output stage. When an unlock command is received from the cloud path or BLE fallback path, the ESP32-CAM activates the relay, allowing 12V power to reach the electric latch through the relay COM and NO contacts. The latch remains unlocked for a predefined interval and is then automatically relocked by the firmware.
+
+The power subsystem uses a 12V adapter as the main supply. The 12V rail powers the electric latch through the relay contacts, while DC-DC buck converters generate regulated 5V and 3.3V rails. The 5V rail powers the ESP32-CAM and relay module, while the 3.3V rail powers the RTC module. All grounds are tied together to provide a common reference, while the positive voltage rails remain separate.
 
 # 3. Hardware Design
-
-## Component Selection:
 
 ## Components List
 
@@ -104,8 +117,29 @@ The access-control and actuation subsystem is implemented directly on the ESP32-
 | USB-to-TTL Programmer | ![USB to TTL](https://components101.com/sites/default/files/component_pin/FT232RL-USB-TTL-Converter-Pinout.png) | Local / electronics store |
 | Jumper Wires | ![Jumper Wires](https://upload.wikimedia.org/wikipedia/commons/5/5e/Jump_wires.jpg) | In the Lab / electronics store |
 
-## Schematics & Wiring: 
-Circuit diagrams, pinout tables, and breadboard layouts.
+## Schematics & Wiring
+
+
+
+The system uses three main voltage rails: 12V, 5V, and 3.3V. The 12V adapter provides the main input power. The 12V rail is used directly for the electric latch through the relay contacts, while two DC-DC buck converters generate the regulated 5V and 3.3V rails used by the control electronics.
+
+![Components Diagram](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/Untitled%20Sketch%202_bb.png?raw=true)
+
+
+### Power Wiring
+
+```text
+12V adapter +
+ ├── 5V buck converter IN+
+ ├── 3.3V buck converter IN+
+ └── Relay COM
+
+12V adapter -
+ ├── 5V buck converter IN-
+ ├── 3.3V buck converter IN-
+ └── Latch -
+
+
 
 ## Bill of Materials (BOM)
 
@@ -204,32 +238,44 @@ The selected power design is sufficient:
 
 # 4. Software Implementation
 
-## 4.1 Functional Requirements:
 
-1. The system shall be able to detect the presence of a delivery person at the door using a button peripheral connected to the ESP32-CAM.
-2. The ESP32-CAM shall capture one or more images when the button is pressed.
-3. The ESP32-CAM shall transmit captured images to a cloud server over Wi-Fi.
-4. The system shall be able to timestamp captured images using an RTC peripheral interfaced with the ESP32-CAM.
-5. The cloud server shall transmit captured images and event data to the mobile application.
-6. The user shall be able to view captured images through a mobile application.
-7. The user shall be able to send a control signal over Wi-Fi from the mobile application through the cloud server to the ESP32-CAM to open or close the delivery box.
-8. The user shall also be able to send a backup control signal directly to the ESP32-CAM using Bluetooth through the mobile application to open or close the delivery box.
-9. The ESP32-CAM shall control an electric latch to lock and unlock the delivery box.
-10. The ESP32-CAM shall automatically relock the delivery box after a predefined time interval.
-11. The ESP32-CAM shall control a buzzer peripheral that activates while the delivery box is in the unlocked state.
-12. The ESP32-CAM shall control an LED peripheral that indicates system status, where:
+This fixes the internal 12V 5A vs 12V 2A contradiction. Your page currently says both in different places. :contentReference[oaicite:2]{index=2}
 
-* green indicates the box is unlocked
-* red indicates the box is locked
+---
 
-13. The user shall be able to set a PIN through the mobile application via the cloud server and the ESP32-CAM.
-14. The ESP32-CAM shall interface with a keypad peripheral to receive user PIN input.
-15. The ESP32-CAM shall verify the entered PIN and unlock the delivery box only if the PIN is correct.
-16. The system shall be able to maintain a timestamped record of captured images and delivery box access events on the mobile application through the cloud server.
-17. The system shall be able to indicate the current lock status (locked/unlocked) to the user via the mobile application through the cloud server and the ESP32-CAM.
+# 4. Software Implementation
+
+## 4.1 Functional Requirements
+
+Replace the full functional requirements list with this:
+
+```markdown
+## 4.1 Functional Requirements
+
+1. The system shall detect a delivery event using a push button connected to the ESP32-CAM.
+2. The ESP32-CAM shall capture an image when the push button is pressed.
+3. The ESP32-CAM shall use the onboard flash LED during capture when additional illumination is required.
+4. The ESP32-CAM shall timestamp captured images using an RTC module connected over I2C.
+5. The ESP32-CAM shall upload captured images and timestamps to a cloud server over Wi-Fi using HTTPS.
+6. The cloud server shall make captured images and event data available to the mobile application.
+7. The user shall be able to view captured images through the mobile application.
+8. The user shall be able to approve or deny access from the mobile application.
+9. The ESP32-CAM shall poll the cloud server command endpoint after image upload to receive the user’s decision.
+10. If the server returns an unlock command, the ESP32-CAM shall activate the relay-controlled electric latch.
+11. If the server returns a deny command, the ESP32-CAM shall keep the latch locked.
+12. The ESP32-CAM shall automatically relock the delivery box after a predefined time interval.
+13. The system shall monitor Wi-Fi/server availability during operation.
+14. If Wi-Fi/server communication remains unavailable for a defined timeout, the system shall switch to Bluetooth Low Energy fallback mode.
+15. In BLE fallback mode, the mobile application shall be able to connect directly to the ESP32-CAM.
+16. In BLE fallback mode, the ESP32-CAM shall accept direct unlock or deny commands from the mobile application.
+17. The firmware shall periodically attempt Wi-Fi recovery while operating in BLE fallback mode.
+18. The system shall avoid simultaneous HTTPS operations by using an RTOS mutex.
+19. The system shall use automatic restart behavior for critical initialization failures such as RTC failure, camera failure, or unrecoverable communication setup failure.
+20. The system shall maintain timestamped delivery-event records through the server and mobile application.
+21. The mobile application shall display system event information and allow the user to respond to delivery events.
 
 ## 4.2 Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+Description of the firmware design (e.g., Bare-metal Superloop, InterruptRTOS
 
 ## 4.3 Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
