@@ -124,12 +124,16 @@ only the ratios matter, since the score divides by their sum.
 > small sealed enclosure. They're meant for relative freshness scoring, not as
 > lab-calibrated limits.
 >
-> - Meat ammonia / TVB-N limits: Chinese National Standard GB 2707; Bekhit
->   et al., *Meat Science* (2021); Nastiti et al., *Food Research* (2023),
->   which reports ~42 ppm NH₃ around chicken spoilage.
-> - Milk VOC rejection levels: *Beverages* (MDPI, 2023).
-> - Bread mold and humidity limits: Puratos Group technical notes; PMC7824337.
-> - Fruit ethanol vapour (~250–500 ppm): *Postharvest Biology and Technology*.
+> - Meat ammonia / TVB-N limits: Chinese National Standard GB 2707-2016;
+>   Bekhit et al., *Trends in Food Science & Technology* 109 (2021), 280–302;
+>   Nastiti et al., *Food Research* 7(2) (2023), on ammonia-based detection of
+>   chicken spoilage.
+> - Milk VOC rejection levels: *Beverages* (MDPI) 9(2):53 (2023), which ties
+>   rising ethanol and acetaldehyde to the consumer rejection point.
+> - Bread mold and humidity: Alpers et al., *Foods* (2021), on how storage
+>   conditions drive bread staling and mold growth.
+> - Fruit ethanol as an overripeness marker: *Postharvest Biology and
+>   Technology*, on ethanol and the ripening of climacteric fruit.
 > - Temperature danger zone: USDA FSIS (4–60 °C / 40–140 °F).
 > - Sensor response ranges: Hanwei MQ-135 and MQ-3 datasheets.
 
@@ -143,25 +147,30 @@ only the ratios matter, since the score divides by their sum.
 
 ## 2.2 Subsystem Breakdown
 
-The system is partitioned into four cooperating subsystems, all coordinated
-through FreeRTOS tasks and shared global state on the STM32L432KC:
+The system splits into four subsystems, coordinated by FreeRTOS tasks and a few
+shared global variables on the STM32L432KC:
 
-1. **Sensing subsystem**: The MQ-135 and MQ-3 analog outputs feed into ADC1, which runs in DMA circular-buffer mode the DMA controller continuously writes fresh readings into adc_buffer[] in the background so the CPU never has to stop and wait for a conversion. The DHT22 is read separately by toggling PA5 directly in software once per scoring cycle.
-2. **Scoring subsystem**: `Food_Score.c` converts raw ADC counts to a
-   per-sensor spoilage percentage using a logistic (sigmoid) curve centred
-   between the fresh and borderline thresholds for the currently selected
-   food. Temperature and humidity contribute linearly. A weighted sum
-   produces the 0–100 freshness score.
-3. **User-interface subsystem** A 16×2 LCD on a PCF8574 I²C backpack
-   shows the food mode, status label, score percentage, live PPM estimates,
-   and temperature. A push button on PA0  cycles
-   through the four food profiles with debouncing.
-4. **Power subsystem** Two 18650 Li-ion cells in series (7.4 V nominal) feed a Mini-360 buck converter that steps the voltage down to a regulated 5 V for the sensors, LCD, and the Nucleo's VIN pin. The Nucleo's onboard 3.3 V then powers the STM32 core and DHT22. 
+1. **Sensing.** The MQ-135 and MQ-3 analog outputs go into ADC1, which runs in
+   DMA circular-buffer mode: the DMA controller keeps writing fresh readings
+   into `adc_buffer[]` in the background, so the CPU never stalls waiting for a
+   conversion. The DHT22 is read separately by toggling PA6 in software once
+   per scoring cycle.
+2. **Scoring.** `Food_Score.c` turns the raw ADC counts into a per-sensor
+   spoilage percentage with a sigmoid curve, adds temperature and humidity as
+   linear functions, and combines them with the food's weights into the 0–100
+   score.
+3. **User interface.** A 16×2 LCD on a PCF8574 I²C backpack shows the food
+   mode, status label, score, live PPM estimates, and temperature. A push
+   button on PB0 cycles through the four food profiles, with debouncing.
+4. **Power.** Two 18650 cells in series (7.4 V) feed a Mini-360 buck converter
+   that drops the voltage to 5 V for the sensors, LCD, and the Nucleo's VIN
+   pin. The Nucleo's onboard regulator then supplies 3.3 V to the STM32 core
+   and the DHT22.
 
-The four subsystems are decoupled through shared global variables
-(`adc_buffer[]`, `lastScore`, `currentFoodMode`) and the FreeRTOS task
-notifications, which keep each task's code simple and let the scoring loop
-run at a fixed 5-second cycle without blocking the LCD Display.
+The subsystems stay decoupled through the shared globals (`adc_buffer[]`,
+`lastScore`, `currentFoodMode`) and FreeRTOS task notifications, which keep each
+task simple and let the scoring loop run on a fixed 5-second cycle without
+blocking the display.
 
 ---
 
@@ -222,6 +231,8 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 | Breadboard + jumper wires | N/A | N/A | 80 | N/A |
 | **Total** | | | **2,150 EGP** | |
 
+> Prices are local retail prices from (Makers Electronics, FUT Electronics)
+
 ## 3.4 Power Budget
 
 | Rail  | Component         | Typical (mA) | Peak (mA) |
@@ -234,12 +245,17 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 | 3.3 V | PCF8574 logic     | 0.1          | 0.5       |
 |       | **Total**         | **≈ 324 mA** | **≈ 331 mA** |
 
-Two 3.7 V Li-Ion cells in series (7.4 V nominal) feed the Mini-360 buck converter.
-Assuming 90 % buck efficiency, the input current from the battery is roughly
-324 mA × (5 V / 7.4 V) / 0.9 ≈ **243 mA**.
-A 2 600 mAh pack therefore provides roughly **10–11 hours** of continuous runtime.
-The Mini-360 is rated for 1.8 A continuous output, well above the 331 mA peak demand.
+At peak the system draws 331 mA, almost all of it the two MQ heaters. This load
+runs off the 5 V rail, which the Mini-360 buck converter supplies from the
+7.4 V battery. The Mini-360 is rated for 1.8 A, so at peak it runs at under a
+quarter of its limit. On the battery side, the 5 V rail draws 324 mA in normal use. Referred to the 7.4 V battery, that is 324 mA * (5 V / 7.4 V) = 219 mA drawn from the cells. A 2,600 mAh pack therefore lasts 2,600 mAh / 219 mA = 11.9 hours per charge,
+slightly less in practice once converter losses are counted.
 
+**Where these figures come from.** The two MQ heater currents are calculated
+from the Hanwei datasheets: each heater is about 33 Ω at 5 V, so it draws
+5 V / 33 Ω ≈ 150 mA. The STM32L432KC run current is the ST datasheet figure
+for Run mode at 80 MHz, the DHT22 (measuring vs standby) and PCF8574 numbers
+are from their datasheets.
 ---
 
 # 4. Software Implementation
@@ -268,7 +284,7 @@ and `ButtonTask` are wrapped in `osMutexAcquire` / `osMutexRelease`.
 ```mermaid
 flowchart TD
     A[Reset] --> B[HAL_Init &<br/>SystemClock_Config<br/>80 MHz MSI+PLL]
-    B --> C[MX_GPIO / ADC1 / DMA /<br/>I2C1 / TIM2 / USART2 Init]
+    B --> C[MX_GPIO / DMA / ADC1 /<br/>USART2 / I2C1 / TIM2 Init]
     C --> D[osKernelInitialize<br/>create 4 tasks]
     D --> E[osKernelStart]
     E --> F[SensorReadTask warm-up<br/>33 s heater stabilisation]
@@ -304,8 +320,8 @@ flowchart TD
 
 ### 4.3.1 Sigmoid-based gas-sensor spoilage
 
-Raw ADC counts are mapped to a per-sensor spoilage percentage using a
-logistic curve centred between the fresh and borderline thresholds:
+Each gas sensor's raw ADC reading is turned into a 0–100 spoilage value with a
+sigmoid (S-curve) that sits between the food's fresh and borderline thresholds:
 
 ```c
 half_band = (border_adc - fresh_adc) / 2
@@ -314,19 +330,39 @@ k         = ln(19) / half_band      // ≈ 2.944 / half_band
 spoilage  = 100 / (1 + exp(-k * (raw - mid)))
 ```
 
-`k` is derived so that the curve reads ~5 % at `fresh_adc` and ~95 % at
-`border_adc`, giving a smooth monotonic response that does not snap between
-bands.
+A sigmoid is used here because spoilage doesn't track gas concentration in a
+straight line. What matters is the crossing from fresh into spoiling: a rise
+from 50 to 100 ppm is the food actually turning, while a rise from 350 to
+400 ppm just means it is even more spoiled than it already clearly was. A
+linear mapping would treat those two jumps the same, which is wrong. The
+sigmoid instead puts most of its sensitivity around the fresh-to-borderline
+band and flattens out at both ends, so it reacts strongly right where freshness
+is changing and barely moves once a reading is already very low (clearly fresh)
+or very high (clearly spoiled).
+
+`k` is chosen so the curve reads about 5 % spoilage at the fresh threshold and
+95 % at the borderline one, climbing smoothly in between.
 
 ### 4.3.2 Linear T / RH spoilage ramps
 
+Temperature and humidity don't need an S-curve; they map straight onto spoilage
+with a simple ramp:
+
 ```c
-temp_spoilage = clamp01((temp_c - safe_max) / 15) * 100
-rh_spoilage   = clamp01((rh - rh_safe_max) / (rh_danger_max - rh_safe_max)) * 100
+// temperature: 0% at the safe limit, 100% once 15 C past it
+if      (temp <= safe_max)       temp_spoilage = 0;
+else if (temp >= safe_max + 15)  temp_spoilage = 100;
+else                             temp_spoilage = (temp - safe_max) * 100 / 15;
+
+// humidity: 0% at the safe limit, 100% at the danger limit
+if      (rh <= rh_safe)          rh_spoilage = 0;
+else if (rh >= rh_danger)        rh_spoilage = 100;
+else                             rh_spoilage = (rh - rh_safe) * 100 / (rh_danger - rh_safe);
 ```
 
-15 °C above `safe_max` is treated as the fully-spoiled-by-temperature
-boundary. RH ramps between the food's safe and danger humidity bands.
+Temperature reads 0 % spoilage at or below the food's safe limit and 100 % once
+it is 15 °C past it, climbing in a straight line between the two. Humidity works
+the same way, ramping from the food's safe level up to its danger level.
 
 ### 4.3.3 Weighted score & clean-air snap
 
@@ -335,32 +371,45 @@ weighted_sum = w_MQ135*s_MQ135 + w_MQ3*s_MQ3 + w_Temp*s_Temp + w_RH*s_RH
 score        = 100 - weighted_sum / sum(w_*)
 ```
 
-Because the sigmoid never returns exactly 0, in clean air the score
-would idle around 97–98 %. The score is **snapped to 100** when both raw ADC
-readings are within 10 counts of the calibrated clean-air baselines,
-restoring a clean 100 % read for the user.
+This is the final step: the four spoilage readings are blended with the food's
+weights into one number, then flipped so that 100 means fresh and 0 means
+spoiled. Dividing by the sum of the weights keeps the result on a 0–100 scale
+whatever the weights happen to add up to.
+
+That formula has one side effect. The sigmoid from §4.3.1 never quite reaches
+0, so even in clean air the gas readings sit a little above zero and drag the
+score down to 97–98 % instead of a clean 100. To fix that, when both gas
+readings are within 10 ADC counts of their clean-air baselines the score is
+snapped straight to 100.
 
 ### 4.3.4 PPM display estimate
 
-For the LCD live PPM readout, raw ADC counts are linearly mapped onto each
-sensor's documented full-scale range. This is a coarse estimate. True PPM
-requires a logarithmic Rs/R0 mapping per the Hanwei datasheet, but it is
-sufficient for relative freshness monitoring.
+Alongside the score, the LCD also shows a PPM figure so the user sees the actual
+gas level, not just the 0–100 number. We get it by scaling the raw ADC count
+linearly onto the sensor's full-scale range. It is rough: a true PPM reading
+needs the sensor's logarithmic resistance curve from the Hanwei datasheet. For
+showing relative freshness, though, the estimate is good enough.
 
 ### 4.3.5 Power-cut guard for meat and dairy
 
-Meat and dairy are the two foods here that genuinely have to stay cold, and
-the most common reason a home fridge warms up unnoticed is a power cut. The
-catch is that food doesn't start giving off spoilage gases the moment it
+Meat and dairy are the two foods here that nedd to stay cold, and
+the most common reason a home fridge warming up unnoticed is a power cut. And food doesn't start giving off spoilage gases the moment it
 warms; that lag can be hours, so waiting on the gas sensors would mean
 catching the problem far too late.
 
-So for these two modes we watch temperature on its own. If the temperature
+So for these two modes we keep an eye temperature on its own aswell. If the temperature
 reading alone climbs deep into the danger zone (more than 80% of the way to
 full temperature spoilage, roughly 16–17 °C for meat and 19–20 °C for
 dairy), the status is bumped up to at least WARN even when the gases still
 read perfectly fresh, so a warming fridge is flagged before the food has had
 time to start giving off spoilage gases.
+
+```c
+// meat and dairy only, and only when temperature alone is deep in the danger zone
+if ((mode == MEAT || mode == DAIRY) && temp_spoilage > 80) {
+    if (status == FRESH) status = WARN;   // escalate only; never softens SPOIL
+}
+```
 
 The guard only ever pushes the status the safe way: it can turn FRESH into
 WARN, but it never softens an existing SPOIL back to WARN. Bread and fruit
@@ -370,11 +419,11 @@ meat or milk.
 ## 4.4 Development Environment
 
 - **MCU:** STM32L432KCU6 (NUCLEO-L432KC dev board)
-- **IDE:** STM32CubeIDE
+- **IDE:** Keil µVision (MDK-ARM V5)
 - **Configurator:** STM32CubeMX (peripheral init + FreeRTOS setup)
 - **HAL:** STM32Cube FW_L4
 - **RTOS:** FreeRTOS via CMSIS-RTOS v2
-- **Debugger:** ST-LINK V2-1 (on-board)
+- **Debugger:** ST-LINK V2
 - **Version control:** Git + GitHub
 
 # 5. Testing, Validation & Debugging
@@ -531,3 +580,38 @@ and P. Sonar, “Conducting Polymer Based Ammonia and Hydrogen Sulfide
 Chemical Sensors and Their Suitability for Detecting Food Spoilage,”
 *Advanced Materials Technologies*, vol. 8, p. 2200841, Nov. 2022.
 [Online]. Available: https://doi.org/10.1002/admt.202200841
+
+[4] A. E.-D. A. Bekhit, B. W. B. Holman, S. G. Giteru, and D. L. Hopkins,
+“Total Volatile Basic Nitrogen (TVB-N) and Its Role in Meat Spoilage: A
+Review,” *Trends in Food Science & Technology*, vol. 109, pp. 280–302, 2021.
+[Online]. Available:
+https://www.sciencedirect.com/science/article/abs/pii/S092422442100011X
+
+[5] Standardization Administration of China, *National Food Safety Standard:
+Fresh (Frozen) Animal Meat*, GB 2707-2016, 2016.
+
+[6] Nastiti et al., “Apparatus Development for Detecting the Freshness of
+Chicken Meat Using TCS 3200, PH-98108, and MOS Gas Sensors,” *Food Research*,
+vol. 7, no. 2, 2023. [Online]. Available:
+https://www.myfoodresearch.com/uploads/8/4/8/5/84855864/_34__fr-2022-024_nastiti.pdf
+
+[7] “When Does Milk Spoil? The Use of Rejection Threshold Methodology to
+Investigate the Influence of Total Microbial Numbers on the Acceptability of
+Fresh Chilled Pasteurised Milk,” *Beverages*, vol. 9, no. 2, art. 53, 2023.
+[Online]. Available: https://www.mdpi.com/2306-5710/9/2/53
+
+[8] T. Alpers, R. Kerpes, M. Frioli, A. Nobis, K. I. Hoi, A. Bach, M. Jekle,
+and T. Becker, “Impact of Storing Condition on Staling and Microbial Spoilage
+Behavior of Bread and Their Contribution to Prevent Food Waste,” *Foods*,
+vol. 10, no. 1, 2021. [Online]. Available:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7824337/
+
+[9] “Ethanol Effects on the Ripening of Climacteric Fruit,” *Postharvest
+Biology and Technology*. [Online]. Available:
+https://www.sciencedirect.com/science/article/abs/pii/S0925521497000318
+
+[10] U.S. Department of Agriculture, Food Safety and Inspection Service,
+“Danger Zone (40 °F – 140 °F).” [Online]. Available: https://www.fsis.usda.gov
+
+[11] Hanwei Electronics Co., *MQ-135* and *MQ-3 Gas Sensor Technical Data*
+(datasheets), linked in the Bill of Materials (§3.3).
