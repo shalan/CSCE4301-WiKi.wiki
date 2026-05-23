@@ -268,8 +268,13 @@ After that, the server was deployed and tested to ensure that it could receive i
 A full transmission test was then performed in which the camera captured an image and sent it to the deployed server. The image was successfully received and displayed through the application, confirming that the remote notification path was functioning correctly. This verified that the camera, server, and mobile application could communicate successfully for the notification workflow.
 
 ## 5.2 Integration Testing: 
-How the system was tested as a whole.
+The complete system was tested end-to-end to verify that all hardware and software components operated correctly together. Testing validated the full workflow from trigger detection to remote unlocking of the delivery box.
 
+A push button was used to simulate a delivery event. When triggered, the ESP32-CAM captured an image, retrieved a timestamp from the RTC module, and uploaded the data to the cloud server over Wi-Fi. The mobile application successfully displayed the image and allowed the user to send unlock or deny commands. The ESP32-CAM then received the command, controlled the relay, activated the electric latch, and automatically relocked the box after a predefined timeout.
+
+Bluetooth fallback mode was also tested by disabling Wi-Fi connectivity. In this mode, the mobile application connected directly to the ESP32-CAM through BLE and successfully controlled the latch without requiring internet access.
+
+The firmware was tested using two FreeRTOS tasks running on separate ESP32 cores to ensure that trigger detection remained responsive while network communication was active. Repeated trigger events and continuous operation were also tested successfully without requiring manual resets.
 ## 5.3 Challenges & Solutions: 
 
 # Challenges & Lessons Learned
