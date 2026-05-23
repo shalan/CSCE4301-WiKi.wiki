@@ -80,26 +80,126 @@ The access-control and actuation subsystem is implemented directly on the ESP32-
 
 ## Components List
 
-# Components
-
-| Component         | Photo                                       | Link                                |
-| ----------------- | ------------------------------------------- | ----------------------------------- |
-| Buzzer            | ![Buzzer](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/buzzer.jpg)                       | In the Lab    |
-| Electric Latch    | ![Electric Latch](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/Electric%20latch.jpg)       | [Link](https://www.amazon.eg/%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%B5%D8%BA%D9%8A%D8%B1-%D8%A8%D9%85%D9%84%D9%81-%D9%84%D9%88%D9%84%D8%A8%D9%8A-%D9%85%D8%B3%D8%AA%D9%85%D8%B1/dp/B0DJC7L6WX/ref=asc_df_B0DJC7L6WX?mcid=327a3f47a49a3da297b19ce0412f9f44&tag=egoshpaddear-21&linkCode=df0&hvadid=725290419518&hvpos=&hvnetw=g&hvrand=14731919549999680480&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-2474898721367&psc=1&language=ar_AE&gad_source=1)    |
-| ESP32-CAM         | ![ESP32-CAM](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/ESP32-CAM.jpg)                 | [Link](https://www.amazon.eg/-/en/ESP32-Development-Board-WIFI-Bluetooth/dp/B0BBW3L493/ref=asc_df_B0BBW3L493?mcid=f3232c07f4553901870faf23cd26a1a9&tag=egoshpadde-21&linkCode=df0&hvadid=725171905894&hvpos=&hvnetw=g&hvrand=16110974246514269995&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-1743276251911&psc=1&language=en_AE&gad_source=1)    |
-| Green LED         | ![Green LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/green_led.jpg)                 | In the Lab    |
-| Keypad            | ![Keypad](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/keypad.webp)                      | [Link](https://www.ebay.com/itm/125601290847?chn=ps&_trkparms=ispr%3D1&amdata=enc%3A1zmVLY0h7QEKDVEjqy3btKA15&norover=1&mkevt=1&mkrid=711-167653-786486-8&mkcid=2&itemid=125601290847&targetid=325425753764&device=c&mktype=pla&googleloc=9112363&poi=&campaignid=20784063734&mkgroupid=158211146320&rlsatarget=pla-325425753764&abcId=&merchantid=118854833&gad_source=1&gad_campaignid=20784063734&gbraid=0AAAAAD_QDh93TbPWjViHRWdniXCOMA2Mu&gclid=CjwKCAjwnZfPBhAGEiwAzg-VzNOKGtBQ4K2TbWcEse_o0UzAKo59AKlyNPuTzE9V2QGSUMG_s1OpMhoCVOAQAvD_BwE)    |
-| Red LED           | ![Red LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/red_led.jpg)                     | In the Lab    |
-| RTC (DS3231)      | ![RTC (DS3231)](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/RTC%20(DS3231).webp)        | In the Lab    |
+| Component | Photo | Link / Source |
+| --------- | ----- | ------------- |
+| ESP32-CAM | ![ESP32-CAM](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/ESP32-CAM.jpg) | [Product link](https://www.amazon.eg/-/en/ESP32-Development-Board-WIFI-Bluetooth/dp/B0BBW3L493/ref=asc_df_B0BBW3L493?mcid=f3232c07f4553901870faf23cd26a1a9&tag=egoshpadde-21&linkCode=df0&hvadid=725171905894&hvpos=&hvnetw=g&hvrand=16110974246514269995&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-1743276251911&psc=1&language=en_AE&gad_source=1) |
+| Electric Latch | ![Electric Latch](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/Electric%20latch.jpg) | [Product link](https://www.amazon.eg/%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%B5%D8%BA%D9%8A%D8%B1-%D8%A8%D9%85%D9%84%D9%81-%D9%84%D9%88%D9%84%D8%A8%D9%8A-%D9%85%D8%B3%D8%AA%D9%85%D8%B1/dp/B0DJC7L6WX/ref=asc_df_B0DJC7L6WX?mcid=327a3f47a49a3da297b19ce0412f9f44&tag=egoshpaddear-21&linkCode=df0&hvadid=725290419518&hvpos=&hvnetw=g&hvrand=14731919549999680480&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-2474898721367&psc=1&language=ar_AE&gad_source=1) |
+| 5V Relay Module | ![Relay Module](https://components101.com/sites/default/files/component_pin/5V-Relay-Pinout.jpg) | [Reference page](https://components101.com/switches/5v-single-channel-relay-module-pinout-features-applications-working-datasheet) |
+| RTC Module | ![RTC (DS3231)](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/RTC%20(DS3231).webp) | In the Lab |
+| Push Button | ![Push Button](https://components101.com/sites/default/files/component_pin/Push-Button-Pinout.png) | [Reference page](https://components101.com/switches/push-button) |
+| Buzzer | ![Buzzer](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/buzzer.jpg) | In the Lab |
+| Green LED | ![Green LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/green_led.jpg) | In the Lab |
+| Red LED | ![Red LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/red_led.jpg) | In the Lab |
+| 12V DC Adapter | ![DC Adapter](https://components101.com/sites/default/files/component_pin/DC-Jack-Pinout.png) | Local / electronics store |
+| 5V DC-DC Buck Converter | ![LM2596 Buck Converter](https://components101.com/sites/default/files/component_pin/LM2596-Module-Pinout.png) | [Reference page](https://components101.com/modules/lm2596-dc-dc-buck-converter-module) |
+| 3.3V DC-DC Buck Converter | ![Buck Converter](https://components101.com/sites/default/files/component_pin/LM2596-Module-Pinout.png) | Local / electronics store |
+| Female DC Jack Terminal Adapter | ![DC Jack](https://components101.com/sites/default/files/component_pin/DC-Jack-Pinout.png) | Local / electronics store |
+| 2N2222 NPN Transistor | ![2N2222](https://components101.com/sites/default/files/component_pin/2N2222A-Pinout.png) | [Reference page](https://components101.com/transistors/2n2222a-pinout-equivalent-datasheet) |
+| 10kΩ Resistor | ![Resistor](https://upload.wikimedia.org/wikipedia/commons/7/75/Electronic-Axial-Lead-Resistors-Array.jpg) | In the Lab / electronics store |
+| 1N4007 Diode | ![1N4007 Diode](https://components101.com/sites/default/files/component_pin/1N4007-Diode-Pinout.png) | [Reference page](https://components101.com/diodes/1n4007-pinout-equivalent-datasheet) |
+| 1000µF Capacitor | ![Electrolytic Capacitor](https://upload.wikimedia.org/wikipedia/commons/4/4e/Electrolytic_capacitors-P1090328.JPG) | In the Lab / electronics store |
+| 100nF Ceramic Capacitor | ![Ceramic Capacitor](https://upload.wikimedia.org/wikipedia/commons/3/3f/Ceramic_capacitor.jpg) | In the Lab / electronics store |
+| USB-to-TTL Programmer | ![USB to TTL](https://components101.com/sites/default/files/component_pin/FT232RL-USB-TTL-Converter-Pinout.png) | Local / electronics store |
+| Jumper Wires | ![Jumper Wires](https://upload.wikimedia.org/wikipedia/commons/5/5e/Jump_wires.jpg) | In the Lab / electronics store |
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
 
 ## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+## Bill of Materials (BOM)
 
-## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+| Component | Part Number / Specification | Quantity | Estimated Unit Cost | Estimated Total Cost | Datasheet / Reference |
+| --------- | --------------------------- | -------- | ------------------- | -------------------- | --------------------- |
+| ESP32-CAM | AI-Thinker ESP32-CAM with ESP32 + OV2640 camera | 1 | TBD | TBD | [ESP32-WROOM-32 Datasheet](https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html), [OV2640 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/2268376/OMNIVISION/OV2640.html) |
+| Electric Latch | 12V DC solenoid/electric latch | 1 | TBD | TBD | [Product page](https://www.amazon.eg/%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%B5%D8%BA%D9%8A%D8%B1-%D8%A8%D9%85%D9%84%D9%81-%D9%84%D9%88%D9%84%D8%A8%D9%8A-%D9%85%D8%B3%D8%AA%D9%85%D8%B1/dp/B0DJC7L6WX/ref=asc_df_B0DJC7L6WX?mcid=327a3f47a49a3da297b19ce0412f9f44&tag=egoshpaddear-21&linkCode=df0&hvadid=725290419518&hvpos=&hvnetw=g&hvrand=14731919549999680480&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-2474898721367&psc=1&language=ar_AE&gad_source=1) |
+| Relay Module | 5V single-channel relay module, usually SRD-05VDC-SL-C relay | 1 | TBD | TBD | [SRD-05VDC-SL-C Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/1132028/SONGLERELAY/SRD-05VDC-SL-C.html) |
+| RTC Module | DS3231 real-time clock module | 1 | Lab available | 0 | [DS3231 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/254832/MAXIM/DS3231.html) |
+| Push Button | Momentary normally-open push button | 1 | TBD | TBD | [Push button reference](https://components101.com/switches/push-button) |
+| Buzzer | Active buzzer, 3.3V/5V compatible | 1 | Lab available | 0 | [Buzzer reference](https://components101.com/misc/buzzer-pinout-working-datasheet) |
+| Green LED | 5mm green indicator LED | 1 | Lab available | 0 | [LED reference](https://components101.com/diodes/5mm-led) |
+| Red LED | 5mm red indicator LED | 1 | Lab available | 0 | [LED reference](https://components101.com/diodes/5mm-led) |
+| 12V Adapter | 12V 5A AC-to-DC adapter | 1 | TBD | TBD | Adapter label/specification |
+| 5V Buck Converter | LM2596 adjustable DC-DC buck converter set to 5V | 1 | TBD | TBD | [LM2596 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/524001/TI/LM2596.html) |
+| 3.3V Buck Converter | Adjustable DC-DC buck converter set to 3.3V | 1 | TBD | TBD | [LM2596 Datasheet, if LM2596-based](https://www.alldatasheet.com/datasheet-pdf/pdf/524001/TI/LM2596.html) |
+| Female DC Jack Terminal Adapter | 5.5mm barrel jack to screw terminal adapter | 1 | TBD | TBD | [DC jack reference](https://components101.com/connectors/dc-power-jack-connector) |
+| NPN Transistor | 2N2222 NPN transistor | 1 | TBD | TBD | [2N2222 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/21675/STMICROELECTRONICS/2N2222.html) |
+| Resistor | 10kΩ resistor | 1–2 | Lab available | 0 | Generic resistor reference |
+| Flyback Diode | 1N4007 diode | 1 | Lab available | 0 | [1N4007 Datasheet](https://www.datasheets.com/vishay/1n4007) |
+| Bulk Capacitor | 1000µF electrolytic capacitor | 1 | Lab available | 0 | Generic electrolytic capacitor reference |
+| Decoupling Capacitor | 100nF ceramic capacitor | 1 | Lab available | 0 | Generic ceramic capacitor reference |
+| USB-to-TTL Programmer | USB serial adapter, 5V-capable | 1 | TBD | TBD | Adapter reference |
+| Jumper Wires | Male-to-male / female-to-female jumper wires | As needed | Lab available | 0 | Generic wiring |
+
+> The keypad and PCF8574 I/O expander were removed from the current build. Bluetooth backup is handled directly by the ESP32-CAM, reducing GPIO usage and simplifying the wiring.
+## Power Budget
+
+The system uses a 12V adapter as the main input supply. The 12V line powers the electric latch through the relay contacts, while two DC-DC converters generate regulated 5V and 3.3V rails for the control electronics.
+
+### Power Rails
+
+| Rail | Supplied By | Used For |
+| ---- | ----------- | -------- |
+| 12V | 12V 5A adapter | Electric latch through relay COM and NO |
+| 5V | 12V-to-5V buck converter | ESP32-CAM, relay module |
+| 3.3V | 12V-to-3.3V buck converter | RTC module |
+
+### Estimated Current Draw
+
+| Component | Voltage Rail | Estimated Current |
+| --------- | ------------ | ----------------- |
+| ESP32-CAM during Wi-Fi/camera operation | 5V | 500–700mA peak |
+| ESP32-CAM flash LED during capture | 5V | 100–300mA peak |
+| 5V relay module | 5V | 70–100mA |
+| DS3231 RTC | 3.3V | <5mA |
+| LED indicators | 3.3V/5V | 10–20mA each |
+| Buzzer | 3.3V/5V | 20–40mA |
+| Electric latch | 12V | estimated 0.5–1.5A peak |
+
+### 5V Rail Estimate
+
+Worst-case 5V current:
+
+```text
+ESP32-CAM peak        ≈ 700mA
+Flash LED peak        ≈ 300mA
+Relay module          ≈ 100mA
+LED/buzzer margin     ≈ 100mA
+--------------------------------
+Estimated 5V peak     ≈ 1.2A
+````
+
+So we need 5V buck converter rated for at least **2A** but we used a **3A buck converter** which provides a safer margin.
+
+### 3.3V Rail Estimate
+
+```text
+RTC module            < 5mA
+Small logic margin     50–100mA
+--------------------------------
+Estimated 3.3V peak   < 150mA
+```
+
+
+### 12V Rail Estimate
+
+```text
+Electric latch peak    ≈ 0.5–1.5A
+Buck converter input   depends on 5V load
+--------------------------------
+12V adapter capacity   = 2A
+```
+
+The selected **12V 2A adapter** provides enough current for the latch and the DC-DC converters. The 2A rating is the maximum available current; the circuit only draws the current it needs. We could use a higher Ampere adapter to be safer; however, after testing we found that this is enough.
+
+### Power Conclusion
+
+The selected power design is sufficient:
+
+```text
+12V 2A adapter for latch + DC-DC converters
+5V buck        for ESP32-CAM + relay
+3.3V buck      for RTC
+```
 
 # 4. Software Implementation
 
