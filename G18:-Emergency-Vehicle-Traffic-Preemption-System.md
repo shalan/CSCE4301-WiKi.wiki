@@ -62,7 +62,48 @@ The original FR list (FR1–FR11) defined RTOS architecture, GPS-gated transmiss
 
 This section documents the actual delivered system. Where the proposal differs, the as-built version takes precedence and the divergence is noted.
 
-> 🔴 **[PHOTO NEEDED — ARCHITECTURE DIAGRAM]:** Replace the original PNG block diagrams (which showed ESP32, GPS, 12-LED signal head) with the updated text diagram below or a cleaned-up illustrator/drawio version of it. The original images now show features we did not implement.
+```mermaid
+flowchart LR
+    subgraph AMBULANCE["🚑 AMBULANCE UNIT"]
+        direction TB
+        BTN_A["Emergency<br>Button (PA8)"]
+        MCU_A["STM32L432KC<br>Nucleo-L432KC<br><br>FreeRTOS<br>• buttonTask<br>• radioTask (2s)<br>• sirenTask (2Hz)<br>• defaultTask (1Hz)"]
+        LED_A["LD3<br>Siren Indicator<br>(PB3)"]
+        LORA_A["SX1278 LoRa<br>433 MHz"]
+        ANT_A["λ/4 Antenna<br>17 cm wire"]
+        BTN_A -->|EXTI falling<br>+ semaphore| MCU_A
+        MCU_A -->|GPIO toggle| LED_A
+        MCU_A <-->|SPI1| LORA_A
+        LORA_A --- ANT_A
+    end
+
+    subgraph INTERSECTION["🚦 INTERSECTION UNIT"]
+        direction TB
+        ANT_I["λ/4 Antenna<br>17 cm wire"]
+        LORA_I["SX1278 LoRa<br>433 MHz"]
+        MCU_I["STM32L432KC<br>Nucleo-L432KC<br><br>FreeRTOS<br>• radioRxTask (sem)<br>• stateMachineTask (10Hz)<br>• buttonTask (sem + long-press)<br>• defaultTask (1Hz)"]
+        BTN_I["Test Button<br>(PA8)<br>short=preempt<br>long=override"]
+        LED_LD3["LD3<br>RX Indicator"]
+        LEDS_NS["NS LEDs<br>RED · YEL · GRN<br>PA0 PA1 PA4"]
+        LEDS_EW["EW LEDs<br>RED · YEL · GRN<br>PA11 PA12 PB5"]
+        ANT_I --- LORA_I
+        LORA_I <-->|SPI1| MCU_I
+        LORA_I -.->|DIO0 EXTI<br>+ semaphore| MCU_I
+        BTN_I -->|EXTI + semaphore| MCU_I
+        MCU_I -->|GPIO| LED_LD3
+        MCU_I -->|GPIO| LEDS_NS
+        MCU_I -->|GPIO| LEDS_EW
+    end
+
+    ANT_A <==>|"LoRa 433 MHz<br>SF7 · BW 125 kHz<br>HMAC-signed<br>24-byte packet<br>every 2 seconds"| ANT_I
+
+    style AMBULANCE fill:#fff5e6,stroke:#cc7700,stroke-width:2px
+    style INTERSECTION fill:#e6f3ff,stroke:#0066cc,stroke-width:2px
+    style LORA_A fill:#ffe6e6
+    style LORA_I fill:#ffe6e6
+    style MCU_A fill:#f0f0f0
+    style MCU_I fill:#f0f0f0
+```
 
 ## 2.1 Top-Level Block Diagram
 
@@ -291,7 +332,41 @@ Full cycle: 29 seconds (normal), or up to 34 seconds with active preemption.
 
 When `failsafe_active` is set (LoRa init failure OR manual override via long-press), this normal state machine is bypassed: both red LEDs flash at 1 Hz; all other LEDs are forced off; preempt requests (LoRa or button) are ignored until failsafe is cleared.
 
-> 🔴 **[PHOTO NEEDED — STATE MACHINE DIAGRAM]:** A clean state diagram (drawio, mermaid, or hand-drawn) showing the 6 phases and the transitions, including the failsafe state and the preempt-entry edges.
+```mermaid
+stateDiagram-v2
+    direction TB
+    [*] --> NS_GREEN : Power-on (default)
+    [*] --> FAILSAFE : LoRa init fail
+
+    state "NS_GREEN<br>(10 s)" as NS_GREEN
+    state "NS_YELLOW<br>(3 s)" as NS_YELLOW
+    state "ALLRED_1<br>(1.5 s)" as ALLRED_1
+    state "EW_GREEN<br>(10 s normal<br>15 s preempt)" as EW_GREEN
+    state "EW_YELLOW<br>(3 s)" as EW_YELLOW
+    state "ALLRED_2<br>(1.5 s)" as ALLRED_2
+    state "FAILSAFE<br>both reds<br>flash 1 Hz" as FAILSAFE
+
+    NS_GREEN --> NS_YELLOW : timeout
+    NS_YELLOW --> ALLRED_1 : timeout
+    ALLRED_1 --> EW_GREEN : timeout
+    EW_GREEN --> EW_YELLOW : timeout AND no preempt
+    EW_YELLOW --> ALLRED_2 : timeout
+    ALLRED_2 --> NS_GREEN : timeout
+
+    NS_GREEN --> NS_YELLOW : ⚡ preempt packet<br>(cut early)
+    EW_YELLOW --> EW_GREEN : ⚡ preempt packet<br>(snap back)
+    ALLRED_2 --> EW_GREEN : ⚡ preempt packet<br>(snap back)
+    EW_GREEN --> EW_GREEN : ⚡ preempt packet<br>(refresh 15s timer)
+
+    NS_GREEN --> FAILSAFE : long-press button
+    NS_YELLOW --> FAILSAFE : long-press button
+    ALLRED_1 --> FAILSAFE : long-press button
+    EW_GREEN --> FAILSAFE : long-press button
+    EW_YELLOW --> FAILSAFE : long-press button
+    ALLRED_2 --> FAILSAFE : long-press button
+
+    FAILSAFE --> NS_GREEN : long-press button<br>(clean reset)
+```
 
 ### Preemption Logic
 
