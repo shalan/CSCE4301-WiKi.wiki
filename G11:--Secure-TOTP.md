@@ -18,7 +18,7 @@ The engineering challenge lies in the synchronization and drift management betwe
 
 ### Proposed Solution
  
-A standalone embedded TOTP token built on the STM32L432KCU microcontroller, paired with a DS2321 RTC module for timekeeping. The device computes HMAC-SHA1 over the current time and a shared secret key, applies RFC 4226 dynamic truncation to produce a 9-digit OTP, and displays it on a PmodCLP LCD. A companion Python script running on a PC independently computes the same codes from the same secret — if both match, the system is validated.
+A standalone embedded TOTP token built on the STM32L432KCU microcontroller, paired with a DS2321 RTC module for timekeeping. The device computes HMAC-SHA1 over the current time and a shared secret key, applies RFC 4226 dynamic truncation to produce a 6-digit OTP, and displays it on a PmodCLP LCD. A companion Python script running on a PC independently computes the same codes from the same secret — if both match, the system is validated.
  
 Time synchronization is handled over UART: pressing a button on the STM32 sends a `SYNC_REQ` to the PC, which responds with the current time. The MCU parses the response and programs the DS2321 over I2C, eliminating clock drift.
 
@@ -85,7 +85,8 @@ A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an 
 | Switch | generic Switch | 1 | ~$0.50 |
 | Button | Tactile pushbutton | 1 | ~$0.10 |
 | Breadboard + wires | — | 1 | ~$5 |
-| **Total** | | | **~$26** |
+| Battery + Battery pack | - | 1 | ~$5 |
+| **Total** | | | **~$31** |
 
 ## 3.2 Wiring / Pinout
  
