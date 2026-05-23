@@ -19,16 +19,25 @@ The core bet here is that TinyML has matured enough to make this feasible on a m
 
 
 ## Project Objectives & Scope: 
-* Doorbell button press triggers image capture from an external OV2640 camera
-* ESP-WHO face detection crops and isolates the face region from the frame
-* Quantized face recognition generates a 128-d embedding on-device via TFLite
-* Cosine similarity matching against a flash-stored database returns a name or [Unknown]
-* Labeled JPEG result pushed to a local web dashboard
-* PIR motion sensor to enable detection even without ringing the bell
-* Known faces can be added to the database by capturing them on-device and re-flashing
-* [Stretch Goal] I2S microphone captures a short audio clip and makes it playable on the dashboard
-* [Stretch Goal] Demo on an actual electric door lock
-* [Stretch Goal] Send mobile notifications when a new entry is added to the webserver
+
+- Use an ESP32-S3 with OV2640 camera as the main embedded device.
+- Wake the ESP32-S3 from deep sleep using PIR motion detection.
+- Wake the ESP32-S3 from deep sleep using a doorbell push button.
+- Ring a passive buzzer when the doorbell button is pressed.
+- Connect to WiFi after wakeup.
+- Run the ESP-WHO face detection pipeline.
+- Capture a frame when a face is detected.
+- Upload the detected image to the local server using HTTP POST.
+- Publish PIR and doorbell events using MQTT.
+- Display uploaded images and event information on the server dashboard.
+- Return to deep sleep after the upload/MQTT work is completed.
+
+### Stretch Goals / Not Fully Implemented
+
+- Full face recognition with known/unknown identity matching.
+- Mobile push notifications.
+- Audio recording / push-to-talk.
+- Electric door lock relay integration.
 
 
 
@@ -65,6 +74,13 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 # 3. Hardware Design
 
 ## Component Selection:
+| Component | GPIO | Purpose |
+|---|---:|---|
+| FireBeetle2 ESP32-S3 | Main board | Main microcontroller |
+| OV2640 Camera | Internal DVP camera pins | Captures visitor images |
+| PIR Sensor | GPIO 10 | Motion wakeup source |
+| Doorbell Push Button | GPIO 12 | Doorbell wakeup and trigger |
+| Passive Buzzer | GPIO 3 | Doorbell sound using LEDC PWM | 
 
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
@@ -83,6 +99,9 @@ The system runs on a single **ESP32-S3** that handles both PIR motion detection 
 The data flow looks like this:
 ```
 PIR triggered  ->  MQTT publish      ->  Flask logs motion event  ->  Dashboard updates live
+Face detected  ->  HTTP POST JPEG    ->  Flask saves image + logs event  ->  Dashboard updates live
+OR
+Bush Button triggered  -> Buzzer rings -> MQTT publish      ->  Flask logs motion event  ->  Dashboard updates live
 Face detected  ->  HTTP POST JPEG    ->  Flask saves image + logs event  ->  Dashboard updates live
 ```
 
@@ -157,6 +176,17 @@ idf.py set-target esp32s3
 idf.py build flash monitor
 ```
 When a face is detected, the ESP32-S3 captures a JPEG and POSTs it to the server automatically. Images are saved under `uploads/images/` and logged in the dashboard.
+### Deep Sleep Logic
+
+The ESP32-S3 uses deep sleep to reduce power consumption when no work is required. According to the ESP32-S3 datasheet, deep sleep can reach around 10 µA depending on configuration, while wakeup can take around 200–500 ms.
+
+The sleep task returns the system to deep sleep in the following cases:
+
+- If a face is detected: wait until both image upload and MQTT publish are complete.
+- If no face is detected: wait until the detection timeout occurs, then wait a short grace period.
+- If a timer wakeup occurs: image upload completion alone may be enough depending on the wakeup cause.
+
+Before entering deep sleep, the firmware waits for the PIR signal to go LOW to avoid immediate re-wakeup. It then enables EXT1 wakeup on the PIR and button pins and starts a backup timer wakeup.
 
 # 5. Testing, Validation & Debugging
 
@@ -181,8 +211,18 @@ Each major subsystem was tested in isolation before integration to isolate failu
 **Frame buffer timeout fix:** During early testing, `cam_hal: Failed to get frame: timeout` appeared frequently. Isolated this to a single frame buffer (`fb_count = 1`) being held by the detection pipeline while the upload task also tried to acquire it. Fix: set `fb_count = 2` in `camera_config_t`. After this change, the timeout error did not appear in 50+ subsequent detection cycles.
  
 **JPEG corruption fix:** Initial upload images showed horizontal scan-line artifacts. Isolated to `fmt2jpg()` being called with a hardcoded `PIXFORMAT_RGB565` argument that didn't match the actual buffer format in some build configurations. Replaced with `frame2jpg(fb, ...)`, which reads `fb->format` directly. Corruption disappeared entirely after the change.
+
+
 ## 5.2 Integration Testing: 
-How the system was tested as a whole.
+
+- PIR sensor was tested by checking whether motion could wake the ESP32-S3.
+- Doorbell button was tested as both an interrupt trigger and EXT1 wakeup source.
+- Passive buzzer was tested using LEDC PWM, because a passive buzzer requires a frequency signal and cannot ring properly with only `gpio_set_level()`.
+- Camera capture and ESP-WHO detection were tested using serial monitor output.
+- HTTP image upload was tested by checking whether images arrived at the server.
+- MQTT publishing was tested by checking broker/server logs.
+- Deep sleep was tested by confirming that the device returned to sleep after detection/upload work completed.
+
 
 ## 5.3 Challenges & Solutions: 
 ### Challenge 1: Camera never initializes, AXP313A power rails
@@ -215,6 +255,7 @@ How the system was tested as a whole.
 **Root cause:** The `human_face_detection` component logs at `ESP_LOG_INFO` level by default, printing candidate counts every frame.  
 **Solution:** Added `esp_log_level_set("human_face_detection", ESP_LOG_NONE)` at startup to suppress all output from that component. Meaningful application logs (detection events, upload status, WiFi events) remained visible.
  
+
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
