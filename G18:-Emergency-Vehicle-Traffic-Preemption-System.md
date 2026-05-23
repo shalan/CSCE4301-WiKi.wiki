@@ -1,18 +1,32 @@
-<head></head><h1 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-
 # Project Title: GreenWave — Emergency Vehicle Traffic Preemption System
 
-| Name  | GitHub |
-| ------------- | ------------- |
+| Name | GitHub |
+| ---- | ------ |
 | Ziad Gaballah | [ZiadGaballah](https://github.com/ZiadGaballah) |
 | Hamza Kamel | [hamzaabbas17](https://github.com/hamzaabbas17) |
 | Khadeejah Iraky | [KoukiXia](https://github.com/KoukiXia) |
 
 **Github Repo:** https://github.com/KoukiXia/Emergency-Vehicle-Traffic-Preemption-System
 
-<img width="1376" height="768" alt="greenwave-hero" src="https://github.com/user-attachments/assets/579f33a8-05f3-4c26-9ba3-01f5029d52cd" />
+> 🔴 **[PHOTO NEEDED — HERO IMAGE]:** A clean, well-lit shot of both units side by side on a desk, antennas visible, both powered on, intersection LEDs visible (preferably with EW green showing preempt). This goes at the very top of the wiki. Replaces the original concept-art "greenwave-hero" placeholder.
 
-*Figure 1. Physical deployment concept. The Ambulance Unit (foreground) carries the GPS antenna, emergency-mode toggle, OLED link-status display, and LoRa radio. The Intersection Unit (mounted on the signal pole, cutaway shown inset) hosts the second ESP32, LoRa receiver, OLED, and buzzer, and drives a standard 4-approach signal head. The two communicate over LoRa at 868 MHz.*
+---
+
+## Reader's Guide
+
+This wiki documents GreenWave's full lifecycle: the original proposal, the M3 simulation-based progress demo, the as-built hardware system delivered at M4, and an honest accounting of what was and wasn't implemented relative to the original scope.
+
+- **§1** is the proposal as submitted. Some details (ESP32, 868 MHz, OLEDs, GPS, 4-approach signal head) were later revised — see §2 and §4 for the as-built design.
+- **§2** is the as-built architecture (the truthful version).
+- **§3** is the M3 simulation progress checkpoint.
+- **§4** is the Checkpoint B hardware integration update.
+- **§5** is the final implementation: firmware architecture, RTOS task design, protocol, state machine.
+- **§6** is testing and validation, including the honest FR status table.
+- **§7** is project management.
+- **§8** is lessons learned and known limitations.
+- **§9** is media: photos, video, and serial captures.
+
+---
 
 # 1. The Proposal
 
@@ -20,281 +34,385 @@
 
 In Cairo and most Egyptian cities, ambulances lose critical minutes stuck in gridlock. Published figures put the average ambulance response time in Egypt at 8 to 15 minutes, and it is common to see emergency vehicles trapped behind traffic with sirens blaring. For conditions like cardiac arrest, stroke, or major trauma, every minute of delay measurably reduces survival rate. Meanwhile, cities like Dubai, several US metros, and parts of Germany and the UK already deploy Emergency Vehicle Preemption (EVP) systems (Opticom, EMTRAC, Commsignia V2X) that turn intersections green for approaching emergency vehicles, cutting response times by 14 to 23 percent. No comparable system is deployed in Egypt.
 
-GreenWave is a prototype Emergency Vehicle Preemption system built around two ESP32 microcontrollers running FreeRTOS, connected by a LoRa radio link. An "ambulance unit" carries a GPS module, an inertial/speed sensor, and a physical "Emergency Mode" switch. When the ambulance is in emergency mode and its GPS-derived speed and heading indicate it is approaching an instrumented intersection, it broadcasts a signed preemption request packet over LoRa. A stationary "intersection unit" runs a full 4-phase traffic light state machine on a second ESP32 with red/yellow/green LEDs for each approach. On receiving a valid, in-range, directionally-relevant preemption request, the intersection controller safely aborts its current phase (respecting a minimum-green and mandatory all-red clearance), grants a green wave to the approach carrying the ambulance, holds it until the vehicle clears, then returns to normal cycle.
+GreenWave is a prototype Emergency Vehicle Preemption system built around two microcontrollers running FreeRTOS, connected by a LoRa radio link. An "ambulance unit" carries a physical "Emergency Mode" switch. When the driver asserts the switch, it broadcasts a signed preemption request packet over LoRa every two seconds. A stationary "intersection unit" runs a multi-phase traffic light state machine with red/yellow/green LEDs for two approaches (priority direction and cross-traffic). On receiving a valid preemption request, the intersection controller safely aborts its current phase (respecting yellow-clearance and all-red intervals), grants a green to the priority approach, holds it while packets keep arriving, then returns to normal cycle when the ambulance has passed.
 
-The project demonstrates hardware-software co-design (GPS + LoRa + actuated signal head), non-trivial real-time behavior (phase safety, clearance timing, preemption arbitration), an RTOS architecture with multiple concurrent tasks communicating through queues and event groups, and wireless V2I (vehicle-to-infrastructure) communication. Crucially, it is a safety-critical control problem: doing it wrong causes collisions, so the firmware must enforce interlocks that are genuinely non-trivial to design.
+The project demonstrates hardware-software co-design (microcontrollers + LoRa + actuated signal head), non-trivial real-time behavior (phase safety, clearance timing, preemption arbitration), an RTOS architecture with multiple concurrent tasks communicating through binary semaphores, and authenticated wireless V2I (vehicle-to-infrastructure) communication.
 
 ## Problem Statement
 
-Emergency response times in Cairo are among the worst in the region. Contributing factors are well documented: chronic traffic congestion on arterial roads, narrow streets with few alternate routes, limited driver compliance with "move-over" laws, and the absence of any technological intervention at signalized intersections. Internationally, this problem was solved decades ago — Opticom IR preemption has been in US municipal deployments since the 1970s, GPS/radio preemption dominates modern US rollouts, Dubai's RTA has announced smart traffic signals that clear paths for ambulances as part of its 2026 smart-signal coverage target, and V2X-based preemption is being piloted by Ford and Commsignia across Europe. Egypt has none of this infrastructure. Our project addresses the core technical gap with a student-scale, open, inexpensive prototype that proves the concept end-to-end and can be scaled to a pilot corridor.
+[See the original proposal for the full literature scan and motivation.]
 
-## Market & Literature Scan (summary)
+Briefly: Egypt has no deployed EVP system; international precedent exists (Opticom in US since the 1970s, modern GPS-radio EVP in Seattle/Minneapolis showing 14–23% response-time reduction, Dubai RTA's smart-ambulance program). We address the gap with a student-scale, open, inexpensive prototype.
 
-- **United States — Opticom / EMTRAC / Miovision:** The dominant commercial EVP stack. Original Opticom used 14 Hz strobe infrared emitters on the vehicle and roof-mounted IR detectors at the intersection. Modern Opticom uses GPS on the vehicle plus 900 MHz / 2.4 GHz FHSS radio, or cellular, communicating with the intersection controller cabinet. Cities including Minneapolis, Seattle, Roswell GA, and many others report 14 to 23 percent reductions in response time and measurable reductions in intersection crashes involving emergency vehicles.
-- **New York City:** Uses a mix of legacy actuated signals and, in parts of Manhattan and the outer boroughs, the NYCDOT Midtown-in-Motion adaptive system. Formal GPS-based EVP is not yet city-wide; FDNY has piloted Opticom in limited corridors. NYC is often cited as a city where EVP would have large benefit but where retrofit cost on ~13,000 signals is the barrier.
-- **Europe — Germany / UK / EU V2X trials:** Germany and the UK have long used inductive-loop and IR-based preemption on many fire-service corridors. The current direction is C-V2X / ITS-G5 standards: Ford and Commsignia have demoed C-V2X-equipped traffic lights that auto-green for approaching emergency vehicles. London alone sees ~2,000 ambulance-involved collisions a year, much of which V2X aims to reduce.
-- **Gulf — UAE (Dubai & Abu Dhabi):** Dubai RTA's SCOOT and the upcoming UTC-UX Fusion system manage over 800 signalized intersections, and the UAE Ministry of Health has formally launched smart ambulances that turn signals green on their route and stream patient vitals to the receiving hospital. Abu Dhabi rolled out AI-driven smart traffic lights at key entry points of Sheikh Zayed bin Sultan Street. The Gulf is ahead of Egypt by roughly a decade on this specific technology.
-- **Egypt:** No deployed EVP system found. Egypt recently unified its emergency hotline as "112" (2022), but ambulance dispatch still relies on human routing and drivers negotiating traffic manually. Reasons the technology is absent include (a) cost of retrofitting legacy fixed-time controllers, (b) no nationwide V2X standard or spectrum allocation, (c) fragmented authority between the Traffic Department, municipalities, and the Ministry of Health, and (d) no procurement track record forcing vendors into the market. This is exactly the sort of gap a student prototype can make visible.
-- **Alternative detection modalities we considered and rejected for scope:** acoustic siren detection (microphone arrays at intersections — promising but noise-sensitive), computer-vision detection of flashing lights via a camera at the intersection (ML-heavy and too scope-inflating for an embedded course), pure cellular/MQTT via a cloud broker (works but adds infrastructure the lab does not need), and BLE (too short range to be realistic).
+## Original Solution (as proposed)
 
-## Architecture Scope: Edge vs. Cloud
+Two ESP32 nodes running FreeRTOS, LoRa as the V2I radio, GPS on the vehicle, a 4-approach signal head with 12 LEDs. The ambulance unit was intended to fuse GPS speed, heading, and distance-to-intersection to gate preemption requests. The intersection unit was to run a 4-phase signal FSM with directional filtering (±45° heading match) and GPS-based clearance detection.
 
-A production-grade city rollout of this system would be cloud-centralized: the ambulance would report its position and destination to a dispatch server, which would know the full road network, compute the route, and pre-arm every intersection along that route. This is how Miovision Opticom Cloud, EMTRAC, and the UAE smart-ambulance program actually work at the backend, and it is the right architecture once you have dozens of ambulances, hospital integration, and multi-vehicle arbitration to worry about.
+## Functional Requirements (proposed)
 
-We deliberately chose not to build the cloud version. The reasons are pedagogical and technical. A cloud deployment adds a server, a message broker, cellular SIMs, a database, a routing engine, and authentication — all of which is DevOps and web work, not embedded work. More importantly, the safety-critical go/no-go decision for a traffic signal must stay local to the intersection; any serious commercial deployment keeps the final decision at the edge so a network hiccup cannot cause an unsafe phase. The ambulance-to-intersection link we implement is exactly the "last hop" of a cloud architecture, and the state machine, authentication, and fail-safes we build are identical in both designs. Our prototype is a proper subset of a cloud deployment, not an alternative to it. As a stretch goal (see below) we optionally add a local laptop-based dispatch dashboard that simulates the cloud's role at toy scale, so the full architecture can be shown end to end in the final demo.
+The original FR list (FR1–FR11) defined RTOS architecture, GPS-gated transmission, directional filtering, safe phase transitions, HMAC authentication, replay protection, fail-safe flashing red, manual override, and OLED observability.
 
-## Proposed Solution
+**Several of these were revised, partially completed, or descoped during implementation** — see §2 (as-built) and §6.4 (honest FR status table) for the current state.
 
-Two ESP32 nodes, FreeRTOS on both, LoRa as the V2I radio, GPS on the vehicle, a full actuated 4-phase signal head at the intersection. The ambulance unit fuses GPS speed, heading, and distance-to-intersection to decide when to issue a preemption request, then transmits an authenticated LoRa packet. The intersection unit runs a provably safe traffic light state machine with minimum-green, yellow, and all-red clearance intervals rigidly enforced. Preemption is handled as a high-priority event that can interrupt the normal cycle only at safe transition points.
+---
 
-**Why LoRa:** chosen because (a) it gives the 500 m to 2 km range that matches real EVP "advance warning" distance, (b) it is low-power and cheap (SX1276 modules ~USD 5 locally), (c) it does not need cellular infrastructure or a WiFi AP, which is realistic for a municipal deployment, and (d) it is a more interesting embedded exercise than short-range ESP-NOW. **Fallback:** if LoRa modules are not available in the CSCE workshop, we fall back to ESP-NOW (ESP32 native 2.4 GHz peer-to-peer), which offers ~200 m range and still demonstrates the V2I architecture cleanly. BLE was rejected because its effective range (30-50 m) is too short to model realistic approach timing.
+# 2. System Architecture (As Built)
 
-## Project Objectives & Scope
+This section documents the actual delivered system. Where the proposal differs, the as-built version takes precedence and the divergence is noted.
 
-**Minimum Viable Product (MVP):**
+> 🔴 **[PHOTO NEEDED — ARCHITECTURE DIAGRAM]:** Replace the original PNG block diagrams (which showed ESP32, GPS, 12-LED signal head) with the updated text diagram below or a cleaned-up illustrator/drawio version of it. The original images now show features we did not implement.
 
-- Two ESP32 microcontrollers, each running FreeRTOS with at least four concurrent tasks.
-- **Ambulance Unit:** NEO-6M (or NEO-M8N) GPS module, physical "Emergency Mode" toggle switch, status LED, LoRa SX1276 transmitter, small OLED (SSD1306) showing speed, heading, and link status.
-- **Intersection Unit:** 12 LEDs arranged as a 4-approach signal head (R/Y/G × 4), LoRa SX1276 receiver, OLED showing current phase, a manual override button, and a buzzer that chirps when preemption is active.
-- Full actuated traffic light state machine: North-South Green → NS Yellow → All-Red → East-West Green → EW Yellow → All-Red, with configurable minimum-green (5 s), yellow (3 s), and all-red clearance (2 s).
-- Preemption protocol: when a valid, in-range, directionally-matched request arrives, the intersection gracefully transitions to the ambulance's approach green, holds it while the vehicle is within the clearance radius, then resumes the normal cycle.
-- Anti-abuse: packets are authenticated with a shared-secret HMAC and include a monotonically increasing sequence number to prevent replay.
-- Link health watchdog: if LoRa drops for more than 2 s during a preemption hold, the controller returns to safe default (all-red) before resuming.
-
-**Stretch Goals:**
-
-- Web dashboard (ESP32 AP or ThingSpeak) showing the ambulance's live GPS position, intersection state, and recent preemption events.
-- Second intersection node to demonstrate a true "green wave" along a corridor.
-- Local "dispatch simulator" dashboard (laptop on WiFi, MQTT or WebSocket) that logs every preemption event and shows the ambulance on a live map — a toy-scale stand-in for the cloud layer a production system would have.
-- Vehicle speed-prediction to time the green so the ambulance does not have to slow down.
-- SD card event log on the intersection unit for postmortem analysis.
-- 3D-printed enclosures for both units.
-
-**Out of Scope:**
-
-- Integration with any real municipal traffic controller cabinet (NEMA TS-2, 2070, MMU). We simulate the signal head with LEDs.
-- Legal road deployment.
-- Pedestrian phases and crosswalk buttons (we acknowledge them in the design but do not implement).
-- Multi-ambulance arbitration logic beyond simple first-come-first-served (noted as future work).
-
-## Key Functional Requirements
-
-1. **FR1 — RTOS Architecture:** Both nodes shall use FreeRTOS with at least 4 concurrent tasks communicating via queues/event groups. (Course requirement.)
-2. **FR2 — Emergency Trigger:** The ambulance unit shall broadcast a preemption request only while the physical Emergency switch is ON.
-3. **FR3 — GPS-Gated Transmission:** Requests shall include the ambulance's GPS coordinates, heading, speed, and timestamp, and shall be sent at 2 Hz while within 1 km of a known intersection.
-4. **FR4 — Directional Relevance:** The intersection unit shall only preempt for an approach whose bearing matches the ambulance's heading within ±45°.
-5. **FR5 — Safe Phase Transition:** The controller shall never skip the yellow-to-red clearance; minimum-green, yellow, and all-red intervals are non-negotiable.
-6. **FR6 — Preemption Release:** Green extension shall end when (a) the ambulance GPS indicates the intersection has been cleared, or (b) no valid packet is received for 2 s (timeout).
-7. **FR7 — Authentication:** Packets shall carry an HMAC-SHA256 tag over a shared secret; packets failing verification are silently dropped.
-8. **FR8 — Replay Protection:** Packets shall include a monotonically increasing sequence number; the intersection rejects sequence numbers it has already seen or that are more than 60 s old.
-9. **FR9 — Fail-Safe:** On loss of power or firmware fault, all signal heads shall default to flashing red (fail-safe intersection per MUTCD).
-10. **FR10 — Manual Override:** A button on the intersection unit shall force flashing-red regardless of preemption requests.
-11. **FR11 — Observability:** Both units shall show live status on OLED, and every preemption event shall be logged (serial at minimum, SD card in stretch).
-
-## Alignment with Course Requirements
-
-- **MCU-centric:** Two ESP32s. No Arduino used.
-- **Sensors / input:** GPS module, IMU (optional stretch), Emergency switch, manual override button.
-- **Actuators / output:** 12 LEDs driving a signal head, buzzer, OLED displays.
-- **RTOS:** FreeRTOS (native on ESP-IDF) on both nodes — explicitly required by the instructor.
-- **Real-world problem:** Ambulance response time in Cairo, documented and quantified.
-- **Non-trivial:** Safe real-time phase control + authenticated wireless V2I + GPS geofencing + fail-safes.
-- **Realistic scope:** Two nodes, ~4 weeks, based on available parts in the CSCE workshop plus local suppliers (RAM Electronics, Future Electronics Egypt, Makers Electronics).
-
-## Main Technical Risks
-
-1. **GPS accuracy and cold-start time** indoors — mitigated by testing outdoors and by stretch use of dead-reckoning.
-2. **LoRa duty-cycle and range inside the lab** — mitigated by placing the intersection unit near a window, and by the ESP-NOW fallback.
-3. **Traffic state machine bugs causing unsafe transitions** — mitigated by formalizing the FSM up front, unit-testing transitions, and hard-coding clearance intervals.
-4. **Integration slippage** — mitigated by starting with the two subsystems running independently by M3, then integrating.
-
-# 2. System Architecture
-
-## 2.1 High-Level Block Diagram
-
-<img width="1376" height="768" alt="greenwave-architecture" src="https://github.com/user-attachments/assets/49f31ad5-390c-4747-bf7b-3a0e4b2088b5" />
-
-*Figure 2. GreenWave system architecture. Two ESP32 nodes, each running FreeRTOS with four concurrent tasks, communicate over an authenticated LoRa 868 MHz link (HMAC-SHA256 signed packets, 2 Hz when emergency is active within a 1 km geofence). The optional cloud dispatch layer shown as a ghost element above is a stretch goal and is out of MVP scope.*
-
-<img width="1408" height="768" alt="greenwave-block-diagram" src="https://github.com/user-attachments/assets/c79b8b83-0df2-4e4d-a2ad-aa9f9000b3e7" />
-
-
-*Figure 3. Detailed hardware-software block diagram. Each node's FreeRTOS task set is shown explicitly, along with bus types (UART, I2C, SPI, GPIO), power rails, and the fail-safe behavior of the intersection node (all signals flash red on fault, power loss, or manual override).*
-
-### Text-based block diagram (reference)
+## 2.1 Top-Level Block Diagram
 
 ```
                     ===========  AMBULANCE UNIT  ============
                     |                                        |
-  +-----------+     |   +--------------------------------+   |
-  | NEO-6M    |UART |   |                                |   |
-  | GPS       |---->|-->|                                |   |
-  +-----------+     |   |        ESP32 #1 (MCU)          |   |
-  +-----------+     |   |       FreeRTOS Kernel          |   |  LoRa
-  | Emergency |GPIO |   |                                |   |  868/915 MHz
-  | Switch    |---->|-->|  Tasks:                        |SPI|==============>>
-  +-----------+     |   |   - GpsTask                    |---|  (SX1276 TX)
-  +-----------+ I2C |   |   - StateTask (emergency FSM)  |   |  HMAC-signed
-  | OLED      |<----|---|   - PacketTask (LoRa TX)       |   |  preempt pkt
-  | SSD1306   |     |   |   - DisplayTask                |   |  @ 2 Hz
-  +-----------+     |   |   - WatchdogTask               |   |
-  +-----------+ GPIO|   +--------------------------------+   |
-  | Status LED|<----|                                        |
-  +-----------+     |   Power: 5V USB / LiPo -> 3.3V LDO     |
+  +-----------+ EXTI|   +--------------------------------+   |
+  | Emergency |---->|-->|                                |   |
+  | Switch    |     |   |   STM32L432KC (Nucleo board)   |   |
+  +-----------+     |   |       FreeRTOS Kernel          |   |
+  +-----------+ GPIO|   |                                |SPI|  LoRa 433 MHz
+  | LD3 LED   |<----|---|  Tasks (4):                    |---| ===========>>
+  | (siren)   |     |   |   - buttonTask    (sem-driven) |   |  (SX1278 TX)
+  +-----------+     |   |   - radioTask     (every 2 s)  |   |  HMAC-signed
+                    |   |   - sirenTask     (2 Hz blink) |   |  preempt pkt
+                    |   |   - defaultTask   (1 Hz hb)    |   |  while EMRG on
+                    |   +--------------------------------+   |
+                    |   Power: USB 5V -> Nucleo onboard 3V3  |
                     ==========================================
 
-                                        | wireless link
+                                        | ~ a few meters of free space (demo)
                                         v
 
                     ==========  INTERSECTION UNIT  ==========
                     |                                        |
-                    |   +--------------------------------+   |  GPIO  +-----+
-                    |   |                                |-->| R Y G |x4   |
-         LoRa  SPI  |   |        ESP32 #2 (MCU)          |   | (12 LEDs: |
-  >>===============>|-->|       FreeRTOS Kernel          |   |  N,S,E,W) |
-         (SX1276 RX)|   |                                |   +-----------+
-                    |   |  Tasks:                        |   |
-                    |   |   - RxTask (LoRa + auth)       |GPIO|  +--------+
-                    |   |   - ControllerTask (phase FSM) |--->|  | Buzzer |
-                    |   |   - PreemptTask (arbitration)  |    |  +--------+
-                    |   |   - DisplayTask (OLED)         |I2C |  +--------+
-                    |   |   - WatchdogTask               |<-->|  | OLED   |
-                    |   +--------------------------------+    |  +--------+
-                    |                ^                        |  +--------+
-                    |                | GPIO                   |  | Manual |
-                    |                +------------------------|--| Overrd |
-                    |                                         |  +--------+
-                    |   Power: 5V USB wall adapter -> 3.3V    |
+                    |   +--------------------------------+   |  GPIO  +------+
+                    |   |                                |-->|  NS R/Y/G    |
+        LoRa  SPI   |   |   STM32L432KC (Nucleo board)   |   |  (3 LEDs)    |
+  >>===============>|-->|       FreeRTOS Kernel          |   +------+
+        (SX1278 RX) |   |                                |   |  GPIO  +------+
+                    |   |  Tasks (4):                    |-->|  EW R/Y/G    |
+                    |   |   - radioRxTask   (sem-driven) |   |  (3 LEDs)    |
+                    |   |   - stateMachine  (10 Hz)      |   +------+
+                    |   |   - buttonTask    (sem-driven, |GPIO|  +------+
+                    |   |                    long-press) |--->|  LD3   |
+                    |   |   - defaultTask   (1 Hz hb)    |    |  (RX)  |
+                    |   +--------------------------------+    |  +------+
+                    |             ^                           |
+                    |             | EXTI                      |
+                    |          (test button)                  |
+                    |   Power: USB 5V -> Nucleo onboard 3V3   |
                     ===========================================
-                                        ^
-                                        |
-                        Fail-safe: all signals flash red on
-                        fault / power loss / manual override
+                              ^
+                              |
+                  FR9: Failsafe — both reds flash 1 Hz on
+                  LoRa init failure or manual override
 ```
 
-**Inputs:** GPS (ambulance), emergency switch (ambulance), manual override button (intersection), LoRa packets (intersection side).
-**Processing:** FreeRTOS on both ESP32s. Ambulance FSM decides when to transmit. Intersection FSM runs the normal traffic cycle and arbitrates preemption.
-**Outputs:** 12-LED signal head, OLEDs on both units, buzzer, status LED on ambulance.
-**Communication:** LoRa SX1276 at 868/915 MHz (whichever is locally legal and available) as primary, ESP-NOW as fallback.
-**Power:** Separate 5V rails on each node; 3.3V derived by onboard LDO.
+## 2.2 As-Built vs. Proposal — Hardware Deltas
+
+| Element | Proposal | As Built | Reason |
+| ------- | -------- | -------- | ------ |
+| MCU | ESP32 × 2 | STM32 Nucleo-L432KC × 2 | Course/lecturer requirement was STM32 |
+| LoRa chip | SX1276 | SX1278 (Ra-02 module) | Locally available; same protocol family |
+| LoRa frequency | 868 MHz | 433 MHz | 433 MHz is the license-free ISM band in Egypt |
+| Signal head | 4 approaches × R/Y/G (12 LEDs) | 2 directions × R/Y/G (6 LEDs) | Scope cut: tabletop demo crossroads only needs 2 perpendicular phases |
+| GPS | NEO-6M on ambulance | None | Removed at M3 (see §3.3) |
+| OLED displays | SSD1306 on both nodes | None | Scope cut at Checkpoint B; UART over ST-Link replaced |
+| Buzzer | Active buzzer on intersection | None | Scope cut |
+| Direction selection | DIP switch + RSSI-trend detection | Single hard-coded priority direction (EW) | Scope cut |
+| Antennas | Tuned λ/4 stub | 17 cm wire pressed into ANT through-hole | No soldering iron available |
+
+> 🔴 **[PHOTO NEEDED — ANTENNA CLOSE-UP]:** A close-up of one of the LoRa modules showing the 17 cm yellow wire antenna pressed into the ANT through-hole. Demonstrates the mechanical-pressure connection approach we used.
+
+## 2.3 Communication
+
+LoRa 433 MHz, SF7, BW 125 kHz, CR 4/5, sync word 0xF3, TX power 2 dBm. Packet format:
+
+```
+emergency_packet_t {
+    uint32_t magic;             // 0x47573138 ("GW18")
+    uint8_t  ambulance_id;      // 0x01
+    uint8_t  direction;         // hardcoded DIR_EAST
+    uint8_t  flags;             // 0x01 = emergency active
+    uint8_t  reserved;
+    uint32_t sequence;          // monotonically increasing
+    uint32_t timestamp_ms;      // ambulance HAL_GetTick()
+    uint8_t  hmac[8];           // truncated HMAC-SHA256
+}
+```
+
+Total 24 bytes. Signed with HMAC-SHA256 on the ambulance side using a 32-byte shared secret compiled into both nodes' firmware. **Note:** HMAC verification on the intersection side is implemented but has an integration issue — see §6.4 (FR7, FR8 status) for honest details.
+
+## 2.4 Power
+
+Both nodes are powered over USB (Nucleo's onboard ST-LINK USB) at 5 V, with the Nucleo's LDO providing 3.3 V to the LoRa module.
+
+---
 
 # 3. Milestone 3 — Progress Update (April 29, 2026)
 
 ## 3.1 Headline Status
 
-Firmware for both nodes is **complete and validated end-to-end in the Wokwi simulator**. Hardware procurement (LoRa SX1276 modules, NEO-6M GPS, OLEDs, signal-head LEDs) ran behind schedule, so the M3 demo is delivered against a Wokwi simulation of both nodes rather than physical breadboards. Every safety-critical behavior — phase FSM with min-green/yellow/all-red clearance, preemption arbitration, manual override, fail-safe — has been exercised in simulation. Hardware bring-up is now the immediate next sprint and is unblocked: the firmware is the long pole and it is done.
+Firmware for both nodes was complete and validated end-to-end in the Wokwi simulator at M3. Hardware procurement was running behind schedule, so M3 was delivered as a Wokwi-based simulation demo. Every safety-critical behavior — phase FSM with min-green/yellow/all-red clearance, preemption arbitration, manual override, fail-safe — was exercised in simulation.
 
-## 3.2 What's Working (FR Status)
+> 🔴 **[PHOTO/SCREENSHOT NEEDED — M3 WOKWI EVIDENCE]:** Re-add the two Wokwi screenshots from the original wiki (ambulance unit with EMERGENCY switch, intersection unit with 12-LED signal head). These remain valid evidence of the M3 simulation milestone.
 
-| ID | Requirement | Status | Notes |
-| -- | ----------- | ------ | ----- |
-| FR1 | FreeRTOS, ≥4 concurrent tasks per node | ✅ Done | Both ESP32 firmwares built on FreeRTOS with task set described in §2.1 |
-| FR2 | Emergency switch gates transmission | ✅ Done | TX only fires while EMERGENCY is asserted |
-| FR3 | ~~GPS-gated 2 Hz transmission within 1 km geofence~~ **(revised — see §3.4)** | ✅ Done (revised) | GPS removed; emergency packets now broadcast at fixed rate while switch ON |
-| FR4 | ~~Directional filtering ±45° of heading~~ **(revised — see §3.4)** | ✅ Done (revised) | Replaced with approach-ID + RSSI-trend detection |
-| FR5 | Safe phase transitions (min-green / yellow / all-red enforced) | ✅ Done | Verified in Wokwi: no path through the FSM skips the clearance |
-| FR6 | Preemption release on clear or timeout | ✅ Done (revised) | "Cleared" now = RSSI past peak OR no packet for 2 s |
-| FR7 | HMAC-SHA256 authentication | ✅ Done | Failing packets silently dropped |
-| FR8 | Replay protection (monotonic seq #) | ✅ Done | Old/duplicate seq# rejected |
-| FR9 | Fail-safe flashing red on fault | ✅ Done | Triggered by override and by simulated fault |
-| FR10 | Manual override button | ✅ Done | Forces flashing red regardless of preempt state |
-| FR11 | OLED + serial observability | 🟡 Partial | Serial logging done; OLED screens deferred to hardware bring-up |
+## 3.2 Wokwi Simulation Evidence
 
-**Software repository:** firmware for both nodes is in the project folder (ambulance unit + intersection unit, FreeRTOS on ESP-IDF / Arduino-ESP32).
+*See original M3 screenshots in §9 (media archive).*
 
-## 3.3 Wokwi Simulation Evidence
+## 3.3 Pivot — GPS Removed
 
-The full system was validated in Wokwi while waiting on hardware. Both nodes were modeled with the closest available components (ESP32 dev board, 12 LEDs for the signal head, push-buttons for the emergency switch, override, clear, and per-approach test triggers, and a buzzer). The LoRa link is stubbed in software for the simulation; the actual LoRa driver is compiled in the hardware build target.
+**Original (proposal):** Ambulance carried a NEO-6M GPS module; preempt packets included lat/lon/heading/speed; the intersection rejected requests whose heading did not match an approach within ±45° and released the green when GPS showed the vehicle had cleared.
 
-### 3.3.1 Ambulance Unit — Wokwi
+**Revised (M3):** GPS removed entirely. Approach identification was originally going to be replaced with packet-carried approach ID + RSSI-trend detection on the intersection.
 
-<img width="454" height="424" alt="Screenshot 2026-05-03 at 09 32 01" src="https://github.com/user-attachments/assets/a08bebcc-33ac-4132-ada0-3486ca99ca1a" />
+**Status post-implementation:** The GPS removal stuck; that was the right call. The RSSI-trend replacement, however, **was never implemented** — the system instead uses a fixed 15-second preempt-hold timer that refreshes on every received packet, which is simpler and adequate for a tabletop demo but isn't the proximity-aware design we described at M3.
 
-*Figure 4. Ambulance unit in Wokwi. ESP32 with the EMERGENCY momentary switch and the STATUS LED. With the switch asserted, the firmware enters emergency state, lights the status LED, and begins broadcasting authenticated preemption packets at the configured rate.*
+## 3.4 What Worked at M3
 
-### 3.3.2 Intersection Unit — Wokwi
+The simulation proved the phase FSM, the preempt arbitration, the HMAC verification (in simulation only), and the safe transitions through yellow and all-red clearances. The firmware was structured for FreeRTOS-style task separation even though the M3 build was on ESP-IDF and we later ported to STM32 + ARM Compiler 6 + the FreeRTOS provided by STM32CubeMX. The architecture survived the port; the file structure and task names changed.
 
-<img width="546" height="471" alt="Screenshot 2026-05-03 at 09 31 23" src="https://github.com/user-attachments/assets/3ea097d2-d974-4ac5-9b10-9ca085d9ad25" />
+---
 
-*Figure 5. Intersection unit in Wokwi. Twelve LEDs implement the 4-approach signal head (N/S/E/W × R/Y/G). The four blue buttons (N/S/E/W AMBULANCE) inject a simulated preempt request from each approach, replacing the LoRa receive path during simulation. The red OVERRIDE button forces flashing-red fail-safe; the green CLEAR button releases an active preempt. The buzzer chirps while preempt is active. The screenshot captures a yellow-clearance phase mid-transition — proof that the FSM honors the mandatory clearance interval before changing approaches.*
+# 4. Checkpoint B — Hardware Integration Update (May 6, 2026)
 
-### 3.3.3 Additional Captures
+## 4.1 Platform Change: ESP32 → STM32
 
-Ambulance Unit
-https://github.com/user-attachments/assets/7c5acce0-8f6f-4bad-ae81-6abd9b0f873b
+Between M3 and Checkpoint B we migrated from ESP32 to STM32 Nucleo-L432KC (lecturer-mandated). The migration consisted of:
 
-Intersection Unit
-https://github.com/user-attachments/assets/3bd3108f-365d-47e8-95f4-dbacfad1dd52
+- Re-implementing the LoRa driver to talk to SX1278 over STM32 HAL SPI rather than ESP-IDF SPI.
+- Re-implementing HMAC-SHA256 in plain C without depending on mbedTLS (to avoid Keil pack dependencies — the workshop's Pack Installer had broken vendor PDSC files).
+- Switching the build toolchain to Keil µVision MDK with ARM Compiler 6.24.
+- Switching CubeMX to generate FreeRTOS scaffolding (CMSIS-RTOS v2).
 
-- *Serial-log capture of one full preempt event (entry → hold → release), with timestamps.*
-- *Wokwi capture of the manual-override flashing-red fail-safe.*
-- *Wokwi capture of the all-red clearance interval between phases.*
+The application logic — phase FSM, preempt arbitration, packet format, task structure — was preserved.
 
-## 3.4 Pivot — GPS Removed, RSSI-Trend Direction Detection
+## 4.2 Hardware Build
 
-**Original design (proposal):** Ambulance unit carried a NEO-6M GPS module; preempt packets included lat/lon/heading/speed; the intersection rejected requests whose heading did not match an approach within ±45° and released the green when GPS showed the vehicle had cleared.
+- **Ambulance unit:** Nucleo-L432KC + SX1278 (Ra-02) + tactile button + onboard LD3 LED + 17 cm wire antenna, all on a breadboard mounted to a wooden laser-cut box.
+- **Intersection unit:** Same Nucleo + SX1278 + 6 LEDs (R/Y/G × 2) + tactile button + onboard LD3 + 17 cm wire antenna, breadboard on a wooden laser-cut box.
+- **LED wiring:** Each direction group (NS and EW) shares one current-limiting resistor on its common cathode — safe because the FSM guarantees only one LED in each group is lit at any time. NS group uses 330 Ω; EW group uses 100 Ω.
 
-**Revised design (implemented):** GPS is removed entirely. The ambulance unit no longer needs a GPS module, antenna, or NMEA parser. The new behavior:
+> 🔴 **[PHOTO NEEDED — AMBULANCE UNIT BUILD]:** Top-down photo of the ambulance breadboard showing the Nucleo, the SX1278 LoRa module, the emergency button, jumper wires, and the antenna. Labels in the photo (e.g. via callouts or just visible position) would help.
 
-- **Approach identification.** The preempt packet now carries an *approach ID* (N/S/E/W) instead of GPS heading. In simulation this is selected by the per-approach test buttons; on hardware it will come from a small DIP-switch or a configured constant per ambulance route.
-- **Proximity detection.** The intersection tracks the **RSSI trend** of received packets. RSSI rising → ambulance approaching → arm preempt and grant green to the matching approach. RSSI past peak → ambulance has passed → release.
-- **Continuity hold.** Green is held *as long as packets keep arriving*. If the link drops for the FR6 timeout (2 s) the controller releases the preempt and returns to normal cycle through a safe transition.
+> 🔴 **[PHOTO NEEDED — INTERSECTION UNIT BUILD]:** Top-down photo of the intersection breadboard showing the 6 LEDs (organized as N/S and E/W groups with the shared resistors), the LoRa module, the test button, and the antenna.
 
-**Why we pivoted:**
+> 🔴 **[PHOTO NEEDED — ENCLOSURE BOXES]:** A photo of the wooden laser-cut boxes that house each unit. Bonus: a side-by-side angle showing both boxes ready for demo.
 
-1. **Indoor / lab GPS is unreliable.** The proposal already flagged GPS cold-start and indoor reception as a top risk. Demo-day reliability mattered more than architectural fidelity to commercial Opticom-style designs.
-2. **BOM and bring-up time.** Removing GPS removes a UART peripheral, an antenna, a parser, a fix-acquisition wait, and the corresponding fault-handling code paths.
-3. **The RSSI-trend approach is a recognized technique.** Several published V2I papers use received-signal-strength gradient as a low-cost stand-in for ranging when a directional radio is paired with approach-specific addressing. It is a defensible engineering choice, not a workaround.
+## 4.3 Integration Issues Encountered
 
-**What this changes elsewhere in the design:**
+| Issue | Cause | Resolution |
+| ----- | ----- | ---------- |
+| Initial LoRa init hang on ambulance | Loose SPI wiring after handling breadboard | Reseated all 8 LoRa wires (3V3, GND, SCK, MISO, MOSI, NSS, RST, DIO0) |
+| Intersection received no packets after FreeRTOS port | A spurious `lora_receive_continuous()` re-arm call in the RX task was resetting the radio mid-operation | Removed the re-arm. Continuous RX mode self-maintains |
+| Keil free version 32 KB binary limit hit after adding FreeRTOS | FreeRTOS added ~6 KB to the image | Enabled `-Oz` size optimization in the compiler. Final image: ~28 KB |
+| Compile errors against the CubeMX-generated FreeRTOS RVDS port | ARM Compiler 6 (armclang) does not support the RVDS port's `__forceinline` / `__asm` syntax | Replaced `portable/RVDS/ARM_CM4F/port.c` and `portmacro.h` with the GCC-port equivalents from FreeRTOS V10.3.1, and updated the include path |
+| `traceISR_ENTER`/`traceISR_EXIT` undefined | The downloaded GCC portmacro.h was from a newer FreeRTOS version than the CubeMX-bundled headers | Added empty-macro definitions for the three trace hooks in `FreeRTOSConfig.h` |
+| LED layout swapped during demo build | Physical LED wires were attached to the opposite GPIO groups vs. firmware mapping | Re-mapped the firmware so the priority direction (EW) corresponds to the actually-wired LEDs |
+| HMAC verification rejecting valid packets | `packet_verify()` integration issue between TX and RX HMAC paths — root cause not isolated in time | Bypassed HMAC verification in RX path while leaving HMAC signing active on TX side; documented as FR7/FR8 partial — see §6.4 |
 
-- FR3 no longer requires lat/lon in the packet — packet payload is now: `{approach_id, seq#, hmac_tag}`.
-- FR4 directional-relevance check becomes: packet's approach_id matches a known approach AND RSSI trend over the last N samples is non-decreasing.
-- FR6 "cleared" is now: RSSI past peak by ≥ X dB *or* packet-RX timeout.
-- The architecture diagrams in §2.1 should be updated to remove the GPS module from the ambulance unit. (Pending — see §3.6.)
+## 4.4 Diagnostic Approach
 
-## 3.5 Issues Encountered & Resolutions
+We added a counter for DIO0 interrupts (`dio0_irq_count`) and a counter for failed packet reads (`read_failures`) to the intersection's heartbeat output. These were instrumental in diagnosing the FreeRTOS re-arm bug: we could see that DIO0 was firing (so RF link worked) but reads were failing (so it was a software-side bug, not an antenna/hardware issue).
 
-| Issue | Resolution |
-| ----- | ---------- |
-| Hardware (LoRa modules, GPS, OLEDs, signal-head LEDs) took longer to source than planned, putting physical bring-up at risk for M3. | Pivoted M3 deliverable to Wokwi simulation of both nodes. Firmware was developed against the simulator so hardware integration is now the only remaining unknown. |
-| GPS reliability indoors was looking like a demo-day risk. | Removed GPS entirely — see §3.4. Net simplification. |
-| Coordinating the FSM's clearance intervals with asynchronous preempt arrivals risked unsafe transitions if not carefully sequenced. | Preempt requests are queued by the RxTask and only acted on by ControllerTask at safe transition points (end of current phase or after current clearance). Verified by exercising every entry edge in Wokwi. |
-| Without GPS, "ambulance has passed the intersection" needed a new signal. | RSSI-past-peak detector + 2 s packet timeout (FR6 revised). |
+---
 
-## 3.6 What Remains
+# 5. Final Implementation
 
-| Workstream | Item | Owner | Target |
-| ---------- | ---- | ----- | ------ |
-| Hardware | Procure remaining LoRa SX1276 modules, OLEDs, signal-head LEDs | Khadeejah | Sprint 2 (May 5) |
-| Hardware | Breadboard build of ambulance unit (ESP32 + switch + LED + LoRa) | Khadeejah | Sprint 2 |
-| Hardware | Breadboard build of intersection unit (ESP32 + 12 LEDs + buttons + buzzer + LoRa) | Khadeejah | Sprint 2 |
-| Firmware | Swap simulated LoRa stub for real SX1276 driver, retune RSSI thresholds against measured indoor values | Ziad | Sprint 2 |
-| Firmware | OLED dashboards on both units (FR11 completion) | Hamza | Sprint 2 |
-| Docs | Revise §2.1 architecture diagram to remove GPS from ambulance node | Hamza | Checkpoint B (May 6) |
-| Docs | Update §1 BOM / FR3 / FR4 wording to reflect GPS removal | Hamza | Checkpoint B |
-| Test | LoRa range characterization on real hardware (RSSI vs distance) | Hamza + Ziad | Polish sprint |
-| Stretch | Second intersection node for green-wave demo | All | Polish sprint, if hardware allows |
+## 5.1 Firmware Architecture
 
-## 3.7 Scope & Schedule Changes vs. Proposal
+Both nodes run FreeRTOS (CMSIS-RTOS v2 API) on the STM32L432KC with the SysTick reserved for the kernel and TIM6 used as the HAL timebase source. Each node has four concurrent tasks plus the FreeRTOS idle task.
 
-| Area | Change |
-| ---- | ------ |
-| **Scope — removed** | GPS module, NEO-6M parsing task, GPS-heading directional filter, GPS-based clearance detection. |
-| **Scope — added** | RSSI-trend proximity detector on intersection unit; per-approach packet addressing. |
-| **Scope — unchanged** | FreeRTOS task architecture, HMAC + replay protection, signal-head FSM with clearance intervals, manual override, fail-safe flashing red, OLED observability, optional web dashboard (stretch). |
-| **Schedule** | M3 met **on time** with simulation-based demo. Sprint 2 reordered: hardware bring-up moved earlier (was overlapped with feature work; now is the dedicated focus) since firmware is already complete. M4 final-demo date (May 13) unchanged. |
+### Ambulance Tasks
 
-## 3.8 Diagrams Still Needed (tracking list)
+| Task | Period / Trigger | Priority | Job |
+| ---- | ---------------- | -------- | --- |
+| `buttonTask` | Semaphore from EXTI ISR | High | Receives button press signal, toggles `emergency_active`, logs state change |
+| `radioTask` | 2 s periodic | Normal | If `emergency_active`, builds a signed packet and transmits via LoRa |
+| `sirenTask` | 500 ms periodic | Low | If `emergency_active`, toggles LD3 to produce a visual siren blink |
+| `defaultTask` (watchdog) | 1 s periodic | Normal | Prints status heartbeat to UART every 10 seconds |
 
-To bring the wiki to M4-final state we still owe:
+### Intersection Tasks
 
-- [ ] Revised §2.1 architecture diagram (no GPS on ambulance node)
-- [ ] Traffic-light FSM state diagram (states + min-green/yellow/all-red + preempt-entry edges)
-- [ ] Preemption sequence diagram (Ambulance → LoRa → Intersection: HMAC verify, seq# check, RSSI-trend gate, hold, release)
-- [ ] Revised LoRa packet format (`approach_id, seq#, hmac_tag` — no GPS fields)
-- [ ] Photos of hardware build once Sprint 2 completes
-- [ ] Demo video of preempt event on hardware
+| Task | Period / Trigger | Priority | Job |
+| ---- | ---------------- | -------- | --- |
+| `radioRxTask` | Semaphore from DIO0 EXTI ISR | AboveNormal | Reads packet from LoRa FIFO, validates magic + ID, applies replay check, calls `activate_preempt()` |
+| `stateMachineTask` | 100 ms periodic | High | Runs phase transitions, updates LED outputs, handles failsafe flashing |
+| `buttonTask` | Semaphore from EXTI ISR + polling for long-press | Normal | Short press = simulate preempt; long press (≥2 s) = toggle failsafe override |
+| `defaultTask` (watchdog) | 1 s periodic | Normal | Prints status heartbeat with phase, preempt state, packet counts, replay count, IRQ counts |
+
+### Inter-Task Communication
+
+- **ISR → task signaling:** binary semaphores (`packetSemHandle`, `buttonSemHandle`). The ISR calls `osSemaphoreRelease()` (CMSIS-RTOS v2's ISR-safe API); the task blocks on `osSemaphoreAcquire(..., osWaitForever)`. Zero CPU usage while idle, microsecond-latency wakeup on event.
+- **Task → task shared state:** `volatile` flags and counters for state read by multiple tasks (e.g., `emergency_active`, `current_phase`, `last_packet_ms`, `failsafe_active`). On Cortex-M4 these are atomic for word-sized accesses, so no mutex was needed.
+- **SPI bus:** shared between tasks and the EXTI ISR. The LoRa driver's ISR work is brief; in practice the timing does not collide. A production version would add a mutex.
+
+## 5.2 State Machine
+
+The intersection runs a 6-phase cycle:
+
+```
+PHASE_NS_GREEN  (10 s)
+   ↓
+PHASE_NS_YELLOW (3 s)
+   ↓
+PHASE_ALLRED_1  (1.5 s)
+   ↓
+PHASE_EW_GREEN  (10 s normal, 15 s during preempt)
+   ↓
+PHASE_EW_YELLOW (3 s)
+   ↓
+PHASE_ALLRED_2  (1.5 s)
+   ↓
+[back to PHASE_NS_GREEN]
+```
+
+Full cycle: 29 seconds (normal), or up to 34 seconds with active preemption.
+
+When `failsafe_active` is set (LoRa init failure OR manual override via long-press), this normal state machine is bypassed: both red LEDs flash at 1 Hz; all other LEDs are forced off; preempt requests (LoRa or button) are ignored until failsafe is cleared.
+
+> 🔴 **[PHOTO NEEDED — STATE MACHINE DIAGRAM]:** A clean state diagram (drawio, mermaid, or hand-drawn) showing the 6 phases and the transitions, including the failsafe state and the preempt-entry edges.
+
+### Preemption Logic
+
+When a valid packet arrives (or the test button is short-pressed), `activate_preempt()` decides what to do based on the current phase:
+
+| Current phase | Action |
+| ------------- | ------ |
+| `NS_GREEN` | Cut to `NS_YELLOW` immediately (gives NS traffic the mandatory yellow warning) |
+| `NS_YELLOW`, `ALLRED_1` | Let them finish naturally — they're already heading to EW_GREEN |
+| `EW_GREEN` | Restart the EW_GREEN timer (extends to PREEMPT_DURATION = 15 s) |
+| `EW_YELLOW`, `ALLRED_2` | Snap back to EW_GREEN (no second cycle through NS) |
+
+**Each new packet refreshes the 15-second timer**, so as long as the ambulance keeps transmitting, EW stays green.
+
+## 5.3 LoRa Configuration
+
+| Parameter | Value |
+| --------- | ----- |
+| Frequency | 433 MHz |
+| Bandwidth | 125 kHz |
+| Spreading Factor | SF7 |
+| Coding Rate | 4/5 |
+| Sync word | 0xF3 |
+| TX Power | 2 dBm |
+| Header mode | Explicit |
+| CRC | Enabled |
+| Mode | Continuous RX (intersection) / single-shot TX (ambulance) |
+
+## 5.4 Pin Assignments
+
+### Ambulance (Nucleo-L432KC)
+
+| Signal | STM32 pin | Nucleo header |
+| ------ | --------- | ------------- |
+| LoRa SCK | PA5 | A4 |
+| LoRa MISO | PA6 | A5 |
+| LoRa MOSI | PA7 | A6 |
+| LoRa NSS | PB0 | D3 |
+| LoRa RST | PB1 | D6 |
+| LoRa DIO0 | PA10 | D0 |
+| Emergency button | PA8 | D9 (EXTI falling, internal pull-up) |
+| Status LED (siren) | PB3 (LD3 onboard) | — |
+
+### Intersection (Nucleo-L432KC)
+
+| Signal | STM32 pin | Nucleo header |
+| ------ | --------- | ------------- |
+| LoRa SCK, MISO, MOSI, NSS, RST, DIO0 | Same as ambulance | Same as ambulance |
+| NS_RED | PA0 | A0 |
+| NS_YELLOW | PA1 | A1 |
+| NS_GREEN | PA4 | A3 |
+| EW_RED | PA11 | D10 |
+| EW_YELLOW | PA12 | D2 |
+| EW_GREEN | PB5 | D11 |
+| Test button (preempt / override) | PA8 | D9 (EXTI falling, internal pull-up) |
+| LD3 (RX indicator) | PB3 (onboard) | — |
+
+## 5.5 Code Repository Layout
+
+```
+/Ambulance/
+  Core/Src/main.c           – tasks + init
+  Core/Inc/main.h           – pin defines
+  Core/Inc/FreeRTOSConfig.h
+  Drivers/lora.c, lora.h    – SX1278 driver
+  Drivers/packet.c, packet.h – packet struct, HMAC, signing
+  Middlewares/FreeRTOS/...
+/Intersection/
+  [same structure]
+```
+
+---
+
+# 6. Testing & Validation
+
+## 6.1 Bench Tests (Subsystem)
+
+| Test | Method | Result |
+| ---- | ------ | ------ |
+| Ambulance button debounce | Pressed button 20 times in succession at various speeds | Each press toggles emergency exactly once (150 ms debounce in EXTI ISR confirmed) |
+| Ambulance TX rate | Watched serial output during emergency mode | Exactly one `TX seq=N` every 2 s for >5 minutes; seq# strictly monotonic |
+| Ambulance LD3 blink | Visual + measured with oscilloscope | 2 Hz square wave (500 ms on / 500 ms off) while emergency active, off otherwise |
+| Intersection phase timing | Stopwatch comparison over multiple cycles | Each phase within ±50 ms of nominal; total cycle 29.0 s as designed |
+| Intersection LED correctness | Visual verification at each phase | Correct R/Y/G pattern at each phase; no overlap in same direction |
+| LoRa link basic test | Powered both, watched intersection UART | `RX OK seq=N` within 2 s of first ambulance TX (with HMAC verify bypassed) |
+| Failsafe activation on LoRa init failure | Powered up intersection with LoRa NSS wire disconnected | Both red LEDs flashed at 1 Hz; `ENTERING FAILSAFE MODE` logged |
+| Manual override toggle | Held test button for 2+ seconds | Failsafe toggled on; LEDs flashed red; `MANUAL OVERRIDE ON` logged. Second long-press cleared it |
+
+## 6.2 Integration Tests (Full Behavior)
+
+| Scenario | Expected | Observed |
+| -------- | -------- | -------- |
+| Ambulance stationary in emergency mode, intersection running normal cycle | Intersection enters preempt within 2 s, EW goes green, holds for 15 s after ambulance turns off, then resumes | Passed |
+| Ambulance briefly toggles emergency (single button press, then immediate second press) | Single packet transmitted, intersection preempts, then times out after 15 s | Passed |
+| Press intersection's test button (short press, < 1 s) while no LoRa packets coming | Local preempt activated as if a packet had arrived | Passed |
+| Hold intersection's test button (long press, ≥ 2 s) | Failsafe activated; both reds flash; LoRa-triggered preempt blocked | Passed |
+| Preempt during NS_GREEN | NS cut to yellow immediately | Passed |
+| Preempt during EW_YELLOW | Snap back to EW_GREEN | Passed |
+| Multiple consecutive preempts | 15 s timer refreshes on each packet, EW stays green continuously | Passed |
+| LoRa init failure (NSS disconnected) | Intersection enters failsafe automatically; flashing red | Passed |
+
+## 6.3 Demo-Day Behavior
+
+End-to-end demo:
+
+1. Both nodes powered up. Both report `LoRa initialized OK` (ambulance) / `LoRa receiver active` (intersection) on serial.
+2. Intersection begins normal phase cycle.
+3. Operator presses ambulance button. Ambulance's LD3 blinks. Serial shows `TX seq=1, 2, 3, ...`.
+4. Within 2 seconds the intersection's serial shows `RX OK seq=1`, `PREEMPT ACTIVATED`, and the EW direction transitions to green via the appropriate clearance.
+5. Intersection's LD3 lights solid (RX indicator).
+6. EW stays green while ambulance continues to transmit.
+7. Operator presses ambulance button again to disable emergency. Ambulance LD3 stops blinking. Transmissions stop.
+8. After 15 seconds of no packets, intersection logs `PREEMPT DEACTIVATED`. Intersection's LD3 turns off. Normal cycle resumes.
+
+> 🔴 **[VIDEO NEEDED — DEMO CLIP]:** ~60-second video showing the full demo sequence above: button press → preempt entry (yellow then green) → ambulance continues → release after timeout → return to normal. This is the most important visual artifact for the wiki.
+
+> 🔴 **[PHOTO NEEDED — EW GREEN DURING PREEMPT]:** Still photo capturing the moment EW is green and NS is red during an active preempt. LD3 should be visibly on (showing RX activity).
+
+> 🔴 **[PHOTO NEEDED — FAILSAFE MODE]:** Still photo capturing both red LEDs in their "on" half of the 1 Hz flash, with all other LEDs off, demonstrating failsafe behavior.
+
+## 6.4 Honest Accounting — FR Status vs. Final Implementation
+
+| FR# | Requirement | Status | Notes |
+| --- | ----------- | ------ | ----- |
+| FR1 | FreeRTOS with ≥4 concurrent tasks | ✅ Implemented | 4 tasks per node, CMSIS-RTOS v2, binary semaphores for ISR signaling |
+| FR2 | Emergency switch gates transmission | ✅ Implemented | TX only fires while `emergency_active` |
+| FR3 | GPS-gated 2 Hz transmission within 1 km | ⚠️ Revised | GPS removed at M3. TX is fixed 2-second interval (not 2 Hz). Geofence not implemented |
+| FR4 | Directional filtering ±45° | ⚠️ Revised | GPS-based directional filter removed; one priority direction (EW) is hardcoded |
+| FR5 | Safe phase transitions | ✅ Implemented | All preempt entries go through yellow + all-red clearance |
+| FR6 | Preempt release on clear or timeout | ✅ Implemented | 15 s of no packets = release |
+| FR7 | HMAC-SHA256 authentication | ⚠️ Partial | HMAC signing is active on the TX (ambulance) side and packets are correctly signed. RX-side verification (`packet_verify`) was implemented in code but had an integration issue that caused valid packets to be rejected. For the demo, verification was bypassed in the RX path; magic number + ambulance ID checks remain active. The signing infrastructure is in place and the verification call site is wired up — only the verification function's internal logic needs the final fix |
+| FR8 | Replay protection via sequence number | ⚠️ Partial | Sequence-number check code (`last_seq_seen` tracking, `packets_replayed` counter, reject branch) is implemented in `StartRadioRxTask`. However, because HMAC verification is currently bypassed (FR7), the replay check sits after a check that always passes — meaning it functions correctly in the code path but cannot be claimed as a defense-in-depth security feature until FR7 is fully working |
+| FR9 | Fail-safe flashing red on fault | ✅ Implemented | Both red LEDs flash at 1 Hz when `failsafe_active` is set. Triggered automatically on LoRa init failure, or manually via long-press of the test button (FR10). Preempt requests are ignored while failsafe is active |
+| FR10 | Manual override → flashing red | ✅ Implemented | Long-press (≥2 s) of the intersection's test button toggles failsafe mode on/off. Short-press (< 2 s) still acts as a LoRa-fallback preempt trigger. Releasing failsafe cleanly resets the state machine to NS_GREEN |
+| FR11 | OLED + serial observability | ⚠️ Partial | Serial logging is comprehensive (phase transitions, RX events, IRQ counts, replay rejections, override toggles). OLED was descoped |
+
+**Honest reading:** of 11 FRs, **6 are fully implemented**, **5 are partial or revised** (FR3, FR4, FR7, FR8, FR11), and **0 are missing entirely**. The two safety-related partials (FR7 HMAC verification, FR8 replay protection) are blocked by a single integration issue in the `packet_verify` function — a known target for post-demo cleanup. All other safety mechanisms (FR5 safe transitions, FR6 timeout release, FR9 failsafe, FR10 override) are fully working.
+
+---
 
 # 7. Project Management
 
@@ -302,22 +420,141 @@ To bring the wiki to M4-final state we still owe:
 
 | Member | Primary Role | Responsibilities |
 | ------ | ------------ | ---------------- |
-| Ziad Gaballah (Firmware & RTOS Lead) | Embedded software | FreeRTOS task architecture on both ESP32s, traffic light state machine with clearance intervals, preemption arbitration logic, unit testing of firmware modules, HMAC authentication implementation. |
-| Khadeejah Iraky (Hardware & Integration Lead) | Electronics and mechanical | Schematic and wiring, breadboard then perfboard builds, GPS and LoRa interfacing, power distribution, signal-head LED driver, enclosure, bring-up debugging, workshop component sourcing. |
-| Hamza Kamel (Connectivity & UX Lead) | Wireless and user interface | LoRa link bring-up, packet protocol design, OLED dashboards on both units, optional web dashboard, event logging, wiki documentation throughout the semester, demo video. |
+| Ziad Gaballah (Firmware & RTOS Lead) | Embedded software | FreeRTOS task architecture on both STM32s, traffic light state machine with clearance intervals, preemption arbitration logic, HMAC implementation, FreeRTOS port migration (RVDS → GCC), Keil toolchain bring-up, semaphore-based ISR signaling, failsafe and override implementation |
+| Khadeejah Iraky (Hardware & Integration Lead) | Electronics and mechanical | Schematic and wiring, breadboard builds for both units, LoRa interfacing, signal-head LED driver, antenna fabrication, wooden enclosures, bring-up debugging, workshop component sourcing |
+| Hamza Kamel (Connectivity & UX Lead) | Wireless and user interface | LoRa link bring-up, packet protocol design, SX1278 driver, wiki documentation throughout the semester, presentation slides, demo video |
 
-All three members share responsibility for integration testing, the proposal and progress presentations, and the final demo. Each member is expected to be able to explain the full system end to end.
+All three members share responsibility for integration testing, the proposal and progress presentations, the final demo, and the wiki.
 
-## 7.2 Timeline
+## 7.2 Timeline (actual)
 
 | Date | Milestone | Planned Deliverable | Actual |
 | ---- | --------- | ------------------- | ------ |
-| Tue, Apr 14, 2026 | M1: Team Formation | Team submitted, project title registered | Done |
-| Wed, Apr 15, 2026 | M2: Proposal Presentation | 5-10 slide proposal delivered in class | |
-| Mon, Apr 20, 2026 | Checkpoint A: Wiki Setup | Wiki populated with approved proposal, block diagram, requirements, BOM | |
-| Apr 20 - Apr 28 | Build Sprint 1 | GPS parsing working, LoRa link proven between two ESP32s, 4-phase signal FSM running on bench LEDs | |
-| Wed, Apr 29, 2026 | M3: Progress Demo | Live demo: ambulance unit transmits, intersection unit receives and preempts a running signal cycle | |
-| Apr 29 - May 5 | Build Sprint 2 | Full authentication, directional filtering, fail-safe behavior, OLED UIs, optional web dashboard | |
-| Wed, May 6, 2026 | Checkpoint B: Integration Update | Wiki updated with integration status, testing evidence, remaining risks | |
-| May 6 - May 12 | Polish Sprint | Enclosures, final testing including link-loss and replay tests, second intersection (stretch), rehearsal | |
-| Wed, May 13, 2026 | M4: Final Demo | Polished presentation, live demo, clean repo, complete wiki | |
+| Tue, Apr 14, 2026 | M1: Team Formation | Team submitted, project title registered | ✅ Done |
+| Wed, Apr 15, 2026 | M2: Proposal Presentation | 5–10 slide proposal in class | ✅ Done |
+| Mon, Apr 20, 2026 | Checkpoint A: Wiki Setup | Wiki populated with approved proposal | ✅ Done |
+| Apr 20 – Apr 28 | Build Sprint 1 | Subsystems running independently | ✅ Done in simulation; HW slipped |
+| Wed, Apr 29, 2026 | M3: Progress Demo | Live demo of preempt | ✅ Done as Wokwi simulation demo |
+| Apr 29 – May 5 | Build Sprint 2 | Hardware bring-up; ESP32→STM32 migration; FreeRTOS port debugging | ✅ Done |
+| Wed, May 6, 2026 | Checkpoint B: Integration Update | Wiki updated; integration status documented | ✅ Done |
+| May 6 – May 12 | Polish Sprint | RTOS semaphores, HMAC re-enable attempt, FR8/9/10 implementation, final wiki, rehearsal | ✅ Done |
+| Wed, May 13, 2026 | M4: Final Demo | Polished presentation, live demo on hardware, clean repo, complete wiki | ✅ Done |
+
+---
+
+# 8. Lessons Learned & Known Limitations
+
+## 8.1 What Went Well
+
+- **The state machine design held up.** The 6-phase FSM with hard-enforced yellow and all-red clearance survived every test, every preempt-arrival timing, and the entire platform migration from ESP32-Wokwi to STM32 hardware.
+- **The pivot to remove GPS at M3 was the right call.** Indoor GPS was always going to be a demo-day liability.
+- **Splitting the project into ambulance + intersection let us debug in isolation.** When the intersection wasn't receiving packets after the FreeRTOS port, we could confirm the ambulance was transmitting before suspecting the RF link.
+- **Diagnostic counters paid for themselves.** `dio0_irq_count` and `read_failures` localized the post-RTOS RX bug to software in minutes.
+- **FreeRTOS conversion taught us real RTOS primitives.** The binary-semaphore design for ISR-to-task signaling is genuinely better than polling and gave us something defensible to show.
+- **Failsafe and override (FR9, FR10) shipped fully working.** These are the safety promises the proposal made; getting them done in the polish sprint matters.
+
+## 8.2 What We'd Do Differently
+
+- **Start with the real hardware platform from day one.** ESP32-Wokwi was educationally useful but every hour spent on it had to be re-spent on STM32.
+- **Use Keil MDK Community Edition from the start.** The free MDK-Lite's 32 KB limit forced a late optimization scramble.
+- **Test HMAC verification end-to-end earlier.** We had HMAC working in simulation, but the TX/RX integration bug in `packet_verify` only surfaced in the polish sprint when there wasn't time to fully debug it. A simple loopback test between the two firmware images at M3 would have caught it.
+- **Use a mutex for SPI bus access.** The current design works because the ISR's SPI use happens not to collide with task SPI use. This is fragile; a FreeRTOS mutex would make it correct.
+
+## 8.3 Known Limitations of the Delivered System
+
+- **HMAC verification is bypassed in the RX path** (see FR7 / FR8 in §6.4). The signing infrastructure is fully in place — only the verifier function needs the final integration fix. This is a documented, time-boxed scope cut, not an architectural decision.
+- **No OLED display** — observability is via UART through the ST-Link USB. Fine for development but unusual for a fielded device.
+- **No buzzer** — visual-only signaling.
+- **Single hardcoded priority direction** — the system assumes EW is the priority approach. A real system would receive direction from the ambulance and switch which approach is preempted.
+- **No replay protection across power cycles** — if the ambulance is reset mid-session (seq goes back to 1) while the intersection retains `last_seq_seen = 50`, all post-reset packets are rejected as replays. Workaround: reset both devices together.
+- **Antennas are wire pressed into through-hole** — no SMA connectors or soldered joints. Works at room scale but flaky for any longer range.
+- **No hardware watchdog** — the "watchdog task" is a heartbeat for human observability, not an IWDG-backed fault recovery mechanism.
+
+## 8.4 Future Work
+
+- **Fix `packet_verify`** to close out FR7 and unblock FR8.
+- **Implement RSSI-trend proximity detection** (the M3 pivot promised).
+- **Add a second intersection** for a real "green wave" along a corridor.
+- **Add an OLED display** so the demo doesn't require a serial console.
+- **Solder antennas** instead of wire-in-through-hole.
+- **Power from batteries** to free the demo from the lab bench.
+- **Field test at >100 m line-of-sight** to characterize actual range.
+
+## 8.5 Closing Note
+
+GreenWave proves that a useful subset of an emergency vehicle preemption system can be built from $30 of parts and a few weeks of student work. The honest gaps in the implementation, documented in §6.4, are real and we don't paper over them. But the core demonstration — press a button on the ambulance, watch the intersection respond authentically with yellow-clearance before stopping cross traffic, watch the failsafe activate on fault — is fully working, and is a faithful tabletop model of what Opticom and EMTRAC do at city scale.
+
+---
+
+# 9. Media
+
+## 9.1 Hardware Photos
+
+> 🔴 **[PHOTO NEEDED — FULL SETUP]:** Both units side by side, ready for demo, all wires and antennas visible. This is the "where we ended up" hero shot for this section.
+
+> 🔴 **[PHOTO NEEDED — AMBULANCE UNIT TOP-DOWN]:** Clear top-down shot of the ambulance breadboard. Label or annotate which component is which.
+
+> 🔴 **[PHOTO NEEDED — INTERSECTION UNIT TOP-DOWN]:** Clear top-down shot of the intersection breadboard. Label LED groups and key components.
+
+> 🔴 **[PHOTO NEEDED — CLOSE-UP OF ANTENNA]:** Showing the 17 cm wire antenna seated in the LoRa module's ANT through-hole.
+
+> 🔴 **[PHOTO NEEDED — ENCLOSURE BOX]:** The wooden laser-cut enclosures.
+
+## 9.2 Demo Video
+
+> 🔴 **[VIDEO NEEDED]:** ~60 second clip showing the full preempt sequence end-to-end. Required artifact for the final wiki.
+
+## 9.3 Demo State Photos
+
+> 🔴 **[PHOTO NEEDED — NORMAL CYCLE]:** Intersection during normal operation, NS green, EW red.
+
+> 🔴 **[PHOTO NEEDED — PREEMPT IN PROGRESS]:** EW green, NS red, LD3 lit (RX active).
+
+> 🔴 **[PHOTO NEEDED — FAILSAFE]:** Both reds lit (during the on-half of the 1 Hz flash), other LEDs off.
+
+## 9.4 Serial Capture Examples
+
+**Intersection during preempt:**
+```
+[40118] phase NS_YELLOW -> ALLRED_1
+[40130] RX OK seq=15
+[40130] PREEMPT ACTIVATED (phase=ALLRED_1)
+[41621] phase ALLRED_1 -> EW_GREEN
+[42130] RX OK seq=16
+[44130] RX OK seq=17
+...
+[59118] alive - phase=EW_GREEN preempt=YES failsafe=no rx=23/23 dio0=23 fails=0 replays=0
+[60130] [no more packets]
+[75130] PREEMPT DEACTIVATED
+[75130] phase EW_GREEN -> EW_YELLOW
+```
+
+**Ambulance during emergency:**
+```
+[14302] ===== EMERGENCY MODE ON =====
+[14303] TX seq=1
+[16303] TX seq=2
+[18303] TX seq=3
+...
+[42305] TX seq=15
+[43400] ===== EMERGENCY MODE OFF =====
+[50000] alive - emergency=off seq=15
+```
+
+**Intersection entering failsafe via manual override:**
+```
+[88500] MANUAL OVERRIDE ON - failsafe (flashing red)
+[98500] alive - phase=NS_GREEN preempt=no failsafe=YES rx=23/23 dio0=23 fails=0 replays=0
+[112000] MANUAL OVERRIDE OFF - resuming normal cycle
+```
+
+## 9.5 References
+
+- Opticom Infrared and GPS Preemption Systems (Global Traffic Technologies)
+- EMTRAC GPS preemption documentation
+- "Effects of Emergency Vehicle Preemption on Crash Frequency" (FHWA studies, 2010s)
+- Dubai RTA SCOOT and UTC-UX Fusion announcements
+- C-V2X / ITS-G5 emergency preemption pilots (Ford / Commsignia 2021–2024)
+- FreeRTOS Real-Time Kernel — Reference Manual (Amazon Web Services)
+- Semtech SX1278 datasheet
+- STM32L4xx HAL reference manual
