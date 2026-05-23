@@ -23,7 +23,7 @@ The system is designed to encourage awareness of noise levels in shared academic
 ## Project Objectives & Scope
 
 **Minimum Viable Product (MVP):**
-* Analog sound sampling at 10 Hz via internal ADC (PB0).
+* Analog sound sampling at 50 Hz via internal ADC (PB0).
 * Three-state classification system: QUIET, WARN, ALARM.
 * Pmod CLP LCD display showing live noise index, a visual intensity bar, and active preset name.
 * Red and green LED indicators signaling threshold status.
@@ -188,7 +188,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 > * State transitions from QUIET to WARN and ALARM (including hysteresis verification).
 
 ## 6.3 Performance Metrics
-* **Sampling Rate:** 10 Hz (confirmed via TIM2 prescaler = 47999, period = 99 at 48 MHz).
+* **Sampling Rate:** 50 Hz (confirmed via TIM2 prescaler = 47999, period = 99 at 48 MHz).
 * **Burst Size:** 64 ADC conversions per tick for peak-to-peak measurement.
 * **Response Latency:** ~105 ms (one tick period + burst conversion time).
 * **UART Baud Rate:** 115200 bps (TX = PA2, RX = PA15).
@@ -230,7 +230,7 @@ All members worked on the wiki.
 
 | ID | Requirement |
 |---|---|
-| FR-1 | Sample ambient sound at 10 Hz via internal ADC |
+| FR-1 | Sample ambient sound at 50 Hz via internal ADC |
 | FR-2 | Apply 8-sample moving-average filter before threshold comparison |
 | FR-3 | Maintain QUIET / WARN / ALARM states with defined hysteresis |
 | FR-4 | Drive green LED in QUIET; red LED in WARN; blinking red LED in ALARM |
