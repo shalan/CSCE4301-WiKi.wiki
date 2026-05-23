@@ -363,6 +363,9 @@ We implemented everything except scaling this to multiple rooms and the AC contr
  
 ## 9.3 Milestone Presentation: 
 [Progress presentation .pdf](https://github.com/user-attachments/files/27316103/Progress.presentation.pdf)
+
+Link to control the system through WIFI
+https://embeddedpro-573f6.web.app/
  
 ## 9.4 Final Presentation: 
 [Final Presentation (Canva)](https://canva.link/3egajrzh6c52v2i)
