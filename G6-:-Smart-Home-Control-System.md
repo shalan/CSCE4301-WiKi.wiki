@@ -8,50 +8,50 @@
  
  
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
+
 ## Table of Contents
- 
-## Table of Contents
- 
-1. [The Proposal](#1-the-proposal)  
-   - [Abstract / Elevator Pitch](#abstract--elevator-pitch)  
-   - [Project Objectives & Scope](#project-objectives--scope)  
-   - [Minimum Viable Product (MVP)](#minimum-viable-product-mvp)  
-   - [Functional Requirements](#functional-requirements)  
-2. [System Architecture](#2-system-architecture)  
-   - [High-Level Block Diagram](#21-high-level-block-diagram)  
-   - [System Visualization](#22-system-visualization)  
-   - [Subsystem Breakdown](#23-subsystem-breakdown)  
-3. [Hardware Design](#3-hardware-design)  
-   - [Component Selection](#component-selection)  
-   - [Schematics & Wiring](#schematics--wiring)  
-   - [Bill of Materials (BOM)](#bill-of-materials-bom)  
-   - [Power Budget](#power-budget)  
-4. [Software Implementation](#4-software-implementation)  
-   - [Software Architecture](#41-software-architecture)  
-   - [Flowcharts & State Machines](#42-flowcharts--state-machines)  
-   - [Key Algorithms](#43-key-algorithms)  
-   - [Development Environment](#44-development-environment)  
-5. [Testing, Validation & Debugging](#5-testing-validation--debugging)  
-   - [Unit Testing](#51-unit-testing)  
-   - [Integration Testing](#52-integration-testing)  
-   - [Challenges & Solutions](#53-challenges--solutions)  
-6. [Results & Demonstration](#6-results--demonstration)  
-   - [Final Prototype](#61-final-prototype)  
-   - [Video Demonstration](#62-video-demonstration)  
-   - [Performance Metrics](#63-performance-metrics)  
-7. [Project Management](#7-project-management)  
-   - [Division of Labor](#71-division-of-labor)  
-   - [Timeline](#72-timeline)  
-8. [Progress Status](#8-progress-status)  
-   - [Current Diagram Status](#current-diagram-status)  
-   - [Implementation Progress](#implementation-progress)  
-   - [Photos and Video of Current Status](#photos-and-video-of-current-status)  
-9. [Appendices & References](#9-appendices--references)  
-   - [Source Code Repository](#91-source-code-repository)  
-   - [Proposal Presentation](#92-proposal-presentation)  
-   - [Milestone Presentation](#93-milestone-presentation)  
-   - [Final Presentation](#94-final-presentation)  
-   - [References](#95-references)  
+
+1. [The Proposal](#1-the-proposal)
+   - [Abstract / Elevator Pitch](#abstract--elevator-pitch)
+   - [Project Objectives & Scope](#project-objectives--scope)
+   - [Minimum Viable Product (MVP)](#minimum-viable-product-mvp)
+   - [Functional Requirements](#functional-requirements)
+2. [System Architecture](#2-system-architecture)
+   - [High-Level Block Diagram](#21-high-level-block-diagram)
+   - [System Visualization](#22-system-visualization)
+   - [Subsystem Breakdown](#23-subsystem-breakdown)
+3. [Hardware Design](#3-hardware-design)
+   - [Component Selection](#component-selection)
+   - [Schematics & Wiring](#schematics--wiring)
+   - [Bill of Materials (BOM)](#bill-of-materials-bom)
+   - [Power Budget](#power-budget)
+4. [Software Implementation](#4-software-implementation)
+   - [Software Architecture](#41-software-architecture)
+   - [Flowcharts & State Machines](#42-flowcharts--state-machines)
+   - [Key Algorithms](#43-key-algorithms)
+   - [Development Environment](#44-development-environment)
+5. [Testing, Validation & Debugging](#5-testing-validation--debugging)
+   - [Unit Testing](#51-unit-testing)
+   - [Integration Testing](#52-integration-testing)
+   - [Challenges & Solutions](#53-challenges--solutions)
+6. [Results & Demonstration](#6-results--demonstration)
+   - [Final Prototype](#61-final-prototype)
+   - [Video Demonstration](#62-video-demonstration)
+   - [Performance Metrics](#63-performance-metrics)
+7. [Project Management](#7-project-management)
+   - [Division of Labor](#71-division-of-labor)
+   - [Timeline](#72-timeline)
+8. [Progress Status](#8-progress-status)
+   - [Implementation Progress](#implementation-progress)
+   - [Photos and Video of Current Status](#photos-and-video-of-current-status)
+9. [Appendices & References](#9-appendices--references)
+   - [Source Code Repository](#91-source-code-repository)
+   - [Proposal Presentation](#92-proposal-presentation)
+   - [Milestone Presentation](#93-milestone-presentation)
+   - [Final Presentation](#94-final-presentation)
+   - [References](#95-references) 
+
+
 # 1. The Proposal
  
 ## Abstract / Elevator Pitch: 
@@ -148,30 +148,34 @@ This subsystem provides remote monitoring and control by linking the system to t
  
  
 ## Schematics & Wiring
+
+
  
-**Schematic — Entrance/Exit and Occupancy Counting Subsystem**
+### **Schematic — Entrance/Exit and Occupancy Counting Subsystem**
  
 <img
-  width="1163"
-  height="777"
+  width="800"
   alt="Board layout for entrance/exit and occupancy counting subsystem"
   src="https://github.com/user-attachments/assets/7ceedfff-b76f-4e4f-b4a0-824f740ec9a9"
 />
  
-**Schematic — Ultrasonic Atomizer Pushbutton Bypass**
+### **Schematic — Ultrasonic Atomizer Pushbutton Bypass**
  
-<img width="1374" height="767" alt="schematic_ultrasonic_Atomizer" src="https://github.com/user-attachments/assets/8c137555-0e32-4024-be9b-6e3a674ead90" />
-**Final Breadboard Layout — View 1**
+<img width="800"  alt="Blank diagram - Page 1" src="https://github.com/user-attachments/assets/e5cf336c-2bc5-4571-a484-fc345c134788" />
+
+
+### **Final Breadboard Layout — View 1**
  
-<img width="1200" height="1600" alt="Board_Pic_1" src="https://github.com/user-attachments/assets/be89f494-9e5c-4fc3-919e-e3c584cd797f" />
-**Final Breadboard Layout — View 2**
+<img height="1000" alt="Board_Pic_1" src="https://github.com/user-attachments/assets/be89f494-9e5c-4fc3-919e-e3c584cd797f" />
+
+### **Final Breadboard Layout — View 2**
  
-<img width="1200" height="1600" alt="Board_Pic_2" src="https://github.com/user-attachments/assets/124eb04d-509a-4043-aac0-a752be9b66a9" />
-**Final Breadboard Layout — View 3**
+<img height ="800"  alt="Board_Pic_2" src="https://github.com/user-attachments/assets/124eb04d-509a-4043-aac0-a752be9b66a9" />
+
+### **Final Breadboard Layout — View 3**
  
-<img width="1200" height="1600" alt="Board_Pic_3" src="https://github.com/user-attachments/assets/3ea18650-f534-4099-8cc2-a540f0a9e7df" />
-## Bill of Materials (BOM): 
-A table listing component names, part numbers, quantities, costs, and links to datasheets.
+<img height ="800" alt="Board_Pic_3" src="https://github.com/user-attachments/assets/3ea18650-f534-4099-8cc2-a540f0a9e7df" />
+
  
 ## Power Budget: 
  
@@ -216,18 +220,18 @@ ESP-IDF, Kiel, and STM-CubeMX
  
 We tested each component separately by running it in isolation for 5 seconds. We did not use a real-time operating system at this stage — we were only concerned with verifying the basic logic and functionality of each component on its own. Videos of each component running separately can be found below:
  
-**Unit Test 1 — Speaker:
+### **Unit Test 1 — Speaker:**
  
 
 https://github.com/user-attachments/assets/29ff30a2-4f75-4bec-a7ac-da9f672fdc81
 
 
-**Unit Test 2 — Ultrasonic Atomizer:
+### **Unit Test 2 — Ultrasonic Atomizer:**
 
 https://github.com/user-attachments/assets/e638c9d3-0b5e-4cfc-ba5e-255e35d1645d
 
  
-**Unit Test 3 — Relay and Lights:
+### **Unit Test 3 — Relay and Lights:**
  
 
 https://github.com/user-attachments/assets/95d93c78-2f12-4b53-8b06-f95411fa7af4
@@ -264,14 +268,14 @@ High-quality photos of the completed build can be found in the schematics sectio
  
 ## 6.2 Video Demonstration: 
  
-**Demo 1 — System Operation Without Wi-Fi:** *Placeholder — link to be added.*
+### **Demo 1 — System Operation Without Wi-Fi:**
 A short video showing the core automation working locally: presence detection, occupancy counting, lighting, atomizer, and speaker, all triggered by people entering and leaving the room.
 
 https://github.com/user-attachments/assets/06513260-aaf8-4326-953b-ea074e909a5c
 
 
  
-**Demo 2 — Wi-Fi Remote Control:** *Placeholder — link to be added.*
+### **Demo 2 — Wi-Fi Remote Control:**
 A short video showing the remote-control features: sending commands through Firebase to control the lights, atomizer, and music, and pre-configuring the environment before arrival.
  
 
@@ -338,15 +342,13 @@ We implemented everything except scaling this to multiple rooms and the AC contr
 [Demo video (Google Drive)](https://drive.google.com/file/d/1XtwsTU6gqStstqRr7I1ZO6zfc_lLLOCN/view?usp=drive_link)
  
 <img
-  width="600"
-  height="620"
+  width="800"
   alt="Current build — overhead view (May 3, 2026)"
   src="https://github.com/user-attachments/assets/4f5ac5fd-aaa0-4683-88cb-caf03594a5f1"
 />
  
 <img
   width="800"
-  height="600"
   alt="Current build — wiring detail (May 3, 2026)"
   src="https://github.com/user-attachments/assets/11d74c08-fa64-49a8-aaf3-14af3e549326"
 />
@@ -370,5 +372,27 @@ https://embeddedpro-573f6.web.app/
 ## 9.4 Final Presentation: 
 [Final Presentation (Canva)](https://canva.link/3egajrzh6c52v2i)
  
-## 9.5 References: 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+## 9.5 References
+
+### Datasheets
+
+| Component | Reference |
+|-----------|-----------|
+| ESP32-WROOM-32 | [ESP32-WROOM-32 Datasheet (Espressif, official PDF)](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf) |
+| STM32 Nucleo-64 (MB1136) | [UM1724 User Manual — STM32 Nucleo-64 boards (ST, official PDF)](https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf) |
+| DHT22 / AM2302 | [DHT22 Datasheet (Sparkfun, official PDF)](https://cdn.sparkfun.com/assets/f/7/d/9/c/DHT22.pdf) |
+| HC-SR501 PIR Sensor | [HC-SR501 Datasheet (PDF)](https://www.mpja.com/download/31227sc.pdf) |
+| TSOP382 IR Receiver | [TSOP382 / TSOP384 Datasheet (Vishay, official PDF)](https://www.vishay.com/docs/82491/tsop382.pdf) |
+| TSAL6200 IR Emitter | [TSAL6200 Datasheet (Vishay, official PDF)](https://www.vishay.com/docs/81010/tsal6200.pdf) |
+| SRD-05VDC-SL-C Relay | [SRD-05VDC-SL-C Datasheet (PDF)](https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf) |
+| DFPlayer Mini | [DFPlayer Mini Wiki (DFRobot)](https://wiki.dfrobot.com/DFPlayer_Mini_SKU_DFR0299) |
+
+### Development Tools & Frameworks
+
+| Tool | Reference |
+|------|-----------|
+| ESP-IDF (Espressif IoT Development Framework) | [ESP-IDF Documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/) |
+| ESP-IDF FreeRTOS | [FreeRTOS on ESP32 — ESP-IDF Programming Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html) |
+| STM32CubeMX | [STM32CubeMX Product Page (ST)](https://www.st.com/en/development-tools/stm32cubemx.html) |
+| Keil MDK | [Keil MDK Documentation](https://developer.arm.com/Tools%20and%20Software/Keil%20MDK) |
+| Firebase Realtime Database | [Firebase Realtime Database Documentation](https://firebase.google.com/docs/database) |
