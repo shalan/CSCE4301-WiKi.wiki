@@ -380,10 +380,9 @@ Weight Measurment
 Calibration & Testing
 
 Ahmed:
-GUI Design & Development
-Data Processing & Calculations
-Historical Tracking & Trend Visualization
-System Architecture and Documentation
+Initial System Architecture 
+GUI Design & 
+Literature Review (Component Selection, BIA Calculations) & Ideation
 
 ## 7.2 Timeline: 
 
