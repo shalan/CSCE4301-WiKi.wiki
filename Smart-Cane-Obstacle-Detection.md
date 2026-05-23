@@ -279,7 +279,11 @@ The final prototype is a breadboard build of the full system with all three subs
 
 The companion app shows live distance for each direction, indicates the current zone with a color-coded scale, and speaks alerts through paired earbuds with priority preempt.
 
-## 6.2 Video Demonstration
+## 6.2 Final Presentation
+
+[Embedded Systems Project - Final.pdf](https://github.com/user-attachments/files/28174612/Embedded.Systems.Project.-.Final.pdf)
+
+## 6.3 Video Demonstration
 
 
 https://github.com/user-attachments/assets/050c9e03-32d5-4d96-88e4-1f454214f6fd
@@ -288,7 +292,7 @@ https://github.com/user-attachments/assets/050c9e03-32d5-4d96-88e4-1f454214f6fd
 https://github.com/user-attachments/assets/74df7358-a929-4b60-a5c1-3c2374930045
 
 
-## 6.3 Performance Metrics
+## 6.4 Performance Metrics
 
 | Metric | Value |
 |---|---|
