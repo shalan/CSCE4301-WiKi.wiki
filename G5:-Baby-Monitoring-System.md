@@ -310,7 +310,6 @@ Ran the complete system with all sensing pipelines active simultaneously. Played
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype
-<img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/mobile.jpg" width="250"/>
 <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/box.jpg" width="250"/>
 <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/simple.png" width="250"/>
 <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/back.jpg" width="250"/>
