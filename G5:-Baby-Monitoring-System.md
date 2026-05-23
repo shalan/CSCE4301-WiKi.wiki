@@ -375,3 +375,4 @@ Mazin: worked on the sound player and the alert signaling
 * HC-SR501 PIR sensor datasheet
 * LM35 datasheet — Texas Instruments
 * STM32L432KC datasheet — STMicroelectronics
+* https://github.com/Wendy-Nam/IoT-BabyCryDetection
