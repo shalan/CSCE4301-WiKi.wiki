@@ -380,6 +380,10 @@ Weight Measurment
 Calibration & Testing
 
 Ahmed:
+GUI Design & Development
+Data Processing & Calculations
+Historical Tracking & Trend Visualization
+System Architecture and Documentation
 
 ## 7.2 Timeline: 
 
