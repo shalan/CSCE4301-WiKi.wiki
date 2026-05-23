@@ -261,10 +261,14 @@ Ran the entire systema and played with environmental conditions in order to see 
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
-High-quality photos of the completed build.
+<img width="5712" height="4284" alt="IMG_1929" src="https://github.com/user-attachments/assets/adce6092-7735-4caa-b3a9-e0469956686e" />
+<img width="5712" height="4284" alt="IMG_1930" src="https://github.com/user-attachments/assets/866fec6e-5499-4bde-854c-19b843cfe73a" />
+<img width="5712" height="4284" alt="IMG_1931" src="https://github.com/user-attachments/assets/8b0aa4bb-799e-4968-ac80-1133e4f5144a" />
+
 
 ## 6.2 Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
+[Here is a link with several short video demos for each of our subsystems
+](https://drive.google.com/file/d/1tVPtzK4cqI-r1Oe_DkUYopvIDsOFTRhL/view?usp=sharing)
 
 # 7. Project Management
 
