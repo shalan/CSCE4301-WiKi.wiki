@@ -332,7 +332,6 @@ How the system was tested as a whole.
 - **Single-Capture Trigger Behavior**
   - System originally captured only one image per trigger event, limiting repeated testing and continuous operation.
   - Updated the trigger logic to continuously monitor the trigger input and support repeated image captures instead of stopping after the first one.
-
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype
@@ -341,21 +340,21 @@ The following images show the final assembled prototype, including the ESP32-CAM
 
 | Prototype Image | Preview |
 | ---------------- | ------- |
-| Final Prototype 1 | ![Final Prototype 1](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(1).jpeg) |
-| Final Prototype 2 | ![Final Prototype 2](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(2).jpeg) |
-| Final Prototype 3 | ![Final Prototype 3](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(3).jpeg) |
-| Final Prototype 4 | ![Final Prototype 4](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(4).jpeg) |
-| Final Prototype 5 | ![Final Prototype 5](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(5).jpeg) |
-| Final Prototype 6 | ![Final Prototype 6](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(6).jpeg) |
-| Final Prototype 7 | ![Final Prototype 7](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16.jpeg) |
-| Final Prototype 8 | ![Final Prototype 8](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.17.jpeg) |
+| Final Prototype 1 | ![Final Prototype 1](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(1).jpeg?raw=true) |
+| Final Prototype 2 | ![Final Prototype 2](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(2).jpeg?raw=true) |
+| Final Prototype 3 | ![Final Prototype 3](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(3).jpeg?raw=true) |
+| Final Prototype 4 | ![Final Prototype 4](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(4).jpeg?raw=true) |
+| Final Prototype 5 | ![Final Prototype 5](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(5).jpeg?raw=true) |
+| Final Prototype 6 | ![Final Prototype 6](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(6).jpeg?raw=true) |
+| Final Prototype 7 | ![Final Prototype 7](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16.jpeg?raw=true) |
+| Final Prototype 8 | ![Final Prototype 8](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.17.jpeg?raw=true) |
 
 ## 6.2 Video Demonstration
 
 The following videos demonstrate the smart delivery lock system operating in real time, including image capture, server communication, and latch activation.
 
-- [Video Demonstration 1](demo%20images/WhatsApp%20Video%202026-05-23%20at%2001.29.38.mp4)
-- [Video Demonstration 2](demo%20images/WhatsApp%20Video%202026-05-23%20at%2001.32.58.mp4)
+- [WiFi, Image Capture and Response Demo](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Video%202026-05-23%20at%2001.29.38.mp4?raw=true)
+- [Bluetooth Fallback Demo](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Video%202026-05-23%20at%2001.32.58.mp4?raw=true)
 
 ## 6.3 Performance Metrics
 
