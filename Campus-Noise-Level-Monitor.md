@@ -1,5 +1,5 @@
 # Project Title: Campus Noise Level Monitor
-
+**GitHub Repository:** [github.com/kirollos21/Campus-Noise-Level-Monitor](https://github.com/kirollos21/Campus-Noise-Level-Monitor/)
 | Name | GitHub |
 | ------------- | ------------- |
 | Mohab Bahnassy | [mohab-bahnassy](https://github.com/mohab-bahnassy) |
@@ -166,9 +166,11 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype
+
+### Final Prototype Assembly
+<img width="3024" height="4032" alt="WhatsApp Image 2026-05-23 at 5 04 21 AM (1)" src="https://github.com/user-attachments/assets/c68b45ea-0ac5-4a40-97e2-7ab33f82caa3" />
 ### Hardware Connections
 <img width="497" height="655" alt="Hardware Connections" src="https://github.com/user-attachments/assets/f4a93ec7-1f45-47e6-929d-4060880881d8" />
-
 ### Terminal Output
 *Example of the UART log across all three states (Study Room preset).*
 <img width="485" height="646" alt="Terminal Output" src="https://github.com/user-attachments/assets/89b88639-a044-4225-bbe9-89b677f5b008" />
@@ -181,7 +183,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ## 6.2 Video Demonstration
 
 ### Video Link
-**Watch the Demonstration:** [Google Drive Video Link](https://drive.google.com/file/d/1VV9BTjxYYqWDLYaOm9y58aKEPvWpff6a/view?usp=sharing)
+https://github.com/user-attachments/assets/372c818d-55fb-40c8-91e5-74090af5cbed
 
 > **The video covers:**
 > * The startup sequence and UART.
