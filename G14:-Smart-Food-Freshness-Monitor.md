@@ -602,11 +602,8 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC7824337/
 Biology and Technology*. [Online]. Available:
 https://www.sciencedirect.com/science/article/abs/pii/S0925521497000318
 
-[10] U.S. Department of Agriculture, Food Safety and Inspection Service,
-“Danger Zone (40 °F – 140 °F).” [Online]. Available: https://www.fsis.usda.gov
-
-[11] Hanwei Electronics Co., *MQ-135* and *MQ-3 Gas Sensor Technical Data*
+[10] Hanwei Electronics Co., *MQ-135* and *MQ-3 Gas Sensor Technical Data*
 (datasheets), linked in the Bill of Materials (§3.3).
 
-[12] Component suppliers (BOM price references): Makers Electronics,
+[11] Component suppliers (BOM price references): Makers Electronics,
 https://makerselectronics.com/; FUT Electronics, https://store.fut-electronics.com/.
