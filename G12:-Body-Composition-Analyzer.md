@@ -398,7 +398,7 @@ gantt
     excludes weekends
 
 
-    section Revised Planned Timeline
+    section Planned Timeline
 
     Weight Measurement Module (HX711 + Load Cell) :done, p1, 2026-04-15, 5d
     Height Measurement Module (Ultrasonic) :done, p2, 2026-04-18, 7d
@@ -438,4 +438,4 @@ gantt
 ## 8.1 Source Code Repository: 
 [Repo Link](https://github.com/MoShamy/Body-Composition)
 ## 8.2 References: 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+Iber, D. de P. (2017). Sistema de bioimpedância para a avaliação da composição corporal [Bachelor’s thesis, Centro Universitário SOCIESC – UNISOCIESC]
