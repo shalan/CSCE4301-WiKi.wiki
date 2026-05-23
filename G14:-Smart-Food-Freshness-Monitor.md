@@ -511,9 +511,7 @@ spoil at somewhat different gas concentrations and signatures.
 
 ![Final prototype on bench](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
 
-![LCD live demo](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo.png?raw=true)
-
-![LCD live demo, second view](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo2.png?raw=true)
+![LCD live demo](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo2.png?raw=true)
 
 ## 6.2 Video Demonstration
 
@@ -528,6 +526,22 @@ spoil at somewhat different gas concentrations and signatures.
 | LCD refresh rate                        | ≥ 0.5 Hz| 1 Hz     |
 | Cold-boot to first valid score          | ≤ 60 s  | ~33 s    |
 | Score differentiation MEAT vs BREAD on ethanol | distinct | MEAT stays FRESH, BREAD drops to SPOIL |
+
+## 6.4 Requirements Verification
+
+Each functional requirement from §1 and the test or result that demonstrates it:
+
+| Req  | Evidence | Met |
+|------|----------|-----|
+| FR-1 | §5.1 ADC + DMA test: both channels update continuously in the background while the UI keeps running | ✅ |
+| FR-2 | §5.1 DHT22 test: readings within 0.5 °C and 2 % RH of a reference | ✅ |
+| FR-3 | §5.1 Button ISR test + §5.2 "button cycled through all 4 modes" | ✅ |
+| FR-4 | §5.2 hand-sanitizer test: same stimulus gives different results in MEAT vs BREAD, so the profile is being loaded; §6.3 differentiation row | ✅ |
+| FR-5 | §6.3: score-update latency measured at 5 s (target ≤ 10 s) | ✅ |
+| FR-6 | §5.1 LCD test + §6.1 photos: mode, label, score, and readings all shown | ✅ |
+| FR-7 | §5.2 results span FRESH / WARN / SPOIL; §4.2 freshness state machine | ✅ |
+| FR-8 | §5.2 clean-air test: score = 100, FRESH after warm-up | ✅ |
+| FR-9 | §3.4 Power Budget: runs off the two-cell 18650 pack, ~12 h per charge | ✅ |
 
 ---
 
@@ -579,31 +593,23 @@ Review,” *Trends in Food Science & Technology*, vol. 109, pp. 280–302, 2021.
 [Online]. Available:
 https://www.sciencedirect.com/science/article/abs/pii/S092422442100011X
 
-[5] Standardization Administration of China, *National Food Safety Standard:
-Fresh (Frozen) Animal Meat*, GB 2707-2016, 2016.
-
-[6] Nastiti et al., “Apparatus Development for Detecting the Freshness of
-Chicken Meat Using TCS 3200, PH-98108, and MOS Gas Sensors,” *Food Research*,
-vol. 7, no. 2, 2023. [Online]. Available:
-https://www.myfoodresearch.com/uploads/8/4/8/5/84855864/_34__fr-2022-024_nastiti.pdf
-
-[7] “When Does Milk Spoil? The Use of Rejection Threshold Methodology to
+[5] “When Does Milk Spoil? The Use of Rejection Threshold Methodology to
 Investigate the Influence of Total Microbial Numbers on the Acceptability of
 Fresh Chilled Pasteurised Milk,” *Beverages*, vol. 9, no. 2, art. 53, 2023.
 [Online]. Available: https://www.mdpi.com/2306-5710/9/2/53
 
-[8] T. Alpers, R. Kerpes, M. Frioli, A. Nobis, K. I. Hoi, A. Bach, M. Jekle,
+[6] T. Alpers, R. Kerpes, M. Frioli, A. Nobis, K. I. Hoi, A. Bach, M. Jekle,
 and T. Becker, “Impact of Storing Condition on Staling and Microbial Spoilage
 Behavior of Bread and Their Contribution to Prevent Food Waste,” *Foods*,
 vol. 10, no. 1, 2021. [Online]. Available:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC7824337/
 
-[9] “Ethanol Effects on the Ripening of Climacteric Fruit,” *Postharvest
+[7] “Ethanol Effects on the Ripening of Climacteric Fruit,” *Postharvest
 Biology and Technology*. [Online]. Available:
 https://www.sciencedirect.com/science/article/abs/pii/S0925521497000318
 
-[10] Hanwei Electronics Co., *MQ-135* and *MQ-3 Gas Sensor Technical Data*
+[8] Hanwei Electronics Co., *MQ-135* and *MQ-3 Gas Sensor Technical Data*
 (datasheets), linked in the Bill of Materials (§3.3).
 
-[11] Component suppliers (BOM price references): Makers Electronics,
+[9] Component suppliers (BOM price references): Makers Electronics,
 https://makerselectronics.com/; FUT Electronics, https://store.fut-electronics.com/.
