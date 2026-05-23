@@ -31,6 +31,8 @@ All of this runs on dedicated embedded hardware, streaming wirelessly over WiFi 
 - [❌] Two-way audio — speak through app, baby hears through speaker
 
 [View Proposal Slides](https://drive.google.com/file/d/1jv4_i0juFAe4Qz8MvoTJkQU2Ai9-cKaE/view?usp=sharing)
+[View Final Slides](https://drive.google.com/file/d/1z3aUbXhwDq5R4kNHoCIZdX36iYnyVvV4/view?usp=drive_link)
+
 
 ---
 
