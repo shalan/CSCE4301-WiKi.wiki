@@ -64,7 +64,110 @@ On the output side, the ESP32-CAM drives the DFPlayer Mini over UART to initiate
 | 4Ω 3W Speaker | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/Speaker.png" width="100"> | Audio output for lullabies | Direct to DFPlayer Mini |
 
 ## Schematics & Wiring
-
+ 
+### STM32 Nucleo (Main Controller)
+ 
+#### Microphone — MAX9814 (Analog Audio, ADC1_IN11)
+ 
+| STM32 Pin | Function | Connect To |
+|-----------|----------|------------|
+| PA6 | ADC1_IN11 | Mic analog OUT |
+| 3.3V | Power | Mic VCC |
+| GND | Ground | Mic GND |
+ 
+#### Temperature Sensor — LM35DZ (ADC1_IN5, injected channel)
+ 
+| STM32 Pin | Function | Connect To |
+|-----------|----------|------------|
+| PA0 | ADC1_IN5 | LM35DZ Vout |
+| 3.3V | Power | LM35DZ +Vs |
+| GND | Ground | LM35DZ GND |
+ 
+#### Audio Playback — DFPlayer Mini (USART1 @ 9600 baud)
+ 
+| STM32 Pin | Function | Connect To |
+|-----------|----------|------------|
+| PA9 | USART1_TX | DFPlayer RX |
+| PA10 | USART1_RX | DFPlayer TX |
+| 5V | Power | DFPlayer VCC |
+| GND | Ground | DFPlayer GND |
+| — | — | DFPlayer SPK1/SPK2 → Speaker |
+ 
+#### Motion Sensor — HC-SR501 PIR (GPIO, PA4)
+ 
+| STM32 Pin | Function | Connect To |
+|-----------|----------|------------|
+| PA4 | GPIO_INPUT (PULLDOWN) | Sensor OUT |
+| 5V | Power | HC-SR501 VCC |
+| GND | Ground | Sensor GND |
+ 
+> To use IR-05II instead: comment out `#define SENSOR_PIR` and uncomment `#define SENSOR_IR` at `main.c:629–630`. Use 3.3V for IR-05II VCC instead of 5V.
+ 
+#### ESP32-CAM Link — USART2 (@ 115200 baud)
+ 
+| STM32 Pin | Function | Connect To |
+|-----------|----------|------------|
+| PA2 | USART2_TX | ESP32-CAM GPIO 13 (RX) |
+| PA3 | USART2_RX | ESP32-CAM GPIO 14 (TX) |
+| GND | Common ground | ESP32-CAM GND |
+ 
+> STM32 and ESP32-CAM both run at 3.3V logic — no level shifter needed. Ensure ESP32-CAM TX does not exceed 3.3V on PA3.
+ 
+#### Onboard LED — LD3 (PB3)
+ 
+No external wiring needed. Used for cry-alert blinking via `LED_BUILTIN`.
+ 
+---
+ 
+### ESP32-CAM
+ 
+#### UART to STM32 Nucleo (Serial2 @ 115200 baud)
+ 
+| ESP32-CAM Pin | Function | Connect To |
+|---------------|----------|------------|
+| GPIO 13 | Serial2 RX | Nucleo PA2 (USART2_TX) |
+| GPIO 14 | Serial2 TX | Nucleo PA3 (USART2_RX) |
+| GND | Common ground | Nucleo GND |
+ 
+> GPIO 16 is skipped — it is the PSRAM chip-select pin and cannot be used.
+ 
+#### Camera (built-in, no external wiring)
+ 
+| GPIO | Signal |
+|------|--------|
+| 32 | PWDN |
+| 0 | XCLK |
+| 26 / 27 | SIOD / SIOC (I2C) |
+| 35, 34, 39, 36, 21, 19, 18, 5 | Y9–Y2 (data lines) |
+| 25 / 23 / 22 | VSYNC / HREF / PCLK |
+ 
+#### WiFi
+ 
+Internal antenna — no pins. Connects to access point and communicates with the HTTPS server (Railway).
+ 
+---
+ 
+### Summary Diagram
+ 
+```
+STM32 Nucleo
+  PA0   ────   LM35DZ Vout           (temperature)
+  PA4   ────   HC-SR501 OUT          (PIR motion)
+  PA6   ────   MAX9814 OUT           (audio)
+  PA9   ──→    DFPlayer RX           (USART1 TX)
+  PA10  ──←    DFPlayer TX           (USART1 RX)
+  PA2   ──→    ESP32-CAM GPIO 13     (USART2 TX)
+  PA3   ──←    ESP32-CAM GPIO 14     (USART2 RX)
+ 
+ESP32-CAM
+  GPIO 13  ──←  Nucleo PA2           (receives CRY / NOMOV / DOOR / AWAKE / MSLP)
+  GPIO 14  ──→  Nucleo PA3           (sends SLEEP_ON / SLEEP_OFF)
+  GND      ────  Nucleo GND          (common ground)
+  [Camera] ──→  JPEG frames → HTTPS server (Railway)
+  [WiFi]   ──→  alerts / mode / status → HTTPS server
+```
+ 
+---
 *(To be updated with wiring diagram)*
 
 
