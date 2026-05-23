@@ -234,7 +234,7 @@ The **STM32L432KC (Nucleo)** runs six FreeRTOS tasks under CMSIS-RTOS V2:
 
 The **ESP32-CAM** runs a single Arduino loop that reads alert strings from Serial2, dispatches HTTP POST alerts to the Railway server, polls `/api/mode` every 3 s to forward parent commands to Nucleo, polls `/api/status` every 2 s to toggle streaming, and uploads JPEG frames when streaming is active.
 
-## 4.3 Flowcharts & State Machines
+## 4.3 Flowcharts & Hardware Diagram
 
 ![Software Diagram](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/software_diagram.png)
 ![hw](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/hw.png)
