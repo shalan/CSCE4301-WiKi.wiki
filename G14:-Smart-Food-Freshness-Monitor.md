@@ -511,7 +511,7 @@ spoil at somewhat different gas concentrations and signatures.
 
 ![Final prototype on bench](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
 
-![LCD live demo](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo2.png?raw=true)
+<img src="https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo2.png?raw=true" alt="LCD live demo" width="600">
 
 ## 6.2 Video Demonstration
 
@@ -529,19 +529,19 @@ spoil at somewhat different gas concentrations and signatures.
 
 ## 6.4 Requirements Verification
 
-Each functional requirement from §1 and the test or result that demonstrates it:
+Each functional requirement from 1 and the test or result that demonstrates it:
 
 | Req  | Evidence | Met |
 |------|----------|-----|
-| FR-1 | §5.1 ADC + DMA test: both channels update continuously in the background while the UI keeps running | ✅ |
-| FR-2 | §5.1 DHT22 test: readings within 0.5 °C and 2 % RH of a reference | ✅ |
-| FR-3 | §5.1 Button ISR test + §5.2 "button cycled through all 4 modes" | ✅ |
-| FR-4 | §5.2 hand-sanitizer test: same stimulus gives different results in MEAT vs BREAD, so the profile is being loaded; §6.3 differentiation row | ✅ |
-| FR-5 | §6.3: score-update latency measured at 5 s (target ≤ 10 s) | ✅ |
-| FR-6 | §5.1 LCD test + §6.1 photos: mode, label, score, and readings all shown | ✅ |
-| FR-7 | §5.2 results span FRESH / WARN / SPOIL; §4.2 freshness state machine | ✅ |
-| FR-8 | §5.2 clean-air test: score = 100, FRESH after warm-up | ✅ |
-| FR-9 | §3.4 Power Budget: runs off the two-cell 18650 pack, ~12 h per charge | ✅ |
+| FR-1 | ADC + DMA test: both channels update continuously in the background while the UI keeps running | Yes |
+| FR-2 | DHT22 test: readings within 0.5 °C a reference | Yes |
+| FR-3 | Button ISR test and the "button cycled through all 4 modes" integration test | Yes |
+| FR-4 | Did a test using Hand-sanitizer: the same stimulus gives different results in MEAT vs BREAD, so the right profile is being loaded | Yes |
+| FR-5 | Score-update latency measured at 5 s| Yes |
+| FR-6 | LCD test and prototype photos: mode, label, score, and readings all shown | Yes |
+| FR-7 | Test results span FRESH / WARN / SPOIL; freshness state machine | Yes |
+| FR-8 | Clean-air test: score = 100, FRESH after warm-up | Yes |
+| FR-9 | Power budget: runs off the two-cell 18650 pack | Yes |
 
 ---
 
