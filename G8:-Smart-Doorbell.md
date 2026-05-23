@@ -11,11 +11,11 @@
 # 1. The Proposal
 
 ## Abstract / Elevator Pitch: 
-Most commercial smart doorbells are expensive, cloud-dependent, and bloated with features most people never use. A typical Ring or Nest doorbell costs upwards of $100, requires a subscription for any meaningful functionality, and sends your footage to third-party servers. For a family that just wants to know who is at the door and maybe let them in, this is overkill. There is a clear gap for a cheap, self-contained, privacy-first alternative. 
-
-This project builds a low-cost smart doorbell around the ESP32-S3 (with a camera) that runs face recognition entirely on-device, no cloud required. When someone presses the button, the system captures an image, detects and crops the face, runs a quantized and lightweight face detection model to generate an embedding, and matches it against a local database of known individuals. The result, a labeled JPEG with a name or [Unknown] tag, is pushed to a local web dashboard along with an optional audio clip captured from the I2S microphone. 
-
-The core bet here is that TinyML has matured enough to make this feasible on a microcontroller. INT8 quantization, ESP-WHO's built-in detection pipeline, and careful memory management should let us squeeze a usable face recognition system into the ESP32-S3's constraints. The stretch goals push further: automatic triggering via a PIR sensor, and a relay-controlled door lock that opens automatically for recognized family members.
+Most commercial smart doorbells are expensive, cloud-dependent, and bloated with features most people never use. A typical Ring or Nest doorbell costs upwards of $100, requires a subscription for any meaningful functionality, and sends your footage to third-party servers. For a family that just wants to know who is at the door, this is overkill. There is a clear gap for a cheap, self-contained, privacy-first alternative.
+ 
+This project builds a low-cost smart doorbell around the FireBeetle2 ESP32-S3 that runs face detection entirely on-device, no cloud required. When motion is detected or the button is pressed, the system wakes from deep sleep, captures a frame, runs ESP-WHO's face detection pipeline, and uploads the result to a local web dashboard. A passive buzzer rings on button press. All events — motion, doorbell, and images — appear in real time on a self-hosted dashboard. Full face recognition was evaluated but scoped down in favor of a stable, end-to-end detection and upload pipeline within the project timeline.
+ 
+---
 
 
 ## Project Objectives & Scope: 
@@ -52,17 +52,15 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 
 ## Subsystem Breakdown:
 
-**Trigger subsystem** — push button and PIR sensor  both fire GPIO interrupts that wake the pipeline. Either source produces identical downstream behavior.
-
-**Camera & capture** — on trigger, the OV2640 captures a JPEG frame into a PSRAM framebuffer via the DVP interface and passes it to detection.
-
-**Face detection** — ESP-WHO scans the frame for a face. If none found, the pipeline halts. If found, the cropped face region is passed forward.
-
-**Face recognition** — MobileFaceNet generates a 128-dimensional embedding from the cropped face. Cosine similarity matching against the flash-stored database produces a name or [Unknown] label.
-
-**Audio** — push-to-talk records a voice clip via I2S microphone into PSRAM (stretch goal). A buzzer provides the audible doorbell tone on button press.
-
-**Web server & dashboard** — runs on Core 0 continuously, independent of the inference pipeline on Core 1. Serves the labeled visitor photo, timestamp, and audio clip to any browser on the local network. Also exposes a face enrollment endpoint for adding new known faces.
+**Trigger subsystem** — push button and PIR sensor are both configured as EXT1 wakeup sources. Either source wakes the chip from deep sleep and produces identical downstream behavior.
+ 
+**Camera & capture** — on wakeup, the OV2640 captures frames into a PSRAM framebuffer via the DVP interface. ESP-WHO manages frame capture internally and passes frames to the detection pipeline.
+ 
+**Face detection** — ESP-WHO scans frames continuously for a face. If none found within 30 seconds, the system times out and returns to sleep. If a face is found, the frame is grabbed and forwarded to the upload task.
+ 
+**Audio** — a passive buzzer provides the audible doorbell tone on button press, driven by LEDC PWM.
+ 
+**Web server & dashboard** — runs on the ESP32-S3 serving the latest detected JPEG on HTTP GET. A separate Flask server on the host machine receives image uploads via HTTP POST, subscribes to MQTT events, stores everything in SQLite, and pushes real-time updates to the browser via SocketIO.
 
 <details>
   <summary>Final presentation Section </summary>
@@ -82,11 +80,28 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 | Doorbell Push Button | GPIO 12 | Doorbell wakeup and trigger |
 | Passive Buzzer | GPIO 3 | Doorbell sound using LEDC PWM | 
 
-## Schematics & Wiring: 
+## Schematics & Wiri
 Circuit diagrams, pinout tables, and breadboard layouts.
+
+<img width="3367" height="2746" alt="firebeetle_pins" src="https://github.com/user-attachments/assets/1c947b80-4699-440b-b865-a5aa059fbbc0" />
+
+| Component | ESP32-S3 Pin | GPIO |
+|---|---|---|
+| PIR Sensor (signal) | D3 | GPIO 10 |
+| Doorbell Button | D5 | GPIO 12 |
+| Passive Buzzer | D2 | GPIO 3 |
+ 
+---
 
 ## Bill of Materials (BOM): 
 A table listing component names, part numbers, quantities, costs, and links to datasheets.
+
+| Component | Quantity | Cost |
+|---|---|---|
+| FireBeetle2 ESP32-S3 with OV2640 Camera | 1 | 2000 EGP |
+| PIR Motion Sensor | 1 | From workshop |
+| Push Button | 1 | From workshop |
+| Passive Buzzer | 1 | From workshop |
 
 ## Power Budget: 
 Calculations ensuring your power supply can handle the peak current draw of all components combined.
@@ -112,30 +127,50 @@ Visual diagrams mapping out the core logic, state transitions, and interrupt ser
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
 
 ## 4.4 Development Environment: 
-All firmware runs on the **ESP32-S3** using **ESP-IDF** as the toolchain and build system. The ESP32-S3 face detection firmware is built from the `esp-who/examples/human_face_detection/terminal/` directory. Docker Desktop is required to run the backend stack.
+ 
+All firmware runs on the **ESP32-S3** using **ESP-IDF v5.4** as the toolchain and build system. The firmware lives inside the `esp-who` example directory. Docker Desktop is required to run the backend stack.
  
 **Project structure:**
 ```
-project/
-|-- docker-compose.yml
-|-- pir_mqtt/                          # ESP32-S3 PIR firmware
-|   |-- main/main.c
-|-- esp-who/                           # ESP32-S3 face detection firmware
-|   |-- examples/human_face_detection/
-|       |-- terminal/
-|           |-- main/app_main.cpp
-|-- mosquitto/
-|   |-- config/
-|       |-- mosquitto.conf
-|       |-- pwfile
-|-- webserver/                         # Flask server and dashboard
-    |-- app.py
-    |-- database.py
-    |-- mqtt_client.py
-    |-- Dockerfile
-    |-- requirements.txt
-    |-- static/style.css
-    |-- templates/dashboard.html
+ESP32-Smart-Doorbell/
+├── docker-compose.yml
+├── mosquitto/
+│   └── config/
+│       ├── mosquitto.conf
+│       └── pwfile
+├── webserver/
+│   ├── app.py
+│   ├── database.py
+│   ├── mqtt_client.py
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── static/style.css
+│   └── templates/dashboard.html
+└── esp-who/
+    └── examples/
+        └── human_face_detection/
+            └── terminal/
+                └── main/
+                    ├── app_main.cpp
+                    ├── config.h
+                    ├── shared/
+                    │   ├── event_groups.h/c
+                    │   ├── queues.h/c
+                    │   └── latest_frame.h/c
+                    ├── wifi/
+                    │   └── wifi_manager.h/c
+                    ├── camera/
+                    │   └── camera_task.h/cpp
+                    ├── detection/
+                    │   └── detection_task.h/cpp
+                    ├── upload/
+                    │   └── image_upload_task.h/c
+                    ├── sleep/
+                    │   └── sleep_task.h/c
+                    ├── mqtt/
+                    │   └── mqtt_task.h/c
+                    └── gpio/
+                        └── gpio_init.h/c
 ```
  
 **Running the backend:**
@@ -144,37 +179,24 @@ docker compose up --build
 ```
 Open the dashboard at `http://localhost:5000`, or from any device on the same network at `http://<your-pc-ip>:5000`.
  
-**Flashing the ESP32-S3 PIR firmware:**
+**Flashing the firmware:**
  
-Open `pir_mqtt/main/main.c` and update the network credentials:
+All credentials and configuration live in `config.h`. Update the following before flashing:
 ```c
-#define WIFI_SSID      "your-network"
-#define WIFI_PASS      "your-password"
-#define MQTT_BROKER    "your-pc-local-ip"
-```
-Then flash:
-```bash
-idf.py set-target esp32s3
-idf.py build flash monitor
+#define WIFI_SSID        "your-network"
+#define WIFI_PASS        "your-password"
+#define SERVER_BASE_URL  "http://<your-pc-local-ip>:5000"
+#define MQTT_BROKER_URI  "mqtt://<your-pc-local-ip>:1883"
 ```
  
-**Flashing the ESP32-S3 face detection firmware:**
- 
-Open `esp-who/examples/human_face_detection/terminal/main/app_main.cpp` and update:
-```c
-#define WIFI_SSID   "your-network"
-#define WIFI_PASS   "your-password"
-```
-And update the server IP:
-```c
-snprintf(url, sizeof(url), "http://<your-pc-local-ip>:5000/upload/image");
-```
-Then flash:
+Then flash from the terminal directory:
 ```bash
 cd esp-who/examples/human_face_detection/terminal
 idf.py set-target esp32s3
 idf.py build flash monitor
 ```
+ 
+---
 When a face is detected, the ESP32-S3 captures a JPEG and POSTs it to the server automatically. Images are saved under `uploads/images/` and logged in the dashboard.
 ### Deep Sleep Logic
 
@@ -254,15 +276,67 @@ Each major subsystem was tested in isolation before integration to isolate failu
 **Symptom:** Serial monitor was flooded with `Stage 1 candidates: 0` lines at every frame, making it impossible to read meaningful debug output.  
 **Root cause:** The `human_face_detection` component logs at `ESP_LOG_INFO` level by default, printing candidate counts every frame.  
 **Solution:** Added `esp_log_level_set("human_face_detection", ESP_LOG_NONE)` at startup to suppress all output from that component. Meaningful application logs (detection events, upload status, WiFi events) remained visible.
+
+---
+ 
+### Challenge 5: Camera Pin Conflicts
+ 
+**Symptom:** PIR sensor and doorbell button read as permanently LOW regardless of physical state. GPIO status logs showed `InputEn: 0` on configured pins after camera initialization.
+ 
+**Root cause:** The FireBeetle2-S3 camera DVP interface internally uses GPIOs 1, 2, 4, 5, 6, 7, 8, 39, 40, 41, 42, 45, 46, and 48. This is not documented clearly on the board's pinout diagram. After `esp_camera_init()` runs, the camera driver silently reclaims any of these pins that were previously configured as general purpose GPIOs, overriding their direction and input enable settings.
+ 
+**Resolution:** Found the actual camera pin list from the ESP-WHO GitHub source. Moved all peripherals to confirmed-free GPIOs: PIR → GPIO 10, doorbell button → GPIO 12, buzzer → GPIO 3. Confirmed none of these appear in the camera DVP pin list.
+ 
+---
+ 
+### Challenge 6: Sleep GPIO Isolation Overriding Wakeup Pin Config
+ 
+**Symptom:** EXT1 wakeup worked on first boot but failed on every subsequent wakeup. Serial logs showed `sleep_gpio: Configure to isolate all GPIO pins in sleep state` immediately before deep sleep, and GPIO status showed `InputEn: 0` on the PIR pin after re-entry.
+ 
+**Root cause:** ESP-IDF's automatic GPIO sleep isolation feature reconfigures all GPIO pins to a safe isolated state right before `esp_deep_sleep_start()`, overriding any custom configuration. This set `InputEn: 0` on the PIR wakeup pin, preventing EXT1 hardware from detecting the HIGH signal.
+ 
+**Resolution:** Called `gpio_sleep_sel_dis()` on both wakeup pins (GPIO 10 and GPIO 12) after every GPIO reconfiguration, including inside `enter_deep_sleep()` after the pin reset there. This exempts the specified pins from the automatic sleep isolation pass.
+ 
+---
+ 
+### Challenge 7: ESP-WHO Frame Buffer Ownership Conflict
+ 
+**Symptom:** Intermittent camera stalls and `cam_hal: Failed to get frame: timeout` errors when attempting to grab frames from a separate task after detection fired.
+ 
+**Root cause:** `register_camera()` spawns its own internal task that exclusively manages `esp_camera_fb_get()` and `esp_camera_fb_return()`. Calling `esp_camera_fb_get()` from our own task in parallel with ESP-WHO's internal task exhausted the frame buffer pool, causing both tasks to deadlock waiting for a free buffer.
+ 
+**Resolution:** Removed the manual frame grab loop from the camera task entirely. ESP-WHO now manages all frame capture internally. Our code only calls `esp_camera_fb_get()` after a detection result arrives via `xQueueDetectionResult`, at which point ESP-WHO's pipeline has already released the buffer.
+ 
+---
+ 
+### Challenge 8: C/C++ Boundary Linker Errors
+ 
+**Symptom:** Linker errors when building — functions defined in `.c` files were unresolvable from `.cpp` files and vice versa, with mangled symbol names in the error output.
+ 
+**Root cause:** ESP-WHO headers use C++ (`.hpp`) and require C++ compilation. Utility modules are plain C. Any `.h` header included from both `.c` and `.cpp` translation units needs `extern "C"` guards, otherwise the C++ compiler mangles the function names and the linker cannot match them to the C-compiled object files.
+ 
+**Resolution:** Added `#ifdef __cplusplus extern "C" { #endif` guards to every `.h` file in the project as a consistent rule, regardless of whether a C/C++ boundary was immediately apparent.
+ 
+---
+ 
+### Challenge 9: CMakeLists REQUIRES Chain Breaking Implicit Dependencies
+ 
+**Symptom:** After adding `mqtt` to the `REQUIRES` list in `CMakeLists.txt`, previously working headers such as `esp_camera.h`, `esp_wifi.h`, and `who_camera.h` became unresolvable at compile time.
+ 
+**Root cause:** ESP-IDF's build system uses an implicit dependency resolution chain. Adding an explicit `REQUIRES` entry for one component disrupted the chain, causing previously implicit transitive dependencies to no longer be pulled in automatically.
+ 
+**Resolution:** Switched to listing every required component explicitly in `REQUIRES`: `mqtt`, `espressif__esp32-camera`, `esp_wifi`, `esp_http_server`, `esp_http_client`, `esp_driver_gpio`, `esp_driver_ledc`, `esp_hw_support`, `nvs_flash`, `esp_netif`, `esp_event`, and `modules`. Once all dependencies were explicit, the build system resolved correctly.
  
 
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
 High-quality photos of the completed build.
+![wiring](https://github.com/user-attachments/assets/7c259a13-d3f8-4a2a-b01d-c1c0bf691007)
+ng: 
 
-## 6.2 Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
+## 6.2 Video Demonstration
+▶ [Watch Demo Video](https://youtu.be/jQfqNh2iyew)
 
 ## 6.3 Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
@@ -273,35 +347,31 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
 
 ## 7.2 Timeline: 
+> *Note: project scope was revised mid-development. Full face recognition (MobileFaceNet embeddings, cosine similarity matching), audio recording, and door lock relay were dropped in favor of a stable end-to-end pipeline covering detection, image upload, MQTT publishing, and deep sleep power management.*
+ 
 ### Now → Apr 15 (Proposal Presentation)
-* Finalize pipeline design and block diagram for presentation
-* Wiki page live with approved proposal and block diagram
-* Apr 15 → Apr 20 (Checkpoint A: Wiki Setup)
-* Board ordered and arriving this window
-* Set up ESP-IDF toolchain and verify it builds for ESP32-S3 target
-* Research ESP-WHO native ESP-IDF integration and OV2640 camera component
-* Begin MobileFaceNet TFLite model conversion offline
-* Write camera initialization and GPIO config code in ESP-IDF ready to flash on arrival
+- Finalized pipeline design and block diagram for presentation
+- Wiki page live with approved proposal and block diagram
+### Apr 15 → Apr 20 (Checkpoint A: Wiki Setup)
+- Set up ESP-IDF toolchain and verified it builds for ESP32-S3 target
+- Researched ESP-WHO native ESP-IDF integration and OV2640 camera component
+- Wrote camera initialization and GPIO config code ready to flash on board arrival
 ### Apr 20 → Apr 29 (Milestone 3: Progress Demo)
-* Board arrives: immediately flash and verify OV2640 streams via ESP-IDF camera driver
-* Continue offline model quantization work
-* Integrate ESP-WHO natively on ESP-IDF
-* Configure FreeRTOS tasks: Core 0 for web server, Core 1 for camera/inference pipeline
-* Wire doorbell button with GPIO interrupt handler
-* Wire PIR sensor GPIO interrupt for passive detection
-Demo target: PIR or button triggers capture → ESP-WHO detects face → cropped JPEG served to dashboard with [Unknown] label
+- Flashed and verified OV2640 streams via ESP-IDF camera driver
+- Integrated ESP-WHO natively on ESP-IDF
+- Configured FreeRTOS task architecture: Core 1 for camera/detection, Core 0 for network/sleep
+- Wired and tested doorbell button as GPIO ISR and EXT1 wakeup source
+- Wired and tested PIR sensor as EXT1 wakeup source
 ### Apr 29 → May 6 (Checkpoint B: Integration)
-* TFLite Micro inference arena allocated explicitly in PSRAM
-* MobileFaceNet embedding generation running on Core 1
-* Cosine similarity matching against flash-stored embedding database
-* Name or [Unknown] label appearing on dashboard
-* FreeRTOS queues handling data passing between tasks cleanly
-* Wiki updated with memory map, task architecture, testing evidence
+- Refactored monolithic app_main into modular FreeRTOS multi-task architecture
+- Implemented deep sleep lifecycle with EXT1 wakeup on PIR and button
+- MQTT publishing for PIR and doorbell events
+- HTTP image upload on face detection
+- Flask dashboard with real-time SocketIO updates
 ### May 6 → May 13 (Final Demo)
-* Full pipeline stable across extended testing in demo environment
-* Stretch goals: relay door lock, I2S microphone audio capture and playback on dashboard
-* Final code cleaned, commented and submitted
-* Wiki completed with full system documentation
+- Full pipeline stable across extended testing
+- Documentation completed
+- Final code cleaned and submitted
 
 # 8. Appendices & References
 
