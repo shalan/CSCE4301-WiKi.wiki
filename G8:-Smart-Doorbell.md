@@ -384,8 +384,7 @@ Each major subsystem was tested in isolation before integration to isolate failu
 # 6. Results & Demonstration
 
 ## 6.1 Final Prototype: 
-High-quality photos of the completed build.
-![wiring](https://github.com/user-attachments/assets/7c259a13-d3f8-4a2a-b01d-c1c0bf691007)
+![IMG_1274](https://github.com/user-attachments/assets/c536c4ff-f738-401c-9699-1f793ef870a6)
 
 ## 6.2 Video Demonstration
 ▶ [Watch Demo Video](https://youtu.be/jQfqNh2iyew)
