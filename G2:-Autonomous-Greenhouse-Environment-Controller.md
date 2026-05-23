@@ -82,8 +82,8 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 | PA8 | TIM1_CH1 | TIP122 Base (via 1kΩ) | TIM1 PWM CH1 | PWM for grow light brightness |
 | PA10 | TIM1_CH3 (AF) | Fan PWM control | TIM1 PWM CH3 | PWM for ventilation fan speed |
 | PB3 | LD3 | Onboard green LED | GPIO Output | Onboard indicator |
-| PBx | GPIO_Pelt | Relay board IN2 | GPIO Output | Active LOW — controls peltier + cooling fan via relay CH2. Confirm pin from main.h |
-| PBx | GPIO_DHT | DHT22 data pin | GPIO Bi-directional | 4.7kΩ pull-up to 3.3V. Confirm pin from main.h |
+| PBx | GPIO_Pelt | Relay board IN2 | GPIO Output | Active LOW — controls peltier + cooling fan via relay CH2. |
+| PBx | GPIO_DHT | DHT22 data pin | GPIO Bi-directional | 4.7kΩ pull-up to 3.3V. |
 | PB6 | I2C1_SDA | LCD backpack SDA | I2C1 | Shared I2C bus |
 | PB7 | I2C1_SCL | LCD backpack SCL | I2C1 | Shared I2C bus |
 
