@@ -94,19 +94,6 @@ All connections are made on a breadboard. The table below captures the exact pin
 | **Green LED** | QUIET indicator | GPIO / PB4 | On-hand | <img width="100" alt="Green LED" src="https://github.com/user-attachments/assets/7c4f21a1-c797-4c69-a5ad-78b0e5e84912" /> |
 | **USB Cable** | Power + UART | UART2 / PA2, PA15 | On-hand | <img width="100" alt="USB Cable" src="https://github.com/user-attachments/assets/c27d01ec-80c8-44cc-97fc-39bb317089ff" /> |
 
-
-## Power Budget
-The system is powered entirely from the USB port through the Nucleo onboard regulator (3.3 V, up to ~500 mA from USB).
- 
-| Component | Typical current | Notes |
-|---|---|---|
-| STM32F303K8 MCU | ~25 mA | Running at 48 MHz, all peripherals active |
-| Pmod CLP LCD | ~40 mA | Backlight is the dominant consumer on the LCD which is not the case here|
-| MAX9812 microphone | ~0.5 mA | — |
-| Red LED (PB5) | ~10 mA | With appropriate current-limiting resistor |
-| Green LED (PB4) | ~10 mA | With appropriate current-limiting resistor |
-| **Total estimated** | **~86 mA** | Well within USB 500 mA limit |
-
 ---
 
 # 4. Software Implementation
