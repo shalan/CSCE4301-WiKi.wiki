@@ -8,6 +8,10 @@ Audio-to-Haptic Directional Alert Band
 | Adham Mohamed Hassan | https://github.com/adham-khalil |
 | Andrew Antoine | https://github.com/andrew6255 |
 
+
+https://docs.google.com/presentation/d/1b3EKrpBNQJrBMw_ZSv5CK9rjxfpVGrY1/edit?usp=sharing_eil_se_dm&rtpof=true&sd=true&ts=6a11562f
+
+
 **Github Repo:** https://github.com/adham-khalil/Audio-to-Haptic-Directional-Alert-Band
 
 ---
