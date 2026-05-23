@@ -60,12 +60,13 @@ The system is organized into five interacting modules: secure key provisioning, 
  
 The firmware runs on **FreeRTOS (CMSIS-OS v2)** with four concurrent tasks:
  
-| Task |  Stack | Responsibility |
+| Task | Stack | Responsibility |
 |---|---|---|
-| `RTC_Task` |  512 B | Reads DS3231 every second, updates shared time buffers |
-| `OTP_Task` |  1024 B | Computes HMAC-SHA1 every second, updates `current_otp` |
-| `LCD&Uart_Task` | 1024 B | Prints time+OTP over UART; handles button-triggered SYNC; renders to LCD every second |
-
+| `RTC_Task` | 512 B | Reads DS2321 every second, updates shared time buffers |
+| `OTP_Task` | 1024 B | Computes HMAC-SHA1 every second, updates `current_otp` |
+| `Uart_Task` | 512 B | Prints time+OTP over UART; handles button-triggered SYNC |
+| `LCD_Task` | 1024 B | Reads shared time+OTP, renders to LCD every second |
+ 
  
 Shared data is protected by two FreeRTOS mutexes:
  
