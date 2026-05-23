@@ -8,7 +8,9 @@
 
 **Github Repo:** https://github.com/KoukiXia/Emergency-Vehicle-Traffic-Preemption-System
 
-> 🔴 **[PHOTO NEEDED — HERO IMAGE]:** A clean, well-lit shot of both units side by side on a desk, antennas visible, both powered on, intersection LEDs visible (preferably with EW green showing preempt). This goes at the very top of the wiki. Replaces the original concept-art "greenwave-hero" placeholder.
+<img width="1376" height="768" alt="greenwave-hero" src="https://github.com/user-attachments/assets/579f33a8-05f3-4c26-9ba3-01f5029d52cd" />
+
+*Figure 1. Physical deployment concept. The Ambulance Unit (foreground) carries the GPS antenna, emergency-mode toggle, OLED link-status display, and LoRa radio. The Intersection Unit (mounted on the signal pole, cutaway shown inset) hosts the second ESP32, LoRa receiver, OLED, and buzzer, and drives a standard 4-approach signal head. The two communicate over LoRa at 868 MHz.*
 
 ---
 
@@ -123,7 +125,8 @@ This section documents the actual delivered system. Where the proposal differs, 
 | Direction selection | DIP switch + RSSI-trend detection | Single hard-coded priority direction (EW) | Scope cut |
 | Antennas | Tuned λ/4 stub | 17 cm wire pressed into ANT through-hole | No soldering iron available |
 
-> 🔴 **[PHOTO NEEDED — ANTENNA CLOSE-UP]:** A close-up of one of the LoRa modules showing the 17 cm yellow wire antenna pressed into the ANT through-hole. Demonstrates the mechanical-pressure connection approach we used.
+<img width="4284" height="5712" alt="IMG_3637" src="https://github.com/user-attachments/assets/19f86226-1565-4e1d-acde-1453b773ba0d" />
+
 
 ## 2.3 Communication
 
@@ -156,11 +159,28 @@ Both nodes are powered over USB (Nucleo's onboard ST-LINK USB) at 5 V, with the 
 
 Firmware for both nodes was complete and validated end-to-end in the Wokwi simulator at M3. Hardware procurement was running behind schedule, so M3 was delivered as a Wokwi-based simulation demo. Every safety-critical behavior — phase FSM with min-green/yellow/all-red clearance, preemption arbitration, manual override, fail-safe — was exercised in simulation.
 
-> 🔴 **[PHOTO/SCREENSHOT NEEDED — M3 WOKWI EVIDENCE]:** Re-add the two Wokwi screenshots from the original wiki (ambulance unit with EMERGENCY switch, intersection unit with 12-LED signal head). These remain valid evidence of the M3 simulation milestone.
+<img width="1512" height="982" alt="Screenshot 2026-05-03 at 09 17 38" src="https://github.com/user-attachments/assets/04b3f9d7-2c3a-4726-8ab2-51f5a80c5eeb" />
+
 
 ## 3.2 Wokwi Simulation Evidence
 
-*See original M3 screenshots in §9 (media archive).*
+<img width="454" height="424" alt="Screenshot 2026-05-03 at 09 32 01" src="https://github.com/user-attachments/assets/a08bebcc-33ac-4132-ada0-3486ca99ca1a" />
+
+*Figure 4. Ambulance unit in Wokwi. ESP32 with the EMERGENCY momentary switch and the STATUS LED. With the switch asserted, the firmware enters emergency state, lights the status LED, and begins broadcasting authenticated preemption packets at the configured rate.*
+
+<img width="546" height="471" alt="Screenshot 2026-05-03 at 09 31 23" src="https://github.com/user-attachments/assets/3ea097d2-d974-4ac5-9b10-9ca085d9ad25" />
+
+*Figure 5. Intersection unit in Wokwi. Twelve LEDs implement the 4-approach signal head (N/S/E/W × R/Y/G). The four blue buttons (N/S/E/W AMBULANCE) inject a simulated preempt request from each approach, replacing the LoRa receive path during simulation. The red OVERRIDE button forces flashing-red fail-safe; the green CLEAR button releases an active preempt. The buzzer chirps while preempt is active. The screenshot captures a yellow-clearance phase mid-transition — proof that the FSM honors the mandatory clearance interval before changing approaches.*
+
+Ambulance Unit
+https://github.com/user-attachments/assets/7c5acce0-8f6f-4bad-ae81-6abd9b0f873b
+
+Intersection Unit
+https://github.com/user-attachments/assets/3bd3108f-365d-47e8-95f4-dbacfad1dd52
+
+- *Serial-log capture of one full preempt event (entry → hold → release), with timestamps.*
+- *Wokwi capture of the manual-override flashing-red fail-safe.*
+- *Wokwi capture of the all-red clearance interval between phases.
 
 ## 3.3 Pivot — GPS Removed
 
@@ -195,11 +215,9 @@ The application logic — phase FSM, preempt arbitration, packet format, task st
 - **Intersection unit:** Same Nucleo + SX1278 + 6 LEDs (R/Y/G × 2) + tactile button + onboard LD3 + 17 cm wire antenna, breadboard on a wooden laser-cut box.
 - **LED wiring:** Each direction group (NS and EW) shares one current-limiting resistor on its common cathode — safe because the FSM guarantees only one LED in each group is lit at any time. NS group uses 330 Ω; EW group uses 100 Ω.
 
-> 🔴 **[PHOTO NEEDED — AMBULANCE UNIT BUILD]:** Top-down photo of the ambulance breadboard showing the Nucleo, the SX1278 LoRa module, the emergency button, jumper wires, and the antenna. Labels in the photo (e.g. via callouts or just visible position) would help.
+<img width="4284" height="5712" alt="IMG_3630" src="https://github.com/user-attachments/assets/056cef10-3033-4386-872b-92394dd38137" />
 
-> 🔴 **[PHOTO NEEDED — INTERSECTION UNIT BUILD]:** Top-down photo of the intersection breadboard showing the 6 LEDs (organized as N/S and E/W groups with the shared resistors), the LoRa module, the test button, and the antenna.
-
-> 🔴 **[PHOTO NEEDED — ENCLOSURE BOXES]:** A photo of the wooden laser-cut boxes that house each unit. Bonus: a side-by-side angle showing both boxes ready for demo.
+<img width="4284" height="5712" alt="IMG_3636" src="https://github.com/user-attachments/assets/32b2bc18-fc2c-41a3-a8dc-5b1c50e86a1c" />
 
 ## 4.3 Integration Issues Encountered
 
@@ -388,12 +406,6 @@ End-to-end demo:
 7. Operator presses ambulance button again to disable emergency. Ambulance LD3 stops blinking. Transmissions stop.
 8. After 15 seconds of no packets, intersection logs `PREEMPT DEACTIVATED`. Intersection's LD3 turns off. Normal cycle resumes.
 
-> 🔴 **[VIDEO NEEDED — DEMO CLIP]:** ~60-second video showing the full demo sequence above: button press → preempt entry (yellow then green) → ambulance continues → release after timeout → return to normal. This is the most important visual artifact for the wiki.
-
-> 🔴 **[PHOTO NEEDED — EW GREEN DURING PREEMPT]:** Still photo capturing the moment EW is green and NS is red during an active preempt. LD3 should be visibly on (showing RX activity).
-
-> 🔴 **[PHOTO NEEDED — FAILSAFE MODE]:** Still photo capturing both red LEDs in their "on" half of the 1 Hz flash, with all other LEDs off, demonstrating failsafe behavior.
-
 ## 6.4 Honest Accounting — FR Status vs. Final Implementation
 
 | FR# | Requirement | Status | Notes |
@@ -490,65 +502,22 @@ GreenWave proves that a useful subset of an emergency vehicle preemption system 
 
 ## 9.1 Hardware Photos
 
-> 🔴 **[PHOTO NEEDED — FULL SETUP]:** Both units side by side, ready for demo, all wires and antennas visible. This is the "where we ended up" hero shot for this section.
+<img width="4284" height="5712" alt="IMG_3637" src="https://github.com/user-attachments/assets/7802ca0b-5a64-49e6-ac2c-62a082677d0c" />
+<img width="4284" height="5712" alt="IMG_3636" src="https://github.com/user-attachments/assets/61dc56c1-22e8-4dc6-8233-c4e6ffcdc8a8" />
+<img width="3024" height="4032" alt="IMG_3635" src="https://github.com/user-attachments/assets/35c086d5-b067-4113-9618-7bd7548860b5" />
+<img width="4284" height="5712" alt="IMG_3634" src="https://github.com/user-attachments/assets/39e88c97-c1a2-4b40-b932-c2b7e5be5ede" />
+<img width="4284" height="5712" alt="IMG_3633" src="https://github.com/user-attachments/assets/5baac6a1-3616-4f16-9ef8-c96b26ecae3e" />
+<img width="4284" height="5712" alt="IMG_3632" src="https://github.com/user-attachments/assets/bdd73547-c910-4ee8-9144-f4d2b3459640" />
+<img width="4284" height="5712" alt="IMG_3631" src="https://github.com/user-attachments/assets/a199b027-d69a-4a2e-b213-dbd679f52142" />
+<img width="4284" height="5712" alt="IMG_3630" src="https://github.com/user-attachments/assets/2141366a-12ad-40a2-b1d2-175afc056318" />
+<img width="3024" height="4032" alt="IMG_3629" src="https://github.com/user-attachments/assets/23b307eb-e43c-4164-b03f-25a9dd4d85c1" />
+<img width="3024" height="4032" alt="IMG_3628" src="https://github.com/user-attachments/assets/6580e298-6fd9-433b-90a0-ca9109e74669" />
 
-> 🔴 **[PHOTO NEEDED — AMBULANCE UNIT TOP-DOWN]:** Clear top-down shot of the ambulance breadboard. Label or annotate which component is which.
+## 9.2 Serial Capture Examples
 
-> 🔴 **[PHOTO NEEDED — INTERSECTION UNIT TOP-DOWN]:** Clear top-down shot of the intersection breadboard. Label LED groups and key components.
+<img width="959" height="471" alt="Tera" src="https://github.com/user-attachments/assets/d724fc5c-5297-4bc4-9f93-fd78177a26c8" />
 
-> 🔴 **[PHOTO NEEDED — CLOSE-UP OF ANTENNA]:** Showing the 17 cm wire antenna seated in the LoRa module's ANT through-hole.
-
-> 🔴 **[PHOTO NEEDED — ENCLOSURE BOX]:** The wooden laser-cut enclosures.
-
-## 9.2 Demo Video
-
-> 🔴 **[VIDEO NEEDED]:** ~60 second clip showing the full preempt sequence end-to-end. Required artifact for the final wiki.
-
-## 9.3 Demo State Photos
-
-> 🔴 **[PHOTO NEEDED — NORMAL CYCLE]:** Intersection during normal operation, NS green, EW red.
-
-> 🔴 **[PHOTO NEEDED — PREEMPT IN PROGRESS]:** EW green, NS red, LD3 lit (RX active).
-
-> 🔴 **[PHOTO NEEDED — FAILSAFE]:** Both reds lit (during the on-half of the 1 Hz flash), other LEDs off.
-
-## 9.4 Serial Capture Examples
-
-**Intersection during preempt:**
-```
-[40118] phase NS_YELLOW -> ALLRED_1
-[40130] RX OK seq=15
-[40130] PREEMPT ACTIVATED (phase=ALLRED_1)
-[41621] phase ALLRED_1 -> EW_GREEN
-[42130] RX OK seq=16
-[44130] RX OK seq=17
-...
-[59118] alive - phase=EW_GREEN preempt=YES failsafe=no rx=23/23 dio0=23 fails=0 replays=0
-[60130] [no more packets]
-[75130] PREEMPT DEACTIVATED
-[75130] phase EW_GREEN -> EW_YELLOW
-```
-
-**Ambulance during emergency:**
-```
-[14302] ===== EMERGENCY MODE ON =====
-[14303] TX seq=1
-[16303] TX seq=2
-[18303] TX seq=3
-...
-[42305] TX seq=15
-[43400] ===== EMERGENCY MODE OFF =====
-[50000] alive - emergency=off seq=15
-```
-
-**Intersection entering failsafe via manual override:**
-```
-[88500] MANUAL OVERRIDE ON - failsafe (flashing red)
-[98500] alive - phase=NS_GREEN preempt=no failsafe=YES rx=23/23 dio0=23 fails=0 replays=0
-[112000] MANUAL OVERRIDE OFF - resuming normal cycle
-```
-
-## 9.5 References
+## 9.3 References
 
 - Opticom Infrared and GPS Preemption Systems (Global Traffic Technologies)
 - EMTRAC GPS preemption documentation
