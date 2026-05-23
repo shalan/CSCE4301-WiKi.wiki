@@ -42,11 +42,19 @@ All of this runs on dedicated embedded hardware, streaming wirelessly over WiFi 
 
 ## Subsystem Breakdown
 
-The system is split between two cooperating embedded boards: the **STM32L432KC (Nucleo)** handles all sensing, audio processing, and DFPlayer control; the **ESP32-CAM** handles wireless communication and live video.
+The system uses two connected boards working together:
 
-The **STM32 Nucleo** runs six FreeRTOS tasks. The audio pipeline samples the MAX9814 microphone at 8 kHz via ADC DMA triggered by TIM1. Every 1024 samples (~128 ms), a Hann window is applied and a 1024-point FFT is computed. Five frequency-band energy percentages, spectral centroid, peak frequency, and spectral prominence feed a 100-point scoring function. Frames scoring above threshold vote as CRY; over a 30-second window (234 frames), if enough frames vote CRY, the Alert task commands the DFPlayer Mini over USART1 to play a lullaby and transmits `CRY\n` to the ESP32-CAM over USART2. The temperature task reads the LM35DZ via injected ADC every 5 seconds and sends `TEMP_HIGH\n` or `TEMP_LOW\n` on threshold violation. The PIR task monitors the HC-SR501 on PA4; no movement for 5 minutes triggers `NOMOV\n`. A sleep-watch mode counts motion events over a 75-second window to detect when a sleeping baby wakes and sends `AWAKE\n`.
+- The **STM32L432KC (Nucleo)** handles sensing, sound analysis, and playing lullabies.
+- The **ESP32-CAM** handles Wi-Fi communication and live video streaming.
 
-The **ESP32-CAM** runs a single Arduino loop. It reads UART alert strings from the Nucleo over Serial2 and dispatches them as HTTP POST requests to a Railway-hosted server, which delivers push notifications to the mobile app. It polls the server every 3 seconds for mode commands (SLEEP_ON / SLEEP_OFF) set by the parent in the app and forwards them back to the Nucleo. It also polls whether camera streaming is requested and, when active, captures JPEG frames and uploads them to the server for live viewing.
+The **STM32 Nucleo** runs several FreeRTOS tasks. It continuously records audio from the MAX9814 microphone and analyzes it using an FFT to detect baby crying. If crying is detected for a long enough period, it plays a lullaby using the DFPlayer Mini and sends a `CRY` alert to the ESP32-CAM.
+
+The Nucleo also:
+- Monitors temperature using the LM35DZ sensor and sends alerts if it becomes too high or too low.
+- Detects movement using the PIR sensor. If no movement is detected for 5 minutes, it sends a `NOMOV` alert.
+- Includes a sleep-watch mode that tracks motion over time to detect when a sleeping baby wakes up and sends an `AWAKE` alert.
+
+The **ESP32-CAM** receives these alerts from the Nucleo and sends them to a Railway-hosted server, which then pushes notifications to the mobile app. It also receives commands from the app, such as enabling or disabling sleep-watch mode. In addition, the ESP32-CAM captures and uploads camera frames to support live video streaming.
 
 ---
 
@@ -122,15 +130,6 @@ The **ESP32-CAM** runs a single Arduino loop. It reads UART alert strings from t
 | GPIO 14 | Serial2 TX | Nucleo PA3 (USART2_RX) |
 | GND | Common ground | Nucleo GND |
 
-#### Camera (built-in, no external wiring)
-
-| GPIO | Signal |
-|------|--------|
-| 32 | PWDN |
-| 0 | XCLK |
-| 26 / 27 | SIOD / SIOC (I2C) |
-| 35, 34, 39, 36, 21, 19, 18, 5 | Y9–Y2 (data lines) |
-| 25 / 23 / 22 | VSYNC / HREF / PCLK |
 
 #### WiFi
 
