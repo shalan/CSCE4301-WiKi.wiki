@@ -120,22 +120,9 @@ only the ratios matter, since the score divides by their sum.
 | **Dairy** | 32 | 37 | 31 |  5 | Souring milk shows up first as ethanol and acetaldehyde, with ammonia later, so both gas sensors share the load. Keeping it cold is what matters most after that. |
 
 > **Where the numbers come from.** The thresholds and weights are adapted from
-> published food-science work and the sensor datasheets, then tuned for our
-> small sealed enclosure. They're meant for relative freshness scoring, not as
+> published food-science work and the sensor datasheets (full citations in
+> §8.2), then tuned for our enclosure. They're meant for relative scoring, not
 > lab-calibrated limits.
->
-> - Meat ammonia / TVB-N limits: Chinese National Standard GB 2707-2016;
->   Bekhit et al., *Trends in Food Science & Technology* 109 (2021), 280–302;
->   Nastiti et al., *Food Research* 7(2) (2023), on ammonia-based detection of
->   chicken spoilage.
-> - Milk VOC rejection levels: *Beverages* (MDPI) 9(2):53 (2023), which ties
->   rising ethanol and acetaldehyde to the consumer rejection point.
-> - Bread mold and humidity: Alpers et al., *Foods* (2021), on how storage
->   conditions drive bread staling and mold growth.
-> - Fruit ethanol as an overripeness marker: *Postharvest Biology and
->   Technology*, on ethanol and the ripening of climacteric fruit.
-> - Temperature danger zone: USDA FSIS (4–60 °C / 40–140 °F).
-> - Sensor response ranges: Hanwei MQ-135 and MQ-3 datasheets.
 
 ---
 
@@ -200,6 +187,8 @@ Single momentary push button wired to an EXTI interrupt with software debounce, 
 Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converter steps this down to a regulated 5V for the sensors, LCD, and Nucleo VIN pin. The Nucleo's onboard LDO then supplies 3.3V to the DHT22 and STM32 core. Batteries are charged externally.
 ## 3.2 Schematics & Wiring
 
+![Circuit schematic](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/schemtic.png?raw=true)
+
 ![Wiring and connections](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/connections.png?raw=true)
 
 ### Pinout
@@ -231,7 +220,8 @@ Two lithium-ion cells in series provide 7.4V nominal. The Mini-360 buck converte
 | Breadboard + jumper wires | N/A | N/A | 80 | N/A |
 | **Total** | | | **2,150 EGP** | |
 
-> Prices are local retail prices from (Makers Electronics, FUT Electronics)
+> Prices are local retail prices from [Makers Electronics](https://makerselectronics.com/)
+> and [FUT Electronics](https://store.fut-electronics.com/).
 
 ## 3.4 Power Budget
 
@@ -523,6 +513,8 @@ spoil at somewhat different gas concentrations and signatures.
 
 ![LCD live demo](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo.png?raw=true)
 
+![LCD live demo, second view](https://github.com/amalfouda/Smart-Food-Freshness-Monitor/blob/main/docs/images/lcd-demo2.png?raw=true)
+
 ## 6.2 Video Demonstration
 
 - [Changing food modes demo](https://github.com/user-attachments/assets/2d888a54-9fe3-4e32-b70f-12c1d8b9b7e7)
@@ -615,3 +607,6 @@ https://www.sciencedirect.com/science/article/abs/pii/S0925521497000318
 
 [11] Hanwei Electronics Co., *MQ-135* and *MQ-3 Gas Sensor Technical Data*
 (datasheets), linked in the Bill of Materials (§3.3).
+
+[12] Component suppliers (BOM price references): Makers Electronics,
+https://makerselectronics.com/; FUT Electronics, https://store.fut-electronics.com/.
