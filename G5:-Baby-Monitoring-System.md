@@ -163,7 +163,16 @@ ESP32-CAM
 
 ## Bill of Materials (BOM)
 
-*(To be updated with costs and datasheet links)*
+
+| Component | Model | Cost (EGP) |
+|-----------|-------|------------|
+| Microcontroller Board | [STM32L432KC (Nucleo-32)](https://www.st.com/en/evaluation-tools/nucleo-l432kc.html) | 750 |
+| Microphone Amplifier | [MAX9814](https://www.analog.com/media/en/technical-documentation/data-sheets/max9814.pdf) | 185 |
+| Audio Player | [DFPlayer Mini](https://picaxe.com/docs/spe033.pdf) | 500 |
+| Speaker | 3W Speaker | 160 |
+| Temperature Sensor | [LM35DZ](https://www.ti.com/lit/ds/symlink/lm35.pdf) | 60 |
+| PIR Motion Sensor | [HC-SR501](https://www.mpja.com/download/31227sc.pdf) | 70 |
+| **Total** | | **1,725** |
 
 ## Power Budget
 
