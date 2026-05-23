@@ -85,7 +85,7 @@ A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an 
 | Switch | generic Switch | 1 | ~$0.50 |
 | Button | Tactile pushbutton | 1 | ~$0.10 |
 | Breadboard + wires | — | 1 | ~$5 |
-| Battery + Battery pack | - | 1 | ~$5 |
+| Battery + Battery pack | 3.7V | 1 | ~$5 |
 | **Total** | | | **~$31** |
 
 ## 3.2 Wiring / Pinout
