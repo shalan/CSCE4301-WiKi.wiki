@@ -105,7 +105,6 @@ The access-control and actuation subsystem is implemented directly on the ESP32-
 ## Schematics & Wiring: 
 Circuit diagrams, pinout tables, and breadboard layouts.
 
-## Bill of Materials (BOM): 
 ## Bill of Materials (BOM)
 
 | Component | Part Number / Specification | Quantity | Estimated Unit Cost | Estimated Total Cost | Datasheet / Reference |
@@ -336,14 +335,40 @@ How the system was tested as a whole.
 
 # 6. Results & Demonstration
 
-## 6.1 Final Prototype: 
-High-quality photos of the completed build.
+## 6.1 Final Prototype
 
-## 6.2 Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
+The following images show the final assembled prototype, including the ESP32-CAM, power regulation stage, relay/latch wiring, RTC module, and enclosure setup.
 
-## 6.3 Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
+| Prototype Image | Preview |
+| ---------------- | ------- |
+| Final Prototype 1 | ![Final Prototype 1](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(1).jpeg) |
+| Final Prototype 2 | ![Final Prototype 2](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(2).jpeg) |
+| Final Prototype 3 | ![Final Prototype 3](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(3).jpeg) |
+| Final Prototype 4 | ![Final Prototype 4](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(4).jpeg) |
+| Final Prototype 5 | ![Final Prototype 5](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(5).jpeg) |
+| Final Prototype 6 | ![Final Prototype 6](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(6).jpeg) |
+| Final Prototype 7 | ![Final Prototype 7](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16.jpeg) |
+| Final Prototype 8 | ![Final Prototype 8](demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.17.jpeg) |
+
+## 6.2 Video Demonstration
+
+The following videos demonstrate the smart delivery lock system operating in real time, including image capture, server communication, and latch activation.
+
+- [Video Demonstration 1](demo%20images/WhatsApp%20Video%202026-05-23%20at%2001.29.38.mp4)
+- [Video Demonstration 2](demo%20images/WhatsApp%20Video%202026-05-23%20at%2001.32.58.mp4)
+
+## 6.3 Performance Metrics
+
+The prototype was evaluated based on its ability to capture an image, send it to the server, receive a command, and activate the electric latch. The system successfully demonstrated the main delivery-lock workflow: a trigger event starts image capture, the ESP32-CAM uploads the image, and the relay activates the latch when an unlock command is received.
+
+| Metric | Result |
+| ------ | ------ |
+| Image Capture | Successfully captured images using the ESP32-CAM |
+| Server Communication | Successfully sent image data to the server |
+| Remote Unlock Control | Relay/latch activation controlled through the system command flow |
+| RTC Timestamping | RTC module used to attach timestamps to captured events |
+| Power Stability | System tested using regulated 5V and 3.3V DC-DC outputs |
+| Backup Access Method | Bluetooth backup planned/implemented as a local fallback option |
 
 # 7. Project Management
 
