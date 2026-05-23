@@ -190,7 +190,10 @@ Tasks communicate through shared volatile globals and a FreeRTOS message queue. 
 
 
 ## 4.2 Flowcharts & State Machines: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+<img width="854" height="754" alt="Screenshot 2026-05-23 at 9 58 28 AM" src="https://github.com/user-attachments/assets/f996f7d8-d196-4335-9942-f271d5a29cbb" />
+<img width="369" height="757" alt="Screenshot 2026-05-23 at 9 58 42 AM" src="https://github.com/user-attachments/assets/a15507bd-2498-4578-a690-8bcfef723543" />
+<img width="508" height="418" alt="Screenshot 2026-05-23 at 9 58 50 AM" src="https://github.com/user-attachments/assets/6455596f-a77b-40f6-928f-4c1c5c1a8e96" />
+
 
 ## 4.3 Key Algorithms: 
 The core control logic across all three subsystems uses a simple closed-loop control where an actuator has two states (on/off) determined by whether a sensor reading crosses a configured threshold. When soil moisture drops below the dry threshold the pump turns on; when light drops below the lux threshold the grow light turns on.
