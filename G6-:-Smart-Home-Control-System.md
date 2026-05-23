@@ -245,16 +245,24 @@ Over the course of development we encountered several hardware and integration i
 # 6. Results & Demonstration
  
 ## 6.1 Final Prototype: 
-High-quality photos of the completed build.
+High-quality photos of the completed build can be found in the schematics section.
  
 ## 6.2 Video Demonstration: 
  
 **Demo 1 — System Operation Without Wi-Fi:** *Placeholder — link to be added.*
 A short video showing the core automation working locally: presence detection, occupancy counting, lighting, atomizer, and speaker, all triggered by people entering and leaving the room.
+
+https://github.com/user-attachments/assets/06513260-aaf8-4326-953b-ea074e909a5c
+
+
  
 **Demo 2 — Wi-Fi Remote Control:** *Placeholder — link to be added.*
 A short video showing the remote-control features: sending commands through Firebase to control the lights, atomizer, and music, and pre-configuring the environment before arrival.
  
+
+https://github.com/user-attachments/assets/2d3b9c3e-730f-42ab-958f-c35762a349fc
+
+
  
 ## 6.3 Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
