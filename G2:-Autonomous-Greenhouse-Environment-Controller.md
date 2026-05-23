@@ -269,6 +269,11 @@ Ran the entire systema and played with environmental conditions in order to see 
 ## 6.2 Video Demonstration: 
 Here is a link with several short video demos for each of our subsystems:  [Video Demos](https://drive.google.com/drive/folders/1zbLQYCJEfIeQVcZ94OFpi71h1kkt5UiK?usp=sharing)
 
+## 6.3 Presentation Slides
+[Proposal Presentation Slides](https://drive.google.com/file/d/10ffqEGk-6m1MriJuWOAnOguceKxacW2J/view?usp=sharing)
+[Progress Presentation Slides](https://drive.google.com/file/d/1tZyAfOuOxH-H0tdVsDDpkZSQ4POUS_pR/view?usp=sharing)
+[Final Presentation Slides](https://drive.google.com/file/d/1Uitoox76BES49RWG7s8bzuC8r7yESSWw/view?usp=sharing)
+
 
 # 7. Project Management
 
