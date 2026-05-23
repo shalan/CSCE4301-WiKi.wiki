@@ -121,7 +121,8 @@ Face detected  ->  HTTP POST JPEG    ->  Flask saves image + logs event  ->  Das
 ```
 
 ## 4.2 Flowcharts & State Machines: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
+<img width="738" height="1149" alt="embedded flow charts drawio" src="https://github.com/user-attachments/assets/6d86fad1-30d9-4e68-ae86-b99df02eb34b" />
+
 
 ## 4.3 Key Algorithms: 
 ## Deep Sleep Lifecycle
