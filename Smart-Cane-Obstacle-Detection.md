@@ -161,9 +161,6 @@ On the phone side, the companion app is built in React Native with Expo (TypeScr
 
 ## 4.2 Flowcharts & State Machines
 
-![block-diagram](https://github.com/user-attachments/assets/e09e60ad-9ff1-4398-924f-8c1246c2f185)
-
-
 **Top-level firmware flow:**
 1. HAL and peripheral init (clocks, GPIO, I²C, USART, timers).
 2. Hold all three sensor XSHUTs LOW.
@@ -185,18 +182,19 @@ On the phone side, the companion app is built in React Native with Expo (TypeScr
 - 200 to 500 mm: pulse at 6 Hz.
 - Below 200 mm: continuous on.
 
+![block-diagram](https://github.com/user-attachments/assets/e09e60ad-9ff1-4398-924f-8c1246c2f185)
+
 **Button state machine:**
 1. EXTI ISR fires on PB0 falling edge.
 2. ISR releases the binary semaphore and yields.
 3. Button task wakes, waits 200 ms, then checks the pin level. If still LOW, the press is valid.
 4. Toggle `motor_enabled` inside a critical section.
 
-
-![block-diagram](https://github.com/user-attachments/assets/68313412-3cbe-40b4-8685-17e6e0179479)
-
 **Companion app alert state machine:**
 - IDLE state: waiting for an alert.
 - SPEAKING state: speaking a phrase. If a new alert arrives that is closer than the current one, preempt the current phrase and speak the new one. If a new alert arrives that is the same zone or farther, drop it unless the throttle window has expired.
+
+![block-diagram](https://github.com/user-attachments/assets/68313412-3cbe-40b4-8685-17e6e0179479)
 
 ## 4.3 Key Algorithms
 
@@ -279,7 +277,12 @@ The final prototype is a breadboard build of the full system with all three subs
 The companion app shows live distance for each direction, indicates the current zone with a color-coded scale, and speaks alerts through paired earbuds with priority preempt.
 
 ## 6.2 Video Demonstration
-jjj
+
+
+https://github.com/user-attachments/assets/050c9e03-32d5-4d96-88e4-1f454214f6fd
+
+
+https://github.com/user-attachments/assets/74df7358-a929-4b60-a5c1-3c2374930045
 
 
 ## 6.3 Performance Metrics
