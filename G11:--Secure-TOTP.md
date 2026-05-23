@@ -27,7 +27,7 @@ Time synchronization is handled over UART: pressing a button on the STM32 sends 
 #### Minimum Viable Product:
 - Microcontroller reads current time from an RTC module (DS3231 via I2C)
 - HMAC-SHA1 implemented or ported to embedded C
-- TOTP code computed per RFC 6238 and displayed on OLED/LCD every 30 seconds
+- TOTP code computed inspired by RFC 6238 and displayed on OLED/LCD every 30 seconds
 - PC-side Python script generates identical codes from the same shared secret
 - Codes match consistently across both devices
 ####
@@ -54,7 +54,7 @@ Time synchronization is handled over UART: pressing a button on the STM32 sends 
 
 
 ## Subsystem Breakdown: 
-The system is organized into five interacting modules: secure key provisioning, time synchronization, OTP generation, user display, and PC-side validation. Before operation, the same shared secret is loaded onto both the MCU and the Python script, and it is never transmitted during runtime. At startup (or during manual resync), the PC sends a Unix timestamp to the MCU over UART, and the MCU programs the DS3231 RTC over I2C. During normal operation, the MCU reads RTC time every 30 seconds, applies HMAC-SHA1 with the shared secret, and generates the 6-digit TOTP value defined by RFC 6238. The code is shown on the OLED over SPI/I2C, while the PC script independently computes its own TOTP from system time and the same secret; matching outputs confirm correct synchronization and implementation.
+The system is organized into five interacting modules: secure key provisioning, time synchronization, OTP generation, user display, and PC-side validation. Before operation, the same shared secret is loaded onto both the MCU and the Python script, and it is never transmitted during runtime. At startup (or during manual resync), the PC sends a Unix timestamp to the MCU over UART, and the MCU programs the DS3231 RTC over I2C. During normal operation, the MCU reads RTC time every 30 seconds, applies HMAC-SHA1 with the shared secret, and generates the 6-digit TOTP value inspired by RFC 6238. The code is shown on the OLED over SPI/I2C, while the PC script independently computes its own TOTP from system time and the same secret; matching outputs confirm correct synchronization and implementation.
 
 ### 2.2 Software Architecture
  
@@ -226,13 +226,13 @@ https://github.com/user-attachments/assets/375b2cb7-8835-4a21-a7f3-76e297f111de
 ### UART Output Sample
  
 ```
-STM32: Time: 01:12:34 | OTP: 778974206
-STM32: Time: 01:12:35 | OTP: 778974206
+STM32: Time: 01:12:34 | OTP: 778974
+STM32: Time: 01:12:35 | OTP: 778974
 STM32: SYNC_REQ
 Sent:  SYNC:011236
 STM32: SYNC OK
-STM32: Time: 01:12:36 | OTP: 778974206
-STM32: Time: 01:13:00 | OTP: 711066181   ← OTP updates on minute boundary
+STM32: Time: 01:12:36 | OTP: 778974
+STM32: Time: 01:13:00 | OTP: 711066   ← OTP updates on minute boundary
 ```
 
 # 8. Appendices & References
