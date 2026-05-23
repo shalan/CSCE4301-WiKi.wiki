@@ -237,6 +237,7 @@ The **ESP32-CAM** runs a single Arduino loop that reads alert strings from Seria
 ## 4.3 Flowcharts & State Machines
 
 ![Software Diagram](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/software_diagram.png)
+![hw](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/hw.png)
 
 **Sensor fusion logic:**
 
