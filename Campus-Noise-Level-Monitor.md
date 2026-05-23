@@ -169,11 +169,14 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 
 ### Final Prototype Assembly
 <img width="1600" height="900" alt="WhatsApp Image 2026-05-23 at 5 04 21 AM" src="https://github.com/user-attachments/assets/1e33fc56-f0a2-45f7-9eb3-24b7948cf298" />
+
 ### Hardware Connections
 <img width="497" height="655" alt="Hardware Connections" src="https://github.com/user-attachments/assets/f4a93ec7-1f45-47e6-929d-4060880881d8" />
+
 ### Terminal Output
 *Example of the UART log across all three states (Study Room preset).*
 <img width="485" height="646" alt="Terminal Output" src="https://github.com/user-attachments/assets/89b88639-a044-4225-bbe9-89b677f5b008" />
+
 ### GUI Output
 <img width="1600" height="900" alt="WhatsApp Image 2026-05-13 at 10 05 02 AM" src="https://github.com/user-attachments/assets/307f9fc7-6912-40ae-b7a9-d8656301e8b2" />
 <img width="1600" height="900" alt="2" src="https://github.com/user-attachments/assets/3a43c2ff-a323-4d25-b8db-887862c1474b" />
