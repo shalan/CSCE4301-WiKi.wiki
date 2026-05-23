@@ -19,17 +19,15 @@ All of this runs on a single ESP32-CAM, streaming wirelessly over WiFi using HTT
 ## Project Objectives & Scope
 
 ### Minimum Viable Product (MVP)
-- [ ] Detect infant crying using FFT-based audio analysis on the MAX9814 microphone
-- [ ] Play lullaby automatically via DFPlayer Mini within 1 second of cry detection
-- [ ] Escalate to caregiver alert if crying persists > 30 seconds despite playback
-- [ ] Monitor ambient temperature via LM35 and alert if outside safe range (< 18°C or > 30°C)
-- [ ] Detect prolonged inactivity via HC-SR501 PIR and alert if no motion > 2 minutes combined with silence
-- [ ] Deliver mobile push notifications via WiFi using HTTP POST on any alert
-- [ ] Activate event-triggered live video stream on any alert
-
+- [x] Detect infant crying using FFT-based audio analysis on the MAX9814 microphone
+- [x] Play lullaby automatically via DFPlayer Mini within 30 second of cry detection
+- [x] Monitor ambient temperature via LM35 and alert if outside safe range (< 18°C or > 30°C)
+- [x] Detect prolonged inactivity via HC-SR501 PIR and alert if no motion > 2 minutes combined with silence
+- [x] Deliver mobile push notifications via WiFi using HTTP POST on any alert
+- [x] Activate event-triggered live video stream on any alert
 ### Stretch Goals
-- [ ] Remote camera toggle - turn camera on/off from web app
-- [ ] Two-way audio - speak through web app, baby hears through speaker
+- [x] Remote camera toggle - turn camera on/off from web app
+- [❌] Two-way audio - speak through web app, baby hears through speaker
 
 [View Proposal Slides](https://drive.google.com/file/d/1jv4_i0juFAe4Qz8MvoTJkQU2Ai9-cKaE/view?usp=sharing)
 ---
