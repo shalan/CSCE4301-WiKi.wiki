@@ -222,7 +222,11 @@ ESP-IDF, Kiel, and STM-CubeMX
 How individual hardware components and software functions were tested in isolation.
  
 ## 5.2 Integration Testing: 
-How the system was tested as a whole.
+ 
+We followed an incremental, bottom-up integration strategy. First, each module was verified independently — the speaker, the lights, the ultrasonic atomizer, the IR beam/PIR detection, and the Wi-Fi connectivity were all tested in isolation to confirm that each one behaved correctly on its own.
+ 
+Once a module passed its individual test, it was added into the complete workflow one piece at a time. After each addition, we re-ran the full system to confirm that the newly integrated subsystem worked correctly alongside the existing ones and did not interfere with detection timing, power, or the FreeRTOS task behavior. Building up the system gradually in this way made it easy to isolate the source of any new fault to the subsystem that had just been added.
+ 
  
 ## 5.3 Challenges & Solutions: 
  
@@ -233,6 +237,9 @@ Over the course of development we encountered several hardware and integration i
 **Firebase Wi-Fi integration errors.** During Wi-Fi integration we repeatedly hit errors when communicating with Firebase. After debugging, we traced the failures to an insufficient buffer size for the payloads being sent to Firebase — the data exceeded the allocated buffer. Increasing the buffer size to accommodate the full payload resolved the errors.
  
 **Speaker shutting off unprompted.** The speaker subsystem initially behaved unreliably, cutting out on its own during playback. We found the cause was the volume being set too high for the supply voltage available to the DFPlayer Mini; the resulting current demand caused the module to brown out and switch off. Lowering the playback volume to a level the supply could sustain produced stable, continuous playback.
+ 
+**Replicating the AC's IR control signals.** Implementing remote AC control proved far more difficult than expected. We attempted to capture the signals from a real AC remote, but the captured data varied significantly between readings. On investigation, we learned that AC remotes do not send simple per-button codes like a TV remote; instead, each transmission encodes the AC's *entire state* at once (mode, temperature, fan speed, etc.), followed by an inverted copy of that data that acts as a checksum. We were unable to reliably capture and reconstruct this full state-plus-checksum frame, which is why AC climate control remained a stretch goal rather than a completed feature.
+ 
  
  
 # 6. Results & Demonstration
