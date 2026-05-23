@@ -52,15 +52,15 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 
 ## Subsystem Breakdown:
 
-**Trigger subsystem** — push button and PIR sensor are both configured as EXT1 wakeup sources. Either source wakes the chip from deep sleep and produces identical downstream behavior.
+**Trigger subsystem**: push button and PIR sensor are both configured as EXT1 wakeup sources. Either source wakes the chip from deep sleep and produces identical downstream behavior.
  
-**Camera & capture** — on wakeup, the OV2640 captures frames into a PSRAM framebuffer via the DVP interface. ESP-WHO manages frame capture internally and passes frames to the detection pipeline.
+**Camera & capture**: on wakeup, the OV2640 captures frames into a PSRAM framebuffer via the DVP interface. ESP-WHO manages frame capture internally and passes frames to the detection pipeline.
  
-**Face detection** — ESP-WHO scans frames continuously for a face. If none found within 30 seconds, the system times out and returns to sleep. If a face is found, the frame is grabbed and forwarded to the upload task.
+**Face detection**: ESP-WHO scans frames continuously for a face. If none found within 30 seconds, the system times out and returns to sleep. If a face is found, the frame is grabbed and forwarded to the upload task.
  
-**Audio** — a passive buzzer provides the audible doorbell tone on button press, driven by LEDC PWM.
+**Audio**: a passive buzzer provides the audible doorbell tone on button press, driven by LEDC PWM.
  
-**Web server & dashboard** — runs on the ESP32-S3 serving the latest detected JPEG on HTTP GET. A separate Flask server on the host machine receives image uploads via HTTP POST, subscribes to MQTT events, stores everything in SQLite, and pushes real-time updates to the browser via SocketIO.
+**Web server & dashboard**: runs on the ESP32-S3 serving the latest detected JPEG on HTTP GET. A separate Flask server on the host machine receives image uploads via HTTP POST, subscribes to MQTT events, stores everything in SQLite, and pushes real-time updates to the browser via SocketIO.
 
 <details>
   <summary>Final presentation Section </summary>
@@ -129,13 +129,13 @@ Face detected  ->  HTTP POST JPEG    ->  Flask saves image + logs event  ->  Das
  
 The sleep task runs continuously on Core 0 and is the sole decision-maker for when the chip enters deep sleep. It monitors a FreeRTOS event group where other tasks set bits on completion. The logic covers three cases:
  
-**Case 1 — Face detected, all work done:**
+**Case 1: Face detected, all work done:**
 If both `BIT_IMAGE_UPLOAD_DONE` and `BIT_MQTT_DONE` are set, all pipeline work is complete and the chip sleeps immediately.
  
-**Case 2 — Timer wakeup:**
+**Case 2: Timer wakeup:**
 If the chip woke from the 120s backup timer rather than EXT1, no MQTT event was queued. Sleep is triggered on upload completion alone, without waiting for `BIT_MQTT_DONE`.
  
-**Case 3 — Detection timeout:**
+**Case 3: Detection timeout:**
 If no face is found within 30 seconds, `BIT_DETECTION_TIMEOUT` is set by the detection task. The sleep task then waits up to 5 seconds for any late upload or MQTT publish that may have just completed, then sleeps regardless.
  
 Before sleeping in all cases, the firmware polls the PIR pin until it goes LOW to prevent an immediate re-wakeup, reconfigures wakeup GPIOs with `gpio_sleep_sel_dis()` to survive sleep isolation, enables EXT1 wakeup on both the PIR and button pins, and starts a 120-second backup timer as a failsafe.
