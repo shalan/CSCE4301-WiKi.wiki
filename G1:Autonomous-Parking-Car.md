@@ -278,7 +278,10 @@ A Gantt chart or milestone list showing the planned schedule versus the actual c
 ## 8.1 Source Code Repository: 
 https://github.com/FaridaRagheb05/Autonomous-Parking
 
-## 8.2 References: 
+## 8.2: Presentation Link:
+https://www.canva.com/design/DAHKb9Xt6Ts/lc0Ep55GTH2nNOV1mgb-AQ/edit
+
+## 8.3 References: 
 * **STM32 Nucleo-L432KC Datasheet** https://www.st.com/resource/en/datasheet/stm32l432kc.pdf
 * **STM32CubeMX User Manual** https://gab.wallawalla.edu/~larry.aamodt/cptr480/stm/stm32CubeMX_um1718_user_manual.pdf
 * **Keil uVision User Guide** https://www.keil.com/support/man/docs/uv4/default.htm
