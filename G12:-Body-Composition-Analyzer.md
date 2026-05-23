@@ -367,32 +367,19 @@ https://github.com/user-attachments/assets/55bb5e7a-84e8-4672-a91b-7f08a3510dad
 
 ## 7.1 Division of Labor: 
 
-Ahmed:
-Analog Front-End
-VCCS (current source)
-AD620 setup
-filters
-Electrodes setup
-AD5933 integration
-Calibration (VERY important)
-
 Mostafa:
-ESP32 setup
-FreeRTOS
-Tasks:
-BIA task
-Weight task
-Height task
-Communication (UART to laptop)
-Data handling
+Height Measurement
+Bluetooth Service
+Weight Measurement
+Integration
 
 Kareem:
-Load cell + HX711
-Ultrasonic sensor
-Body composition equations (TBW, FFM, FM, SMM)
-Laptop GUI (Python or simple app)
-Data visualization
+Body Impedence Circuit
+Mobile App
+Weight Measurment
+Calibration & Testing
 
+Ahmed:
 
 ## 7.2 Timeline: 
 
