@@ -99,7 +99,6 @@ The power subsystem uses a 12V adapter as the main supply. The 12V rail powers t
 | Push Button | ![Push Button](https://components101.com/sites/default/files/component_pin/Push-Button-Pinout.png) | [Reference page](https://components101.com/switches/push-button) |
 | Buzzer | ![Buzzer](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/buzzer.jpg) | In the Lab |
 | Green LED | ![Green LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/green_led.jpg) | In the Lab |
-| Red LED | ![Red LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/red_led.jpg) | In the Lab |
 | 12V DC Adapter | ![DC Adapter](https://components101.com/sites/default/files/component_pin/DC-Jack-Pinout.png) | Local / electronics store |
 | 5V DC-DC Buck Converter | ![LM2596 Buck Converter](https://components101.com/sites/default/files/component_pin/LM2596-Module-Pinout.png) | [Reference page](https://components101.com/modules/lm2596-dc-dc-buck-converter-module) |
 | 3.3V DC-DC Buck Converter | ![Buck Converter](https://components101.com/sites/default/files/component_pin/LM2596-Module-Pinout.png) | Local / electronics store |
