@@ -181,7 +181,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ## 6.2 Video Demonstration
 
 ### Video Link
-**Watch the Demonstration:** [Google Drive Video Link](https://drive.google.com/file/d/15Q9QZDULCEa5W6xXgrDfJHFNiTUalKZ8/view?usp=sharing)
+**Watch the Demonstration:** [Google Drive Video Link](https://drive.google.com/file/d/1VV9BTjxYYqWDLYaOm9y58aKEPvWpff6a/view?usp=sharing)
 
 > **The video covers:**
 > * The startup sequence and UART.
