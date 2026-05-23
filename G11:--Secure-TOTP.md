@@ -18,7 +18,7 @@ The engineering challenge lies in the synchronization and drift management betwe
 
 ### Proposed Solution
  
-A standalone embedded TOTP token built on the STM32L432KCU microcontroller, paired with a DS2321 RTC module for timekeeping. The device computes HMAC-SHA1 over the current time and a shared secret key, applies RFC 4226 dynamic truncation to produce a 9-digit OTP, and displays it on a 16×2 LCD. A companion Python script running on a PC independently computes the same codes from the same secret — if both match, the system is validated.
+A standalone embedded TOTP token built on the STM32L432KCU microcontroller, paired with a DS2321 RTC module for timekeeping. The device computes HMAC-SHA1 over the current time and a shared secret key, applies RFC 4226 dynamic truncation to produce a 9-digit OTP, and displays it on a PmodCLP LCD. A companion Python script running on a PC independently computes the same codes from the same secret — if both match, the system is validated.
  
 Time synchronization is handled over UART: pressing a button on the STM32 sends a `SYNC_REQ` to the PC, which responds with the current time. The MCU parses the response and programs the DS2321 over I2C, eliminating clock drift.
 
@@ -60,12 +60,12 @@ The system is organized into five interacting modules: secure key provisioning, 
  
 The firmware runs on **FreeRTOS (CMSIS-OS v2)** with four concurrent tasks:
  
-| Task | Priority | Stack | Responsibility |
-|---|---|---|---|
-| `RTC_Task` | Normal | 512 B | Reads DS2321 every second, updates shared time buffers |
-| `OTP_Task` | Normal | 1024 B | Computes HMAC-SHA1 every second, updates `current_otp` |
-| `Uart_Task` | BelowNormal+1 | 512 B | Prints time+OTP over UART; handles button-triggered SYNC |
-| `LCD_Task` | BelowNormal | 1024 B | Reads shared time+OTP, renders to LCD every second |
+| Task |  Stack | Responsibility |
+|---|---|---|
+| `RTC_Task` |  512 B | Reads DS2321 every second, updates shared time buffers |
+| `OTP_Task` |  1024 B | Computes HMAC-SHA1 every second, updates `current_otp` |
+| `LCD&Uart_Task` | 1024 B | Prints time+OTP over UART; handles button-triggered SYNC; renders to LCD every second |
+
  
 Shared data is protected by two FreeRTOS mutexes:
  
@@ -75,19 +75,19 @@ A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an 
 
 # 3. Hardware Design
 
-### 3.2 Components & Bill of Materials 
+### 3.1 Components & Bill of Materials 
  
 | Component | Part | Qty | Est. Cost |
 |---|---|---|---|
 | Microcontroller | STM32L432KCU (Nucleo-32) | 1 | ~$15 |
 | RTC Module | DS2321  breakout (I2C) | 1 | ~$2 |
-| Display | 16×2 PmodCLP LCD | 1 | ~$3 |
-| Contrast pot | 10kΩ trimmer | 1 | ~$0.50 |
+| Display | 16×2 Digilent PmodCLP LCD | 1 | ~$3 |
+| Switch | generic Switch | 1 | ~$0.50 |
 | Button | Tactile pushbutton | 1 | ~$0.10 |
 | Breadboard + wires | — | 1 | ~$5 |
 | **Total** | | | **~$26** |
 
-## 2.4 Wiring / Pinout
+## 3.2 Wiring / Pinout
  
 | Signal | STM32 Pin | Connected To |
 |---|---|---|
@@ -104,9 +104,9 @@ A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an 
 | Button | PA8 | Tactile switch → GND |
  
 
-## 3. Implementation
+## 4. Implementation
  
-### 3.1 Major Implementation Details
+### 4.1 Major Implementation Details
  
 #### HMAC-SHA1 and OTP Generation
  
@@ -134,19 +134,6 @@ HAL_I2C_Master_Receive (&hi2c1, 0xD1, &val, 1, 10);
  
 Hours are masked with `0x3F` to strip the 12/24-hour mode bit.
  
-#### LCD Driver (HD44780, 4-bit mode)
- 
-The LCD is driven in 4-bit parallel mode. All timing inside the driver uses a NOP-based busy-wait loop to avoid conflicts with FreeRTOS's SysTick ownership:
- 
-```c
-static void LCD_DelayMs(uint32_t ms) {
-    for (uint32_t i = 0; i < ms; i++)
-        for (volatile uint32_t j = 0; j < 3200; j++)
-            __NOP();
-}
-```
- 
-`LCD_Init()` is called before `osKernelStart()`, and the task-level sleep uses `osDelay()` only outside LCD transactions.
  
 #### UART Time Synchronization
  
@@ -158,32 +145,29 @@ uint8_t m = ((sync_buf[7]-'0') << 4) | (sync_buf[8]-'0');
 uint8_t s = ((sync_buf[9]-'0') << 4) | (sync_buf[10]-'0');
 ```
  
-### 3.2 Key Design Choices
+### 4.2 Key Design Choices
  
 **FreeRTOS over bare-metal superloop** — Four independent concerns (RTC reading, OTP computation, UART I/O, LCD rendering) map cleanly to separate tasks. Mutexes prevent data races on shared time and OTP values without disabling interrupts.
- 
-**NOP busy-wait for LCD timing** — FreeRTOS takes ownership of SysTick, which breaks `HAL_Delay()` inside tasks. `osDelay()` cannot be called mid-transaction (nibble write) without corrupting the LCD state machine. NOP loops are deterministic and OS-independent.
- 
+  
 **BCD time format throughout** — The DS2321 natively stores BCD. Keeping values in BCD until the final `snprintf` call eliminates conversion overhead and round-trip errors.
  
 **HMAC-SHA1 seeded with hour+minute only** — Using only H:M (not seconds) as the HMAC input gives a stable OTP for a full minute, matching standard TOTP window behavior and reducing unnecessary recomputation.
  
-### 3.3 Technical Challenges and Solutions
+### 4.3 Technical Challenges and Solutions
  
 | Challenge | Root Cause | Solution |
 |---|---|---|
 | LCD blank after splash screen | `HAL_Delay()` broken inside FreeRTOS tasks (SysTick hijacked) | Replaced all LCD timing with NOP busy-wait loops |
 | LCD never initialized | `LCD_Init()` called after `osKernelStart()`, which never returns | Moved `LCD_Init()` and splash screen before `osKernelStart()` |
-| GPIO pin mismatch | LCD defines used PA3–PA6 but `MX_GPIO_Init` initialized PA0,PA1,PA3,PA4 | Corrected GPIO init to PA3,PA4,PA5,PA6 matching the pinout |
 | SYNC TIMEOUT on STM32 | `HAL_UART_Receive` window expired before Python responded | Added `ser.flush()` on PC side; reduced Python processing latency |
 | Wrong `serial` package | `pip install serial` installs an unrelated package | Must use `pip install pyserial`; both expose `import serial` |
 | COM port not found on Linux | Windows-style `COM10` port name used on Linux host | Changed to `/dev/ttyACM0` (ST-Link CDC ACM device) |
  
 ---
  
-## 4. Testing and Validation
+## 5. Testing and Validation
  
-### 4.1 Unit Testing
+### 5.1 Unit Testing
  
 **RTC Driver** — Verified DS2321 I2C communication by writing a known time (21:47:00) at startup and reading it back over UART. Confirmed BCD encoding/decoding is consistent.
  
@@ -193,14 +177,14 @@ uint8_t s = ((sync_buf[9]-'0') << 4) | (sync_buf[10]-'0');
  
 **UART Sync** — Manually triggered sync via button press and confirmed `SYNC OK` response over serial monitor. Verified DS2321 time updated to match PC time immediately after sync.
  
-### 4.2 Integration Testing
+### 5.2 Integration Testing
  
 With all four tasks running simultaneously:
 - UART output confirmed correct time and OTP printing every second
 - LCD confirmed displaying matching time and OTP values
 - OTP value on LCD matched OTP value on PC Python script
 - Button press triggered sync and OTP updated to reflect new time window within 1 second
-### 4.3 Known Limitations
+### 5.3 Known Limitations
  
 - OTP window is ~60 seconds (minute-granular), not the standard 30-second TOTP window, because the seed uses H:M only
 - DS2321 has no automatic drift compensation — long-term accuracy depends on periodic UART sync
@@ -208,7 +192,7 @@ With all four tasks running simultaneously:
 - LCD NOP timing is calibrated for 32 MHz system clock; recalibration needed if clock frequency changes
 ---
  
-## 5. Division of Labor
+## 6. Division of Labor
  
 | Team Member | Primary Contributions |
 |---|---|
@@ -221,7 +205,7 @@ With all four tasks running simultaneously:
  
 ---
  
-## 6. Media
+## 7. Media
  
 ### Demo Video
  
@@ -259,6 +243,6 @@ https://github.com/Khoulykid/Secure-TOTP
 - [RFC 6238 — TOTP: Time-Based One-Time Password Algorithm](https://datatracker.ietf.org/doc/html/rfc6238)
 - [STM32L432KC Datasheet — STMicroelectronics](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html)
 - [DS2321 RTC Datasheet — Maxim Integrated](https://datasheets.maximintegrated.com/en/ds/DS2321.pdf)
-- [HD44780 LCD Controller Datasheet — Hitachi](https://cdn-shop.adafruit.com/datasheets/HD44780.pdf)
+- [PmodCLP LCD Datasheet — Digilent](https://digilent.com/reference/pmod/pmodclp/reference-manual)
 - [X-CUBE-CRYPTOLIB — ST Cryptographic Library](https://www.st.com/en/embedded-software/x-cube-cryptolib.html)
 - [FreeRTOS CMSIS-OS v2 Documentation](https://arm-software.github.io/CMSIS_5/RTOS2/html/index.html)
