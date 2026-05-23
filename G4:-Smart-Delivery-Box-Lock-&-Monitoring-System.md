@@ -96,7 +96,7 @@ The power subsystem uses a 12V adapter as the main supply. The 12V rail powers t
 | Electric Latch | ![Electric Latch](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/Electric%20latch.jpg) | [Product link](https://www.amazon.eg/%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%B5%D8%BA%D9%8A%D8%B1-%D8%A8%D9%85%D9%84%D9%81-%D9%84%D9%88%D9%84%D8%A8%D9%8A-%D9%85%D8%B3%D8%AA%D9%85%D8%B1/dp/B0DJC7L6WX/ref=asc_df_B0DJC7L6WX?mcid=327a3f47a49a3da297b19ce0412f9f44&tag=egoshpaddear-21&linkCode=df0&hvadid=725290419518&hvpos=&hvnetw=g&hvrand=14731919549999680480&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-2474898721367&psc=1&language=ar_AE&gad_source=1) |
 | 5V Relay Module | ![Relay Module](https://components101.com/sites/default/files/component_pin/5V-Relay-Pinout.jpg) | [Reference page](https://components101.com/switches/5v-single-channel-relay-module-pinout-features-applications-working-datasheet) |
 | RTC Module | ![RTC (DS3231)](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/RTC%20(DS3231).webp) | In the Lab |
-| Push Button | ![Push Button](https://components101.com/sites/default/files/component_pin/Push-Button-Pinout.png) | [Reference page](https://components101.com/switches/push-button) |
+| Push Button | ![Push Button](https://makerselectronics.com/wp-content/uploads/2026/04/square-image-2026-04-11T103838.977.jpg) | [Reference page](https://components101.com/switches/push-button) |
 | Buzzer | ![Buzzer](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/buzzer.jpg) | In the Lab |
 | Green LED | ![Green LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/green_led.jpg) | In the Lab |
 | 12V DC Adapter | ![DC Adapter](https://components101.com/sites/default/files/component_pin/DC-Jack-Pinout.png) | Local / electronics store |
@@ -466,17 +466,13 @@ The complete system was tested end-to-end including trigger detection, image cap
 8. Vishay, “[1N4007 General Purpose Rectifier Datasheet](https://www.vishay.com/docs/88503/1n4001.pdf).”
 9. Components101, “[Push Button Pinout and Working Reference](https://components101.com/switches/push-button).”
 10. Components101, “[5V Relay Module Pinout and Working Reference](https://components101.com/switches/5v-single-channel-relay-module-pinout-features-applications-working-datasheet).”
-11. Components101, “[DC Power Jack Connector Reference](https://components101.com/connectors/dc-power-jack-connector).”
-12. Components101, “[Buzzer Pinout and Working Reference](https://components101.com/misc/buzzer-pinout-working-datasheet).”
-13. Components101, “[5mm LED Reference](https://components101.com/diodes/5mm-led).”
-
 ### Software and Platform References
 
-14. Espressif Systems, “[Arduino ESP32 Wi-Fi API Documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html).”
-15. Espressif Systems, “[Arduino ESP32 Bluetooth/BLE API Documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/bluetooth.html).”
-16. Espressif Systems, “[ESP-IDF FreeRTOS Overview for ESP32](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html).”
-17. PlatformIO, “[Arduino Framework Documentation](https://docs.platformio.org/en/latest/frameworks/arduino.html).”
-18. FlutterFire, “[Firebase Cloud Messaging for Flutter](https://firebase.flutter.dev/docs/messaging/overview).”
-19. Railway, “[Data & Storage Documentation](https://docs.railway.com/reference/data-storage).”
-20. Railway, “[Volumes Documentation](https://docs.railway.com/guides/volumes).”
-21. Random Nerd Tutorials, “[ESP32-CAM Take Photo and Save to MicroSD Card](https://randomnerdtutorials.com/esp32-cam-take-photo-save-microsd-card/).”
+13. Espressif Systems, “[Arduino ESP32 Wi-Fi API Documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html).”
+14. Espressif Systems, “[Arduino ESP32 Bluetooth/BLE API Documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/bluetooth.html).”
+15. Espressif Systems, “[ESP-IDF FreeRTOS Overview for ESP32](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html).”
+16. PlatformIO, “[Arduino Framework Documentation](https://docs.platformio.org/en/latest/frameworks/arduino.html).”
+17. FlutterFire, “[Firebase Cloud Messaging for Flutter](https://firebase.flutter.dev/docs/messaging/overview).”
+18. Railway, “[Data & Storage Documentation](https://docs.railway.com/reference/data-storage).”
+19. Railway, “[Volumes Documentation](https://docs.railway.com/guides/volumes).”
+20. Random Nerd Tutorials, “[ESP32-CAM Take Photo and Save to MicroSD Card](https://randomnerdtutorials.com/esp32-cam-take-photo-save-microsd-card/).”
