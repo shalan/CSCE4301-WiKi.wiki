@@ -18,9 +18,9 @@ The engineering challenge lies in the synchronization and drift management betwe
 
 ### Proposed Solution
  
-A standalone embedded TOTP token built on the STM32L432KCU microcontroller, paired with a DS2321 RTC module for timekeeping. The device computes HMAC-SHA1 over the current time and a shared secret key, applies RFC 4226 dynamic truncation to produce a 6-digit OTP, and displays it on a PmodCLP LCD. A companion Python script running on a PC independently computes the same codes from the same secret — if both match, the system is validated.
+A standalone embedded TOTP token built on the STM32L432KCU microcontroller, paired with a DS3231 RTC module for timekeeping. The device computes HMAC-SHA1 over the current time and a shared secret key, applies RFC 4226 dynamic truncation to produce a 6-digit OTP, and displays it on a PmodCLP LCD. A companion Python script running on a PC independently computes the same codes from the same secret — if both match, the system is validated.
  
-Time synchronization is handled over UART: pressing a button on the STM32 sends a `SYNC_REQ` to the PC, which responds with the current time. The MCU parses the response and programs the DS2321 over I2C, eliminating clock drift.
+Time synchronization is handled over UART: pressing a button on the STM32 sends a `SYNC_REQ` to the PC, which responds with the current time. The MCU parses the response and programs the DS3231 over I2C, eliminating clock drift.
 
 
 ## Project Objectives & Scope: 
@@ -35,7 +35,7 @@ Time synchronization is handled over UART: pressing a button on the STM32 sends 
  
 | # | Requirement | Priority |
 |---|---|---|
-| FR-1 | MCU reads current time from DS2321 RTC via I2C | Must Have |
+| FR-1 | MCU reads current time from DS3231 RTC via I2C | Must Have |
 | FR-2 | HMAC-SHA1 computed on-device using STM32 X-CUBE-CRYPTOLIB | Must Have |
 | FR-3 | OTP displayed on 16×2 LCD, refreshed every second | Must Have |
 | FR-4 | PC Python script generates identical codes from the same shared secret | Must Have |
@@ -62,7 +62,7 @@ The firmware runs on **FreeRTOS (CMSIS-OS v2)** with four concurrent tasks:
  
 | Task |  Stack | Responsibility |
 |---|---|---|
-| `RTC_Task` |  512 B | Reads DS2321 every second, updates shared time buffers |
+| `RTC_Task` |  512 B | Reads DS3231 every second, updates shared time buffers |
 | `OTP_Task` |  1024 B | Computes HMAC-SHA1 every second, updates `current_otp` |
 | `LCD&Uart_Task` | 1024 B | Prints time+OTP over UART; handles button-triggered SYNC; renders to LCD every second |
 
@@ -80,7 +80,7 @@ A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an 
 | Component | Part | Qty | Est. Cost |
 |---|---|---|---|
 | Microcontroller | STM32L432KCU (Nucleo-32) | 1 | ~$15 |
-| RTC Module | DS2321  breakout (I2C) | 1 | ~$2 |
+| RTC Module | DS3231 breakout (I2C) | 1 | ~$2 |
 | Display | 16×2 Digilent PmodCLP LCD | 1 | ~$3 |
 | Switch | generic Switch | 1 | ~$0.50 |
 | Button | Tactile pushbutton | 1 | ~$0.10 |
@@ -92,8 +92,8 @@ A volatile flag `sync_done` signals `RTC_Task` to pause buffer writes during an 
  
 | Signal | STM32 Pin | Connected To |
 |---|---|---|
-| I2C1_SCL | PA9 | DS2321 SCL |
-| I2C1_SDA | PA10 | DS2321 SDA |
+| I2C1_SCL | PA9 | DS3231 SCL |
+| I2C1_SDA | PA10 | DS3231 SDA |
 | LCD RS | PB0 | HD44780 pin 4 |
 | LCD E | PB1 | HD44780 pin 6 |
 | LCD DB4 | PA3 | HD44780 pin 11 |
@@ -124,9 +124,9 @@ current_otp = binary % 1000000;  /* 6-digit OTP */
  
 The OTP changes whenever the minute changes, giving a ~60-second validity window.
  
-#### RTC Communication (DS2321 over I2C)
+#### RTC Communication (DS3231 over I2C)
  
-The DS2321 stores time in BCD format. Each field (seconds, minutes, hours) is read by first writing the register address then reading one byte back:
+The DS3231 stores time in BCD format. Each field (seconds, minutes, hours) is read by first writing the register address then reading one byte back:
  
 ```c
 HAL_I2C_Master_Transmit(&hi2c1, 0xD0, &reg, 1, 10);
@@ -138,7 +138,7 @@ Hours are masked with `0x3F` to strip the 12/24-hour mode bit.
  
 #### UART Time Synchronization
  
-When the button on PA8 is pressed (active low), `Uart_Task` sends `SYNC_REQ\r\n` over UART and blocks for up to 8 seconds waiting for a `SYNC:HHMMSS\r\n` response (13 bytes). The PC Python script detects `SYNC_REQ` and immediately replies with the current system time. The MCU parses the ASCII digits into BCD and writes them to the DS2321:
+When the button on PA8 is pressed (active low), `Uart_Task` sends `SYNC_REQ\r\n` over UART and blocks for up to 8 seconds waiting for a `SYNC:HHMMSS\r\n` response (13 bytes). The PC Python script detects `SYNC_REQ` and immediately replies with the current system time. The MCU parses the ASCII digits into BCD and writes them to the DS3231:
  
 ```c
 uint8_t h = ((sync_buf[5]-'0') << 4) | (sync_buf[6]-'0');
@@ -150,7 +150,7 @@ uint8_t s = ((sync_buf[9]-'0') << 4) | (sync_buf[10]-'0');
  
 **FreeRTOS over bare-metal superloop** — Four independent concerns (RTC reading, OTP computation, UART I/O, LCD rendering) map cleanly to separate tasks. Mutexes prevent data races on shared time and OTP values without disabling interrupts.
   
-**BCD time format throughout** — The DS2321 natively stores BCD. Keeping values in BCD until the final `snprintf` call eliminates conversion overhead and round-trip errors.
+**BCD time format throughout** — The DS3231 natively stores BCD. Keeping values in BCD until the final `snprintf` call eliminates conversion overhead and round-trip errors.
  
 **HMAC-SHA1 seeded with hour+minute only** — Using only H:M (not seconds) as the HMAC input gives a stable OTP for a full minute, matching standard TOTP window behavior and reducing unnecessary recomputation.
  
@@ -171,13 +171,13 @@ uint8_t s = ((sync_buf[9]-'0') << 4) | (sync_buf[10]-'0');
  
 ### 5.1 Unit Testing
  
-**RTC Driver** — Verified DS2321 I2C communication by writing a known time (21:47:00) at startup and reading it back over UART. Confirmed BCD encoding/decoding is consistent.
+**RTC Driver** — Verified DS3231 I2C communication by writing a known time (21:47:00) at startup and reading it back over UART. Confirmed BCD encoding/decoding is consistent.
  
 **HMAC-SHA1 / OTP** — Cross-validated OTP output against the PC Python script using the same secret key and same H:M input. Both devices produced identical 9-digit values.
  
 **LCD Driver** — Isolated LCD hardware with a static "HELLO LCD / DEBUG OK" test in `StartLCDTask` before connecting shared data, confirming the display and wiring were correct independently of the RTOS.
  
-**UART Sync** — Manually triggered sync via button press and confirmed `SYNC OK` response over serial monitor. Verified DS2321 time updated to match PC time immediately after sync.
+**UART Sync** — Manually triggered sync via button press and confirmed `SYNC OK` response over serial monitor. Verified DS3231 time updated to match PC time immediately after sync.
  
 ### 5.2 Integration Testing
  
@@ -189,7 +189,7 @@ With all four tasks running simultaneously:
 ### 5.3 Known Limitations
  
 - OTP window is ~60 seconds (minute-granular), not the standard 30-second TOTP window, because the seed uses H:M only
-- DS2321 has no automatic drift compensation — long-term accuracy depends on periodic UART sync
+- DS3231 has no automatic drift compensation — long-term accuracy depends on periodic UART sync
 - No persistent secret key storage — key is hardcoded in firmware and Python script
 - LCD NOP timing is calibrated for 32 MHz system clock; recalibration needed if clock frequency changes
 ---
@@ -217,7 +217,7 @@ https://github.com/user-attachments/assets/375b2cb7-8835-4a21-a7f3-76e297f111de
  
 ### Photos
 
-![Breadboard wiring — STM32 + DS2321 + LCD](https://github.com/user-attachments/assets/f36a967a-ec43-4dc2-931e-b008a6c54055)
+![Breadboard wiring — STM32 + DS3231 + LCD](https://github.com/user-attachments/assets/f36a967a-ec43-4dc2-931e-b008a6c54055)
 
 
 
@@ -244,7 +244,7 @@ https://github.com/Peter-aziz/TOTP
   
 - [RFC 6238 — TOTP: Time-Based One-Time Password Algorithm](https://datatracker.ietf.org/doc/html/rfc6238)
 - [STM32L432KC Datasheet — STMicroelectronics](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html)
-- [DS2321 RTC Datasheet — Maxim Integrated](https://datasheets.maximintegrated.com/en/ds/DS2321.pdf)
+- [DS3231 RTC Datasheet — Maxim Integrated](https://datasheets.maximintegrated.com/en/ds/DS3231.pdf)
 - [PmodCLP LCD Datasheet — Digilent](https://digilent.com/reference/pmod/pmodclp/reference-manual)
 - [X-CUBE-CRYPTOLIB — ST Cryptographic Library](https://www.st.com/en/embedded-software/x-cube-cryptolib.html)
 - [FreeRTOS CMSIS-OS v2 Documentation](https://arm-software.github.io/CMSIS_5/RTOS2/html/index.html)
