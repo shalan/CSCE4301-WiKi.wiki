@@ -10,6 +10,9 @@
 
 # 1. The Proposal
 
+## Presentation
+https://drive.google.com/file/d/1ktbMrGxbf7lhoRjvtdPGQyNpiwED8spa/view?usp=sharing
+
 ## Abstract / Elevator Pitch:
 The RTC-Based Dual-Axis Solar Tracker is a smart embedded system designed to continuously orient a solar panel toward the sun in both azimuth and elevation directions. Instead of keeping the panel fixed at one angle throughout the day, the system uses time and date information from an RTC module to estimate the sun’s position and adjust the panel accordingly. This improves solar alignment and increases the potential energy captured by the panel over time.
 
