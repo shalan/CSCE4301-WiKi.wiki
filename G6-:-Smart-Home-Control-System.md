@@ -208,24 +208,39 @@ This task is created with `xTaskCreate` at priority 5 and runs its own loop with
 This division of labor ensures that the latency-sensitive detection logic in Task 1 is never blocked by the slower, network-bound operations in Task 2.
  
  
-## 4.2 Flowcharts & State Machines: 
-Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
- 
-## 4.3 Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
- 
-## 4.4 Development Environment: 
+## 4.2 Development Environment: 
 ESP-IDF, Kiel, and STM-CubeMX
 # 5. Testing, Validation & Debugging
  
 ## 5.1 Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
+ 
+We tested each component separately by running it in isolation for 5 seconds. We did not use a real-time operating system at this stage — we were only concerned with verifying the basic logic and functionality of each component on its own. Videos of each component running separately can be found below:
+ 
+**Unit Test 1 — Speaker:
+ 
+
+https://github.com/user-attachments/assets/29ff30a2-4f75-4bec-a7ac-da9f672fdc81
+
+
+**Unit Test 2 — Ultrasonic Atomizer:
+
+https://github.com/user-attachments/assets/e638c9d3-0b5e-4cfc-ba5e-255e35d1645d
+
+ 
+**Unit Test 3 — Relay and Lights:
+ 
+
+https://github.com/user-attachments/assets/95d93c78-2f12-4b53-8b06-f95411fa7af4
+
+
  
 ## 5.2 Integration Testing: 
  
 We followed an incremental, bottom-up integration strategy. First, each module was verified independently — the speaker, the lights, the ultrasonic atomizer, the IR beam/PIR detection, and the Wi-Fi connectivity were all tested in isolation to confirm that each one behaved correctly on its own.
  
 Once a module passed its individual test, it was added into the complete workflow one piece at a time. After each addition, we re-ran the full system to confirm that the newly integrated subsystem worked correctly alongside the existing ones and did not interfere with detection timing, power, or the FreeRTOS task behavior. Building up the system gradually in this way made it easy to isolate the source of any new fault to the subsystem that had just been added.
+
+https://github.com/user-attachments/assets/06513260-aaf8-4326-953b-ea074e909a5c
  
  
 ## 5.3 Challenges & Solutions: 
@@ -265,16 +280,15 @@ https://github.com/user-attachments/assets/2d3b9c3e-730f-42ab-958f-c35762a349fc
 
  
 ## 6.3 Performance Metrics: 
-Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
- 
+We implemented everything except scaling this to multiple rooms and the AC controlling.
 # 7. Project Management
  
 ## 7.1 Division of Labor: 
 | Name  | Contribution
 | ------------- | ------------- |
-| Mostafa Gaafar | Project Proposal, Sensors and Actuators needed, Timeline|
-| Omar Saqr | System Architecture, Timeline|
-| Farida Bey | System Architcture, Project Proposal|
+| Mostafa Gaafar | Project Proposal, Sensors and Actuators needed, Speaker subsystem, Ultrasonic subsystem and bypassing the button, Relay subsystem|
+| Omar Saqr | System Architecture, Timeline, Wifi, altering the impleemntation to follow a rtos design, and integration testing|
+| Farida Bey | System Architcture, Project Proposal, Relay Subsystem, individual modules testing|
 ## 7.2 Timeline: 
 ## Milestones
  
@@ -306,8 +320,7 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 - Finalize mobile app interface and complete wiki & final presentation
 # 8. Progress Status
  
-## Current Diagram Status
-*To be added.*
+
  
 ## Implementation Progress
  
