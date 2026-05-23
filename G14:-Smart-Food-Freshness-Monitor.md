@@ -241,7 +241,11 @@ runs off the 5 V rail, which the Mini-360 buck converter supplies from the
 quarter of its limit. On the battery side, the 5 V rail draws 324 mA in normal use. Referred to the 7.4 V battery, that is 324 mA * (5 V / 7.4 V) = 219 mA drawn from the cells. A 2,600 mAh pack therefore lasts 2,600 mAh / 219 mA = 11.9 hours per charge,
 slightly less in practice once converter losses are counted.
 
-
+**Where these figures come from.** The two MQ heater currents are calculated
+from the Hanwei datasheets: each heater is about 33 Ω at 5 V, so it draws
+5 V / 33 Ω ≈ 150 mA. The STM32L432KC run current is the ST datasheet figure
+for Run mode at 80 MHz, the DHT22 (measuring vs standby) and PCF8574 numbers
+are from their datasheets.
 ---
 
 # 4. Software Implementation
@@ -511,8 +515,13 @@ spoil at somewhat different gas concentrations and signatures.
 
 ## 6.2 Video Demonstration
 
-- [Changing food modes demo](https://github.com/user-attachments/assets/2d888a54-9fe3-4e32-b70f-12c1d8b9b7e7)
-- [Spoiled dill score drops to SPOIL](https://github.com/user-attachments/assets/ac265d47-4b94-411a-9478-dec1e55d7a4c)
+**Spoiled dill, score drops to SPOIL**
+
+https://github.com/user-attachments/assets/fa308084-29ea-488d-9ba2-480353315150
+
+**Changing food modes**
+
+https://github.com/user-attachments/assets/acc151ce-e8a2-481a-b4ea-e667a2bebd09
 
 ## 6.3 Performance Metrics
 
