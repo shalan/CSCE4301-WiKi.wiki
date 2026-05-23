@@ -101,8 +101,8 @@ The power subsystem uses a 12V adapter as the main supply. The 12V rail powers t
 | Green LED | ![Green LED](https://raw.githubusercontent.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/doc/diagrams/Components%20images/green_led.jpg) | In the Lab |
 | 12V DC Adapter | ![DC Adapter](https://components101.com/sites/default/files/component_pin/DC-Jack-Pinout.png) | Local / electronics store |
 | 5V DC-DC Buck Converter | ![LM2596 Buck Converter](https://components101.com/sites/default/files/component_pin/LM2596-Module-Pinout.png) | [Reference page](https://components101.com/modules/lm2596-dc-dc-buck-converter-module) |
-| 3.3V DC-DC Buck Converter | ![Buck Converter](https://components101.com/sites/default/files/component_pin/LM2596-Module-Pinout.png) | Local / electronics store |
-| Female DC Jack Terminal Adapter | ![DC Jack](https://components101.com/sites/default/files/component_pin/DC-Jack-Pinout.png) | Local / electronics store |
+| 3.3V DC-DC Buck Converter | ![Buck Converter](https://components101.com/sites/default/files/component_pin/LM2596-Module-Pinout.png) | Makers Electronics|
+| Female DC Jack Terminal Adapter | ![DC Jack](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR6XlEzefyz6Lx47qeNojS423cVCa6yyWwGQ&s) | Makers Electronics |
 | 2N2222 NPN Transistor | ![2N2222](https://components101.com/sites/default/files/component_pin/2N2222A-Pinout.png) | [Reference page](https://components101.com/transistors/2n2222a-pinout-equivalent-datasheet) |
 | 10kΩ Resistor | ![Resistor](https://upload.wikimedia.org/wikipedia/commons/7/75/Electronic-Axial-Lead-Resistors-Array.jpg) | In the Lab / electronics store |
 | USB-to-TTL Programmer | ![USB to TTL](https://components101.com/sites/default/files/component_pin/FT232RL-USB-TTL-Converter-Pinout.png) | Local / electronics store |
@@ -450,4 +450,30 @@ The complete system was tested end-to-end including trigger detection, image cap
 [**GitHub Repo**](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System)
 
 ## 8.2 References: 
-https://randomnerdtutorials.com/esp32-cam-take-photo-save-microsd-card/
+
+### Hardware References
+
+1. Espressif Systems, “[ESP32-WROOM-32 Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf).”
+2. Espressif Systems, “[ESP32 Camera Driver / esp32-camera Repository](https://github.com/espressif/esp32-camera).”
+3. OmniVision, “[OV2640 Camera Sensor Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/312407/OMNIVISION/OV2640.html).”
+4. Analog Devices / Maxim Integrated, “[DS3231 Extremely Accurate I2C-Integrated RTC Datasheet](https://www.analog.com/en/products/ds3231.html).”
+5. Songle Relay, “[SRD-05VDC-SL-C Relay Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/1132028/SONGLERELAY/SRD-05VDC-SL-C.html).”
+6. Texas Instruments, “[LM2596 SIMPLE SWITCHER Power Converter Datasheet](https://www.ti.com/lit/ds/symlink/lm2596.pdf).”
+7. STMicroelectronics, “[2N2222 NPN Switching Transistor Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/21675/STMICROELECTRONICS/2N2222.html).”
+8. Vishay, “[1N4007 General Purpose Rectifier Datasheet](https://www.vishay.com/docs/88503/1n4001.pdf).”
+9. Components101, “[Push Button Pinout and Working Reference](https://components101.com/switches/push-button).”
+10. Components101, “[5V Relay Module Pinout and Working Reference](https://components101.com/switches/5v-single-channel-relay-module-pinout-features-applications-working-datasheet).”
+11. Components101, “[DC Power Jack Connector Reference](https://components101.com/connectors/dc-power-jack-connector).”
+12. Components101, “[Buzzer Pinout and Working Reference](https://components101.com/misc/buzzer-pinout-working-datasheet).”
+13. Components101, “[5mm LED Reference](https://components101.com/diodes/5mm-led).”
+
+### Software and Platform References
+
+14. Espressif Systems, “[Arduino ESP32 Wi-Fi API Documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html).”
+15. Espressif Systems, “[Arduino ESP32 Bluetooth/BLE API Documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/bluetooth.html).”
+16. Espressif Systems, “[ESP-IDF FreeRTOS Overview for ESP32](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html).”
+17. PlatformIO, “[Arduino Framework Documentation](https://docs.platformio.org/en/latest/frameworks/arduino.html).”
+18. FlutterFire, “[Firebase Cloud Messaging for Flutter](https://firebase.flutter.dev/docs/messaging/overview).”
+19. Railway, “[Data & Storage Documentation](https://docs.railway.com/reference/data-storage).”
+20. Railway, “[Volumes Documentation](https://docs.railway.com/guides/volumes).”
+21. Random Nerd Tutorials, “[ESP32-CAM Take Photo and Save to MicroSD Card](https://randomnerdtutorials.com/esp32-cam-take-photo-save-microsd-card/).”
