@@ -36,8 +36,7 @@ The system is also designed to be genuinely useful beyond a single plant type. B
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram:
-<img width="1239" height="704" alt="Untitled Diagram" src="https://github.com/user-attachments/assets/cd138bb6-a67a-4c2a-98fb-6c54d7cce552" />
-
+<img width="1108" height="870" alt="image" src="https://github.com/user-attachments/assets/a55d6543-76d4-48a0-9026-34f9d1399866" />
 
 ## Subsystem Breakdown: 
 **Watering subsystem** monitors soil moisture via an ADC interrupt-driven soil moisture sensor and a water level sensor. When soil moisture drops below the configured dry threshold and the reservoir is not empty, the subsystem activates the water pump relay for a fixed duration, then enforces a cooldown period before the next watering cycle can trigger. All readings are published to shared globals for the display layer to consume.
