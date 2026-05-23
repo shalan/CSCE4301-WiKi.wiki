@@ -167,11 +167,11 @@ ESP32-CAM
 | Microcontroller Board | [STM32L432KC (Nucleo-32)](https://www.st.com/en/evaluation-tools/nucleo-l432kc.html) | 750 |
 | WiFi + Camera Module | [ESP32-CAM (AI-Thinker)](https://docs.ai-thinker.com/esp32-cam) | 350 |
 | Microphone Amplifier | [MAX9814](https://www.analog.com/media/en/technical-documentation/data-sheets/max9814.pdf) | 185 |
-| Audio Player | [DFPlayer Mini](https://picaxe.com/docs/spe033.pdf) | 500 |
+| Audio Player | [DFPlayer Mini](https://picaxe.com/docs/spe033.pdf) | 150 |
 | Speaker | 3W Speaker | 160 |
 | Temperature Sensor | [LM35DZ](https://www.ti.com/lit/ds/symlink/lm35.pdf) | 60 |
 | PIR Motion Sensor | [HC-SR501](https://www.mpja.com/download/31227sc.pdf) | 70 |
-| **Total** | | **2,075** |
+| **Total** | | **1725** |
 
 ## Power Budget
 
