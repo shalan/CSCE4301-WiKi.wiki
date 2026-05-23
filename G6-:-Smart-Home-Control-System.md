@@ -99,6 +99,33 @@ This subsystem detects people entering or leaving the room and maintains an accu
 - **Two IR transmitter–receiver pairs** configured as beam-break sensors, mounted on the door frame, one on the exterior side and one on the interior side. The order in which the beams are broken determines the direction of movement (entry vs. exit).
 - **A PIR (passive infrared) motion sensor** used to validate detections and filter out false triggers, such as pets passing through or accidental beam interruptions.
 - **An occupancy counter** that increments on confirmed entries and decrements on confirmed exits, maintaining a real-time count of people inside the room.
+### Ultrasonic Atomizer
+ 
+This subsystem controls an ultrasonic atomizer that disperses air freshener into the room. It activates automatically when people begin entering, or on demand when the homeowner enables it remotely before arriving home, and it shuts off automatically once the room is empty. It consists of:
+ 
+- **An ultrasonic atomizer module** that generates a fine mist to release scent and add humidity to the air.
+- **A dedicated driver module** that supplies the high-frequency drive signal required by the atomizer.
+- **An NPN transistor** wired to bypass the module's onboard pushbutton, allowing the MCU to switch the atomizer on and off electronically rather than mechanically.
+### Speaker
+ 
+This subsystem plays welcoming, calming music for occupants as they enter the room, and stops automatically once everyone has left. It consists of:
+ 
+- **A DFPlayer Mini module** that handles audio decoding and playback, controlled by the MCU over a serial (UART) interface.
+- **A speaker** connected to the DFPlayer Mini's amplified output to reproduce the audio.
+- **A microSD card** that stores the welcome and ambient music tracks read by the DFPlayer Mini.
+### Lights
+ 
+This subsystem automatically switches the room lighting on and off according to occupancy, turning the lights on when the room is occupied and off when it is empty. It consists of:
+ 
+- **A relay module** driven by the MCU to safely switch the mains-powered lighting load.
+- **A lamp** that serves as the controlled lighting source.
+### Wi-Fi Connectivity
+ 
+This subsystem provides remote monitoring and control by linking the system to the cloud. The ESP32 connects to a local Wi-Fi network and authenticates with a Firebase backend, where it publishes its operational logs (occupancy count, sensor readings, and actuator states) and listens for commands issued by the user. This allows the homeowner to view live status and pre-configure the environment before arriving. It consists of:
+ 
+- **The ESP32's onboard Wi-Fi radio**, used to join the local network and maintain an internet connection.
+- **A Firebase backend**, which the ESP32 logs into to upload status data and from which it retrieves user commands.
+- **A bidirectional data link**: the ESP32 publishes logs upward to Firebase and subscribes to command updates pushed down from the user-facing interface.
 # 3. Hardware Design
  
 ## Component Selection
