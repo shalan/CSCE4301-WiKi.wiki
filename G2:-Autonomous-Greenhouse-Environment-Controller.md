@@ -190,7 +190,8 @@ Tasks communicate through shared volatile globals and a FreeRTOS message queue. 
 
 ## 4.2 Flowcharts & State Machines: 
 <img width="854" height="754" alt="Screenshot 2026-05-23 at 9 58 28 AM" src="https://github.com/user-attachments/assets/f996f7d8-d196-4335-9942-f271d5a29cbb" />
-<img width="369" height="757" alt="Screenshot 2026-05-23 at 9 58 42 AM" src="https://github.com/user-attachments/assets/a15507bd-2498-4578-a690-8bcfef723543" />
+<img width="410" height="769" alt="Screenshot 2026-05-23 at 10 18 02 AM" src="https://github.com/user-attachments/assets/2e543fc8-0cd1-42cc-b1a0-96ae25f8e71a" />
+
 <img width="508" height="418" alt="Screenshot 2026-05-23 at 9 58 50 AM" src="https://github.com/user-attachments/assets/6455596f-a77b-40f6-928f-4c1c5c1a8e96" />
 
 
