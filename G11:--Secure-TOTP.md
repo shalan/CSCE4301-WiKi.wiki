@@ -63,9 +63,8 @@ The firmware runs on **FreeRTOS (CMSIS-OS v2)** with four concurrent tasks:
 | Task | Stack | Responsibility |
 |---|---|---|
 | `RTC_Task` | 512 B | Reads DS2321 every second, updates shared time buffers |
-| `OTP_Task` | 1024 B | Computes HMAC-SHA1 every second, updates `current_otp` |
-| `Uart_Task` | 512 B | Prints time+OTP over UART; handles button-triggered SYNC |
-| `LCD_Task` | 1024 B | Reads shared time+OTP, renders to LCD every second |
+| `OTP_Task` | 512 B | Computes HMAC-SHA1 every second, updates `current_otp` |
+| `Uart_LCD_Task` | 512 B | Prints time+OTP over UART and LCD; handles button-triggered SYNC |
  
  
 Shared data is protected by two FreeRTOS mutexes:
