@@ -424,8 +424,8 @@ meat or milk.
 |--------------|----------------------------------------------------------------------|---------|
 | `lcd_i2c`    | Write static strings to row 0 and row 1 immediately after boot       | Pass: all 32 cells rendered correctly |
 | `food_score` | Bench-fed synthetic ADC values for each food profile and verified score | Pass: all four profiles return 100 % at baseline, 0 % at saturation |
-| `dht22`      | Read sensor in known room conditions (24 °C, 55 % RH measured with reference thermometer) | Pass: readings within 0.5 °C and 2 % RH of reference |
-| Button ISR   | Tapped button 20 times in succession, counted mode changes            | Pass: no phantom presses after 50 ms debounce window |
+| `dht22`      | Read sensor in known room conditions | Pass: readings within 0.5 °C of reference |
+| Button ISR   | Tapped button 20 times in succession, counted mode changes            | Pass: no phantom presses |
 | ADC + DMA    | Verified `adcBuffer[]` updates continuously by printing raw values over UART at 115200 baud | Pass: both channels updating independently |
 
 ## 5.2 Integration Testing
