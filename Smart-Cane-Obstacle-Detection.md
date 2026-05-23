@@ -161,7 +161,8 @@ On the phone side, the companion app is built in React Native with Expo (TypeScr
 
 ## 4.2 Flowcharts & State Machines
 
-<img width="2400" height="2300" alt="firmware_flow" src="https://github.com/user-attachments/assets/e09e60ad-9ff1-4398-924f-8c1246c2f185" />
+![block-diagram](https://github.com/user-attachments/assets/e09e60ad-9ff1-4398-924f-8c1246c2f185)
+
 
 **Top-level firmware flow:**
 1. HAL and peripheral init (clocks, GPIO, I²C, USART, timers).
@@ -190,7 +191,8 @@ On the phone side, the companion app is built in React Native with Expo (TypeScr
 3. Button task wakes, waits 200 ms, then checks the pin level. If still LOW, the press is valid.
 4. Toggle `motor_enabled` inside a critical section.
 
-<img width="2050" height="1050" alt="app_state_machine" src="https://github.com/user-attachments/assets/68313412-3cbe-40b4-8685-17e6e0179479" />
+
+![block-diagram](https://github.com/user-attachments/assets/68313412-3cbe-40b4-8685-17e6e0179479)
 
 **Companion app alert state machine:**
 - IDLE state: waiting for an alert.
@@ -277,10 +279,7 @@ The final prototype is a breadboard build of the full system with all three subs
 The companion app shows live distance for each direction, indicates the current zone with a color-coded scale, and speaks alerts through paired earbuds with priority preempt.
 
 ## 6.2 Video Demonstration
-
-https://github.com/user-attachments/assets/c131fdb4-16ba-40cd-82ef-2c44bb2034ef
-
-https://github.com/user-attachments/assets/8a1c47a1-8fdd-4c5f-b23c-3e85ff8c06f6
+jjj
 
 
 ## 6.3 Performance Metrics
