@@ -240,7 +240,10 @@ STM32: Time: 01:13:00 | OTP: 711066   ← OTP updates on minute boundary
 ## 8.1 Source Code Repository: 
 https://github.com/Peter-aziz/TOTP
 
-## 8.2 References: 
+## 8.2 Presentation Slides
+[Presentation Slides](https://www.canva.com/design/DAHIjU8xZ18/Wedefd9-FFIWcagLK3eMew/edit)
+
+## 8.3 References: 
   
 - [RFC 6238 — TOTP: Time-Based One-Time Password Algorithm](https://datatracker.ietf.org/doc/html/rfc6238)
 - [STM32L432KC Datasheet — STMicroelectronics](https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html)
