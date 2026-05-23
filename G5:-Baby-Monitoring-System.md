@@ -323,7 +323,7 @@ Ran the complete system with all sensing pipelines active simultaneously. Played
 
 ## 6.2 Video Demonstration
 
-[Demo Video](https://drive.google.com/uc?export=view&id=1cwn1uKx-fdV5Dq-8Z1s-NHaqIGACcsNT)
+[Demo Video](https://drive.google.com/file/d/1cwn1uKx-fdV5Dq-8Z1s-NHaqIGACcsNT/view?usp=sharing)
 
 ## 6.3 Performance Metrics
 
