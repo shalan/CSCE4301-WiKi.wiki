@@ -1,10 +1,48 @@
-# Project Title: Smart Home Control System
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Project Title: Smart Home Control System</h1>
+
+Name | GitHub
+-- | --
+Mostafa Gaafar | 900214463
+Omar Saqr | 900223343
+Farida Bey | 900212071
+
+
+<h2>Photos and Video of Current Status</h2>
+<p><a href="https://drive.google.com/file/d/1XtwsTU6gqStstqRr7I1ZO6zfc_lLLOCN/view?usp=drive_link">Demo video (Google Drive)</a></p>
+<p>&lt;img
+width="600"
+height="620"
+alt="Current build — overhead view (May 3, 2026)"
+src="https://github.com/user-attachments/assets/4f5ac5fd-aaa0-4683-88cb-caf03594a5f1"
+/&gt;</p>
+<p>&lt;img
+width="800"
+height="600"
+alt="Current build — wiring detail (May 3, 2026)"
+src="https://github.com/user-attachments/assets/11d74c08-fa64-49a8-aaf3-14af3e549326"
+/&gt;</p>
+<blockquote>
+<p>Refer to <strong>Schematics and Wiring</strong> for the breadboard layout.</p>
+</blockquote>
+<h1>9. Appendices &amp; References</h1>
+<h2>9.1 Source Code Repository:</h2>
+<p><strong>Github Repo:</strong> https://github.com/mostafa21314/Guest-Comfort-Management-System</p>
+<h2>9.2 Proposal Presentation:</h2>
+<p><a href="https://github.com/user-attachments/files/26911953/Embedded.Project.Proposal.SP26.pdf">Embedded Project Proposal SP26.pdf</a></p>
+<h2>9.3 Milestone Presentation:</h2>
+<p><a href="https://github.com/user-attachments/files/27316103/Progress.presentation.pdf">Progress presentation .pdf</a></p>
+<h2>9.4 References:</h2>
+<p>Links to datasheets, tutorials, academic papers, and course materials used during development.</p></body></html><!--EndFragment-->
+</body>
+</html># Project Title: Smart Home Control System
 
 | Name  | GitHub
 | ------------- | ------------- |
-| Mostafa Gaafar | [900214463](https://github.com/mostafa21314) |
-| Omar Saqr | [900223343](https://github.com/omarsaqr12) |
-| Farida Bey | [900212071](https://github.com/FaridaBey) |
+| Mostafa Gaafar | [[900214463](https://github.com/mostafa21314)](https://github.com/mostafa21314) |
+| Omar Saqr | [[900223343](https://github.com/omarsaqr12)](https://github.com/omarsaqr12) |
+| Farida Bey | [[900212071](https://github.com/FaridaBey)](https://github.com/FaridaBey) |
 
 
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
@@ -12,53 +50,53 @@
 
 ## Table of Contents
 
-1. [The Proposal](#1-the-proposal)  
-   - [Abstract / Elevator Pitch](#abstract--elevator-pitch)  
-   - [Project Objectives & Scope](#project-objectives--scope)  
-   - [Minimum Viable Product (MVP)](#minimum-viable-product-mvp)  
-   - [Functional Requirements](#functional-requirements)  
+1. [[The Proposal](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#1-the-proposal)](#1-the-proposal)  
+   - [[Abstract / Elevator Pitch](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#abstract--elevator-pitch)](#abstract--elevator-pitch)  
+   - [[Project Objectives & Scope](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#project-objectives--scope)](#project-objectives--scope)  
+   - [[Minimum Viable Product (MVP)](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#minimum-viable-product-mvp)](#minimum-viable-product-mvp)  
+   - [[Functional Requirements](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#functional-requirements)](#functional-requirements)  
 
-2. [System Architecture](#2-system-architecture)  
-   - [High-Level Block Diagram](#21-high-level-block-diagram)  
-   - [System Visualization](#22-system-visualization)  
-   - [Subsystem Breakdown](#23-subsystem-breakdown)  
+2. [[System Architecture](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#2-system-architecture)](#2-system-architecture)  
+   - [[High-Level Block Diagram](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#21-high-level-block-diagram)](#21-high-level-block-diagram)  
+   - [[System Visualization](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#22-system-visualization)](#22-system-visualization)  
+   - [[Subsystem Breakdown](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#23-subsystem-breakdown)](#23-subsystem-breakdown)  
 
-3. [Hardware Design](#3-hardware-design)  
-   - [Component Selection](#component-selection)  
-   - [Schematics & Wiring](#schematics--wiring)  
-   - [Bill of Materials (BOM)](#bill-of-materials-bom)  
-   - [Power Budget](#power-budget)  
+3. [[Hardware Design](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#3-hardware-design)](#3-hardware-design)  
+   - [[Component Selection](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#component-selection)](#component-selection)  
+   - [[Schematics & Wiring](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#schematics--wiring)](#schematics--wiring)  
+   - [[Bill of Materials (BOM)](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#bill-of-materials-bom)](#bill-of-materials-bom)  
+   - [[Power Budget](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#power-budget)](#power-budget)  
 
-4. [Software Implementation](#4-software-implementation)  
-   - [Software Architecture](#41-software-architecture)  
-   - [Flowcharts & State Machines](#42-flowcharts--state-machines)  
-   - [Key Algorithms](#43-key-algorithms)  
-   - [Development Environment](#44-development-environment)  
+4. [[Software Implementation](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#4-software-implementation)](#4-software-implementation)  
+   - [[Software Architecture](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#41-software-architecture)](#41-software-architecture)  
+   - [[Flowcharts & State Machines](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#42-flowcharts--state-machines)](#42-flowcharts--state-machines)  
+   - [[Key Algorithms](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#43-key-algorithms)](#43-key-algorithms)  
+   - [[Development Environment](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#44-development-environment)](#44-development-environment)  
 
-5. [Testing, Validation & Debugging](#5-testing-validation--debugging)  
-   - [Unit Testing](#51-unit-testing)  
-   - [Integration Testing](#52-integration-testing)  
-   - [Challenges & Solutions](#53-challenges--solutions)  
+5. [[Testing, Validation & Debugging](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#5-testing-validation--debugging)](#5-testing-validation--debugging)  
+   - [[Unit Testing](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#51-unit-testing)](#51-unit-testing)  
+   - [[Integration Testing](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#52-integration-testing)](#52-integration-testing)  
+   - [[Challenges & Solutions](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#53-challenges--solutions)](#53-challenges--solutions)  
 
-6. [Results & Demonstration](#6-results--demonstration)  
-   - [Final Prototype](#61-final-prototype)  
-   - [Video Demonstration](#62-video-demonstration)  
-   - [Performance Metrics](#63-performance-metrics)  
+6. [[Results & Demonstration](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#6-results--demonstration)](#6-results--demonstration)  
+   - [[Final Prototype](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#61-final-prototype)](#61-final-prototype)  
+   - [[Video Demonstration](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#62-video-demonstration)](#62-video-demonstration)  
+   - [[Performance Metrics](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#63-performance-metrics)](#63-performance-metrics)  
 
-7. [Project Management](#7-project-management)  
-   - [Division of Labor](#71-division-of-labor)  
-   - [Timeline](#72-timeline)  
+7. [[Project Management](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#7-project-management)](#7-project-management)  
+   - [[Division of Labor](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#71-division-of-labor)](#71-division-of-labor)  
+   - [[Timeline](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#72-timeline)](#72-timeline)  
 
-8. [Progress Status](#8-progress-status)  
-   - [Current Diagram Status](#current-diagram-status)  
-   - [Implementation Progress](#implementation-progress)  
-   - [Photos and Video of Current Status](#photos-and-video-of-current-status)  
+8. [[Progress Status](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#8-progress-status)](#8-progress-status)  
+   - [[Current Diagram Status](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#current-diagram-status)](#current-diagram-status)  
+   - [[Implementation Progress](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#implementation-progress)](#implementation-progress)  
+   - [[Photos and Video of Current Status](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#photos-and-video-of-current-status)](#photos-and-video-of-current-status)  
 
-9. [Appendices & References](#9-appendices--references)  
-   - [Source Code Repository](#91-source-code-repository)  
-   - [Proposal Presentation](#92-proposal-presentation)  
-   - [Milestone Presentation](#93-milestone-presentation)  
-   - [References](#94-references)  
+9. [[Appendices & References](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#9-appendices--references)](#9-appendices--references)  
+   - [[Source Code Repository](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#91-source-code-repository)](#91-source-code-repository)  
+   - [[Proposal Presentation](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#92-proposal-presentation)](#92-proposal-presentation)  
+   - [[Milestone Presentation](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#93-milestone-presentation)](#93-milestone-presentation)  
+   - [[References](https://claude.ai/chat/32c99b7b-57c3-4efe-99a9-7cbb3d2578ad#94-references)](#94-references)  
 
 # 1. The Proposal
 
@@ -120,21 +158,18 @@ This subsystem detects people entering or leaving the room and maintains an accu
 
 > Sourcing will be through **RAM Electronics** and the **CSCE department** primarily.
 
-| Component | Image | Category | Purpose |
-|-----------|-------|----------|---------|
-| IR Beam Break | <img width="150" alt="IR Beam Break" src="https://github.com/user-attachments/assets/2b2a5824-3444-42d6-88d1-c218469ebc7e" /> | Sensor | Detect entry/exit direction, count occupants |
-| PIR Sensor | <img width="150" alt="PIR Sensor" src="https://github.com/user-attachments/assets/2e6a8707-6fcb-48dc-8974-1e86c878083c" /> | Sensor | Supplementary presence detection |
-| DHT22 | <img width="150" alt="DHT22" src="https://github.com/user-attachments/assets/9ef561bd-da59-481d-ae6e-6015d9c02e74" /> | Sensor | Monitor ambient temperature and humidity |
-| Photo Resistor LDR | <img width="150" alt="LDR" src="https://github.com/user-attachments/assets/3a55637e-7291-406e-91d2-7161bf7b1de8" /> | Sensor | Measure ambient brightness |
-| ESP32 | <img width="150" alt="ESP32" src="https://github.com/user-attachments/assets/7f771abe-5382-4a97-8ff3-de2df47c58dc" /> | Processing | Run all logic, FreeRTOS tasks, WiFi/MQTT |
-| STM32 *(if needed)* | <img width="150" alt="STM32" src="https://github.com/user-attachments/assets/adab3b6d-8c9e-4b2f-92c8-2c3a6d031b62" /> | Processing | Secondary MCU for distributed control |
-| Power Adapter | <img width="150" alt="61k8+ns-LSL _AC_UF894,1000_QL80_" src="https://github.com/user-attachments/assets/b37541c7-2120-461e-b34e-2d489b847f63" />| Power | 12V supply for ESP32 and logic |
-| Relay Module | <img width="150" alt="Relay Module" src="https://github.com/user-attachments/assets/2877220f-5695-472b-afa2-0c5d2458f46f" /> | Actuator | Switch lights and mist maker |
-| TSOP382 IR Receiver | <img width="150" alt="TSOP382" src="https://github.com/user-attachments/assets/722a1c49-76c6-41ce-bca6-33b7e136c55c" /> | Actuator | Receive IR signals |
-| TSAL6200 IR Emitter | <img width="150" alt="TSAL6200" src="https://github.com/user-attachments/assets/a51820d9-2526-4687-b704-e6c353ddf801" /> | Actuator | Send IR commands to AC unit |
-| Ultrasonic Atomizer | <img width="150" alt="Ultrasonic Atomizer" src="https://github.com/user-attachments/assets/609d8438-f879-4a92-b6e9-7fc163c32e6e" /> | Actuator | Scent and humidity control |
-| DFPlayer Mini | <img width="150" alt="DFPlayer Mini" src="https://github.com/user-attachments/assets/c78f11f1-f04d-4584-8bce-ffba032eec9c" /> | Actuator | Welcome/goodbye audio playback via MicroSD |
-| Power Strip | <img width="150" alt="Power Strip" src="https://github.com/user-attachments/assets/11e60cd5-86fb-4eec-a6ef-3ae07364ce26" /> | Actuator | Relay-switched lighting load |
+| Component | Image | Category | Purpose | Cost | Datasheet |
+|-----------|-------|----------|---------|------|-----------|
+| IR Beam Break | <img width="150" alt="IR Beam Break" src="https://github.com/user-attachments/assets/2b2a5824-3444-42d6-88d1-c218469ebc7e" /> | Sensor | Detect entry/exit direction, count occupants | 50 EGP | — |
+| PIR Sensor | <img width="150" alt="PIR Sensor" src="https://github.com/user-attachments/assets/2e6a8707-6fcb-48dc-8974-1e86c878083c" /> | Sensor | Supplementary presence detection | — | [[HC-SR501 Datasheet](https://www.mpja.com/download/31227sc.pdf)](https://www.mpja.com/download/31227sc.pdf) |
+| DHT22 | <img width="150" alt="DHT22" src="https://github.com/user-attachments/assets/9ef561bd-da59-481d-ae6e-6015d9c02e74" /> | Sensor | Monitor ambient temperature and humidity | 150 EGP | [[DHT22 Datasheet](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf)](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf) |
+| ESP32 | <img width="150" alt="ESP32" src="https://github.com/user-attachments/assets/7f771abe-5382-4a97-8ff3-de2df47c58dc" /> | Processing | Run all logic, FreeRTOS tasks, WiFi/MQTT | ~$6 (≈300 EGP) | [[ESP32-WROOM-32 Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf)](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf) |
+| STM32 Nucleo *(if needed)* | <img width="150" alt="STM32" src="https://github.com/user-attachments/assets/adab3b6d-8c9e-4b2f-92c8-2c3a6d031b62" /> | Processing | Secondary MCU for distributed control | ~$15 (≈750 EGP) | [[STM32 Nucleo-64 User Manual](https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf)](https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf) |
+| Relay Module | <img width="150" alt="Relay Module" src="https://github.com/user-attachments/assets/2877220f-5695-472b-afa2-0c5d2458f46f" /> | Actuator | Switch lights and mist maker | $2 (≈100 EGP) | [[SRD-05VDC Relay Datasheet](https://components101.com/sites/default/files/component_datasheet/5V%20Relay%20Datasheet.pdf)](https://components101.com/sites/default/files/component_datasheet/5V%20Relay%20Datasheet.pdf) |
+| TSOP382 IR Receiver | <img width="150" alt="TSOP382" src="https://github.com/user-attachments/assets/722a1c49-76c6-41ce-bca6-33b7e136c55c" /> | Actuator | Receive IR signals | 30 EGP | [[TSOP382 Datasheet](https://www.vishay.com/docs/82491/tsop382.pdf)](https://www.vishay.com/docs/82491/tsop382.pdf) |
+| TSAL6200 IR Emitter | <img width="150" alt="TSAL6200" src="https://github.com/user-attachments/assets/a51820d9-2526-4687-b704-e6c353ddf801" /> | Actuator | Send IR commands to AC unit | 5 EGP | [[TSAL6200 Datasheet](https://www.vishay.com/docs/81006/tsal6200.pdf)](https://www.vishay.com/docs/81006/tsal6200.pdf) |
+| Ultrasonic Atomizer | <img width="150" alt="Ultrasonic Atomizer" src="https://github.com/user-attachments/assets/609d8438-f879-4a92-b6e9-7fc163c32e6e" /> | Actuator | Scent and humidity control | 250 EGP | — |
+| DFPlayer Mini | <img width="150" alt="DFPlayer Mini" src="https://github.com/user-attachments/assets/c78f11f1-f04d-4584-8bce-ffba032eec9c" /> | Actuator | Welcome/goodbye audio playback via MicroSD | ~$5.50 (≈275 EGP) | [[DFPlayer Mini Datasheet (DFRobot)](https://www.dfrobot.com/product-1121.html)](https://www.dfrobot.com/product-1121.html) |
 
 
 ## Schematics & Wiring
@@ -250,7 +285,7 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 
 ## Photos and Video of Current Status
 
-[Demo video (Google Drive)](https://drive.google.com/file/d/1XtwsTU6gqStstqRr7I1ZO6zfc_lLLOCN/view?usp=drive_link)
+[[Demo video (Google Drive)](https://drive.google.com/file/d/1XtwsTU6gqStstqRr7I1ZO6zfc_lLLOCN/view?usp=drive_link)](https://drive.google.com/file/d/1XtwsTU6gqStstqRr7I1ZO6zfc_lLLOCN/view?usp=drive_link)
 
 <img
   width="600"
@@ -274,10 +309,10 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 **Github Repo:** https://github.com/mostafa21314/Guest-Comfort-Management-System
 
 ## 9.2 Proposal Presentation: 
-[Embedded Project Proposal SP26.pdf](https://github.com/user-attachments/files/26911953/Embedded.Project.Proposal.SP26.pdf)
+[[Embedded Project Proposal SP26.pdf](https://github.com/user-attachments/files/26911953/Embedded.Project.Proposal.SP26.pdf)](https://github.com/user-attachments/files/26911953/Embedded.Project.Proposal.SP26.pdf)
 
 ## 9.3 Milestone Presentation: 
-[Progress presentation .pdf](https://github.com/user-attachments/files/27316103/Progress.presentation.pdf)
+[[Progress presentation .pdf](https://github.com/user-attachments/files/27316103/Progress.presentation.pdf)](https://github.com/user-attachments/files/27316103/Progress.presentation.pdf)
 
 ## 9.4 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
