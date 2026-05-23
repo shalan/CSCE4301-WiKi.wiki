@@ -141,7 +141,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ## 5.1 Subsystem Integration Status
 | Subsystem | Status | Notes |
 |---|---|---|
-| **ADC / Mic** | **Integrated** | Successfully sampling at 10Hz; peak-to-peak logic verified. |
+| **ADC / Mic** | **Integrated** | Successfully sampling at 50Hz; peak-to-peak logic verified. |
 | **LCD (Pmod CLP)** | **Integrated** | Parallel 8-bit driver fully functional; displays bar graph and presets. |
 | **UART (Log/Cmd)** | **Integrated** | Logging active; `SET THR` commands successfully update thresholds in RAM. |
 | **FSM / Logic** | **Integrated** | Hysteresis and state transitions working as intended. |
