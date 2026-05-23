@@ -424,6 +424,13 @@ The overall project scope remains unchanged and still targets the full Smart Del
 
 ![rtc_demo](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/rtc_demo.jpeg?raw=true)
 
+Milestone 4 (Final):
+The full Smart Delivery Lock Box and Monitoring System has been completed, integrated, and demonstrated. All submodules are functional and working together end-to-end.
+The Lock Control and Access Submodule was completed, including relay-controlled electric latch actuation, automatic relocking after a predefined timeout, and LED and buzzer feedback indicating the current lock state. The user's unlock or deny response is sent from the mobile application to the cloud server, polled by the ESP32-CAM, and acted upon by the relay circuit.
+The mobile application was developed in Flutter and deployed on both iOS and Android. It displays captured delivery images with timestamps, supports remote lock/unlock commands over Wi-Fi, and includes a Bluetooth Low Energy fallback mode for direct local control when internet connectivity is unavailable. Real-time push notifications were integrated using Firebase Cloud Messaging, alerting the user immediately when a new delivery image is received.
+The cloud server was deployed on Railway and provides REST API endpoints for image upload, image retrieval, command queuing, status reporting, and push notification delivery. A web-based gallery was also implemented for browser-based image viewing.
+The complete system was tested end-to-end including trigger detection, image capture and upload, remote unlock via Wi-Fi, direct control via BLE fallback, automatic relocking, and push notification delivery on both iOS and Android devices
+
 
 ## 7.3 Timeline: 
 
