@@ -69,7 +69,7 @@ The firmware runs on a **TI Tiva C TM4C123GXL Launchpad** using **FreeRTOS** wit
 | TI Tiva C TM4C123GXL Launchpad | Main MCU | ARM Cortex-M4F, 80 MHz, 256 KB Flash, 32 KB SRAM. Runs FreeRTOS and all six tasks. |
 | 2x Force-Sensitive Resistors | Primary vehicle detection | Used as front and rear axle pressure sensors. `FSR_A` is connected to PE3 / ADC0 CH0, and `FSR_B` is connected to PE2 / ADC0 CH1. |
 | HC-SR04 Ultrasonic Sensor | Secondary approach indicator | TRIG on PB0 and ECHO on PB1. Used only as an approach indicator, not as the primary violation trigger. |
-| Laptop Webcam | Photograph capture | Replaced ESP32-CAM after firmware failure. |
+| ESP32-CAM | Photograph capture | PD7,FTDI  |
 | Onboard RGB LED | Traffic light simulation and violation alert | PF1 for red, PF3 for green, and PF1 + PF3 for yellow. |
 | Breadboard + jumper wires | Prototyping | Used for wiring and testing. |
 | USB to PC | Power, flashing, and UART logging | Provides board power and PC serial communication. |
@@ -124,13 +124,13 @@ Each FSR is wired as a voltage divider. The midpoint of the divider is connected
 
 | Component | Qty | Estimated Cost |
 |---|---:|---:|
-| TI Tiva C TM4C123GXL Launchpad | 1 | ~120 EGP |
-| Force-Sensitive Resistors | 2 | ~160 EGP |
-| HC-SR04 Ultrasonic Sensor | 1 | ~15 EGP |
-| Laptop Webcam | 1 | Existing / reused |
+| TI Tiva C TM4C123GXL Launchpad | 1 | ~2000 EGP |
+| Force-Sensitive Resistors | 2 | ~1000 EGP |
+| HC-SR04 Ultrasonic Sensor | 1 | ~60 EGP |
+| Esp32-CAM | 1 | ~900 EGP |
 | Breadboard + jumper wires | 1 set | ~20 EGP |
 | USB cable | 1 | Existing / reused |
-| **Total** |  | **~315 EGP** |
+| **Total** |  | **~4000 EGP** |
 
 ## 3.4 Power Budget
 
@@ -140,7 +140,7 @@ Each FSR is wired as a voltage divider. The midpoint of the divider is connected
 | FSR voltage dividers x2 | 3.3V | <1 mA | <1 mA |
 | HC-SR04 | 3.3V | ~15 mA | ~15 mA |
 | Onboard RGB LED | 3.3V | ~3 mA | ~3 mA |
-| Laptop webcam | Host laptop | Not drawn from board | Not drawn from board |
+| ESP32_Cam | 5v | drawn from board | drawn from board |
 | **3.3V rail total** |  | **~49 mA** | **~69 mA** |
 
 The Launchpad onboard regulator supplies enough current for the MCU, pressure sensors, ultrasonic approach sensor, and onboard LED. The laptop webcam is powered by the host PC and does not draw power from the Launchpad.
@@ -377,7 +377,7 @@ Press FSR_A then FSR_B during RED phase to trigger violation.
 | UART garbled output | More than one task could write to UART at the same time. | Protected UART output using `xUartMutex`. |
 | FSR readings unstable near threshold | ADC readings fluctuated near the boundary. | Added hysteresis using a high press threshold and a lower release threshold. |
 | HC-SR04 always reads 0 cm | TRIG and ECHO pins were swapped on the breadboard. | Verified wiring against silkscreen and added a startup pin-configuration check. |
-| ESP32-CAM unusable | ESP32-CAM firmware became unreliable and would no longer flash or boot consistently. | Replaced ESP32-CAM with a laptop webcam while keeping the same camera-task interface. |
+| ESP32-CAM | The module entered a burnout cycle and stopped working. | Managed to work. |
 | `make flash` permission denied | User did not have serial-device permissions. | Added user to `dialout` and `plugdev`, installed udev rules, and logged in again. |
 
 # 7. Results & Demonstration
