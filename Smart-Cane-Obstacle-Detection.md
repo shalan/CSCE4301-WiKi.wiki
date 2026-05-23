@@ -190,6 +190,9 @@ On the phone side, the companion app is built in React Native with Expo (TypeScr
 3. Button task wakes, waits 200 ms, then checks the pin level. If still LOW, the press is valid.
 4. Toggle `motor_enabled` inside a critical section.
 
+![block-diagram](https://github.com/user-attachments/assets/1d70d369-ca87-42c1-b549-eb5fa245b532)
+
+
 **Companion app alert state machine:**
 - IDLE state: waiting for an alert.
 - SPEAKING state: speaking a phrase. If a new alert arrives that is closer than the current one, preempt the current phrase and speak the new one. If a new alert arrives that is the same zone or farther, drop it unless the throttle window has expired.
