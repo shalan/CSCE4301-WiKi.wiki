@@ -31,7 +31,7 @@ The device complements the white cane rather than replacing it. The cane handles
 - A physical button toggling the on-cane vibration on or off
 - HM-10 BLE module streaming live distance codes to a paired phone
 - Companion mobile app (React Native, iOS-first) converting distance codes to spoken TTS alerts through the user's own paired audio device
-- Integrated 18650 Li-ion cell with TP4056 charger and MT3608 boost converter providing approximately 8 to 12 hours of runtime
+- Integrated 18650 Li-ion cell with TP4056 charger and MT3608 boost converter providing approximately 12 to 20 hours of runtime
 
 **Stretch Goals:**
 - Tunable distance thresholds via Bluetooth commands from the phone
@@ -135,7 +135,7 @@ The system is organized into four stages:
 | 3x coin vibration motors | 3.3 V to 3.7 V | ~70 mA each when on | Pulsed, so average is much lower. |
 | Onboard LDO | - | - | The 3.3 V rail draws around 100 mA peak total. |
 
-Steady-state current from the 18650 is roughly 150 to 250 mA depending on how many motors are pulsing. With a 2000 mAh cell that gives roughly 8 to 12 hours of use. Motor inrush at the start of each pulse can briefly hit 300 to 500 mA per motor, which is why a bulk capacitor on the 3.3 V rail is needed near the motor switches.
+Steady-state current from the 18650 is roughly 150 to 250 mA depending on how many motors are pulsing. With a 3000 mAh cell that gives roughly 12 to 20 hours of use. Motor inrush at the start of each pulse can briefly hit 300 to 500 mA per motor, which is why a bulk capacitor on the 3.3 V rail is needed near the motor switches.
 
 ---
 
@@ -302,7 +302,7 @@ https://github.com/user-attachments/assets/74df7358-a929-4b60-a5c1-3c2374930045
 | Telemetry rate (debug UART) | 10 Hz |
 | BLE alert latency (sensor change to TTS spoken) | under ~200 ms in our bench tests |
 | BLE bandwidth | event-driven, only on zone change |
-| Approximate battery life | 8 to 12 hours on a 2000 mAh 18650 cell |
+| Approximate battery life | 12 to 20 hours on a 3000 mAh 18650 cell |
 | Total BOM cost | ~1690 EGP |
 
 ---
