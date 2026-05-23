@@ -58,7 +58,7 @@ The **ESP32-CAM** runs a single Arduino loop. It reads UART alert strings from t
 |-----------|-------|------|-----------|
 | STM32L432KC (Nucleo-32) | — | Central MCU, FFT processing, sensor fusion, DFPlayer control | ADC, UART, GPIO, FreeRTOS |
 | ESP32-CAM (AI-Thinker) | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/ESP32-CAM.png" width="100"> | WiFi communication, live video streaming | UART, WiFi, Camera |
-| MAX9814 | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/MAX9814.png" width="100"> | Microphone with auto gain control | Analog out to ADC |
+| MAX9814 | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/MAX9814.jpg" width="100"> | Microphone with auto gain control | Analog out to ADC |
 | LM35 | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/LM35.png" width="100"> | Temperature sensing | Analog out to ADC |
 | HC-SR501 | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/HC-SR501.png" width="100"> | PIR motion detection | Digital GPIO |
 | DFPlayer Mini (MP3-TF-16P) | <img src="https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/MP3.png" width="100"> | MP3 lullaby playback | UART |
