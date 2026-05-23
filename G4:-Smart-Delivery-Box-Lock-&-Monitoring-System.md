@@ -13,6 +13,8 @@
 
 [**Milestone 3 Slides**](https://docs.google.com/presentation/d/1eLvIkONmYr2NY5PZvl5hPXKz1PDDI2tfJN_-Vr4RIww/edit?slide=id.g3dba40cae90_0_31#slide=id.g3dba40cae90_0_31)
 
+[**FINAL Slides**](https://docs.google.com/presentation/d/1wpKSyc6whp3r6BILXtbtEcfd5gHbZ1E8aznc5DpxUAU/edit?usp=sharing)
+
 
 # 1. The Proposal
 
@@ -411,7 +413,8 @@ The overall project scope remains unchanged and still targets the full Smart Del
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
-Link to your GitHub/GitLab repo.
+
+[**GitHub Repo**](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System)
 
 ## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
