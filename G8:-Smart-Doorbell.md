@@ -1,4 +1,4 @@
-![alt](url)# Smart Doorbell
+# Smart Doorbell
 
 | Name  | GitHub
 | ------------- | ------------- |
