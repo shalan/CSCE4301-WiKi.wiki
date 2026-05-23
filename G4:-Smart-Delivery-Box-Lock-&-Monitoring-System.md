@@ -270,50 +270,69 @@ A full transmission test was then performed in which the camera captured an imag
 How the system was tested as a whole.
 
 ## 5.3 Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
 
-## 5.3 Challenges and Solutions
+# Challenges & Lessons Learned
 
-### 1. Wi-Fi Reliability and Failure Recovery
+- **Wi-Fi + BLE Limitation**
+  - Wi-Fi and BLE could not run reliably at the same time on the ESP32-CAM.
+  - BLE was implemented as a fallback communication method when Wi-Fi is unavailable.
 
-**Challenge:**
-The ESP32-CAM did not always connect reliably to Wi-Fi during startup. In early versions, if Wi-Fi initialization failed, the board could remain stuck and require a manual reset.
+- **Power Supply Design**
+  - Different modules required different voltages:
+    - 12V for electric latch
+    - 5V for ESP32-CAM
+    - 3.3V for RTC
+  - Used a main 12V supply with step-down converters.
 
-**Solution:**
-To improve reliability, dedicated Wi-Fi connection and reconnection routines were added, Wi-Fi sleep was disabled, and automatic restart was introduced after repeated failures. Major startup failures related to Wi-Fi, the RTC, or the camera were also handled using auto-restart instead of leaving the system stuck in an infinite error state.
+- **Case and Mechanical Design**
+  - The enclosure required accurate measurements for buttons, LEDs, keypad, and ESP32-CAM placement.
+  - ESP32-CAM dimensions were obtained online and integrated into the enclosure design.
 
-### 2. RTC Time Synchronization
+- **Upload Blocking Trigger Detection**
+  - Trigger button became unresponsive during server polling due to blocking HTTP requests.
+  - Fixed using two FreeRTOS tasks on separate ESP32 cores:
+    - `cameraTask` for trigger handling
+    - `pollTask` for network communication
+  - Improved responsiveness and continuous trigger detection.
 
-**Challenge:**
-The RTC time was initially inaccurate because the DS3231 was being set using compile-time values rather than the actual current time when the system started.
+- **iOS Push Notifications Setup**
+  - APNs token returned null on first attempt due to iOS registration delay.
+  - Fixed by implementing a retry loop with delays before fetching the FCM token.
+  - Required uploading an APNs authentication key (.p8) to Firebase Cloud Messaging.
 
-**Solution:**
-This was fixed by synchronizing time from an NTP server over Wi-Fi and then updating the DS3231 RTC with the correct value. After that, timestamps were read directly from the RTC.
+- **Android Build Failures**
+  - NDK installation failed due to insufficient disk space during Gradle build.
+  - Resolved by freeing disk space and using --android-skip-build-dependency-validation flag.
+  - Package name mismatch between google-services.json and the app required re-registering the Android app in Firebase.
 
-### 3. Low-Light Image Capture
+- **Wireless ADB on Windows**
+  - Samsung Galaxy A06 was not recognized by Flutter due to missing ADB PATH configuration and charge-only USB cable.
+  - Resolved using Wireless ADB debugging after configuring platform-tools in system environment variables.
 
-**Challenge:**
-Images captured in dark scenes were not clear enough because of insufficient illumination.
+- **Railway Ephemeral Filesystem**
+  - Images saved to disk are wiped on every redeploy since Railway does not persist the filesystem.
+  - Acceptable for demo purposes; permanent storage solution (e.g. Cloudinary) identified as a future improvement.
 
-**Solution:**
-The onboard flash LED of the ESP32-CAM was enabled during image capture. The flash is turned on just before capture and turned off immediately afterward to improve image visibility.
+- **AppBar Overflow on Android**
+  - Title text overflowed on smaller Android screens due to fixed font size.
+  - Fixed by wrapping the title in a Flexible widget with TextOverflow.ellipsis.
 
-### 4. Trigger Simulation Before Button Integration
+- **Wi-Fi Reliability and Failure Recovery**
+  - ESP32-CAM did not always connect reliably to Wi-Fi during startup; if initialization failed, the board could remain stuck and require a manual reset.
+  - Added dedicated Wi-Fi connection and reconnection routines, disabled Wi-Fi sleep, and introduced automatic restart after repeated failures.
+  - Major startup failures related to Wi-Fi, the RTC, or the camera were handled using auto-restart instead of leaving the system stuck in an infinite error state.
 
-**Challenge:**
-The real pushbutton hardware was not yet available, but the image capture trigger logic still needed to be tested.
+- **Low-Light Image Capture**
+  - Images captured in dark scenes were not clear enough due to insufficient illumination.
+  - Enabled the onboard flash LED of the ESP32-CAM during image capture turned on just before capture and off immediately afterward to improve visibility.
 
-**Solution:**
-A 3.3V digital trigger input was used to simulate the button press. A Nucleo board drove the trigger pin HIGH, allowing the same logic to be tested before replacing it later with the real button.
+- **Trigger Simulation Before Button Integration**
+  - The real pushbutton hardware was not yet available, but the image capture trigger logic still needed to be tested.
+  - Used a 3.3V digital trigger input to simulate the button press, with a Nucleo board driving the trigger pin HIGH so the same logic could be tested before swapping in the real button.
 
-### 5. Single-Capture Trigger Behavior
-
-**Challenge:**
-The system originally captured only one image per trigger event, which limited repeated testing and continuous operation.
-
-**Solution:**
-The trigger logic was updated so that the system continuously monitors the trigger input and supports repeated image captures instead of stopping after the first one.
-
+- **Single-Capture Trigger Behavior**
+  - System originally captured only one image per trigger event, limiting repeated testing and continuous operation.
+  - Updated the trigger logic to continuously monitor the trigger input and support repeated image captures instead of stopping after the first one.
 
 # 6. Results & Demonstration
 
