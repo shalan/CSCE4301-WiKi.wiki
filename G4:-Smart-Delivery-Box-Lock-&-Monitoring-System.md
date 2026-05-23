@@ -65,7 +65,7 @@ Link to Product: https://www.iparcelbox.com/product/iparcelbox-large/
 # 2. System Architecture
 
 ## 2.1 High-Level Block Diagram: 
-![High level block diagram](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/new_block_diagram_updated.png?raw=true)
+![High level block diagram](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/new_block_diagram.png?raw=true)
 
 <!-- ## 2.2 Flowchart: 
 
