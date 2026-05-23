@@ -405,7 +405,10 @@ The prototype was evaluated based on its ability to capture an image, send it to
 # 7. Project Management
 
 ## 7.1 Division of Labor: 
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
+
+* Ahmed Abdelkader: Worked on all hardware systems, integration and demo.
+* Malek Ahmed: Worked on all hardware systems, integration and demo.
+* Ahmed Abdeen: Worked on Full Stack App and cloud server and integration.
 
 ## 7.2 Milestone Progress: 
 
