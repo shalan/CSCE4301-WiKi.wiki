@@ -105,9 +105,6 @@ The power subsystem uses a 12V adapter as the main supply. The 12V rail powers t
 | Female DC Jack Terminal Adapter | ![DC Jack](https://components101.com/sites/default/files/component_pin/DC-Jack-Pinout.png) | Local / electronics store |
 | 2N2222 NPN Transistor | ![2N2222](https://components101.com/sites/default/files/component_pin/2N2222A-Pinout.png) | [Reference page](https://components101.com/transistors/2n2222a-pinout-equivalent-datasheet) |
 | 10kΩ Resistor | ![Resistor](https://upload.wikimedia.org/wikipedia/commons/7/75/Electronic-Axial-Lead-Resistors-Array.jpg) | In the Lab / electronics store |
-| 1N4007 Diode | ![1N4007 Diode](https://components101.com/sites/default/files/component_pin/1N4007-Diode-Pinout.png) | [Reference page](https://components101.com/diodes/1n4007-pinout-equivalent-datasheet) |
-| 1000µF Capacitor | ![Electrolytic Capacitor](https://upload.wikimedia.org/wikipedia/commons/4/4e/Electrolytic_capacitors-P1090328.JPG) | In the Lab / electronics store |
-| 100nF Ceramic Capacitor | ![Ceramic Capacitor](https://upload.wikimedia.org/wikipedia/commons/3/3f/Ceramic_capacitor.jpg) | In the Lab / electronics store |
 | USB-to-TTL Programmer | ![USB to TTL](https://components101.com/sites/default/files/component_pin/FT232RL-USB-TTL-Converter-Pinout.png) | Local / electronics store |
 | Jumper Wires | ![Jumper Wires](https://upload.wikimedia.org/wikipedia/commons/5/5e/Jump_wires.jpg) | In the Lab / electronics store |
 
