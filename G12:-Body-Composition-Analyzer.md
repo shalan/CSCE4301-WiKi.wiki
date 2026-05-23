@@ -328,8 +328,8 @@ https://github.com/user-attachments/assets/55bb5e7a-84e8-4672-a91b-7f08a3510dad
 ### Weight Measurement
 | Metric | Target | Measured | Status |
 |--------|--------|----------|--------|
-| Accuracy | ±500g | ±500g | ✅ |
-| Tare response | Instant | Instant | ✅ |
+| Accuracy | ±500g | ±500g | Good |
+| Tare response | Instant | Instant | Good |
 
 > Tested with 1kg reference load. Offset corrected via calibration factor.
 
@@ -337,16 +337,16 @@ https://github.com/user-attachments/assets/55bb5e7a-84e8-4672-a91b-7f08a3510dad
 ### Height Measurement
 | Metric | Target | Measured | Status |
 |--------|--------|----------|--------|
-| Accuracy | ±2 cm | ±0.5 cm | ✅ |
-| Tested at | 50 cm | 49.5 cm | ✅ |
+| Accuracy | ±2 cm | ±0.5 cm | Good |
+| Tested at | 50 cm | 49.5 cm | Good |
 
 
 ### BIA / Impedance
 | Metric | Target | Measured | Status |
 |--------|--------|----------|--------|
-| Injection frequency | 50 kHz | 50 kHz | ✅ |
-| Measurement window | 5.12 ms | 5.12 ms | ✅ |
-| Impedance accuracy (1kΩ ref) | ±10% | ±8%* | ✅ |
+| Injection frequency | 50 kHz | 50 kHz | Good |
+| Measurement window | 5.12 ms | 5.12 ms | Good |
+| Impedance accuracy (1kΩ ref) | ±10% | ±8%* | Good |
 
 
 ### BLE Communication
