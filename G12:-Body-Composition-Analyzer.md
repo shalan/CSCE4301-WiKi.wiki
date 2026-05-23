@@ -352,17 +352,17 @@ https://github.com/user-attachments/assets/55bb5e7a-84e8-4672-a91b-7f08a3510dad
 ### BLE Communication
 | Metric | Target | Measured | Status |
 |--------|--------|----------|--------|
-| Connection time | < 10s | ~3–5s | ✅ |
-| Result notify latency | < 5s | ~2–4s | ✅ |
-| Stability (10 cycles) | 0 dropouts | 0 dropouts | ✅ |
+| Connection time | < 10s | ~3–5s | Good |
+| Result notify latency | < 5s | ~2–4s | Good |
+| Stability (10 cycles) | 0 dropouts | 0 dropouts | Good |
 
 
 ### Full Measurement Cycle
 | Metric | Target | Measured | Status |
 |--------|--------|----------|--------|
-| BIA window | 5.12 ms | 5.12 ms | ✅ |
-| Total cycle (trigger → result) | < 10s | ~5–7s | ✅ |
-| FreeRTOS crashes (10 cycles) | 0 | 0 | ✅ |
+| BIA window | 5.12 ms | 5.12 ms | Good |
+| Total cycle (trigger → result) | < 10s | ~5–7s | Good |
+| FreeRTOS crashes (10 cycles) | 0 | 0 |Good |
 
 
 ## 7.1 Division of Labor: 
