@@ -132,7 +132,7 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 | Water Pump | - | 1 | 90 | - |
 | Matrix Keypad | PmodKYPD | 1 | 100 | x |
 | LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
-| **Total** |  |  | **x EGP** |  |
+| **Total** |  |  | **1836 EGP** |  |
 
 ## Power Budget: 
 
