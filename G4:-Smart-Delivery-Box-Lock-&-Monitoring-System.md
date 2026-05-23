@@ -130,26 +130,24 @@ The system uses three main voltage rails: 12V, 5V, and 3.3V. The 12V adapter pro
 
 ## Bill of Materials (BOM)
 
-| Component | Part Number / Specification | Quantity | Estimated Unit Cost | Estimated Total Cost | Datasheet / Reference |
+| Component | Part Number / Specification | Quantity | Estimated Unit Cost (EGP) | Estimated Total Cost (EGP) | Datasheet / Reference |
 | --------- | --------------------------- | -------- | ------------------- | -------------------- | --------------------- |
-| ESP32-CAM | AI-Thinker ESP32-CAM with ESP32 + OV2640 camera | 1 | TBD | TBD | [ESP32-WROOM-32 Datasheet](https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html), [OV2640 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/2268376/OMNIVISION/OV2640.html) |
-| Electric Latch | 12V DC solenoid/electric latch | 1 | TBD | TBD | [Product page](https://www.amazon.eg/%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%B5%D8%BA%D9%8A%D8%B1-%D8%A8%D9%85%D9%84%D9%81-%D9%84%D9%88%D9%84%D8%A8%D9%8A-%D9%85%D8%B3%D8%AA%D9%85%D8%B1/dp/B0DJC7L6WX/ref=asc_df_B0DJC7L6WX?mcid=327a3f47a49a3da297b19ce0412f9f44&tag=egoshpaddear-21&linkCode=df0&hvadid=725290419518&hvpos=&hvnetw=g&hvrand=14731919549999680480&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-2474898721367&psc=1&language=ar_AE&gad_source=1) |
-| Relay Module | 5V single-channel relay module, usually SRD-05VDC-SL-C relay | 1 | TBD | TBD | [SRD-05VDC-SL-C Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/1132028/SONGLERELAY/SRD-05VDC-SL-C.html) |
+| ESP32-CAM | AI-Thinker ESP32-CAM with ESP32 + OV2640 camera | 1 | 550| 550| [ESP32-WROOM-32 Datasheet](https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html), [OV2640 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/2268376/OMNIVISION/OV2640.html) |
+| Electric Latch | 12V DC solenoid/electric latch | 1 | 500| 500 | [Product page](https://www.amazon.eg/%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%B5%D8%BA%D9%8A%D8%B1-%D8%A8%D9%85%D9%84%D9%81-%D9%84%D9%88%D9%84%D8%A8%D9%8A-%D9%85%D8%B3%D8%AA%D9%85%D8%B1/dp/B0DJC7L6WX/ref=asc_df_B0DJC7L6WX?mcid=327a3f47a49a3da297b19ce0412f9f44&tag=egoshpaddear-21&linkCode=df0&hvadid=725290419518&hvpos=&hvnetw=g&hvrand=14731919549999680480&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9112363&hvtargid=pla-2474898721367&psc=1&language=ar_AE&gad_source=1) |
+| Relay Module | 5V single-channel relay module, usually SRD-05VDC-SL-C relay | 1 | 35| 35| [SRD-05VDC-SL-C Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/1132028/SONGLERELAY/SRD-05VDC-SL-C.html) |
 | RTC Module | DS3231 real-time clock module | 1 | Lab available | 0 | [DS3231 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/254832/MAXIM/DS3231.html) |
-| Push Button | Momentary normally-open push button | 1 | TBD | TBD | [Push button reference](https://components101.com/switches/push-button) |
+| Push Button | Momentary normally-open push button | 1 | 1| 1| [Push button reference](https://components101.com/switches/push-button) |
 | Buzzer | Active buzzer, 3.3V/5V compatible | 1 | Lab available | 0 | [Buzzer reference](https://components101.com/misc/buzzer-pinout-working-datasheet) |
 | Green LED | 5mm green indicator LED | 1 | Lab available | 0 | [LED reference](https://components101.com/diodes/5mm-led) |
-| Red LED | 5mm red indicator LED | 1 | Lab available | 0 | [LED reference](https://components101.com/diodes/5mm-led) |
-| 12V Adapter | 12V 5A AC-to-DC adapter | 1 | TBD | TBD | Adapter label/specification |
-| 5V Buck Converter | LM2596 adjustable DC-DC buck converter set to 5V | 1 | TBD | TBD | [LM2596 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/524001/TI/LM2596.html) |
-| 3.3V Buck Converter | Adjustable DC-DC buck converter set to 3.3V | 1 | TBD | TBD | [LM2596 Datasheet, if LM2596-based](https://www.alldatasheet.com/datasheet-pdf/pdf/524001/TI/LM2596.html) |
-| Female DC Jack Terminal Adapter | 5.5mm barrel jack to screw terminal adapter | 1 | TBD | TBD | [DC jack reference](https://components101.com/connectors/dc-power-jack-connector) |
-| NPN Transistor | 2N2222 NPN transistor | 1 | TBD | TBD | [2N2222 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/21675/STMICROELECTRONICS/2N2222.html) |
+| 12V Adapter | 12V 5A AC-to-DC adapter | 1 | 150 | 150 | Adapter label/specification |
+| LM2596 3A Buck Converter | LM2596 adjustable DC-DC buck converter set to 5V | 1 | 80 | 80  | [LM2596 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/524001/TI/LM2596.html) |
+| LM2596 3A Buck Converter | Adjustable DC-DC buck converter set to 3.3V | 1 | 80 | 80 | [LM2596 Datasheet, if LM2596-based](https://www.alldatasheet.com/datasheet-pdf/pdf/524001/TI/LM2596.html) |
+| Female DC Jack Terminal Adapter | 5.5mm barrel jack to screw terminal adapter | 1 | 10| 10TBD | [DC jack reference](https://components101.com/connectors/dc-power-jack-connector) |
+| NPN Transistor | 2N2222 NPN transistor | 1 | 1 | 1| [2N2222 Datasheet](https://www.alldatasheet.com/datasheet-pdf/pdf/21675/STMICROELECTRONICS/2N2222.html) |
 | Resistor | 10kΩ resistor | 1–2 | Lab available | 0 | Generic resistor reference |
 | USB-to-TTL Programmer | USB serial adapter, 5V-capable | 1 | TBD | TBD | Adapter reference |
 | Jumper Wires | Male-to-male / female-to-female jumper wires | As needed | Lab available | 0 | Generic wiring |
 
-> The keypad and PCF8574 I/O expander were removed from the current build. Bluetooth backup is handled directly by the ESP32-CAM, reducing GPIO usage and simplifying the wiring.
 ## Power Budget
 
 The system uses a 12V adapter as the main input supply. The 12V line powers the electric latch through the relay contacts, while two DC-DC converters generate regulated 5V and 3.3V rails for the control electronics.
@@ -255,8 +253,13 @@ Visual diagrams mapping out the core logic, state transitions, and interrupt ser
 ## 4.4 Key Algorithms: 
 Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
 
-## 4.5 Development Environment: 
-Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
+## 4.5 Development Environment:
+
+### IDE & Build System
+**Visual Studio Code** with the **PlatformIO IDE** extension was used as the primary development environment for the entire project.
+
+### Hardware Programming
+The ESP32-CAM was flashed using a **USB-TTL serial adapter** (CH340/CP2102) since the board has no onboard USB. Flashing required manually pulling **GPIO0 to GND** to enter download mode before each upload.
 
 # 5. Testing, Validation & Debugging
 
