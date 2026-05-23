@@ -1,6 +1,6 @@
 # Project Title: Secure TOTP
 
-| Name  | GitHub
+| Name  | GitHub |
 | ------------- | ------------- |
 | Ali Elkhouly | [khoulykd](https://github.com/khoulykid) |
 | Peter Aziz | [peter-aziz](https://github.com/peter-aziz) |
