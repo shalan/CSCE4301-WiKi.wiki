@@ -456,4 +456,6 @@ https://github.com/MarwanMoh11/smart-redlight-tm4c123
 
 5. Interlink Electronics, **FSR Integration Guide**.  
    https://www.interlinkelectronics.com/fsr-402
-6. Slides: https://docs.google.com/presentation/d/1CavqB2eSc4E3dqD2mCK92nwCfTT1sVUNiy0WjSi58_Y/edit?slide=id.p4#slide=id.p4
+
+## 9.3 Slides
+Slides: https://docs.google.com/presentation/d/1CavqB2eSc4E3dqD2mCK92nwCfTT1sVUNiy0WjSi58_Y/edit?slide=id.p4#slide=id.p4
