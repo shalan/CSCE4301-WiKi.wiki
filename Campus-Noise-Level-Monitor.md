@@ -263,7 +263,7 @@ All members worked on the wiki.
 
 [Milestone 3](https://drive.google.com/file/d/1PpgEziXRe_8yH_tl9NoduOMbHtdRb74x/view?usp=drive_link)
 
-[Final Presentation](https://drive.google.com/file/d/1d3gZKYa4srEvFJKUjeghQ35000lhIadT/view?usp=drive_link) (to be updated)
+[Final Presentation](https://docs.google.com/presentation/d/1A4qKo2lInIoCWI1724iL9s_0v5z2D72QidqUZOcNKfw/edit?usp=sharing)
 
 ## 8.4 Status Log
 
