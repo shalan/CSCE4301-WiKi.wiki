@@ -83,7 +83,7 @@ A visual representation of the entire system (inputs, processing, outputs, and p
 ## Schematics & Wiri
 Circuit diagrams, pinout tables, and breadboard layouts.
 
-<img width="3367" height="2746" alt="firebeetle_pins" src="https://github.com/user-attachments/assets/1c947b80-4699-440b-b865-a5aa059fbbc0" />
+<img width="600" alt="firebeetle_pins" src="https://github.com/user-attachments/assets/1c947b80-4699-440b-b865-a5aa059fbbc0" />
 
 | Component | ESP32-S3 Pin | GPIO |
 |---|---|---|
@@ -124,7 +124,59 @@ Face detected  ->  HTTP POST JPEG    ->  Flask saves image + logs event  ->  Das
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
 
 ## 4.3 Key Algorithms: 
-Explanations of any complex logic used (e.g., PID control loops, digital filtering, sensor fusion).
+## Deep Sleep Lifecycle
+ 
+The sleep task runs continuously on Core 0 and is the sole decision-maker for when the chip enters deep sleep. It monitors a FreeRTOS event group where other tasks set bits on completion. The logic covers three cases:
+ 
+**Case 1 — Face detected, all work done:**
+If both `BIT_IMAGE_UPLOAD_DONE` and `BIT_MQTT_DONE` are set, all pipeline work is complete and the chip sleeps immediately.
+ 
+**Case 2 — Timer wakeup:**
+If the chip woke from the 120s backup timer rather than EXT1, no MQTT event was queued. Sleep is triggered on upload completion alone, without waiting for `BIT_MQTT_DONE`.
+ 
+**Case 3 — Detection timeout:**
+If no face is found within 30 seconds, `BIT_DETECTION_TIMEOUT` is set by the detection task. The sleep task then waits up to 5 seconds for any late upload or MQTT publish that may have just completed, then sleeps regardless.
+ 
+Before sleeping in all cases, the firmware polls the PIR pin until it goes LOW to prevent an immediate re-wakeup, reconfigures wakeup GPIOs with `gpio_sleep_sel_dis()` to survive sleep isolation, enables EXT1 wakeup on both the PIR and button pins, and starts a 120-second backup timer as a failsafe.
+ 
+---
+ 
+## Detection Timeout
+ 
+The detection task tracks elapsed time since boot using `xTaskGetTickCount()`. Every 100ms (the queue receive timeout), it checks whether 30 seconds have passed. If so, it sets `BIT_DETECTION_TIMEOUT` in the event group once and stops checking. This approach piggybacks on the queue polling loop — no dedicated timer task is needed, and the 100ms granularity is precise enough for a 30-second window.
+ 
+---
+ 
+## EXT1 Wakeup Source Identification
+ 
+Both the PIR sensor and doorbell button share a single EXT1 wakeup source configured with `ESP_EXT1_WAKEUP_ANY_HIGH`. On every boot, the sleep task calls `esp_sleep_get_ext1_wakeup_status()`, which returns a 64-bit bitmask where each bit position corresponds to a GPIO number. The task checks whether bit 12 (doorbell button) is set:
+ 
+```c
+uint64_t pin_mask = esp_sleep_get_ext1_wakeup_status();
+if (pin_mask & (1ULL << GPIO_BTN_DOORBELL))
+    // doorbell wakeup
+else
+    // PIR wakeup
+```
+ 
+This determines which MQTT event to publish at boot — `MQTT_EVENT_DOORBELL` or `MQTT_EVENT_PIR`.
+ 
+---
+ 
+## Button ISR and Queue-Based Decoupling
+ 
+The doorbell button is handled by a GPIO interrupt service routine (ISR) that fires on every rising edge. Because ISRs run in interrupt context and cannot call blocking FreeRTOS functions, the ISR only does one thing — it packages a `MQTT_EVENT_DOORBELL` message and sends it to `xQueueMQTT` using `xQueueSendFromISR()`. The MQTT task then dequeues it in normal task context, rings the buzzer, and publishes to the broker. This decouples the time-critical interrupt response from the slower network operations.
+ 
+---
+ 
+## Buzzer Tone Generation
+ 
+A passive buzzer has no internal oscillator and requires a PWM square wave to produce sound. The firmware uses ESP-IDF's LEDC driver to generate two tones for a ding-dong sequence:
+ 
+- **Ding:** C6 at 1047 Hz for 300ms
+- **Silence:** 100ms
+- **Dong:** G5 at 784 Hz for 500ms
+The LEDC channel is configured once at boot in `gpio_init_all()`. `buzzer_ring()` updates the frequency and duty cycle at runtime without reinitializing the peripheral.
 
 ## 4.4 Development Environment: 
  
@@ -333,7 +385,6 @@ Each major subsystem was tested in isolation before integration to isolate failu
 ## 6.1 Final Prototype: 
 High-quality photos of the completed build.
 ![wiring](https://github.com/user-attachments/assets/7c259a13-d3f8-4a2a-b01d-c1c0bf691007)
-ng: 
 
 ## 6.2 Video Demonstration
 ▶ [Watch Demo Video](https://youtu.be/jQfqNh2iyew)
@@ -344,7 +395,9 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 # 7. Project Management
 
 ## 7.1 Division of Labor: 
-A clear breakdown of who worked on what (professors usually require this to grade individual contributions).
+Hoda: Camera operations and face detection
+Laila: Deep sleep and wake up triggers
+Yasmina: Web server and FreeRTOS
 
 ## 7.2 Timeline: 
 > *Note: project scope was revised mid-development. Full face recognition (MobileFaceNet embeddings, cosine similarity matching), audio recording, and door lock relay were dropped in favor of a stable end-to-end pipeline covering detection, image upload, MQTT publishing, and deep sleep power management.*
@@ -376,7 +429,7 @@ A clear breakdown of who worked on what (professors usually require this to grad
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
-Link to your GitHub/GitLab repo.
+[Link to GitHub/GitLab repo.](https://github.com/Yasmina-Mahdy/ESP32-Smart-Doorbell.git)
 
 ## 8.2 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
