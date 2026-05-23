@@ -119,7 +119,7 @@ uint32_t binary = ((mac_out[offset]     & 0x7F) << 24) |
                   ((mac_out[offset + 1] & 0xFF) << 16) |
                   ((mac_out[offset + 2] & 0xFF) <<  8) |
                   ( mac_out[offset + 3] & 0xFF);
-current_otp = binary % 1000000000;  /* 9-digit OTP */
+current_otp = binary % 1000000;  /* 9-digit OTP */
 ```
  
 The OTP changes whenever the minute changes, giving a ~60-second validity window.
