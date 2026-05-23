@@ -50,7 +50,8 @@
    - [Source Code Repository](#91-source-code-repository)  
    - [Proposal Presentation](#92-proposal-presentation)  
    - [Milestone Presentation](#93-milestone-presentation)  
-   - [References](#94-references)  
+   - [Final Presentation](#94-final-presentation)  
+   - [References](#95-references)  
 # 1. The Proposal
  
 ## Abstract / Elevator Pitch: 
@@ -148,7 +149,7 @@ This subsystem provides remote monitoring and control by linking the system to t
  
 ## Schematics & Wiring
  
-**Board layout - entrance/exit and occupancy counting subsystem:**
+**Schematic — Entrance/Exit and Occupancy Counting Subsystem**
  
 <img
   width="1163"
@@ -156,16 +157,56 @@ This subsystem provides remote monitoring and control by linking the system to t
   alt="Board layout for entrance/exit and occupancy counting subsystem"
   src="https://github.com/user-attachments/assets/7ceedfff-b76f-4e4f-b4a0-824f740ec9a9"
 />
+ 
+**Schematic — Ultrasonic Atomizer Pushbutton Bypass**
+ 
+<img width="1374" height="767" alt="schematic_ultrasonic_Atomizer" src="https://github.com/user-attachments/assets/8c137555-0e32-4024-be9b-6e3a674ead90" />
+**Final Breadboard Layout — View 1**
+ 
+<img width="1200" height="1600" alt="Board_Pic_1" src="https://github.com/user-attachments/assets/be89f494-9e5c-4fc3-919e-e3c584cd797f" />
+**Final Breadboard Layout — View 2**
+ 
+<img width="1200" height="1600" alt="Board_Pic_2" src="https://github.com/user-attachments/assets/124eb04d-509a-4043-aac0-a752be9b66a9" />
+**Final Breadboard Layout — View 3**
+ 
+<img width="1200" height="1600" alt="Board_Pic_3" src="https://github.com/user-attachments/assets/3ea18650-f534-4099-8cc2-a540f0a9e7df" />
 ## Bill of Materials (BOM): 
 A table listing component names, part numbers, quantities, costs, and links to datasheets.
  
 ## Power Budget: 
-Calculations ensuring your power supply can handle the peak current draw of all components combined.
+ 
+The system is currently powered from **three separate power sources**, with the option to consolidate two of them onto a single supply:
+ 
+- **Power Source 1 — LED Lamp Relay:** drives the relay that switches the mains-powered lighting load.
+- **Power Source 2 — ESP32:** powers the main controller, which in turn runs the FreeRTOS tasks and Wi-Fi connectivity.
+- **Power Source 3 — STM32 Nucleo:** powers the secondary MCU, which is responsible for driving the IR emitters.
+Power Sources 1 and 2 operate at compatible voltage levels and can be **grouped onto a single shared supply**, reducing the system to two effective power sources. Power Source 3 is kept separate to isolate the IR emitter circuitry on the Nucleo.
+ 
+**Component-level power distribution:**
+ 
+- The **speaker (DFPlayer Mini)** and the **relay module** are powered from the **5V terminal of the ESP32**, drawing directly from the board's regulated rail.
+- The **ultrasonic atomizer** is powered **directly from its own power source via a micro-USB connection**, since its peak current draw is best kept off the MCU rail.
+A full peak-current tabulation of every component will be added once all subsystems are finalized, to confirm that each supply can comfortably handle the combined worst-case load.
+ 
  
 # 4. Software Implementation
  
 ## 4.1 Software Architecture: 
-Description of the firmware design (e.g., Bare-metal Superloop, Interrupt-driven, or RTOS).
+ 
+The firmware is built on **FreeRTOS**, structured as two cooperating tasks that communicate through a FreeRTOS queue. This separates time-critical sensor processing from slower, blocking network operations, so that Firebase communication never stalls presence detection.
+ 
+**Task 1 — Sensor Task (main loop)**
+ 
+This is the `app_main` `while(1)` loop, which executes every 10 ms using `vTaskDelay`. Its sole responsibility is real-time presence detection: it reads the IR beam-break sensors and the PIR sensor, debounces the signals, and advances the directional detection state machine. When an entry or exit is confirmed, it packages the result into an event struct and posts it to the shared queue via `xQueueSend`, then immediately resumes polling. This task never performs any network activity, keeping its loop fast and deterministic.
+ 
+**Task 2 — Network Task (Firebase I/O)**
+ 
+This task is created with `xTaskCreate` at priority 5 and runs its own loop with a 100 ms `vTaskDelay`. It handles all cloud communication and performs two independent jobs:
+ 
+- **Publishing events:** It calls `xQueueReceive` to wait for detection events from the Sensor Task and publishes the updated state to Firebase — room status, occupancy count, light state, atomizer state, and music state.
+- **Polling for commands:** Every 3 seconds it independently checks Firebase for remote commands such as `LIGHTS_ON` or `MUSIC_OFF`, executes the requested action, and then deletes the command from Firebase so it is not processed again.
+This division of labor ensures that the latency-sensitive detection logic in Task 1 is never blocked by the slower, network-bound operations in Task 2.
+ 
  
 ## 4.2 Flowcharts & State Machines: 
 Visual diagrams mapping out the core logic, state transitions, and interrupt service routines (ISRs).
@@ -184,7 +225,15 @@ How individual hardware components and software functions were tested in isolati
 How the system was tested as a whole.
  
 ## 5.3 Challenges & Solutions: 
-A log of major bugs, hardware failures, or design flaws you encountered, and the engineering steps you took to solve them.
+ 
+Over the course of development we encountered several hardware and integration issues. The major ones, and how we resolved them, are logged below.
+ 
+**Ultrasonic atomizer driver controlled by a pushbutton.** The atomizer's driver module was designed to be operated manually through an onboard pushbutton, with no direct logic-level input for the MCU to use. To make it controllable from firmware, we wired an NPN transistor across the pushbutton terminals so that driving the transistor from a GPIO pin electronically "presses" the button, allowing the MCU to switch the atomizer on and off.
+ 
+**Firebase Wi-Fi integration errors.** During Wi-Fi integration we repeatedly hit errors when communicating with Firebase. After debugging, we traced the failures to an insufficient buffer size for the payloads being sent to Firebase — the data exceeded the allocated buffer. Increasing the buffer size to accommodate the full payload resolved the errors.
+ 
+**Speaker shutting off unprompted.** The speaker subsystem initially behaved unreliably, cutting out on its own during playback. We found the cause was the volume being set too high for the supply voltage available to the DFPlayer Mini; the resulting current demand caused the module to brown out and switch off. Lowering the playback volume to a level the supply could sustain produced stable, continuous playback.
+ 
  
 # 6. Results & Demonstration
  
@@ -192,7 +241,13 @@ A log of major bugs, hardware failures, or design flaws you encountered, and the
 High-quality photos of the completed build.
  
 ## 6.2 Video Demonstration: 
-A link to a short video showing the system working in real-time under various conditions.
+ 
+**Demo 1 — System Operation Without Wi-Fi:** *Placeholder — link to be added.*
+A short video showing the core automation working locally: presence detection, occupancy counting, lighting, atomizer, and speaker, all triggered by people entering and leaving the room.
+ 
+**Demo 2 — Wi-Fi Remote Control:** *Placeholder — link to be added.*
+A short video showing the remote-control features: sending commands through Firebase to control the lights, atomizer, and music, and pre-configuring the environment before arrival.
+ 
  
 ## 6.3 Performance Metrics: 
 Data showing how well the project met its initial objectives (e.g., "Response time was measured at 12ms, well within our 50ms goal").
@@ -281,5 +336,8 @@ Data showing how well the project met its initial objectives (e.g., "Response ti
 ## 9.3 Milestone Presentation: 
 [Progress presentation .pdf](https://github.com/user-attachments/files/27316103/Progress.presentation.pdf)
  
-## 9.4 References: 
+## 9.4 Final Presentation: 
+[Final Presentation (Canva)](https://canva.link/3egajrzh6c52v2i)
+ 
+## 9.5 References: 
 Links to datasheets, tutorials, academic papers, and course materials used during development.
