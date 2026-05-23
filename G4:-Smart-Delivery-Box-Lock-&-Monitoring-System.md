@@ -121,7 +121,6 @@ The system uses three main voltage rails: 12V, 5V, and 3.3V. The 12V adapter pro
 
 ### Power Wiring
 
-```text
 12V adapter +
  ├── 5V buck converter IN+
  ├── 3.3V buck converter IN+
@@ -131,7 +130,6 @@ The system uses three main voltage rails: 12V, 5V, and 3.3V. The 12V adapter pro
  ├── 5V buck converter IN-
  ├── 3.3V buck converter IN-
  └── Latch -
-
 
 
 ## Bill of Materials (BOM)
@@ -267,7 +265,6 @@ Compilers, IDEs, and toolchains used (e.g., Keil, PlatformIO, STM32CubeIDE).
 # 5. Testing, Validation & Debugging
 
 ## 5.1 Unit Testing: 
-How individual hardware components and software functions were tested in isolation.
 
 ### 5.1.1 Image Capture Submodule
 
@@ -299,11 +296,12 @@ A push button was used to simulate a delivery event. When triggered, the ESP32-C
 Bluetooth fallback mode was also tested by disabling Wi-Fi connectivity. In this mode, the mobile application connected directly to the ESP32-CAM through BLE and successfully controlled the latch without requiring internet access.
 
 The firmware was tested using two FreeRTOS tasks running on separate ESP32 cores to ensure that trigger detection remained responsive while network communication was active. Repeated trigger events and continuous operation were also tested successfully without requiring manual resets.
+
 ## 5.3 Challenges & Solutions: 
 
 # Challenges & Lessons Learned
 
-- **Wi-Fi + BLE Limitation**
+- **Wi-Fi and BLE Limitation**
   - Wi-Fi and BLE could not run reliably at the same time on the ESP32-CAM.
   - BLE was implemented as a fallback communication method when Wi-Fi is unavailable.
 
