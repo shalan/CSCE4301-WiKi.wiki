@@ -119,7 +119,7 @@ uint32_t binary = ((mac_out[offset]     & 0x7F) << 24) |
                   ((mac_out[offset + 1] & 0xFF) << 16) |
                   ((mac_out[offset + 2] & 0xFF) <<  8) |
                   ( mac_out[offset + 3] & 0xFF);
-current_otp = binary % 1000000;  /* 9-digit OTP */
+current_otp = binary % 1000000;  /* 6-digit OTP */
 ```
  
 The OTP changes whenever the minute changes, giving a ~60-second validity window.
@@ -163,6 +163,7 @@ uint8_t s = ((sync_buf[9]-'0') << 4) | (sync_buf[10]-'0');
 | SYNC TIMEOUT on STM32 | `HAL_UART_Receive` window expired before Python responded | Added `ser.flush()` on PC side; reduced Python processing latency |
 | Wrong `serial` package | `pip install serial` installs an unrelated package | Must use `pip install pyserial`; both expose `import serial` |
 | COM port not found on Linux | Windows-style `COM10` port name used on Linux host | Changed to `/dev/ttyACM0` (ST-Link CDC ACM device) |
+| High power consumption during standby | RTC must remain continuously powered to preserve accurate time, but keeping all peripherals active drains the battery | Added a hardware power switch to disconnect all non-essential components while keeping the RTC powered independently
  
 ---
  
@@ -237,7 +238,7 @@ STM32: Time: 01:13:00 | OTP: 711066181   ← OTP updates on minute boundary
 # 8. Appendices & References
 
 ## 8.1 Source Code Repository: 
-https://github.com/Khoulykid/Secure-TOTP
+https://github.com/Peter-aziz/TOTP
 
 ## 8.2 References: 
   
