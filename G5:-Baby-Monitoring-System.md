@@ -51,7 +51,7 @@ The system uses two connected boards working together:
 - The **STM32L432KC (Nucleo)** handles sensing, sound analysis, and playing lullabies.
 - The **ESP32-CAM** handles Wi-Fi communication and live video streaming.
 
-The **STM32 Nucleo** runs several FreeRTOS tasks. It continuously records audio from the MAX9814 microphone and analyzes it using an FFT to detect baby crying. If crying is detected for a long enough period, it plays a lullaby using the DFPlayer Mini and sends a `CRY` alert to the ESP32-CAM.
+The **STM32 Nucleo** runs several FreeRTOS tasks. It continuously records audio from the microphone and analyzes it using an FFT to detect baby crying. If crying is detected for a long enough period, it plays a lullaby using the DFPlayer Mini and sends a `CRY` alert to the ESP32-CAM.
 
 The Nucleo also:
 - Monitors temperature using the LM35DZ sensor and sends alerts if it becomes too high or too low.
@@ -80,7 +80,7 @@ The **ESP32-CAM** receives these alerts from the Nucleo and sends them to a Rail
 
 ### STM32 Nucleo (Main Controller)
 
-#### Microphone — MAX9814 (Analog Audio, ADC1_IN11)
+#### Microphone — (Analog Audio, ADC1_IN11)
 
 | STM32 Pin | Function | Connect To |
 |-----------|----------|------------|
@@ -147,7 +147,7 @@ No pins. Connects to access point and communicates with the HTTPS server (Railwa
 STM32 Nucleo
   PA0   ────   LM35DZ Vout           (temperature)
   PA4   ────   HC-SR501 OUT          (PIR motion)
-  PA6   ────   MAX9814 OUT           (audio)
+  PA6   ────   Microphone OUT        (audio)
   PA9   ──→    DFPlayer RX           (USART1 TX)
   PA10  ──←    DFPlayer TX           (USART1 RX)
   PA2   ──→    ESP32-CAM GPIO 13     (USART2 TX)
