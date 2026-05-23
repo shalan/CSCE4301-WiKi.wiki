@@ -101,7 +101,6 @@ On the output side, the ESP32-CAM drives the DFPlayer Mini over UART to initiate
 | 5V | Power | HC-SR501 VCC |
 | GND | Ground | Sensor GND |
  
-> To use IR-05II instead: comment out `#define SENSOR_PIR` and uncomment `#define SENSOR_IR` at `main.c:629–630`. Use 3.3V for IR-05II VCC instead of 5V.
  
 #### ESP32-CAM Link — USART2 (@ 115200 baud)
  
@@ -110,12 +109,6 @@ On the output side, the ESP32-CAM drives the DFPlayer Mini over UART to initiate
 | PA2 | USART2_TX | ESP32-CAM GPIO 13 (RX) |
 | PA3 | USART2_RX | ESP32-CAM GPIO 14 (TX) |
 | GND | Common ground | ESP32-CAM GND |
- 
-> STM32 and ESP32-CAM both run at 3.3V logic — no level shifter needed. Ensure ESP32-CAM TX does not exceed 3.3V on PA3.
- 
-#### Onboard LED — LD3 (PB3)
- 
-No external wiring needed. Used for cry-alert blinking via `LED_BUILTIN`.
  
 ---
  
@@ -128,9 +121,7 @@ No external wiring needed. Used for cry-alert blinking via `LED_BUILTIN`.
 | GPIO 13 | Serial2 RX | Nucleo PA2 (USART2_TX) |
 | GPIO 14 | Serial2 TX | Nucleo PA3 (USART2_RX) |
 | GND | Common ground | Nucleo GND |
- 
-> GPIO 16 is skipped — it is the PSRAM chip-select pin and cannot be used.
- 
+  
 #### Camera (built-in, no external wiring)
  
 | GPIO | Signal |
@@ -143,7 +134,7 @@ No external wiring needed. Used for cry-alert blinking via `LED_BUILTIN`.
  
 #### WiFi
  
-Internal antenna — no pins. Connects to access point and communicates with the HTTPS server (Railway).
+No pins. Connects to access point and communicates with the HTTPS server (Railway).
  
 ---
  
@@ -168,7 +159,6 @@ ESP32-CAM
 ```
  
 ---
-*(To be updated with wiring diagram)*
 
 
 ## Bill of Materials (BOM)
