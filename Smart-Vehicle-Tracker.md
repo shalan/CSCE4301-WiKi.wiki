@@ -7,6 +7,8 @@
 | Amr Eid | [GH_UID2](https://github.com/UID2) |
 
 **Github Repo:** https://github.com/ismaileldahshan1/Smart_Vehicle_Tracker
+
+
 **Final Presentation Slides**: https://docs.google.com/presentation/d/1ME4-baGZ9V6B6atl8CO48cF3VJwt6owbhOs0zOb8TSQ/edit?usp=sharing
 
 # 1. The Proposal
