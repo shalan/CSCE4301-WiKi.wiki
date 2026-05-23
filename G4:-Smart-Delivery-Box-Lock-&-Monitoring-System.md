@@ -450,4 +450,4 @@ The complete system was tested end-to-end including trigger detection, image cap
 [**GitHub Repo**](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System)
 
 ## 8.2 References: 
-Links to datasheets, tutorials, academic papers, and course materials used during development.
+https://randomnerdtutorials.com/esp32-cam-take-photo-save-microsd-card/
