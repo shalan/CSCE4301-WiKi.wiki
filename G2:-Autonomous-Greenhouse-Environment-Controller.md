@@ -124,13 +124,13 @@ The subsystems interact exclusively through shared volatile globals and a FreeRT
 | Component | Part Number | Quantity | Cost (EGP) | Datasheet |
 | :-- | :-- | :--: | :--: | :-- |
 | Microcontroller | STM32L432KC (Nucleo-32) | 1 | 750 | [Datasheet](https://www.st.com/resource/en/datasheet/stm32l432kc.pdf) |
-| Soil Moisture Sensor | FC-28 | 1 | x | x |
-| Light Sensor | TEMT6000 | 1 | x | x |
-| Temperature & Humidity Sensor | DHT 22 | 1 | x | x |
-| Water Level Sensor | HW-038 | 1 | x | x 
-| Peltier | x | 1 | x | x |
-| Water Pump | - | 1 | x | - |
-| Matrix Keypad | PmodKYPD | 1 | x | x |
+| Soil Moisture Sensor | FC-28 | 1 | 65 | x |
+| Light Intensity Sensor | TEMT6000 | 1 | 316 | x |
+| Temperature & Humidity Sensor | DHT 22 | 1 | 285 | x |
+| Water Level Sensor | HW-038 | 1 | 40 | x 
+| Peltier | x | 1 | 120 | x |
+| Water Pump | - | 1 | 90 | - |
+| Matrix Keypad | PmodKYPD | 1 | 100 | x |
 | LCD Display | 16×2 (HD44780) | 1 | 70 | [Datasheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) |
 | **Total** |  |  | **x EGP** |  |
 
