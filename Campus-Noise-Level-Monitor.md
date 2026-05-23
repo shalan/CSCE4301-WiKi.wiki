@@ -168,7 +168,7 @@ The firmware uses a bare-metal superloop with interrupt-driven sampling. A TIM2 
 ## 6.1 Final Prototype
 
 ### Final Prototype Assembly
-<img width="16" height="9" alt="WhatsApp Image 2026-05-23 at 5 04 21 AM" src="https://github.com/user-attachments/assets/1e33fc56-f0a2-45f7-9eb3-24b7948cf298" />
+<img width="1600" height="900" alt="WhatsApp Image 2026-05-23 at 5 04 21 AM" src="https://github.com/user-attachments/assets/1e33fc56-f0a2-45f7-9eb3-24b7948cf298" />
 ### Hardware Connections
 <img width="497" height="655" alt="Hardware Connections" src="https://github.com/user-attachments/assets/f4a93ec7-1f45-47e6-929d-4060880881d8" />
 ### Terminal Output
