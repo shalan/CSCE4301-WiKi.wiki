@@ -338,16 +338,21 @@ How the system was tested as a whole.
 
 The following images show the final assembled prototype, including the ESP32-CAM, power regulation stage, relay/latch wiring, RTC module, and enclosure setup.
 
-| Prototype Image | Preview |
-| ---------------- | ------- |
-| Final Prototype 1 | ![Final Prototype 1](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(1).jpeg?raw=true) |
-| Final Prototype 2 | ![Final Prototype 2](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(2).jpeg?raw=true) |
-| Final Prototype 3 | ![Final Prototype 3](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(3).jpeg?raw=true) |
-| Final Prototype 4 | ![Final Prototype 4](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(4).jpeg?raw=true) |
-| Final Prototype 5 | ![Final Prototype 5](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(5).jpeg?raw=true) |
-| Final Prototype 6 | ![Final Prototype 6](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(6).jpeg?raw=true) |
-| Final Prototype 7 | ![Final Prototype 7](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16.jpeg?raw=true) |
-| Final Prototype 8 | ![Final Prototype 8](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.17.jpeg?raw=true) |
+![Final Prototype 1](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(1).jpeg?raw=true)
+
+![Final Prototype 2](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(2).jpeg?raw=true)
+
+![Final Prototype 3](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(3).jpeg?raw=true)
+
+![Final Prototype 4](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(4).jpeg?raw=true)
+
+![Final Prototype 5](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(5).jpeg?raw=true)
+
+![Final Prototype 6](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16%20(6).jpeg?raw=true)
+
+![Final Prototype 7](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.16.jpeg?raw=true)
+
+![Final Prototype 8](https://github.com/Ahmed-Fawzy14/Smart-Delivery-Lock-Box-Monitoring-System/blob/doc/diagrams/demo%20images/WhatsApp%20Image%202026-05-23%20at%2001.33.17.jpeg?raw=true)
 
 ## 6.2 Video Demonstration
 
