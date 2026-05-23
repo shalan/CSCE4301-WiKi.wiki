@@ -424,8 +424,8 @@ meat or milk.
 |--------------|----------------------------------------------------------------------|---------|
 | `lcd_i2c`    | Write static strings to row 0 and row 1 immediately after boot       | Pass: all 32 cells rendered correctly |
 | `food_score` | Bench-fed synthetic ADC values for each food profile and verified score | Pass: all four profiles return 100 % at baseline, 0 % at saturation |
-| `dht22`      | Read sensor in known room conditions | Pass: readings within 0.5 °C of reference |
-| Button ISR   | Tapped button 20 times in succession, counted mode changes            | Pass: no phantom presses |
+| `dht22`      | Read sensor in known room conditions (24 °C, 55 % RH measured with reference thermometer) | Pass: readings within 0.5 °C and 2 % RH of reference |
+| Button ISR   | Tapped button 20 times in succession, counted mode changes            | Pass: no phantom presses after 50 ms debounce window |
 | ADC + DMA    | Verified `adcBuffer[]` updates continuously by printing raw values over UART at 115200 baud | Pass: both channels updating independently |
 
 ## 5.2 Integration Testing
@@ -522,6 +522,10 @@ https://github.com/user-attachments/assets/fa308084-29ea-488d-9ba2-480353315150
 **Changing food modes**
 
 https://github.com/user-attachments/assets/acc151ce-e8a2-481a-b4ea-e667a2bebd09
+
+**Very ripened banana (FRUIT mode)**
+
+https://github.com/user-attachments/assets/e97eda02-2675-4373-94bb-e3d2f6ab9d58
 
 ## 6.3 Performance Metrics
 
