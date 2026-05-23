@@ -311,7 +311,9 @@ Ran the complete system with all sensing pipelines active simultaneously. Played
 
 ## 6.1 Final Prototype
 
-*(Photos to be added)*
+![](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/mobile.jpg)
+![](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/box.jpg)
+![](https://github.com/mazinbersy/Baby-Monitoring-System/blob/main/images/simple.png)
 
 ## 6.2 Video Demonstration
 
