@@ -84,7 +84,7 @@ The system is organized into four stages:
 
 ## 3.2 Schematics & Wiring
 
-**Pin assignments (final, M3):**
+**Pin assignments:**
 
 | Function | Silkscreen | MCU pin | Mode |
 |---|---|---|---|
@@ -104,28 +104,26 @@ The system is organized into four stages:
 
 **Wiring notes:**
 - All three VL53L1X breakouts share VCC (3.3 V), GND, SDA, and SCL. Their XSHUT pins go to three separate GPIOs so the firmware can hold them in reset one at a time at boot.
-- The I²C bus uses the pull-up resistors already on the breakouts (no external pull-ups needed).
-- Each motor is wired between the 3.3 V (or battery, depending on the build) rail and the collector of a 2N2222. The emitter goes to GND. A 1N4001 diode is placed across the motor (cathode to positive rail). The MCU PWM pin drives the base through a 1 kΩ resistor.
-- HM-10 RXD connects to PB6 (MCU TX). HM-10 TXD connects to PB7 (MCU RX). HM-10 is powered from 3.3 V (5 V can damage HM-10 clones).
+- The I²C bus uses the pull-up resistors already on the breakouts + 4.7 kΩ external resistance for each bus.
+- Each motor is wired between the 3.3 V (or battery, depending on the build) rail and the collector of a 2N2222. The emitter goes to GND. A 1N4001 diode is placed across the motor (cathode to positive rail). The MCU PWM pin drives the base through a 10 kΩ resistor.
+- HM-10 RXD connects to PB6 (MCU TX). HM-10 TXD connects to PB7 (MCU RX). HM-10 is powered from 3.3 V.
 - The push button is wired between PB0 and GND. The internal pull-up keeps the line HIGH when not pressed, and the falling edge triggers the EXTI.
 
 ## 3.3 Bill of Materials (BOM)
 
-| Item | Qty | Approx. unit cost (EGP) | Approx. total (EGP) |
+| Item | Qty | Unit cost (EGP) | Total (EGP) |
 |---|---|---|---|
-| NUCLEO-L432KC | 1 | 700 | 700 |
-| VL53L1X TOF400C breakout | 3 | 150 | 450 |
-| Coin vibration motor (3.0 V) | 3 | 30 | 90 |
-| 2N2222 NPN transistor | 3 | 3 | 9 |
-| 1N4001 diode | 3 | 2 | 6 |
-| 18650 Li-ion cell | 1 | 120 | 120 |
-| TP4056 USB-C charging module | 1 | 50 | 50 |
-| MT3608 boost converter | 1 | 50 | 50 |
-| Tactile push button | 1 | 5 | 5 |
-| Rocker switch | 1 | 15 | 15 |
-| **Total** | | | **~1495 EGP** |
+| VL53L1X TOF400C breakout | 3 | 450 | 1350 |
+| Coin vibration motor | 3 | 35 | 105 |
+| 2N2222 NPN transistor | 5 | - | 3.75 |
+| 1N4001 diode | 5 | - | 2.50 |
+| 18650 Li-ion cell | 1 | 180 | 180 |
+| TP4056 USB-C charging module | 1 | 18 | 18 |
+| MT3608 boost converter | 1 | 25 | 25 |
+| Tactile push button | 1 | 3.5 | 3.5 |
+| Rocker switch | 1 | 2.5 | 2.5 |
+| **Total** | | | **~1690 EGP** |
 
-This stays well under the project budget of 2000 EGP.
 
 ## 3.4 Power Budget
 
@@ -163,6 +161,8 @@ On the phone side, the companion app is built in React Native with Expo (TypeScr
 
 ## 4.2 Flowcharts & State Machines
 
+<img width="2400" height="2300" alt="firmware_flow" src="https://github.com/user-attachments/assets/e09e60ad-9ff1-4398-924f-8c1246c2f185" />
+
 **Top-level firmware flow:**
 1. HAL and peripheral init (clocks, GPIO, I²C, USART, timers).
 2. Hold all three sensor XSHUTs LOW.
@@ -189,6 +189,8 @@ On the phone side, the companion app is built in React Native with Expo (TypeScr
 2. ISR releases the binary semaphore and yields.
 3. Button task wakes, waits 200 ms, then checks the pin level. If still LOW, the press is valid.
 4. Toggle `motor_enabled` inside a critical section.
+
+<img width="2050" height="1050" alt="app_state_machine" src="https://github.com/user-attachments/assets/68313412-3cbe-40b4-8685-17e6e0179479" />
 
 **Companion app alert state machine:**
 - IDLE state: waiting for an alert.
@@ -221,7 +223,7 @@ This way each sensor ends up on its own address on the same bus.
 - **Sensor driver:** ST VL53L1X Ultra Lite Driver (STSW-IMG009) added under `Drivers/BSP/VL53L1X/`. We wrote a small platform layer (about 80 lines) wrapping the six required I²C functions over HAL.
 - **RTOS:** FreeRTOS with the CMSIS-RTOS v2 wrapper (CubeMX-managed).
 - **Companion app:** React Native with Expo SDK 54 (TypeScript strict), iOS-first using a Dev Client. Libraries: `react-native-ble-plx` for BLE, `react-native-tts` for speech, Zustand for state, Reanimated v4 for the split-flap distance readout.
-- **Phone testing:** iPhone with a free Apple ID for sideloading (re-signs every 7 days).
+- **Phone testing:** iPhone with an Apple Developer Account.
 - **Version control:** Git plus GitHub.
 
 ---
@@ -269,13 +271,17 @@ The final prototype is a breadboard build of the full system with all three subs
 - Three coin vibration motors mounted on the cane grip, each driven by its own transistor switch and STM32 timer.
 - HM-10 BLE module paired with our companion iOS app over the FFE0/FFE1 service.
 - Single push button toggling on-cane vibration on or off.
-- Powered from USB during the demo (the battery rail is wired and tested but not built into the enclosure yet).
+- Rocker switch to power on and off the whole system.
+- Powered from one Li-Ion Cell battery.
 
 The companion app shows live distance for each direction, indicates the current zone with a color-coded scale, and speaks alerts through paired earbuds with priority preempt.
 
 ## 6.2 Video Demonstration
 
-*Video link to be added after the demo recording is uploaded.*
+https://github.com/user-attachments/assets/c131fdb4-16ba-40cd-82ef-2c44bb2034ef
+
+https://github.com/user-attachments/assets/8a1c47a1-8fdd-4c5f-b23c-3e85ff8c06f6
+
 
 ## 6.3 Performance Metrics
 
@@ -292,7 +298,7 @@ The companion app shows live distance for each direction, indicates the current 
 | BLE alert latency (sensor change to TTS spoken) | under ~200 ms in our bench tests |
 | BLE bandwidth | event-driven, only on zone change |
 | Approximate battery life | 8 to 12 hours on a 2000 mAh 18650 cell |
-| Total BOM cost | ~1875 EGP (under the 2000 EGP target) |
+| Total BOM cost | ~1690 EGP |
 
 ---
 
