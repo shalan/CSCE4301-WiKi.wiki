@@ -1,5 +1,4 @@
 <head></head><h1 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Project Title: GreenWave — Emergency Vehicle Traffic Preemption System</h1>
-
 Name | GitHub
 -- | --
 Ziad Gaballah | ZiadGaballah
