@@ -9,8 +9,10 @@
 **Github Repo:** https://github.com/KoukiXia/Emergency-Vehicle-Traffic-Preemption-System
 
 **Link to Proposal Slides:** https://github.com/KoukiXia/Emergency-Vehicle-Traffic-Preemption-System/blob/main/Slides%201.pdf
+
 **Link to Progress Slides:** https://github.com/KoukiXia/Emergency-Vehicle-Traffic-Preemption-System/blob/main/Slides%202.pdf
-**Link to Final Slides:** https://github.com/KoukiXia/Emergency-Vehicle-Traffic-Preemption-System/blob/main/Slides%201.pdf
+
+**Link to Final Slides:** https://github.com/KoukiXia/Emergency-Vehicle-Traffic-Preemption-System/blob/main/Slides%203.pdf
 
 <img alt="greenwave-hero" src="https://github.com/user-attachments/assets/579f33a8-05f3-4c26-9ba3-01f5029d52cd" style="max-width: 100%; height: auto;" />
 
