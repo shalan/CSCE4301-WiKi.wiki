@@ -2,6 +2,8 @@ Welcome to the CSCE4301-WiKi wiki!
 
 This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegypt.edu/faculty/cse/mshalan/)'s CSCE4301 students.
 
+**Fall 2026 Projects:**
+
 **Spring 2026 Projects:**
 * [G1: Autonomous Parking Car](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:Autonomous-Parking-Car)
 * [G2: Autonomous Greenhouse Environment Controller](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Autonomous-Greenhouse-Environment-Controller)
