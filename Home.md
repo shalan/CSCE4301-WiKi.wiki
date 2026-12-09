@@ -4,6 +4,7 @@ This wiki lists the projects done by Prof. [Mohamed Shalan](https://www1.aucegyp
 
 **Fall 2026 Projects:**
 * [G1: Glove Robotic Hand](https://github.com/shalan/CSCE4301-WiKi/wiki/Glove-Robotic-Hand)
+* [G2: Autonomous SLAM & Safe Navigation Robot (JetAuto)](https://github.com/shalan/CSCE4301-WiKi/wiki/G2:-Autonomous-SLAM-&-Safe-Navigation-Robot-%28JetAuto%29)
 
 **Spring 2026 Projects:**
 * [G1: Autonomous Parking Car](https://github.com/shalan/CSCE4301-WiKi/wiki/G1:Autonomous-Parking-Car)
